@@ -102,6 +102,8 @@ spec:
               value: "6"
             - name: HALOGEN_MAX_TOK
               value: "16384"
+            - name: HALOGEN_WEIGHTS_LOCK
+              value: "1"
       volumes:
         - name: dev-kfd
           hostPath:
