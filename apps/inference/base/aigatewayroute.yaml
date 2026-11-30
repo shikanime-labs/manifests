@@ -141,15 +141,15 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: mistral
+        - name: openrouter
           priority: 0
-          modelNameOverride: mistral-large-latest
+          modelNameOverride: mistralai/mistral-large
         - name: nous
           priority: 1
           modelNameOverride: mistralai/mistral-large
-        - name: openrouter
+        - name: mistral
           priority: 2
-          modelNameOverride: mistralai/mistral-large
+          modelNameOverride: mistral-large-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
