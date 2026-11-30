@@ -86,6 +86,13 @@
       "matchPackageNames": [
         "ghcr.io/immich-app/postgres"
       ]
+    },
+    {
+      "description": "mau.dev schemes mautrix bridges as vYY.MM.x; reject the retired v0.YYMM.x-era v26.* tags so a calendar scheme reset can never sort as a major downgrade again (#3534, #3546).",
+      "matchPackageNames": [
+        "/^dock\\.mau\\.dev\\/mautrix\\//"
+      ],
+      "allowedVersions": "!/^v26\\./"
     }
   ],
   "postUpgradeTasks": {
