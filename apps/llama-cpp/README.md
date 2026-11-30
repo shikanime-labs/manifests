@@ -94,7 +94,9 @@ default.
 Remote providers: `nous` and `openrouter` are OpenAI-schema
 (`AIServiceBackend`; OpenRouter needs `prefix: api/v1`), `z-ai` is
 Anthropic-schema (`prefix: api/anthropic/v1`), and `z-ai-openai` targets
-the CODING-PLAN endpoint (`prefix: api/coding/paas/v4`). Provider keys
+the CODING-PLAN endpoint (`prefix: api/coding/paas/v4`), `openai`
+targets the native OpenAI API, and `google` is OpenAI-schema against
+the AI Studio endpoint (`prefix: v1beta/openai`). Provider keys
 come from `BackendSecurityPolicy` objects bound to the generated
 `*-key` Secrets.
 
@@ -127,8 +129,9 @@ Served locally: `qwen/qwen3-embedding-8b`. The
 remaining routes go to remote providers only: `qwen/qwen3.8-flash` to
 `apps/halogen-flash`, `z-ai/glm-5.3-flash` to the Z.ai
 OpenAI-compatible endpoint, `z-ai/glm-5.3` to the Anthropic endpoint,
-`mistralai/*` to Mistral, `deepseek/*` to DeepSeek, `z-ai/*` to Z.ai, and
-the catch-all to nous/openrouter.
+`mistralai/*` to Mistral, `deepseek/*` to DeepSeek, `z-ai/*` to Z.ai,
+`openai/*` to OpenAI, `google/*` to the AI Studio endpoint, and the
+catch-all to nous/openrouter.
 
 ## Web UI
 

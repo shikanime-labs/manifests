@@ -138,3 +138,17 @@ spec:
   tls:
     wellKnownCACertificates: System
     sni: inference.hetzner.com
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: google
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: generativelanguage.googleapis.com
+        port: 443
+  tls:
+    wellKnownCACertificates: System
+    sni: generativelanguage.googleapis.com

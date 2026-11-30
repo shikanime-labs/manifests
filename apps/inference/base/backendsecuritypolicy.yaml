@@ -110,3 +110,19 @@ spec:
     secretRef:
       name: hetzner-key
       namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: google
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: google
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: google-key
+      namespace: shikanime
