@@ -74,3 +74,687 @@ spec:
       name: automata
       port:
         number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: authelia-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:authelia
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - authelia-gateway
+  defaultBackend:
+    service:
+      name: authelia
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: automata-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:automata
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - automata-gateway
+  defaultBackend:
+    service:
+      name: automata
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bazarr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:bazarr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - bazarr-gateway
+  defaultBackend:
+    service:
+      name: bazarr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: blocky
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:blocky
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - blocky
+  defaultBackend:
+    service:
+      name: blocky
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: copyparty-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:copyparty
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - copyparty-gateway
+  defaultBackend:
+    service:
+      name: copyparty
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flux-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:flux-operator
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - flux-gateway
+  defaultBackend:
+    service:
+      name: flux-operator
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flux-receivers-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:flux-operator
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - flux-receivers-gateway
+  defaultBackend:
+    service:
+      name: flux-operator-receivers
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: forgejo-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:forgejo,tag:git
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - forgejo-gateway
+  defaultBackend:
+    service:
+      name: forgejo
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gitea-mirror-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:gitea-mirror
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - gitea-mirror-gateway
+  defaultBackend:
+    service:
+      name: gitea-mirror
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:victoria-metrics
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - grafana-gateway
+  defaultBackend:
+    service:
+      name: grafana
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: honcho-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:honcho
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - honcho-gateway
+  defaultBackend:
+    service:
+      name: honcho
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: immich-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:immich
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - immich-gateway
+  defaultBackend:
+    service:
+      name: immich
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: inference-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:inference
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - inference-gateway
+  defaultBackend:
+    service:
+      name: inference
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jellyfin-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:jellyfin
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - jellyfin-gateway
+  defaultBackend:
+    service:
+      name: jellyfin
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lidarr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:lidarr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - lidarr-gateway
+  defaultBackend:
+    service:
+      name: lidarr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: llama-cpp-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:llama-cpp
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - llama-cpp-gateway
+  defaultBackend:
+    service:
+      name: llama-cpp
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lldap-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:lldap
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - lldap-gateway
+  defaultBackend:
+    service:
+      name: lldap
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: logs-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:victoria-logs
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - logs-gateway
+  defaultBackend:
+    service:
+      name: victoria-logs
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: longhorn-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:longhorn
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - longhorn-gateway
+  defaultBackend:
+    service:
+      name: longhorn
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: maintainerr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:maintainerr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - maintainerr-gateway
+  defaultBackend:
+    service:
+      name: maintainerr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-discord-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-discord-gateway
+  defaultBackend:
+    service:
+      name: discord
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-googlechat-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-googlechat-gateway
+  defaultBackend:
+    service:
+      name: googlechat
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-linkedin-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-linkedin-gateway
+  defaultBackend:
+    service:
+      name: linkedin
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-meta-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-meta-gateway
+  defaultBackend:
+    service:
+      name: meta
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-signal-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-signal-gateway
+  defaultBackend:
+    service:
+      name: signal
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-slack-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-slack-gateway
+  defaultBackend:
+    service:
+      name: slack
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-twitter-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-twitter-gateway
+  defaultBackend:
+    service:
+      name: twitter
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mautrix-whatsapp-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - mautrix-whatsapp-gateway
+  defaultBackend:
+    service:
+      name: whatsapp
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: metatube-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:metatube
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - metatube-gateway
+  defaultBackend:
+    service:
+      name: metatube
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prowlarr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:prowlarr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - prowlarr-gateway
+  defaultBackend:
+    service:
+      name: prowlarr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: qbittorrent-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:qbittorrent,tag:bittorrent
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - qbittorrent-gateway
+  defaultBackend:
+    service:
+      name: qbittorrent
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: radarr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:radarr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - radarr-gateway
+  defaultBackend:
+    service:
+      name: radarr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: seerr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:seerr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - seerr-gateway
+  defaultBackend:
+    service:
+      name: seerr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sonarr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:sonarr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - sonarr-gateway
+  defaultBackend:
+    service:
+      name: sonarr
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: synapse-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:matrix
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - synapse-gateway
+  defaultBackend:
+    service:
+      name: synapse
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: syncthing-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:syncthing
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - syncthing-gateway
+  defaultBackend:
+    service:
+      name: syncthing
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vaultwarden-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:vaultwarden
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - vaultwarden-gateway
+  defaultBackend:
+    service:
+      name: vaultwarden
+      port:
+        number: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: whisparr-gateway
+  namespace: envoy-gateway-system
+  annotations:
+    tailscale.com/tags: tag:whisparr
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - whisparr-gateway
+  defaultBackend:
+    service:
+      name: whisparr
+      port:
+        number: 443
