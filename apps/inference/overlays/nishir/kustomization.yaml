@@ -59,7 +59,6 @@ patches:
             kind: Gateway
             group: gateway.networking.k8s.io
     target:
-      name: default
       version: v1beta1
       group: aigateway.envoyproxy.io
       kind: AIGatewayRoute
