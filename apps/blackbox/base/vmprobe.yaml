@@ -88,9 +88,38 @@ spec:
           targetLabel: __param_target
           replacement: https://${1}-egress-proxy.tailscale-system.svc.cluster.local:443${2}
       targets:
+        - https://automata-webhook.taila659a.ts.net/webhooks
         - https://matrix.taila659a.ts.net/_matrix/client/versions
         - https://matrix-discord-media.taila659a.ts.net/_matrix/client/versions
-
+        - https://automata.taila659a.ts.net/
+        - https://bazarr.taila659a.ts.net/
+        - https://forgejo.taila659a.ts.net/
+        - https://gitea-mirror.taila659a.ts.net/
+        - https://grafana.taila659a.ts.net/
+        - https://honcho.taila659a.ts.net/
+        - https://immich.taila659a.ts.net/
+        - https://jellyfin.taila659a.ts.net/
+        - https://lidarr.taila659a.ts.net/
+        - https://llama-cpp.taila659a.ts.net/
+        - https://lldap.taila659a.ts.net/
+        - https://maintainerr.taila659a.ts.net/
+        - https://mautrix-discord.taila659a.ts.net/
+        - https://mautrix-googlechat.taila659a.ts.net/
+        - https://mautrix-linkedin.taila659a.ts.net/
+        - https://mautrix-meta.taila659a.ts.net/
+        - https://mautrix-signal.taila659a.ts.net/
+        - https://mautrix-slack.taila659a.ts.net/
+        - https://mautrix-twitter.taila659a.ts.net/
+        - https://mautrix-whatsapp.taila659a.ts.net/
+        - https://metatube.taila659a.ts.net/
+        - https://prowlarr.taila659a.ts.net/
+        - https://qbittorrent.taila659a.ts.net/
+        - https://radarr.taila659a.ts.net/
+        - https://seerr.taila659a.ts.net/
+        - https://sonarr.taila659a.ts.net/
+        - https://syncthing.taila659a.ts.net/
+        - https://vaultwarden.taila659a.ts.net/
+        - https://whisparr.taila659a.ts.net/
 ---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMProbe
