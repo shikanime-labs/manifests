@@ -42,6 +42,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - google-key/.enc.env
+  - name: openai-key
+    namespace: shikanime
+    envs:
+      - openai-key/.enc.env
 patches:
   - patch: |-
       - op: add

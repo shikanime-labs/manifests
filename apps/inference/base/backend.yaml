@@ -152,3 +152,17 @@ spec:
   tls:
     wellKnownCACertificates: System
     sni: generativelanguage.googleapis.com
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: openai
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: api.openai.com
+        port: 443
+  tls:
+    wellKnownCACertificates: System
+    sni: api.openai.com
