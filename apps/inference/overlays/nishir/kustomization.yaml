@@ -38,6 +38,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - hetzner-key/.enc.env
+  - name: google-key
+    namespace: shikanime
+    envs:
+      - google-key/.enc.env
 patches:
   - patch: |-
       - op: add

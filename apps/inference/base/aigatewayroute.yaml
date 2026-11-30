@@ -189,6 +189,70 @@ spec:
     - matches:
         - headers:
             - name: x-ai-eg-model
+              type: Exact
+              value: google/gemini-4-carbon
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: google
+          priority: 0
+          modelNameOverride: gemini-4-carbon
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: google/gemini-4-neon
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: google
+          priority: 0
+          modelNameOverride: gemini-4-neon
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: google/gemini-4-hydrogen
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: google
+          priority: 0
+          modelNameOverride: gemini-4-hydrogen
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: google/gemini-4-argon
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: google
+          priority: 0
+          modelNameOverride: gemini-4-argon
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
               type: RegularExpression
               value: ".*"
       modelsOwnedBy: Shikanime Studio

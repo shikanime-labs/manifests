@@ -98,3 +98,17 @@ spec:
     name: hetzner
     kind: Backend
     group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: google
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+    prefix: v1beta/openai
+  backendRef:
+    name: google
+    kind: Backend
+    group: gateway.envoyproxy.io
