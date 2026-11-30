@@ -59,6 +59,42 @@ spec:
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMProbe
 metadata:
+  name: blackbox-tailnet
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: http_2xx
+  params:
+    hostname:
+      - placeholder
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    static:
+      relabelingConfigs:
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: endpoint
+          replacement: https://${1}.taila659a.ts.net${2}
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: __param_hostname
+          replacement: ${1}.taila659a.ts.net
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: __param_target
+          replacement: https://${1}-egress-proxy.tailscale-system.svc.cluster.local:443${2}
+      targets:
+        - https://matrix.taila659a.ts.net/_matrix/client/versions
+        - https://matrix-discord-media.taila659a.ts.net/_matrix/client/versions
+
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
   name: blackbox-dns
 spec:
   jobName: blackbox
