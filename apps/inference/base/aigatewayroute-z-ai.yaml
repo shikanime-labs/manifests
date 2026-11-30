@@ -1,0 +1,44 @@
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: z-ai
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-5.3-flash
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: z-ai-openai
+          priority: 0
+          modelNameOverride: glm-5.3-flash
+        - name: nous
+          priority: 1
+          modelNameOverride: z-ai/glm-5.3-flash
+        - name: openrouter
+          priority: 2
+          modelNameOverride: z-ai/glm-5.3-flash
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-5.4
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: z-ai-openai
+          priority: 0
+          modelNameOverride: glm-5.4
+        - name: nous
+          priority: 1
+          modelNameOverride: z-ai/glm-5.4
+        - name: openrouter
+          priority: 2
+          modelNameOverride: z-ai/glm-5.4
