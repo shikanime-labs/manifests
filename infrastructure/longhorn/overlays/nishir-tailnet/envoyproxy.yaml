@@ -13,5 +13,5 @@ spec:
         type: LoadBalancer
         loadBalancerClass: tailscale
         annotations:
-          tailscale.com/hostname: longhorn-gateway
+          tailscale.com/hostname: longhorn
           tailscale.com/tags: "tag:longhorn"

@@ -86,7 +86,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - authelia-gateway
+        - authelia
   defaultBackend:
     service:
       name: authelia
@@ -104,7 +104,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - automata-gateway
+        - automata
   defaultBackend:
     service:
       name: automata
@@ -122,7 +122,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - bazarr-gateway
+        - bazarr
   defaultBackend:
     service:
       name: bazarr
@@ -158,7 +158,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - copyparty-gateway
+        - copyparty
   defaultBackend:
     service:
       name: copyparty
@@ -176,28 +176,10 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - flux-gateway
+        - flux
   defaultBackend:
     service:
       name: flux-operator
-      port:
-        number: 443
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: flux-receivers-gateway
-  namespace: envoy-gateway-system
-  annotations:
-    tailscale.com/tags: tag:flux-operator
-spec:
-  ingressClassName: tailscale
-  tls:
-    - hosts:
-        - flux-receivers-gateway
-  defaultBackend:
-    service:
-      name: flux-operator-receivers
       port:
         number: 443
 ---
@@ -212,7 +194,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - forgejo-gateway
+        - forgejo
   defaultBackend:
     service:
       name: forgejo
@@ -230,7 +212,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - gitea-mirror-gateway
+        - gitea-mirror
   defaultBackend:
     service:
       name: gitea-mirror
@@ -248,7 +230,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - grafana-gateway
+        - grafana
   defaultBackend:
     service:
       name: grafana
@@ -266,7 +248,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - honcho-gateway
+        - honcho
   defaultBackend:
     service:
       name: honcho
@@ -284,7 +266,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - immich-gateway
+        - immich
   defaultBackend:
     service:
       name: immich
@@ -302,7 +284,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - inference-gateway
+        - inference
   defaultBackend:
     service:
       name: inference
@@ -320,7 +302,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - jellyfin-gateway
+        - jellyfin
   defaultBackend:
     service:
       name: jellyfin
@@ -338,7 +320,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - lidarr-gateway
+        - lidarr
   defaultBackend:
     service:
       name: lidarr
@@ -356,7 +338,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - llama-cpp-gateway
+        - llama-cpp
   defaultBackend:
     service:
       name: llama-cpp
@@ -374,7 +356,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - lldap-gateway
+        - lldap
   defaultBackend:
     service:
       name: lldap
@@ -392,7 +374,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - logs-gateway
+        - logs
   defaultBackend:
     service:
       name: victoria-logs
@@ -410,7 +392,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - longhorn-gateway
+        - longhorn
   defaultBackend:
     service:
       name: longhorn
@@ -428,7 +410,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - maintainerr-gateway
+        - maintainerr
   defaultBackend:
     service:
       name: maintainerr
@@ -446,7 +428,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-discord-gateway
+        - mautrix-discord
   defaultBackend:
     service:
       name: discord
@@ -464,7 +446,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-googlechat-gateway
+        - mautrix-googlechat
   defaultBackend:
     service:
       name: googlechat
@@ -482,7 +464,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-linkedin-gateway
+        - mautrix-linkedin
   defaultBackend:
     service:
       name: linkedin
@@ -500,7 +482,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-meta-gateway
+        - mautrix-meta
   defaultBackend:
     service:
       name: meta
@@ -518,7 +500,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-signal-gateway
+        - mautrix-signal
   defaultBackend:
     service:
       name: signal
@@ -536,7 +518,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-slack-gateway
+        - mautrix-slack
   defaultBackend:
     service:
       name: slack
@@ -554,7 +536,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-twitter-gateway
+        - mautrix-twitter
   defaultBackend:
     service:
       name: twitter
@@ -572,7 +554,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - mautrix-whatsapp-gateway
+        - mautrix-whatsapp
   defaultBackend:
     service:
       name: whatsapp
@@ -590,7 +572,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - metatube-gateway
+        - metatube
   defaultBackend:
     service:
       name: metatube
@@ -608,7 +590,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - prowlarr-gateway
+        - prowlarr
   defaultBackend:
     service:
       name: prowlarr
@@ -626,7 +608,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - qbittorrent-gateway
+        - qbittorrent
   defaultBackend:
     service:
       name: qbittorrent
@@ -644,7 +626,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - radarr-gateway
+        - radarr
   defaultBackend:
     service:
       name: radarr
@@ -662,7 +644,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - seerr-gateway
+        - seerr
   defaultBackend:
     service:
       name: seerr
@@ -680,7 +662,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - sonarr-gateway
+        - sonarr
   defaultBackend:
     service:
       name: sonarr
@@ -698,7 +680,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - synapse-gateway
+        - synapse
   defaultBackend:
     service:
       name: synapse
@@ -716,7 +698,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - syncthing-gateway
+        - syncthing
   defaultBackend:
     service:
       name: syncthing
@@ -734,7 +716,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - vaultwarden-gateway
+        - vaultwarden
   defaultBackend:
     service:
       name: vaultwarden
@@ -752,7 +734,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - whisparr-gateway
+        - whisparr
   defaultBackend:
     service:
       name: whisparr

@@ -83,11 +83,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: grafana-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: grafana.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: grafana-gateway.taila659a.ts.net
+  externalName: grafana.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -101,11 +101,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: authelia-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: authelia.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: authelia-gateway.taila659a.ts.net
+  externalName: authelia.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -120,11 +120,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: automata-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: automata.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: automata-gateway.taila659a.ts.net
+  externalName: automata.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -139,11 +139,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: bazarr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: bazarr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: bazarr-gateway.taila659a.ts.net
+  externalName: bazarr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -158,11 +158,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: copyparty-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: copyparty.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: copyparty-gateway.taila659a.ts.net
+  externalName: copyparty.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -177,11 +177,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: flux-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: flux.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: flux-gateway.taila659a.ts.net
+  externalName: flux.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -196,11 +196,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: forgejo-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: forgejo.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: forgejo-gateway.taila659a.ts.net
+  externalName: forgejo.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -215,11 +215,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: gitea-mirror-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: gitea-mirror.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: gitea-mirror-gateway.taila659a.ts.net
+  externalName: gitea-mirror.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -234,11 +234,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: honcho-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: honcho.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: honcho-gateway.taila659a.ts.net
+  externalName: honcho.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -253,11 +253,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: immich-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: immich.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: immich-gateway.taila659a.ts.net
+  externalName: immich.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -272,11 +272,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: inference-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: inference.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: inference-gateway.taila659a.ts.net
+  externalName: inference.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -291,11 +291,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: jellyfin-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: jellyfin.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: jellyfin-gateway.taila659a.ts.net
+  externalName: jellyfin.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -310,11 +310,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: lidarr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: lidarr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: lidarr-gateway.taila659a.ts.net
+  externalName: lidarr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -329,11 +329,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: llama-cpp-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: llama-cpp.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: llama-cpp-gateway.taila659a.ts.net
+  externalName: llama-cpp.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -348,11 +348,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: lldap-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: lldap.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: lldap-gateway.taila659a.ts.net
+  externalName: lldap.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -367,11 +367,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: logs-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: logs.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: logs-gateway.taila659a.ts.net
+  externalName: logs.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -386,11 +386,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: longhorn-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: longhorn.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: longhorn-gateway.taila659a.ts.net
+  externalName: longhorn.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -405,11 +405,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: maintainerr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: maintainerr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: maintainerr-gateway.taila659a.ts.net
+  externalName: maintainerr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -424,11 +424,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-discord-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-discord.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-discord-gateway.taila659a.ts.net
+  externalName: mautrix-discord.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -443,11 +443,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-googlechat-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-googlechat.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-googlechat-gateway.taila659a.ts.net
+  externalName: mautrix-googlechat.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -462,11 +462,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-linkedin-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-linkedin.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-linkedin-gateway.taila659a.ts.net
+  externalName: mautrix-linkedin.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -481,11 +481,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-meta-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-meta.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-meta-gateway.taila659a.ts.net
+  externalName: mautrix-meta.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -500,11 +500,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-signal-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-signal.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-signal-gateway.taila659a.ts.net
+  externalName: mautrix-signal.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -519,11 +519,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-slack-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-slack.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-slack-gateway.taila659a.ts.net
+  externalName: mautrix-slack.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -538,11 +538,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-twitter-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-twitter.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-twitter-gateway.taila659a.ts.net
+  externalName: mautrix-twitter.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -557,11 +557,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: mautrix-whatsapp-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: mautrix-whatsapp.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: mautrix-whatsapp-gateway.taila659a.ts.net
+  externalName: mautrix-whatsapp.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -576,11 +576,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: metatube-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: metatube.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: metatube-gateway.taila659a.ts.net
+  externalName: metatube.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -595,11 +595,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: prowlarr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: prowlarr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: prowlarr-gateway.taila659a.ts.net
+  externalName: prowlarr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -614,11 +614,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: qbittorrent-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: qbittorrent.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: qbittorrent-gateway.taila659a.ts.net
+  externalName: qbittorrent.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -633,11 +633,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: radarr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: radarr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: radarr-gateway.taila659a.ts.net
+  externalName: radarr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -652,11 +652,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: seerr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: seerr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: seerr-gateway.taila659a.ts.net
+  externalName: seerr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -671,11 +671,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: sonarr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: sonarr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: sonarr-gateway.taila659a.ts.net
+  externalName: sonarr.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -690,11 +690,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: synapse-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: synapse.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: synapse-gateway.taila659a.ts.net
+  externalName: synapse.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -709,11 +709,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: syncthing-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: syncthing.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: syncthing-gateway.taila659a.ts.net
+  externalName: syncthing.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -728,11 +728,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: vaultwarden-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: vaultwarden.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: vaultwarden-gateway.taila659a.ts.net
+  externalName: vaultwarden.taila659a.ts.net
   ports:
     - name: https
       port: 443
@@ -747,11 +747,11 @@ metadata:
   labels:
     app.kubernetes.io/part-of: tailscale-egress
   annotations:
-    tailscale.com/tailnet-fqdn: whisparr-gateway.taila659a.ts.net
+    tailscale.com/tailnet-fqdn: whisparr.taila659a.ts.net
     tailscale.com/proxy-group: egress
 spec:
   type: ExternalName
-  externalName: whisparr-gateway.taila659a.ts.net
+  externalName: whisparr.taila659a.ts.net
   ports:
     - name: https
       port: 443

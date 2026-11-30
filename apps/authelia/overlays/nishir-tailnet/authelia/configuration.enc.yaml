@@ -44,7 +44,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:VLnO7ME4H/oMtOqB9XUZvJuEULPiDUsbDRe1fp4h/P0b3PH4qALQ4uQiAZq0lCShLuuqa6guwTiZiyF0G8A5rG2yJDER/q5YP+Jw9suHggjTc7Gnj8cz1tZ7XiZ0HyuPLMPc1mKwHabWWvkAv5Q2kCMUzorWKdmwqyBOIfEbEj6upwc=,iv:rGGAXSpv0GPpfCyF4tdgRq9aCFOfg07rXfBMR922wK0=,tag:XclvS1TfjeNGrF7z5S8YpA==,type:str]
               redirect_uris:
                 - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-studio/callback
-                - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-studio/callback
+                - https://forgejo.taila659a.ts.net/user/oauth2/shikanime-studio/callback
             - authorization_policy: two_factor
               client_id: gitea-mirror
               client_name: Gitea Mirror
@@ -52,8 +52,8 @@ identity_providers:
               redirect_uris:
                 - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback/authelia
                 - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback
-                - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback/authelia
-                - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback
+                - https://gitea-mirror.taila659a.ts.net/api/auth/sso/callback/authelia
+                - https://gitea-mirror.taila659a.ts.net/api/auth/sso/callback
             - authorization_policy: two_factor
               client_id: synapse
               client_name: Synapse
@@ -87,7 +87,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:egL3rs9JYsixji/Atb7Gv+YXF5WHBj3sFI28o///HSHwoJqncZ4M/4GZhEDiI+Pmay7pfE4SXNgjjJcDs2+u8imGmkLZK1gaBWcomHAbu315+FcaZfb29L39k9Stg75jncBd6N2TMjeDfpggt32rXgOfjK+rgrd4n10Zr3xGCtcsDkM=,iv:BmZM11EZk7ph+A99hX745QlJHaQFJqzhzC+K/7P/F5E=,tag:eZt7IUyqYtRnYg52pWvWAg==,type:str]
               redirect_uris:
                 - https://vaultwarden.i.shikanime.studio/sso/oidc/callback
-                - https://vaultwarden-gateway.taila659a.ts.net/sso/oidc/callback
+                - https://vaultwarden.taila659a.ts.net/sso/oidc/callback
             - authorization_policy: two_factor
               client_id: immich
               client_name: Immich
@@ -96,8 +96,8 @@ identity_providers:
                 - https://immich.i.shikanime.studio/auth/login
                 - https://immich.i.shikanime.studio/user-settings
                 - app.immich:///oauth-callback
-                - https://immich-gateway.taila659a.ts.net/auth/login
-                - https://immich-gateway.taila659a.ts.net/user-settings
+                - https://immich.taila659a.ts.net/auth/login
+                - https://immich.taila659a.ts.net/user-settings
             - authorization_policy: one_factor
               claims_policy: id_token_headers
               client_id: copyparty
@@ -115,7 +115,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:bd5pE6bC1JHBTuGmdgiCxUHhnYgdwMgzOMVMZHoCAgsKDK6rTAvb2OhzUlcI1Cap23RbWnW8CvhxHiqwuD0+aevoNrKsgIFHEMYazqrqfl7Zsndab9L1tNM7Ca1ipUZ8wuRuv1sxzuZCT3PNXsD6VWcTYzmjuvRciLRwvpR8r4waThQ=,iv:6uxBGfrLoISQ0+u8xDrJ8vlad+XAmM3D+iMXN0ikIM4=,tag:Cfw1RFt2cKQp4fVvKPMaCg==,type:str]
               redirect_uris:
                 - https://maintainerr.i.shikanime.studio/oauth2/callback
-                - https://maintainerr-gateway.taila659a.ts.net/oauth2/callback
+                - https://maintainerr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -126,7 +126,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:85io69Ym0u1+lt0hOlLPIV41l7LGoMWLPcuSqv7scOkF55EPu4j81TxHzMWN1R0hRRE1PiM7LgcBQcgLn7zsiq/UqpBKPVFgc2LmOOhAidiWoUpXqTIQVBK/vGai5e5npLmvn+ZQnOgJcDxofGc2LJyBNOdwpj/5o/zzRY81fMzuswA=,iv:12cJbq3rG7thEJV/lzWpuvHJl076/mNBUaFF/IDmaxs=,tag:jjw4vPGMIgpOSseyYuotwQ==,type:str]
               redirect_uris:
                 - https://prowlarr.i.shikanime.studio/oauth2/callback
-                - https://prowlarr-gateway.taila659a.ts.net/oauth2/callback
+                - https://prowlarr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -137,7 +137,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:TZg5SffIoJNeju0LVv99/LflP34+9zynWIb4kt7ktdHilJi9oFZUbiGTKu+4TFzEmjHuyeC7r2Qwr3XoP7BcXAn7zmEnKUtl++TameicXiD3LMz1axMF/I+2cumdhKOD0E31IV+6XqI6VeO8u0BMmdCJ3FW8ohjV5T6kHnv5Hjad9fk=,iv:vGzxGf/JvZ/X1vwh7HMjLjH5qVD8Rogdmw1mDWcLXkY=,tag:SNwugP7mwUV7tejAkf5Q0Q==,type:str]
               redirect_uris:
                 - https://sonarr.i.shikanime.studio/oauth2/callback
-                - https://sonarr-gateway.taila659a.ts.net/oauth2/callback
+                - https://sonarr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -148,7 +148,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:hd8HRWw2/tBA5zZqWsQW2zb9bv+mlDPww7+ywLuzruR3hCK6FRL1yHvCHPQ8U8suMy9Ucnb8/FzdcpuPLkRKKDAwr0bauGR/0o7LLg6UudVFTveztw9LuyI0lybPKlxuaNsuBvrL5PMptikQKG3Jm5ZyGYKJobD60yFfSuJm+cuMlPg=,iv:/lt3CpeNOBG8C4tljIfN6irBoA94CxAn+FardLBc38E=,tag:j+k+9zCI8JH3NzZStUIqSA==,type:str]
               redirect_uris:
                 - https://whisparr.i.shikanime.studio/oauth2/callback
-                - https://whisparr-gateway.taila659a.ts.net/oauth2/callback
+                - https://whisparr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -159,7 +159,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:K0rQU4++3bL2j/ip/nMaweAdH3++Uzu4eNbqUrL1dKGsp3nYybnG/HDYoPHkQJH6igv9FiSudcRA2wGxcmN6L4TMs+BkvGM1ToX5jAbwJQdSQwjWz16/WdyhG8WjEDV+Ki/Ua9iU4ncmHn76Gdgxen+r4WjtZ8U1Vsj3jtVyGKL+pvM=,iv:SDEglDbdK/6WN01HUy4HLva7btp2yKr6AkewDrWVpog=,tag:nJ8Q6bShS6XO841ev/pfmw==,type:str]
               redirect_uris:
                 - https://qbittorrent.i.shikanime.studio/oauth2/callback
-                - https://qbittorrent-gateway.taila659a.ts.net/oauth2/callback
+                - https://qbittorrent.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -170,7 +170,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:0KRHv0itOHeaYaCju2Qwowh5xRPiD5lU7g8jq2DQ/0KoqHGleMj2ggWAOqSIsifYS2rGm/MbUpawxSBoM3NnAZ4JRgt8yeNbiQS5JtqZZcvh5rOsnenCnrrMpcy8xnZ64PVnHtI2Am8Bn2i2eeDR4+A0vMEWZ7mDiEq8vNFZ+Cyferg=,iv:Q2zMU6a4XSty9sFKo5tBLoGGCEGUP4Yc6C6FOgRck24=,tag:q5MP+UDKRxNx1dp+x1V3XA==,type:str]
               redirect_uris:
                 - https://radarr.i.shikanime.studio/oauth2/callback
-                - https://radarr-gateway.taila659a.ts.net/oauth2/callback
+                - https://radarr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -181,7 +181,7 @@ identity_providers:
               client_secret: ENC[AES256_GCM,data:c4eDbq54GE//+QVLbuMzvCsV62XTnR/s9vrnBny1b016RmhvdsERXD8Hv5xGEvYKHM2neoaXScUwN06hNEhZZta0PefkRHLSYjwdbPTbzUBfhXiHFsWHPUvHZpc7/F5RrAqzsPx5ONR7DwyAaP5c/DNawj7Tdbugg9MkIId1FPZvn2w=,iv:NG/mL5Frdowe1zTbJSh0k9ImDj6QyirZrNHzO6G2f0M=,tag:xOMbmQVeUoCIC4F4FZ/kWA==,type:str]
               redirect_uris:
                 - https://lidarr.i.shikanime.studio/oauth2/callback
-                - https://lidarr-gateway.taila659a.ts.net/oauth2/callback
+                - https://lidarr.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
@@ -195,7 +195,7 @@ identity_providers:
                 - refresh_token
               redirect_uris:
                 - https://llama-cpp.i.shikanime.studio/oauth2/callback
-                - https://llama-cpp-gateway.taila659a.ts.net/oauth2/callback
+                - https://llama-cpp.taila659a.ts.net/oauth2/callback
               scopes:
                 - openid
                 - profile
