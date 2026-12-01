@@ -1,0 +1,22 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: node-local-dns
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: node-local-dns.rules
+      rules:
+        - alert: NodeLocalDNSForwardHealthcheckFailing
+          expr: 'increase(coredns_forward_healthcheck_broken_total{job="node-local-dns"}[10m]) > 0'
+          for: 15m
+          labels:
+            severity: critical
+          annotations:
+            summary: >-
+              The node-local-dns cache on {{ $labels.instance }} has failing
+              forward healthchecks to the cluster DNS upstream. When the forward
+              plugin marks the upstream broken it never recovers on its own, so
+              every pod on this node gets SERVFAIL for public names while the
+              cache keeps answering its own health probe and liveness never
+              restarts it. Restart the node-local-dns pod on this node.
