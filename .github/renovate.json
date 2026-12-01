@@ -93,13 +93,6 @@
         "/^dock\\.mau\\.dev\\/mautrix\\//"
       ],
       "allowedVersions": "!/^v26\\./"
-    },
-    {
-      "allowedVersions": "<18",
-      "description": "authelia-postgres PVC carries a PG17 data dir; v19 crashloops on it (#3528). 17.x patches keep flowing; lift when the migration runbook lands.",
-      "matchPackageNames": [
-        "postgres"
-      ]
     }
   ]
 }
