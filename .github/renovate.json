@@ -94,17 +94,5 @@
       ],
       "allowedVersions": "!/^v26\\./"
     }
-  ],
-  "postUpgradeTasks": {
-    "commands": [
-      "nix fmt"
-    ],
-    "executionMode": "branch",
-    "fileFilters": [
-      "**/*.nix"
-    ],
-    "installTools": {
-      "nix": {}
-    }
-  }
+  ]
 }
