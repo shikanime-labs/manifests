@@ -1,0 +1,15 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: envoy
+  namespace: flux-system
+spec:
+  values:
+    deployment:
+      envoyGateway:
+        livenessProbe:
+          timeoutSeconds: 5
+          failureThreshold: 6
+        readinessProbe:
+          timeoutSeconds: 5
+          failureThreshold: 6
