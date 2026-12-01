@@ -2,6 +2,7 @@ resources:
   - ../../base
   - vmalertmanagerconfig.yaml
   - vmrule.yaml
+  - vmpodscrape-node-local-dns.yaml
 configurations:
   - namereference.yaml
 secretGenerator:
