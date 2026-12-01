@@ -79,7 +79,10 @@ spec:
   cron: 0 5 * * *
   retain: 4
   groups:
+    - capacity
     - default
+    - standard
+    - transient
 ---
 apiVersion: longhorn.io/v1beta2
 kind: RecurringJob
