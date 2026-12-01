@@ -1,17 +1,17 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: cnpg-controller-manager
+  name: cloudnative-pg
   namespace: cnpg-system
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: cnpg-controller-manager
+    name: cloudnative-pg
   updatePolicy:
     updateMode: InPlaceOrRecreate
   resourcePolicy:
     containerPolicies:
-      - containerName: cnpg-controller-manager
+      - containerName: manager
         maxAllowed:
           memory: 1Gi
