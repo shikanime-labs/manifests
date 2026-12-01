@@ -28,6 +28,16 @@ spec:
       defaultReplicaCount: 2
       replicaAutoBalance: best-effort
       restoreVolumeRecurringJob: true
+      systemManagedCSIComponentsResourceLimits: |
+        {
+          "csi-attacher": {"requests": {"cpu": "5m", "memory": "32Mi"}},
+          "csi-provisioner": {"requests": {"cpu": "10m", "memory": "48Mi"}},
+          "csi-resizer": {"requests": {"cpu": "5m", "memory": "32Mi"}},
+          "csi-snapshotter": {"requests": {"cpu": "5m", "memory": "32Mi"}},
+          "longhorn-csi-plugin": {"requests": {"cpu": "50m", "memory": "64Mi"}},
+          "longhorn-liveness-probe": {"requests": {"cpu": "50m", "memory": "32Mi"}},
+          "node-driver-registrar": {"requests": {"cpu": "5m", "memory": "16Mi"}}
+        }
     longhornManager:
       resources:
         requests:

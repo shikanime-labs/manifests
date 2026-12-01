@@ -18,3 +18,14 @@ spec:
               name: longhorn-ui-frontend
               version: v1
               kind: NetworkPolicy
+          - patch: |
+              - op: add
+                path: /spec/template/spec/containers/1/resources
+                value:
+                  requests:
+                    cpu: 1m
+                    memory: 8Mi
+            target:
+              name: longhorn-manager
+              version: v1
+              kind: DaemonSet
