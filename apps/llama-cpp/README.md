@@ -5,7 +5,7 @@ a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas, one pod
 per Strix Halo MS-S1 node `kushira`/`sashina` via
 `feature.node.kubernetes.io/pci-0380_1002.present` affinity plus
 required `podAntiAffinity` on `kubernetes.io/hostname`). Serves
-`qwen/qwen3-embedding-8b`, single-node: it loads entirely in its
+`qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
 peer and no macvlan lane are needed. Flash inference is served by
 `apps/halogen-flash/` and remote providers, not by llama.cpp.
@@ -15,8 +15,8 @@ peer and no macvlan lane are needed. Flash inference is served by
 - `base/` — StatefulSet (2 replicas, per-replica 64Gi `longhorn-scratch`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
-- `components/monitoring/` — VMServiceScrape on `/metrics` (2h) for
-  embedding.
+- `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
+  at the stack default cadence.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
   pieces (Certificate per host, Gateway, GatewayConfig, SecurityPolicy
   OIDC), gateway netpol, OIDC/env secrets.
@@ -45,7 +45,7 @@ request targeting a model loads it, and requesting another evicts it.
 
 Preset sections and tuning keys:
 
-- `qwen/qwen3-embedding-8b` → `Qwen3-Embedding-8B-Q6_K`:
+- `qwen/qwen3-embedding-4b` → `Qwen3-Embedding-4B-Q6_K`:
   `embeddings = true`.
 
 Route-key rules:
@@ -125,7 +125,7 @@ Headers: x-ai-eg-model: <provider/model>
 Body: { "model": "<provider/model>", "messages": [...] }
 ```
 
-Served locally: `qwen/qwen3-embedding-8b`. The
+Served locally: `qwen/qwen3-embedding-4b`. The
 remaining routes go to remote providers only: `qwen/qwen3.8-flash` to
 `apps/halogen-flash`, `z-ai/glm-5.3-flash` to the Z.ai
 OpenAI-compatible endpoint, `z-ai/glm-5.3` to the Anthropic endpoint,
