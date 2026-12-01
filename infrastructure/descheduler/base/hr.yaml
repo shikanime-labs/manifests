@@ -153,6 +153,7 @@ spec:
                   exclude:
                     - kube-system
                     - longhorn-system
+                    - tailscale-system
                 targetThresholds:
                   pods: 85
                 thresholds:
