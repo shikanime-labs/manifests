@@ -1,7 +1,7 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: automata-read
+  name: automata
 rules:
   - apiGroups:
       - ""
@@ -96,51 +96,33 @@ rules:
       - list
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+kind: Role
 metadata:
-  name: automata-write
+  name: automata
+  namespace: kube-system
 rules:
   - apiGroups:
       - ""
     resources:
       - pods
+      - pods/log
       - pods/exec
       - pods/attach
-      - pods/portforward
-      - pods/log
-      - services
-      - configmaps
-      - persistentvolumeclaims
-      - events
     verbs:
       - get
       - list
       - watch
       - create
-      - update
-      - patch
       - delete
-  - apiGroups:
-      - apps
-    resources:
-      - deployments
-      - statefulsets
-      - daemonsets
-    verbs:
-      - get
-      - list
-      - watch
-      - update
-      - patch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: automata-read
+  name: automata
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: automata-read
+  name: automata
 subjects:
   - apiGroup: rbac.authorization.k8s.io
     kind: Group
@@ -149,12 +131,12 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: automata-write
-  namespace: shikanime
+  name: automata
+  namespace: kube-system
 roleRef:
   apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: automata-write
+  kind: Role
+  name: automata
 subjects:
   - apiGroup: rbac.authorization.k8s.io
     kind: Group
