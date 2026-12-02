@@ -1,0 +1,14 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: hsts
+  namespace: shikanime
+spec:
+  targetSelectors:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+  headers:
+    lateResponseHeaders:
+      add:
+        - name: Strict-Transport-Security
+          value: max-age=31536000
