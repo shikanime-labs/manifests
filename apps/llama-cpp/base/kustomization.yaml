@@ -16,6 +16,8 @@ configMapGenerator:
   - name: llama-cpp-models-preset
     files:
       - models-preset.ini=llama-cpp-models-preset/models-preset.ini
+    literals:
+      - prune-check=3580
   - name: llama-cpp-prefetch
     files:
       - entrypoint.sh=llama-cpp-prefetch/entrypoint.sh
