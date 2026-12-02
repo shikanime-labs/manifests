@@ -4,6 +4,7 @@ resources:
   - gateway.yaml
   - httproute.yaml
   - vmauth.yaml
+  - vpa.yaml
 secretGenerator:
   - name: cli-logs-auth
     namespace: monitoring-system
