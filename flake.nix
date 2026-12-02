@@ -196,6 +196,18 @@
               ];
 
               tasks = {
+                "manifests:kubeconform" = {
+                  before = [ "devenv:enterTest" ];
+                  exec = ''
+                    for file in "$@"; do
+                      ${pkgs.kustomize}/bin/kustomize build "$(dirname "$file")" | \
+                        ${pkgs.kubeconform}/bin/kubeconform \
+                          -exit-on-error \
+                          -strict
+                    done
+                  '';
+                };
+
                 "manifests:bootstrap:telsha".exec = ''
                   ${getExe pkgs.kubectl} apply -k $DEVENV_ROOT/bootstraps/telsha
 
@@ -217,97 +229,6 @@
               ];
             };
           };
-          checks =
-            let
-              openapi2jsonschema =
-                pkgs.runCommand "openapi2jsonschema"
-                  {
-                    env = {
-                      python = pkgs.python3.withPackages (ps: [
-                        ps.pyyaml
-                        ps.click
-                        ps.jsonref
-                        ps.colorama
-                      ]);
-                    };
-                    src = pkgs.fetchzip {
-                      url = "https://github.com/instrumenta/openapi2jsonschema/archive/d697cbff8a25f520e125e3a5f79cb4e9b972e8ce.tar.gz";
-                      hash = "sha256-2+mOLPamlmMu8u4e85Kddz2hoFR71eFscRpjAYquRiI=";
-                    };
-                  }
-                  ''
-                                    mkdir -p $out/lib $out/bin
-                                    cp -r "$src/openapi2jsonschema" $out/lib/openapi2jsonschema
-                                    cat > $out/bin/openapi2jsonschema <<EOF
-                    #!$python/bin/python3
-                    import sys
-
-                    sys.path.insert(0, "$out/lib")
-                    from openapi2jsonschema.command import default
-
-                    default()
-                    EOF
-                                    chmod +x $out/bin/openapi2jsonschema
-                  '';
-
-              kubeconformSchemas =
-                pkgs.runCommand "kubeconform-schemas"
-                  {
-                    nativeBuildInputs = [ openapi2jsonschema ];
-                    swagger = pkgs.fetchurl {
-                      url = "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.8/api/openapi-spec/swagger.json";
-                      hash = "sha256-SDUAFJ7lLOV1PXX1Y5EB2YW7T16QLMBbG6didGXWJEY=";
-                    };
-                  }
-                  ''
-                    mkdir -p $out
-                    openapi2jsonschema --kubernetes --strict --stand-alone --output $out "$swagger"
-                    for f in $out/*.json; do
-                      mv "$f" "''${f%.json}-strict.json"
-                    done
-                  '';
-
-              crdCatalog = pkgs.fetchzip {
-                url = "https://github.com/datreeio/CRDs-catalog/archive/a156431e79b70bc42c4a280a90abc1d5f1045e69.tar.gz";
-                hash = "sha256-dHjPZ/8T980e2NExeoDMH6+dAY2lpsS5jx182Wm8uf0=";
-              };
-            in
-            {
-              kubeconform =
-                pkgs.runCommand "kubeconform"
-                  {
-                    nativeBuildInputs = [
-                      pkgs.kustomize
-                      pkgs.kubeconform
-                    ];
-                    manifests = ./.;
-                    inherit kubeconformSchemas crdCatalog;
-                  }
-                  ''
-                    set -o pipefail
-
-                    validate() {
-                      kustomize build "$1" |
-                        kubeconform \
-                          -exit-on-error \
-                          -strict \
-                          -ignore-missing-schemas \
-                          -schema-location "$kubeconformSchemas/{{ .ResourceKind }}{{ .StrictSuffix }}.json" \
-                          -schema-location "$crdCatalog/{{ .Group }}/{{ .ResourceKind }}_{{ .ResourceAPIVersion }}.json" \
-                          > /dev/null
-                    }
-
-                    while IFS= read -r -d ''' kustomization; do
-                      directory=$(dirname "$kustomization")
-                      case "$directory" in
-                        */components/*) continue ;;
-                      esac
-                      validate "$directory"
-                    done < <(find "$manifests" -name kustomization.yaml -print0)
-
-                    touch $out
-                  '';
-            };
         };
       systems = [
         "x86_64-linux"
