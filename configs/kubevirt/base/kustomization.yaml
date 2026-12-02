@@ -1,5 +1,5 @@
 resources:
-  - kubevirt-cr.yaml
+  - https://github.com/kubevirt/kubevirt/releases/download/v1.7.4/kubevirt-cr.yaml
 namespace: kubevirt-system
 patches:
   - patch: |-
