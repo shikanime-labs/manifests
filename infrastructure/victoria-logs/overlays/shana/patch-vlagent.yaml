@@ -10,7 +10,3 @@ spec:
     - url: https://logs-ingest.monitoring-system.svc.cluster.local/insert/native
       tlsConfig:
         serverName: logs.i.shikanime.studio
-      inlineRelabelConfig:
-        - action: replace
-          targetLabel: cluster
-          replacement: shana
