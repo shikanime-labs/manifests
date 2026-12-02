@@ -10,7 +10,7 @@ spec:
   vmProberSpec:
     url: http://blackbox.shikanime.svc.cluster.local:9115
   targets:
-    static:
+    staticConfig:
       relabelingConfigs:
         - sourceLabels:
             - instance
@@ -70,7 +70,7 @@ spec:
   vmProberSpec:
     url: http://blackbox.shikanime.svc.cluster.local:9115
   targets:
-    static:
+    staticConfig:
       relabelingConfigs:
         - sourceLabels:
             - __param_target
@@ -103,7 +103,7 @@ spec:
   vmProberSpec:
     url: http://blackbox.shikanime.svc.cluster.local:9115
   targets:
-    static:
+    staticConfig:
       relabelingConfigs:
         - sourceLabels:
             - instance
@@ -124,7 +124,7 @@ spec:
   vmProberSpec:
     url: http://blackbox.shikanime.svc.cluster.local:9115
   targets:
-    static:
+    staticConfig:
       relabelingConfigs:
         - sourceLabels:
             - instance
