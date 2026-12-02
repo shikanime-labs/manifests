@@ -55,6 +55,8 @@ spec:
           env:
             - name: TZ
               value: Europe/Paris
+            - name: IMMICH_HOST
+              value: 0.0.0.0
             - name: IMMICH_SERVER_PORT
               value: "2283"
             - name: IMMICH_MEDIA_LOCATION
