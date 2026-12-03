@@ -23,7 +23,6 @@ spec:
       replicaCount: 2
       extraArgs:
         - -feature-gates=NodeFeatureGroupAPI=true
-
     worker:
       config:
         core:

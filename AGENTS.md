@@ -86,7 +86,6 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - **VPA:** Every app and operator base includes `vpa.yaml` — the VPA controller
   must be present
 
-
 ## App Pattern
 
 - Workload: `Deployment` or `StatefulSet` in `apps/<app>/base/`
@@ -222,7 +221,6 @@ files.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
   review comments, so apply the verdict at review time (merge clean PRs,
   fix or close broken ones) instead of commenting and waiting.
-
 
 ## Environment
 

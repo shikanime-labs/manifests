@@ -5,14 +5,14 @@ resources:
   - httproute.yaml
   - vmauth.yaml
   - vpa.yaml
+components:
+configurations:
+  - namereference.yaml
 secretGenerator:
   - name: cli-logs-auth
     namespace: monitoring-system
     envs:
       - cli-logs-auth/.enc.env
-configurations:
-  - namereference.yaml
-components:
 patches:
   - patch: |-
       - op: add

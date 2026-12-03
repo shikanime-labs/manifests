@@ -1,3 +1,4 @@
+---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule
 metadata:
@@ -8,28 +9,23 @@ spec:
     - name: comin.rules
       rules:
         - alert: CominBuildFailed
-          expr: 'max by (instance) (comin_last_build_failed) == 1'
+          expr: "max by (instance) (comin_last_build_failed) == 1"
           for: 30m
           labels:
             severity: warning
           annotations:
             summary: >-
-              The last comin build failed on this host and comin does not retry
-              it: the host stays pinned to its previous generation until a new
-              commit re-queues the build. Rebuild manually or land a trigger
-              commit.
+              The last comin build failed on this host and comin does not retry it: the host stays pinned to its previous generation until a new commit re-queues the build. Rebuild manually or land a trigger commit.
         - alert: CominDeployFailed
-          expr: 'max by (instance) (comin_last_deployment_failed) == 1'
+          expr: "max by (instance) (comin_last_deployment_failed) == 1"
           for: 15m
           labels:
             severity: critical
           annotations:
             summary: >-
-              The last comin deployment failed on this host (activation or
-              switch error). The host may be running a stale or broken
-              generation; check the comin journal.
+              The last comin deployment failed on this host (activation or switch error). The host may be running a stale or broken generation; check the comin journal.
         - alert: CominSuspended
-          expr: 'max by (instance) (comin_is_suspended) == 1'
+          expr: "max by (instance) (comin_is_suspended) == 1"
           for: 1h
           labels:
             severity: warning
@@ -42,10 +38,7 @@ spec:
             severity: warning
           annotations:
             summary: >-
-              The comin exporter on this host has been unreachable for 30m:
-              the vmagent scrape or the host itself is down, so there is no
-              deploy-state signal at all (the blind spot that let a two-week
-              builder wedge pass unnoticed, machines#1651).
+              The comin exporter on this host has been unreachable for 30m: the vmagent scrape or the host itself is down, so there is no deploy-state signal at all (the blind spot that let a two-week builder wedge pass unnoticed, machines#1651).
 ---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule
@@ -63,9 +56,4 @@ spec:
             severity: critical
           annotations:
             summary: >-
-              The node-local-dns cache on {{ $labels.instance }} has failing
-              forward healthchecks to the cluster DNS upstream. When the forward
-              plugin marks the upstream broken it never recovers on its own, so
-              every pod on this node gets SERVFAIL for public names while the
-              cache keeps answering its own health probe and liveness never
-              restarts it. Restart the node-local-dns pod on this node.
+              The node-local-dns cache on {{ $labels.instance }} has failing forward healthchecks to the cluster DNS upstream. When the forward plugin marks the upstream broken it never recovers on its own, so every pod on this node gets SERVFAIL for public names while the cache keeps answering its own health probe and liveness never restarts it. Restart the node-local-dns pod on this node.

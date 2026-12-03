@@ -1,7 +1,7 @@
 nameReference:
   - kind: Secret
     fieldSpecs:
-      - kind: VMUser
+      - version: v1beta1
+        kind: VMUser
         group: operator.victoriametrics.com
-        version: v1beta1
         path: spec/passwordRef/name

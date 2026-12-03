@@ -19,8 +19,8 @@ spec:
   releaseName: cloudnative-pg
   targetNamespace: cnpg-system
   values:
-    replicaCount: 2
     resources:
       requests:
         cpu: 25m
         memory: 128Mi
+    replicaCount: 2

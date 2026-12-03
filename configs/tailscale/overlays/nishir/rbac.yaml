@@ -1,11 +1,10 @@
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: automata
 rules:
-  - apiGroups:
-      - ""
-    resources:
+  - resources:
       - pods
       - pods/log
       - pods/exec
@@ -18,79 +17,81 @@ rules:
       - persistentvolumeclaims
       - configmaps
       - nodes
+    apiGroups:
+      - ""
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - apps
-    resources:
+  - resources:
       - deployments
       - statefulsets
       - daemonsets
       - replicasets
+    apiGroups:
+      - apps
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - batch
-    resources:
+  - resources:
       - jobs
       - cronjobs
+    apiGroups:
+      - batch
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - autoscaling
-    resources:
+  - resources:
       - horizontalpodautoscalers
+    apiGroups:
+      - autoscaling
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - networking.k8s.io
-    resources:
+  - resources:
       - ingresses
       - networkpolicies
+    apiGroups:
+      - networking.k8s.io
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - gateway.networking.k8s.io
-    resources:
+  - resources:
       - gateways
       - httproutes
       - grpcroutes
       - clienttrafficpolicies
+    apiGroups:
+      - gateway.networking.k8s.io
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - kustomize.toolkit.fluxcd.io
-    resources:
+  - resources:
       - kustomizations
+    apiGroups:
+      - kustomize.toolkit.fluxcd.io
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - helm.toolkit.fluxcd.io
-    resources:
+  - resources:
       - helmreleases
+    apiGroups:
+      - helm.toolkit.fluxcd.io
     verbs:
       - get
       - list
       - watch
-  - apiGroups:
-      - metrics.k8s.io
-    resources:
+  - resources:
       - pods
       - nodes
+    apiGroups:
+      - metrics.k8s.io
     verbs:
       - get
       - list
@@ -101,13 +102,13 @@ metadata:
   name: automata
   namespace: kube-system
 rules:
-  - apiGroups:
-      - ""
-    resources:
+  - resources:
       - pods
       - pods/log
       - pods/exec
       - pods/attach
+    apiGroups:
+      - ""
     verbs:
       - get
       - list
@@ -120,13 +121,13 @@ kind: ClusterRoleBinding
 metadata:
   name: automata
 roleRef:
+  name: automata
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: automata
 subjects:
-  - apiGroup: rbac.authorization.k8s.io
+  - name: tailscale:automata
+    apiGroup: rbac.authorization.k8s.io
     kind: Group
-    name: tailscale:automata
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -134,10 +135,10 @@ metadata:
   name: automata
   namespace: kube-system
 roleRef:
+  name: automata
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: automata
 subjects:
-  - apiGroup: rbac.authorization.k8s.io
+  - name: tailscale:automata
+    apiGroup: rbac.authorization.k8s.io
     kind: Group
-    name: tailscale:automata
