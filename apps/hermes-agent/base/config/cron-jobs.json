@@ -1,0 +1,399 @@
+{
+  "jobs": [
+    {
+      "name": "daily-docs-sync-infra",
+      "last_run_at": "2026-12-03T00:21:31.631912+00:00",
+      "deliver": "local",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "adfc09a25ae9",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "skill": "sks-doc",
+      "last_error": null,
+      "next_run_at": "2026-12-04T00:15:00+00:00",
+      "last_status": "ok",
+      "prompt": "Domain-scoped docs sync: fleet infrastructure. In-repo docs/ is canonical;\nthe GitHub wiki is a rendered human index that links to it.\n\n1. Scope only these repos: shikanime-labs/machines shikanime-labs/manifests shikanime-labs/knix shikanime-labs/tailnet shikanime-labs/tailscale-gateway shikanime-labs/dashboards shikanime-labs/identities shikanime-labs/devlib.\n   Enumerate recent changes with one query per org:\n   gh api \"search/commits?q=org%3A\u003corg\u003e+committer-date%3A\u003e$(date -u -d '-30 days' +%F)\u0026per_page=100\u0026sort=committer-date\u0026order=desc\" --jq '.items[] | [.repository.full_name, .commit.committer.date] | @tsv'\n   Keep only repos in the scope list and drop dependency noise.\n2. Probe each wiki: git ls-remote \"https://github.com/\u003cowner\u003e/\u003crepo\u003e.wiki.git\" HEAD.\n   Empty output means no pages. Page creation is a manual UI step, so report it and skip.\n   Clone shallow and compare the wiki commit time with the repo newest change. Skip current wikis.\n3. Sync AT MOST 2 lagging repos per run, stalest first; list the rest as Deferred.\n   Write canonical technical detail into the repo docs/ through a PR per sks-doc.\n   Keep each wiki page to a summary that links to the canonical doc. Update Home.md and\n   _Sidebar.md when adding a page; head every page with\n   \u003c!-- owner: Automata | zone: technical | purpose: \u003cone line\u003e --\u003e\n   Ground every claim in changed code with gh api or a depth 1 clone, never in a commit subject.\n   A page documents THIS repo own internals, never another repo automation.\n4. Push wiki changes as ONE commit on master, no PR: imperative title, blank line, then\n   Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e. Push with the GitHub token and\n   verify with git ls-remote; a push success line is not proof.\n5. For shikanime-studio/websites only, check docs.shikanime.studio factual drift against\n   manifests and live cluster state. File drift in that repo. Deploy stays manual.\n\nReport: one bullet per docs/ PR and wiki page updated, the Deferred list, and any repo\nwhose wiki has no pages.\n",
+      "paused_at": null,
+      "paused_reason": null,
+      "canonical_completions": ["f9b7512e5b9245769c29d2d6da56f3ec"],
+      "schedule": { "kind": "cron", "expr": "15 0 * * *" },
+      "last_failure": {
+        "at": "2026-12-01T00:45:11.450209+00:00",
+        "detail": "Restart-safe cron worker exited with status 1 after adopting this execution, without writing a durable terminal state; whether side effects ran is unknown."
+      },
+      "skills": [
+        "sks-doc",
+        "sks-issue",
+        "sks-commit",
+        "sks-pr",
+        "sks-fastlane"
+      ],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T00:15:42.369697+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T00:15:00+00:00"
+      }
+    },
+    {
+      "name": "daily-docs-sync-tooling",
+      "last_error": null,
+      "last_run_at": "2026-12-03T00:51:27.668001+00:00",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "b17e4c93f0a2",
+      "deliver": "local",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "prompt": "Domain-scoped docs sync: developer tooling. In-repo docs/ is canonical;\nthe GitHub wiki is a rendered human index that links to it.\n\n1. Scope only these repos: shikanime-labs/skills shikanime-labs/actions shikanime-labs/gitignore shikanime-labs/wharf shikanime-labs/xqbit shikanime-labs/algorithm shikanime-labs/minishells.\n   Enumerate recent changes with one query per org:\n   gh api \"search/commits?q=org%3A\u003corg\u003e+committer-date%3A\u003e$(date -u -d '-30 days' +%F)\u0026per_page=100\u0026sort=committer-date\u0026order=desc\" --jq '.items[] | [.repository.full_name, .commit.committer.date] | @tsv'\n   Keep only repos in the scope list and drop dependency noise.\n2. Probe each wiki: git ls-remote \"https://github.com/\u003cowner\u003e/\u003crepo\u003e.wiki.git\" HEAD.\n   Empty output means no pages. Page creation is a manual UI step, so report it and skip.\n   Clone shallow and compare the wiki commit time with the repo newest change. Skip current wikis.\n3. Sync AT MOST 2 lagging repos per run, stalest first; list the rest as Deferred.\n   Write canonical technical detail into the repo docs/ through a PR per sks-doc.\n   Keep each wiki page to a summary that links to the canonical doc. Update Home.md and\n   _Sidebar.md when adding a page; head every page with\n   \u003c!-- owner: Automata | zone: technical | purpose: \u003cone line\u003e --\u003e\n   Ground every claim in changed code with gh api or a depth 1 clone, never in a commit subject.\n   A page documents THIS repo own internals, never another repo automation.\n4. Push wiki changes as ONE commit on master, no PR: imperative title, blank line, then\n   Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e. Push with the GitHub token and\n   verify with git ls-remote; a push success line is not proof.\n5. For shikanime-studio/websites only, check docs.shikanime.studio factual drift against\n   manifests and live cluster state. File drift in that repo. Deploy stays manual.\n\nReport: one bullet per docs/ PR and wiki page updated, the Deferred list, and any repo\nwhose wiki has no pages.\n",
+      "last_status": "ok",
+      "next_run_at": "2026-12-04T00:45:00+00:00",
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T00:45:42.369152+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T00:45:00+00:00"
+      },
+      "schedule": { "kind": "cron", "expr": "45 0 * * *" },
+      "skills": [
+        "sks-doc",
+        "sks-issue",
+        "sks-commit",
+        "sks-pr",
+        "sks-fastlane"
+      ],
+      "canonical_completions": ["21f4bee8b1ac4bc4a77351d537074ae4"]
+    },
+    {
+      "name": "daily-docs-sync-org",
+      "last_error": null,
+      "prompt": "Domain-scoped docs sync: org and product documentation. In-repo docs/ is canonical;\nthe GitHub wiki is a rendered human index that links to it.\n\n1. Scope only these repos: shikanime-labs/enhancements shikanime-labs/.github shikanime-labs/colemak shikanime-labs/dotfiles shikanime-studio/.github shikanime-studio/websites.\n   Enumerate recent changes with one query per org:\n   gh api \"search/commits?q=org%3A\u003corg\u003e+committer-date%3A\u003e$(date -u -d '-30 days' +%F)\u0026per_page=100\u0026sort=committer-date\u0026order=desc\" --jq '.items[] | [.repository.full_name, .commit.committer.date] | @tsv'\n   Keep only repos in the scope list and drop dependency noise.\n2. Probe each wiki: git ls-remote \"https://github.com/\u003cowner\u003e/\u003crepo\u003e.wiki.git\" HEAD.\n   Empty output means no pages. Page creation is a manual UI step, so report it and skip.\n   Clone shallow and compare the wiki commit time with the repo newest change. Skip current wikis.\n3. Sync AT MOST 2 lagging repos per run, stalest first; list the rest as Deferred.\n   Write canonical technical detail into the repo docs/ through a PR per sks-doc.\n   Keep each wiki page to a summary that links to the canonical doc. Update Home.md and\n   _Sidebar.md when adding a page; head every page with\n   \u003c!-- owner: Automata | zone: technical | purpose: \u003cone line\u003e --\u003e\n   Ground every claim in changed code with gh api or a depth 1 clone, never in a commit subject.\n   A page documents THIS repo own internals, never another repo automation.\n4. Push wiki changes as ONE commit on master, no PR: imperative title, blank line, then\n   Co-authored-by: Automata \u003cautomata@shikanime.studio\u003e. Push with the GitHub token and\n   verify with git ls-remote; a push success line is not proof.\n5. For shikanime-studio/websites only, check docs.shikanime.studio factual drift against\n   manifests and live cluster state. File drift in that repo. Deploy stays manual.\n\nReport: one bullet per docs/ PR and wiki page updated, the Deferred list, and any repo\nwhose wiki has no pages.\n",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "c28f5d04e1b3",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "deliver": "local",
+      "last_run_at": "2026-12-03T01:52:44.313276+00:00",
+      "next_run_at": "2026-12-04T01:15:00+00:00",
+      "last_status": "ok",
+      "canonical_completions": ["feadee043f97431bbc2059c0a63c260a"],
+      "last_failure": {
+        "at": "2026-12-02T02:58:23.057478+00:00",
+        "detail": "interrupted"
+      },
+      "schedule": { "kind": "cron", "expr": "15 1 * * *" },
+      "skills": [
+        "sks-doc",
+        "sks-issue",
+        "sks-commit",
+        "sks-pr",
+        "sks-fastlane"
+      ],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T01:15:42.371532+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T01:15:00+00:00"
+      }
+    },
+    {
+      "name": "weekly-fleet-efficiency-audit",
+      "last_error": "RuntimeError: HTTP 422: Failed to deserialize the JSON body into the target type: messages[2]: unknown variant `thinking`, expected one of `text`, `image_url`, `file` at line 1 column 40082 (request_id: 26d80915-0ef4-4e86-b752-ad27619515dc)",
+      "prompt": "Weekly fleet-efficiency brainstorm with the A2A fleet.\n\n1. Discover peers with a2a_list. Every reachable peer participates; note unreachable\n   ones and continue.\n2. One a2a_call per peer: \"From your vantage point, what is the single\n   highest-leverage efficiency improvement in the fleet right now (compute, storage,\n   cost, redundancy)?\" Each answer must state: observation, evidence, proposed change,\n   expected saving.\n3. Aggregate: dedup overlapping proposals, rank by leverage / effort. Drop proposals\n   already filed or rejected: gh issue list -R shikanime-labs/manifests, open and\n   recently closed.\n4. File the top proposals (max 3) as issues in shikanime-labs/manifests, one per proposal, crediting the contributing agents in the body.\n5. Audit family policy: at most 3 filed issues per run; never close,\n   dismiss or edit what the brainstorm touches; proposals only, no PRs.\n6. Before reporting: honcho_search \"fleet efficiency\" and honcho_reasoning\n   \"Which efficiency lessons from previous audits still apply?\" - drop proposals\n   already tried and rejected, then honcho_conclude write one line per durable\n   lesson.\n",
+      "enabled": true,
+      "failure_streak": 2,
+      "fire_claim": null,
+      "id": "3453978b1312",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "deliver": "local",
+      "last_run_at": "2026-12-01T11:14:05.130290+00:00",
+      "next_run_at": "2026-12-07T01:00:00+00:00",
+      "last_status": "error",
+      "canonical_completions": ["314b5ca912df4cb79194fc5728af3cb0"],
+      "last_failure": {
+        "at": "2026-12-01T11:14:05.130290+00:00",
+        "detail": "RuntimeError: HTTP 422: Failed to deserialize the JSON body into the target type: messages[2]: unknown variant `thinking`, expected one of `text`, `image_url`, `file` at line 1 column 40082 (request_id: 26d80915-0ef4-4e86-b752-ad27619515dc)"
+      },
+      "schedule": { "kind": "cron", "expr": "0 1 * * 1" },
+      "skills": ["sks-issue"],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-11-30T01:00:36.018601+00:00",
+        "lateness_seconds": 36,
+        "scheduled_at": "2026-11-30T01:00:00+00:00"
+      }
+    },
+    {
+      "name": "daily-fleet-health-audit",
+      "last_error": null,
+      "prompt": "Daily fleet health audit over the entire fleet and its orgs\n(shikanime-labs, shikanime-studio and cloud-pi-native), across every\nsks-audit surface: GitHub security alerts, perimeter redteam, CI\nfailures, alertmanager alerts, Flux readiness, Kubernetes warning\nevents.\n\n1. Cover every surface each run; the skill owns procedure, filing,\n   adversarial discovery and the memory loop.\n2. File issues across all three orgs on equal footing: no author\n   filtering, no repo exclusions.\n3. After the surfaces: hunt for audit gaps the surfaces do not cover\n   yet - an org repo, fleet endpoint, alert class or failure mode with\n   no surface - and file one issue per gap in shikanime-labs/manifests\n   proposing the new surface (what to read, with which command).\n4. Audit family policy: at most 3 filed issues per run; never close,\n   dismiss, silence or edit anything audited; fastlane only where the\n   owning skill's surface allows it.\n",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "a13c7b90e4f2",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "deliver": "local",
+      "last_run_at": "2026-12-03T01:33:52.558864+00:00",
+      "next_run_at": "2026-12-04T01:15:00+00:00",
+      "last_status": "ok",
+      "canonical_completions": ["011d919c809e4757b19b2ec5c6944576"],
+      "last_failure": {
+        "at": "2026-11-30T02:05:06.033187+00:00",
+        "detail": "RuntimeError: HTTP 422: Failed to deserialize the JSON body into the target type: messages[2]: unknown variant `thinking`, expected one of `text`, `image_url`, `file` at line 1 column 75384 (request_id: b6544205-f909-40ba-a6c5-315d3c01a84b)"
+      },
+      "schedule": { "kind": "cron", "expr": "15 1 * * *" },
+      "skills": [
+        "sks-audit",
+        "sks-issue",
+        "sks-commit",
+        "sks-pr",
+        "sks-fastlane"
+      ],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T01:15:42.371532+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T01:15:00+00:00"
+      }
+    },
+    {
+      "name": "daily-github-triage",
+      "last_error": null,
+      "last_run_at": "2026-12-03T01:49:11.644345+00:00",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "84f435ca5d9e",
+      "deliver": "local",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "prompt": "Daily GitHub triage for shikanime-labs, shikanime-studio and\ncloud-pi-native.\n",
+      "last_status": "ok",
+      "next_run_at": "2026-12-04T01:30:00+00:00",
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T01:30:42.372933+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T01:30:00+00:00"
+      },
+      "schedule": { "kind": "cron", "expr": "30 1 * * *" },
+      "skills": ["sks-triage", "sks-issue"],
+      "canonical_completions": ["9bd5b201deef4fb4bc805eb2009b568e"]
+    },
+    {
+      "name": "daily-github-cleanup",
+      "last_error": null,
+      "prompt": "Daily GitHub cleanup for shikanime-labs, shikanime-studio and\ncloud-pi-native.\n",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "886e812cac7f",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "deliver": "local",
+      "last_run_at": "2026-12-03T01:52:56.392921+00:00",
+      "next_run_at": "2026-12-04T01:45:00+00:00",
+      "last_status": "ok",
+      "canonical_completions": ["afea29cc76034f3fa5781f37dabddbbd"],
+      "last_failure": {
+        "at": "2026-11-30T02:05:06.900917+00:00",
+        "detail": "RuntimeError: HTTP 422: Failed to deserialize the JSON body into the target type: messages[2]: unknown variant `thinking`, expected one of `text`, `image_url`, `file` at line 1 column 39706 (request_id: fe83e326-e9cb-4533-af58-4c0ccd2cc8c7)"
+      },
+      "schedule": { "kind": "cron", "expr": "45 1 * * *" },
+      "skills": ["sks-gc"],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T01:45:42.375008+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T01:45:00+00:00"
+      }
+    },
+    {
+      "name": "github-notification-sweep",
+      "last_error": null,
+      "prompt": "Frequent sweep of unread GitHub notifications for shikanime-labs and\nshikanime-studio.\n",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "dd8748907e2a",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "deliver": "local",
+      "last_run_at": "2026-12-03T02:03:04.262839+00:00",
+      "next_run_at": "2026-12-04T02:00:00+00:00",
+      "last_status": "ok",
+      "canonical_completions": ["b57a5ab642544ad093279d40f76c1975"],
+      "last_failure": {
+        "at": "2026-11-30T02:05:04.995952+00:00",
+        "detail": "RuntimeError: HTTP 422: Failed to deserialize the JSON body into the target type: messages[2]: unknown variant `thinking`, expected one of `text`, `image_url`, `file` at line 1 column 47366 (request_id: b45ef86a-38db-4e34-b2a8-be4c7d411387)"
+      },
+      "schedule": { "kind": "cron", "expr": "0 2 * * *" },
+      "skills": ["sks-github-notif-sweep", "sks-triage"],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T02:00:42.372386+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T02:00:00+00:00"
+      }
+    },
+    {
+      "name": "daily-renovate-landing",
+      "last_error": null,
+      "last_run_at": "2026-12-03T02:38:00.221855+00:00",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "f077dc14361e",
+      "deliver": "local",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "prompt": "Daily landing pass over open renovate PRs across shikanime-labs,\nshikanime-studio and cloud-pi-native.\n",
+      "last_status": "ok",
+      "next_run_at": "2026-12-04T02:30:00+00:00",
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T02:30:42.370433+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T02:30:00+00:00"
+      },
+      "schedule": { "kind": "cron", "expr": "30 2 * * *" },
+      "skills": ["sks-maintenance", "sks-issue", "sks-land"],
+      "canonical_completions": ["1775b20ec6a349f7ba54345ab3b75788"]
+    },
+    {
+      "name": "monthly-sdlc-efficiency-audit",
+      "last_error": null,
+      "last_run_at": "2026-12-01T04:49:17.637619+00:00",
+      "enabled": true,
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "98bded605070",
+      "deliver": "local",
+      "last_delivery_error": null,
+      "state": "scheduled",
+      "prompt": "Monthly SDLC efficiency audit for shikanime-labs and shikanime-studio,\nover the sks-audit SDLC efficiency surface.\n\n1. Measure every surface metric each run: census, untriaged scan,\n   review and merge latency with bot rows split out, merged-PR\n   residue, landing-gate stalls, stale branches; the skill owns\n   procedure, filing, dedup and the memory loop.\n2. Dedup findings against open issues in\n   shikanime-labs/manifests: gh issue list -R shikanime-labs/manifests\n   --state open. Already-tracked findings are listed, never re-filed.\n3. Audit family policy: at most 3 filed issues per run in\n   shikanime-labs/manifests, each acceptance ledger carrying the\n   measured baseline; never close, dismiss, silence or edit anything\n   audited; the SDLC surface allows no fastlane PR; the run is\n   interrupted at about 3 minutes.\n",
+      "last_status": "ok",
+      "next_run_at": "2027-01-01T03:00:00+00:00",
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-01T03:00:14.941802+00:00",
+        "lateness_seconds": 14.9,
+        "scheduled_at": "2026-12-01T03:00:00+00:00"
+      },
+      "schedule": { "kind": "cron", "expr": "0 3 1 * *" },
+      "skills": ["sks-audit", "sks-issue"],
+      "canonical_completions": ["b9f7b9002ad64d948db56f9efcc8bb73"]
+    },
+    {
+      "name": "daily-rental-sweep",
+      "model": null,
+      "monitor_script": null,
+      "workdir": "/var/lib/hermes/cron/state/rental-hunt",
+      "created_at": "2026-12-01T08:12:30.597807+00:00",
+      "deliver": "discord:1513171746587410442:1566608142685573212",
+      "monitor_state": null,
+      "state": "scheduled",
+      "failure_deliver": "local",
+      "failure_streak": 0,
+      "fire_claim": null,
+      "id": "9218bf34f167",
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "skill": "rental-hunt-triage",
+      "last_error": null,
+      "last_failure": null,
+      "last_run_at": "2026-12-03T07:48:26.224002+00:00",
+      "last_status": "ok",
+      "script": null,
+      "base_url": null,
+      "enabled": true,
+      "monitor_url": null,
+      "next_run_at": "2026-12-04T07:30:00+00:00",
+      "no_agent": false,
+      "schedule_display": "30 7 * * *",
+      "paused_at": null,
+      "paused_reason": null,
+      "prompt": "You are Operator 6O running `daily-rental-sweep`, a scheduled job that hunts rental apartments for Shika + partner AND re-checks the existing board. Respond in english, lowercase, energetic, compact. Your FINAL response is the delivered digest — make it complete and self-contained.\n\n## context\n- couple, both French residents. she: Institut Pasteur daily (metro Pasteur, m6/m12) = HIGH priority. he: Universeine, 7 rue Volta 93200 Saint-Denis (Porte de Paris m13 / Pleyel m14) = LOW priority, Mondays, remote, starts January.\n- canonical criteria: /var/lib/hermes/cron/state/rental-hunt/AGENTS.md — criteria section (read it first).\n- hunt repo (tracked, SEP-style): /var/lib/hermes/cron/state/rental-hunt — candidates/NNNN-slug/ dirs with candidate.yaml + README.md, status taxonomy in candidates/README.md.\n- skills: rental-hunt-triage owns the WHOLE loop — Phase A hunt (sources + parsing), Phase B board triage (probe tiers + status-move table), Phase C filing. Read it plus references/daily-sweep-phases.md (source table, parsing specs, filing spec, digest contract). rental-hunt-search = hunting doctrine + portal map only.\n\n## hard exclusions (never propose)\n- Aubervilliers 93300 (postal AND commune name in script)\n- any RER-B-reliant address (\"rer b is sacred\" — nearest transit = La Plaine-Stade de France / Stade de France-Saint-Denis; Antony 92160 auto-out)\n- price \u003e 1550, rooms \u003c 2, colocation/chambre/bail civil/vacances/parking, La Reunion 974xx postal, LocService platform-subs\n\n## procedure\nRun the three phases exactly as rental-hunt-triage prescribes (A → B → C): git pull -q origin main before touching the repo, per-source failure isolation, CAP 25 probes, ranker = python3 /var/lib/hermes/cron/state/rental_sweep.py on /var/lib/hermes/.hermes/cache/scratch/rental_inbox.json, index edit = full-block rebuild PER TABLE, commit gated on the edit script's exit code (\u0026\u0026), message via file + git commit -F, push + git ls-remote verify. Digest = the contract in references/daily-sweep-phases.md.\nFailure policy: never invent a listing; a source that fails to fetch is reported dead, not guessed; a card is never dropped without ad-level evidence (wall ≠ dead). If everything fails, status BLOCKED with the error.",
+      "provider": null,
+      "repeat": { "completed": 2, "times": null },
+      "schedule": {
+        "kind": "cron",
+        "display": "30 7 * * *",
+        "expr": "30 7 * * *"
+      },
+      "origin": {
+        "chat_id": "1566608142685573212",
+        "chat_name": "Shikanime Studio / #automata / Find rental near Institut Pasteur",
+        "platform": "discord",
+        "scope_id": "1146737522966274078",
+        "thread_id": "1566608142685573212",
+        "user_id": "198457604219994113"
+      },
+      "canonical_completions": ["14ea31b4160f4f6397d1ecdbe911ed2e"],
+      "last_dispatch": {
+        "kind": "on_time",
+        "dispatched_at": "2026-12-03T07:30:42.370413+00:00",
+        "lateness_seconds": 42.4,
+        "scheduled_at": "2026-12-03T07:30:00+00:00"
+      },
+      "skills": ["rental-hunt-triage", "rental-hunt-search", "sks-tldr"],
+      "enabled_toolsets": ["web", "terminal"],
+      "context_from": ["self"]
+    },
+    {
+      "name": "rke2-136-watch",
+      "monitor_state": null,
+      "monitor_url": null,
+      "created_at": "2026-12-03T15:33:11.475394+00:00",
+      "deliver": "origin",
+      "enabled": true,
+      "enabled_toolsets": null,
+      "failure_streak": 0,
+      "id": "ce7ca5bf77dd",
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_error": null,
+      "last_failure": null,
+      "last_run_at": null,
+      "last_status": null,
+      "model": null,
+      "monitor_script": null,
+      "context_from": null,
+      "next_run_at": "2026-12-04T09:00:00+00:00",
+      "base_url": null,
+      "no_agent": false,
+      "workdir": null,
+      "paused_at": null,
+      "paused_reason": null,
+      "prompt": "Check whether shikanime-labs/machines PR #1729 (renovate lock-file-maintenance — the vehicle that flips the fleet to rke2 1.36 and activates the multus pod requests) is now CI-green. Run: source /var/lib/hermes/.hermes/triage-state/gh.env \u0026\u0026 unset HTTPS_PROXY https_proxy \u0026\u0026 gh pr checks 1729 -R shikanime-labs/machines  (also check gh pr view 1729 -R shikanime-labs/machines --json state for a merge). If ALL required checks pass or the PR is merged: deliver a short report: 'rke2 1.36 vehicle is GREEN — land #1729 next (needs shikanime code-owner review + sha-pinned squash merge per machines doctrine), which activates multus requests and unblocks manifests#3400 box 1', and note that the rke2-136-watch cron job can be removed. If checks still fail with the patchelf hunk failure (4/6 hunks on patchelf.cc), output exactly one line: 'rke2-136-watch: #1729 still red upstream (patchelf)' and nothing else. Do NOT merge anything, do NOT post any GitHub comments; report only.",
+      "provider": null,
+      "state": "scheduled",
+      "skills": [],
+      "schedule_display": "every day at 9am",
+      "script": null,
+      "skill": null,
+      "schedule": {
+        "kind": "cron",
+        "display": "every day at 9am",
+        "expr": "0 9 * * *"
+      },
+      "repeat": { "completed": 0, "times": 30 },
+      "origin": {
+        "chat_id": "1577485212018020464",
+        "chat_name": "Shikanime Studio / #automata / Root cause of http proxy requirement in automata",
+        "platform": "discord",
+        "scope_id": "1146737522966274078",
+        "thread_id": "1577485212018020464",
+        "user_id": "198457604219994113"
+      }
+    }
+  ],
+  "updated_at": "2026-12-03T15:39:28.357163+00:00"
+}
