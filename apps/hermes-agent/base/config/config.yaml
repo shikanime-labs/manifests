@@ -1,0 +1,439 @@
+a2a_agents:
+  nishir:
+    url: http://nishir.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-leader
+  telsha:
+    url: https://telsha.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - command
+      - workstation
+      - darwin
+  ashira:
+    url: http://ashira.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+  fushi:
+    url: http://fushi.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  kushira:
+    url: http://kushira.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  manash:
+    url: http://manash.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-leader
+  minish:
+    url: http://minish.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  nalsha:
+    url: http://nalsha.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+  nemishi:
+    url: http://nemishi.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  sashina:
+    url: http://sashina.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+bot_peers:
+  ashira:
+    url: http://ashira.taila659a.ts.net:8642
+  fushi:
+    url: http://fushi.taila659a.ts.net:8642
+  kushira:
+    url: http://kushira.taila659a.ts.net:8642
+  manash:
+    url: http://manash.taila659a.ts.net:8642
+  minish:
+    url: http://minish.taila659a.ts.net:8642
+  nalsha:
+    url: http://nalsha.taila659a.ts.net:8642
+  nemishi:
+    url: http://nemishi.taila659a.ts.net:8642
+  nishir:
+    url: http://nishir.taila659a.ts.net:8642
+  nixtar:
+    url: http://nixtar.taila659a.ts.net:8642
+  sashina:
+    url: http://sashina.taila659a.ts.net:8642
+  telsha:
+    url: http://telsha.taila659a.ts.net:8642
+  ishtar:
+    url: http://ishtar.taila659a.ts.net:8642
+context:
+  engine: lcm
+dashboard:
+  oauth:
+    self_hosted:
+      client_id: hermes-agent
+      issuer: https://accounts.i.shikanime.studio
+      scopes: openid profile email offline_access
+  public_url: https://automata.i.shikanime.studio
+display:
+  bell_on_complete: true
+  bell_on_prompt: true
+  busy_input_mode: steer
+  interface: tui
+  show_cost: true
+  show_reasoning: true
+  streaming: true
+  in_app_tips: false
+  in_app_tours: false
+fallback_providers:
+  - api_mode: anthropic_messages
+    model: qwen/qwen3.8-flash
+    provider: custom:shikanime-anthropic
+  - api_mode: anthropic_messages
+    model: deepseek/deepseek-flash-latest
+    provider: custom:shikanime-anthropic
+hermesHomeFiles:
+  honcho.json: '{"baseUrl":"https://honcho.i.shikanime.studio","hosts":{"hermes":{"aiPeer":"hermes","dialecticCadence":3,"dialecticReasoningLevel":"low","enabled":true,"observationMode":"directional","peerName":"automata","pinPeerName":false,"recallMode":"hybrid","saveMessages":true,"sessionStrategy":"per-session","workspace":"hermes","writeFrequency":"async"}}}'
+matrix:
+  allowed_rooms:
+    - "#automata:matrix.taila659a.ts.net"
+  allowed_users:
+    - "@admin:matrix.taila659a.ts.net"
+    - "@shikanime:matrix.taila659a.ts.net"
+memory:
+  provider: honcho
+moa:
+  default_preset: default
+  presets:
+    broad:
+      aggregator:
+        model: z-ai/glm-5.4
+        provider: shikanime
+      enabled: true
+      reference_models:
+        - model: deepseek/deepseek-flash-latest
+          provider: shikanime
+        - model: z-ai/glm-5.3-flash
+          provider: shikanime
+        - model: openai/gpt-6-luna
+          provider: shikanime
+        - model: openai/gpt-5.5-mini
+          provider: shikanime
+    default:
+      aggregator:
+        model: z-ai/glm-5.4
+        provider: shikanime
+      enabled: true
+      fanout: user_turn
+      reference_models:
+        - model: z-ai/glm-5.3-flash
+          provider: shikanime
+        - model: deepseek/deepseek-flash-latest
+          provider: shikanime
+        - model: openai/gpt-6-luna
+          provider: shikanime
+model:
+  base_url: https://inference.i.shikanime.studio/v1
+  default: qwen/qwen3.8-flash
+  provider: custom:shikanime
+platform_toolsets:
+  api_server:
+    - hermes-api-server
+    - a2a
+    - kanban
+  cli:
+    - hermes-cli
+    - a2a
+    - kanban
+  discord:
+    - hermes-discord
+    - a2a
+    - kanban
+  matrix:
+    - hermes-matrix
+    - a2a
+    - kanban
+platforms:
+  a2a:
+    enabled: true
+  webhook:
+    enabled: true
+    extra:
+      port: 8644
+      routes:
+        github-issue:
+          deliver: log
+          deliver_extra:
+            chat_id: "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
+          events:
+            - issues
+          filters:
+            - field: action
+              in:
+                - opened
+                - reopened
+                - edited
+            - field: issue.pull_request
+              missing: true
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: "Triage GitHub issue #{issue.number} in {repository.full_name}.\n"
+          skills:
+            - sks-triage
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-pr:
+          deliver: log
+          deliver_extra:
+            pr_number: "{number}"
+            repo: "{repository.full_name}"
+          events:
+            - pull_request
+          filters:
+            - field: action
+              in:
+                - opened
+                - reopened
+                - synchronize
+                - review_requested
+                - edited
+            - field: pull_request.draft
+              not_equals: true
+            - field: pull_request.mergeable
+              not_equals: false
+            - field: pull_request.requested_reviewers
+              regex: '"login": "yorha-operator"'
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: "Review pull request #{number} in {repository.full_name}.\n"
+          skills:
+            - sks-review
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-mention:
+          deliver: log
+          events:
+            - issue_comment
+            - pull_request_review_comment
+          filters:
+            - field: action
+              in:
+                - created
+                - edited
+            - contains: "@yorha-operator"
+              field: comment.body
+            - field: sender.login
+              in:
+                - shikanime
+          prompt: "Answer the mention in {comment.html_url}.\n"
+          skills:
+            - sks-triage
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-refine:
+          deliver: log
+          events:
+            - issues
+          filters:
+            - equals: assigned
+              field: action
+            - field: issue.pull_request
+              missing: true
+            - equals: yorha-operator
+              field: assignee.login
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: "Refine GitHub issue #{issue.number} in {repository.full_name}:\nconverge the solution with all assignees before any development.\n"
+          skills:
+            - sks-issue-refine
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-pr-land:
+          deliver: log
+          events:
+            - pull_request_review
+          filters:
+            - field: action
+              in:
+                - submitted
+            - field: review.state
+              in:
+                - approved
+                - commented
+                - changes_requested
+            - equals: yorha-operator
+              field: pull_request.user.login
+            - field: sender.login
+              not_equals: yorha-operator
+            - field: review.author_association
+              in:
+                - COLLABORATOR
+                - MEMBER
+                - OWNER
+          prompt: "Land pull request #{pull_request.number} in {repository.full_name} after\nreview by {sender.login} ({review.state}).\n"
+          skills:
+            - sks-land
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-project:
+          deliver: log
+          events:
+            - projects_v2_item
+          filters:
+            - equals: edited
+              field: action
+            - equals: PVT_kwDOEX1U4M4BoW9_
+              field: projects_v2_item.project_node_id
+            - equals: Issue
+              field: projects_v2_item.content_type
+            - equals: PVTSSF_lADOEX1U4M4BoW9_zhm3c4U
+              field: changes.field_value.field_node_id
+            - equals: In Progress
+              field: changes.field_value.to.name
+            - field: sender.login
+              in:
+                - shikanime
+          prompt: "Dispatch issue for project item {projects_v2_item.id}: resolve its\nnumber and repository with the GraphQL node API\n(node(id: \"{projects_v2_item.content_node_id}\"), fragment on Issue:\nnumber, repository{name, owner{login}}) and implement it.\n\nFollow the dev loop. Cap the run: implement the issue, land the\nPR if it is small and fastlane-eligible; anything bigger stays\na reviewed PR. Never write to the project board.\n"
+          skills:
+            - sks-dev
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+      rate_limit: 120
+  discord:
+    unauthorized_dm_behavior: pair
+  matrix:
+    unauthorized_dm_behavior: pair
+plugins:
+  enabled:
+    - disk-cleanup
+    - hermes-lcm
+    - honcho
+    - platforms/a2a-platform
+    - platforms/discord
+    - platforms/email
+    - platforms/matrix
+    - security-guidance
+providers:
+  shikanime-anthropic:
+    api: https://inference.i.shikanime.studio/anthropic
+    default_model: qwen/qwen3.8-flash
+    key_env: SKS_API_KEY
+    models:
+      - z-ai/glm-5.3-flash
+      - z-ai/glm-5.3
+      - qwen/qwen3.8-flash
+    session_affinity_header: x-sks-session-id
+    transport: anthropic_messages
+  shikanime-openai:
+    api: https://inference.i.shikanime.studio/v1
+    default_model: qwen/qwen3.8-flash
+    key_env: SKS_API_KEY
+    models:
+      - qwen/qwen3.8-flash
+    session_affinity_header: x-sks-session-id
+    transport: chat_completions
+  shikanime:
+    api: https://inference.i.shikanime.studio/v1
+    default_model: qwen/qwen3.8-flash
+    key_env: SKS_API_KEY
+    session_affinity_header: x-sks-session-id
+    transport: chat_completions
+sessions:
+  auto_prune: true
+terminal:
+  cwd: /var/lib/hermes
+_config_version: 56
+stt:
+  local:
+    model: medium
+tts:
+  provider: piper
+onboarding:
+  seen:
+    busy_input_prompt: true
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+skills:
+  external_dirs:
+    - /nix/store/ij3lrybrlwl3ghv3jazxvazrscwyhz7y-skills
+bot_desktop:
+  auto_start: true
+approvals:
+  destructive_slash_confirm: false
+browser:
+  executable_path: /nix/store/fqriy9vihl23l4md56qgiks8z0d2xdlw-chromium-156.0.8078.79/bin/chromium
+  chromium_args:
+    - --no-sandbox
+    - --disable-gpu
