@@ -3,7 +3,12 @@ resources:
   - envoyproxy.yaml
   - gatewayclass.yaml
   - netpol.yaml
+  - securitypolicy.yaml
 namespace: shikanime
+secretGenerator:
+  - name: syncthing-oidc-client
+    envs:
+      - syncthing-oidc-client/.enc.env
 labels:
   - includeTemplates: true
     pairs:
