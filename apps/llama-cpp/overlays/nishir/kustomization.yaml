@@ -29,6 +29,15 @@ patches:
       kind: StatefulSet
   - patch: |-
       - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: OPENAI_API_BASE
+          value: https://inference-gateway.taila659a.ts.net/v1
+    target:
+      name: llama-cpp
+      kind: StatefulSet
+  - patch: |-
+      - op: add
         path: /spec/hostnames
         value:
         - llama-cpp.i.shikanime.studio
