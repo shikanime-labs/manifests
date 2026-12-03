@@ -22,6 +22,11 @@ spec:
     crds: CreateReplace
   values:
     admissionController:
+      resources:
+        requests:
+          cpu: 20m
+          memory: 64Mi
+      replicas: 2
       extraArgs:
         - --feature-gates=InPlace=true
       certGen:
@@ -30,26 +35,21 @@ spec:
         enabled: true
       podDisruptionBudget:
         minAvailable: 1
-      replicas: 2
-      resources:
-        requests:
-          cpu: 20m
-          memory: 64Mi
       tls:
         create: false
     recommender:
-      podDisruptionBudget:
-        minAvailable: 1
-      replicas: 2
       resources:
         requests:
           cpu: 20m
           memory: 64Mi
+      replicas: 2
+      podDisruptionBudget:
+        minAvailable: 1
     updater:
-      podDisruptionBudget:
-        minAvailable: 1
-      replicas: 2
       resources:
         requests:
           cpu: 20m
           memory: 64Mi
+      replicas: 2
+      podDisruptionBudget:
+        minAvailable: 1

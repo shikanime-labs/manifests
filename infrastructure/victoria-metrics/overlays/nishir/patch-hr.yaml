@@ -45,11 +45,11 @@ spec:
           requests:
             cpu: 25m
             memory: 128Mi
+        ruleNamespaceSelector: {}
         datasource:
           url: http://vmauth-vmalert-datasource.monitoring-system.svc.cluster.local:8427
         externalLabels:
           namespace: monitoring-system
-        ruleNamespaceSelector: {}
     vmalertmanager:
       spec:
         configSelector: {}
@@ -70,13 +70,13 @@ spec:
                     storage: 8Gi
                 storageClassName: longhorn-ephemeral
         vmstorage:
-          extraArgs:
-            enableTCP6: "true"
-          replicaCount: 1
           resources:
             requests:
               cpu: 150m
               memory: 4Gi
+          replicaCount: 1
+          extraArgs:
+            enableTCP6: "true"
           storage:
             volumeClaimTemplate:
               spec:

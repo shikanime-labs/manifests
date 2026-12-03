@@ -6,19 +6,14 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "shikanime-labs/dashboards",
       "description": "GrafanaDashboard CRs pin dashboards release tags in spec.url",
-      "managerFilePatterns": [
-        "/(^|/)grafanadashboard\\.yaml$/"
-      ],
+      "managerFilePatterns": ["/(^|/)grafanadashboard\\.yaml$/"],
       "matchStrings": [
-        "url: https://raw\\.githubusercontent\\.com/(?<registry>[^/]+/[^/]+)/(?<currentValue>v[^/]+)/"
+        "url: https://raw\\.githubusercontent\\.com/(?\u003cregistry\u003e[^/]+/[^/]+)/(?\u003ccurrentValue\u003ev[^/]+)/"
       ],
-      "versioningTemplate": "regex:^(?<compatibility>\\d+)\\.(?<major>\\d+)\\.(?<minor>\\d+)?$"
+      "versioningTemplate": "regex:^(?\u003ccompatibility\u003e\\d+)\\.(?\u003cmajor\u003e\\d+)\\.(?\u003cminor\u003e\\d+)?$"
     }
   ],
-  "extends": [
-    "config:best-practices",
-    "security:openssf-scorecard"
-  ],
+  "extends": ["config:best-practices", "security:openssf-scorecard"],
   "flux": {
     "managerFilePatterns": [
       "/(^|/)apps/.*kustomization\\.yaml$/",
@@ -26,73 +21,48 @@
       "/(^|/)infrastructure/.*hr\\.yaml$/"
     ]
   },
-  "nix": {
-    "enabled": true
-  },
+  "nix": { "enabled": true },
   "packageRules": [
     {
       "groupName": "flux-helm-releases",
-      "matchDepTypes": [
-        "helm"
-      ],
-      "matchManagers": [
-        "flux"
-      ]
+      "matchDepTypes": ["helm"],
+      "matchManagers": ["flux"]
     },
-    {
-      "groupName": "rclone-sidecars",
-      "matchPackageNames": [
-        "rclone/rclone"
-      ]
-    },
+    { "groupName": "rclone-sidecars", "matchPackageNames": ["rclone/rclone"] },
     {
       "description": "Pinned to a Postgres major (pg15); do not auto-jump majors.",
       "matchCurrentVersion": "!/^pg\\d+$/",
-      "matchPackageNames": [
-        "/^pgvector/pgvector$/"
-      ]
+      "matchPackageNames": ["/^pgvector/pgvector$/"]
     },
     {
-      "allowedVersions": ">=5.3.1-1",
+      "allowedVersions": "\u003e=5.3.1-1",
       "description": "qbittorrent-nox 5.3.0 anchored ServerDomains and 401s the cleanup svc FQDN (#3242); 5.3.1-1+ is the fixed line (tags carry a -N revision suffix that docker versioning reads as a prerelease).",
-      "matchPackageNames": [
-        "qbittorrentofficial/qbittorrent-nox"
-      ]
+      "matchPackageNames": ["qbittorrentofficial/qbittorrent-nox"]
     },
     {
-      "allowedVersions": ">=8.1.2135",
+      "allowedVersions": "\u003e=8.1.2135",
       "description": "Lidarr pre-8.x lines broke env-config and config seeding on the 0.8 data (#2949).",
-      "matchPackageNames": [
-        "lscr.io/linuxserver/lidarr"
-      ]
+      "matchPackageNames": ["lscr.io/linuxserver/lidarr"]
     },
     {
-      "allowedVersions": ">=3.5.0",
+      "allowedVersions": "\u003e=3.5.0",
       "description": "Honcho v3.3.0 digests carried a diverged alembic head (#3229); v3.5.0+ is the converged line.",
-      "matchPackageNames": [
-        "ghcr.io/plastic-labs/honcho"
-      ]
+      "matchPackageNames": ["ghcr.io/plastic-labs/honcho"]
     },
     {
-      "allowedVersions": ">=4.39.20",
+      "allowedVersions": "\u003e=4.39.20",
       "description": "Authelia 4.39 removed webauthn.relying_party fatally (#2119); 4.39.20+ carries the fixed schema handling.",
-      "matchPackageNames": [
-        "authelia/authelia"
-      ]
+      "matchPackageNames": ["authelia/authelia"]
     },
     {
-      "allowedVersions": ">=16",
+      "allowedVersions": "\u003e=16",
       "description": "Immich-postgres v16+ is the VectorChord line with the migrated data dir (#2807).",
-      "matchPackageNames": [
-        "ghcr.io/immich-app/postgres"
-      ]
+      "matchPackageNames": ["ghcr.io/immich-app/postgres"]
     },
     {
+      "allowedVersions": "!/^v26\\./",
       "description": "mau.dev schemes mautrix bridges as vYY.MM.x; reject the retired v0.YYMM.x-era v26.* tags so a calendar scheme reset can never sort as a major downgrade again (#3534, #3546).",
-      "matchPackageNames": [
-        "/^dock\\.mau\\.dev\\/mautrix\\//"
-      ],
-      "allowedVersions": "!/^v26\\./"
+      "matchPackageNames": ["/^dock\\.mau\\.dev\\/mautrix\\//"]
     }
   ]
 }

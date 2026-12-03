@@ -8,13 +8,13 @@ resources:
   - vmauth.yaml
   - vmrule.yaml
   - vpa.yaml
+configurations:
+  - namereference.yaml
 secretGenerator:
   - name: victorialogs-client
     namespace: monitoring-system
     envs:
       - victorialogs-client/.enc.env
-configurations:
-  - namereference.yaml
 patches:
   - patch: |-
       - op: add

@@ -1,3 +1,4 @@
+---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: ClientTrafficPolicy
 metadata:
@@ -5,8 +6,8 @@ metadata:
   namespace: shikanime
 spec:
   targetSelectors:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
+    - kind: Gateway
+      group: gateway.networking.k8s.io
   headers:
     lateResponseHeaders:
       add:
@@ -20,8 +21,8 @@ metadata:
   namespace: monitoring-system
 spec:
   targetSelectors:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
+    - kind: Gateway
+      group: gateway.networking.k8s.io
   headers:
     lateResponseHeaders:
       add:
@@ -35,8 +36,8 @@ metadata:
   namespace: flux-system
 spec:
   targetSelectors:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
+    - kind: Gateway
+      group: gateway.networking.k8s.io
   headers:
     lateResponseHeaders:
       add:
@@ -50,8 +51,8 @@ metadata:
   namespace: longhorn-system
 spec:
   targetSelectors:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
+    - kind: Gateway
+      group: gateway.networking.k8s.io
   headers:
     lateResponseHeaders:
       add:
