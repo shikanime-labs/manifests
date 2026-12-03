@@ -72,7 +72,7 @@ spec:
             allowPrivilegeEscalation: true
           resources:
             requests:
-              memory: 6Gi
+              memory: 10Gi
               cpu: 63m
           ports:
             - name: http
