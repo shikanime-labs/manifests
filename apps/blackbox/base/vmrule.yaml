@@ -86,9 +86,9 @@ spec:
             summary: "DNS SLO burn rate fast: {{ $labels.instance }} (99% availability objective)"
         - alert: TailnetResolutionDown
           expr: |
-            absent(probe_success{instance=~"k8s-nameserver\\..*",module="dns_tailnet"})
+            absent(probe_success{instance=~"k8s-nameserver\\..*"})
             or
-            probe_success{instance=~"k8s-nameserver\\..*",module="dns_tailnet"} == 0
+            probe_success{instance=~"k8s-nameserver\\..*"} == 0
           for: 5m
           labels:
             severity: warning
