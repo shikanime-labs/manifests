@@ -134,7 +134,7 @@
                           }
                           {
                             path_regex = "apps/synapse/overlays/${env.name}(.*)?/synapse/homeserver\\.enc\\.yaml";
-                            encrypted_regex = "^(registration_shared_secret|form_secret|macaroon_secret_key)$";
+                            encrypted_regex = "^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$";
                             key_groups = keyGroup;
                           }
                           {
