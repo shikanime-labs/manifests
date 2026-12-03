@@ -206,6 +206,7 @@
               treefmt.config.settings.global.excludes = [
                 "*.excalidraw"
                 "*.enc.xml"
+                "apps/*/base/config/SOUL.md"
               ];
             };
           };
