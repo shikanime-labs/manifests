@@ -87,3 +87,14 @@ spec:
           annotations:
             summary: "Longhorn Node CPU Usage Warning"
             description: "The CPU usage of Longhorn node {{ $labels.node }} is at {{ $value }}% of its capacity."
+    - name: longhorn-logs.rules
+      type: vlogs
+      rules:
+        - alert: LonghornSnapshotIntegrityCheckFailed
+          expr: '_time:10m and _stream:{file=~".+longhorn-system_longhorn-manager.+log"} "FailedSnapshotDataIntegrityCheck" | extract "for volume <volume>" | stats by (volume) count() as failures | filter failures:>0'
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Longhorn snapshot integrity check failed for {{ $labels.volume }}"
+            description: "Data integrity check failed on a snapshot of volume {{ $labels.volume }}. Known cause: the integrity cron (0 0 */7 * *) overlaps the hourly snapshot retention purge on this fleet, and a purge/coalesce race can make replicas hash different bytes (longhorn/longhorn#14096, fixed v1.14.0) - see manifests#3573 for the forensic recipe. Triage: verify the surviving snapshot chain checksums before treating it as real corruption."
