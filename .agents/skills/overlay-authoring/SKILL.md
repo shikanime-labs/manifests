@@ -40,22 +40,15 @@ path — always render THAT path locally. Same for health checks: a
 after a Deployment→StatefulSet migration) times out every reconcile while the
 real workload runs healthy. The fix lives in the owning `ks.yaml`.
 
-## Kustomize v5 patch rules
+## Patch Mechanics
 
-- A JSON6902 patch **file** is a single ops-list document. Multidoc
-  `{patch,target}` files fail to parse; multidoc ops-lists are
-  order-dependent.
-- `add` on an existing object member acts as replace (RFC 6902).
-- An overlay VCT patch must **restate every field** — Kustomize replaces
-  list entries, it never field-merges with base. A patch adding only
-  `storageClassName` silently drops `resources.requests.storage` and
-  `kubectl kustomize` still exits 0.
-- A component referencing a named probe port must declare that
-  `containerPort` in the same patch tree.
-- Core kube resources take strategic-merge files `patch-<resource>.yaml`
-  under `patches:`; inline JSON6902 is for CRDs and list appends (`env/-`)
-  SMP cannot express. `namereference.yaml` entries are only for CRDs —
-  Kustomize rewrites generated-Secret references on core resources natively.
+Generic Kustomize v5 patch semantics — single-doc JSON6902 patch files,
+add-as-replace, strategic-merge vs JSON6902 routing, VCT list
+replacement (a partial patch silently drops fields and `kubectl
+kustomize` still exits 0), the probe-port component rule — are owned by
+the catalog skill `sks-edit-kubernetes-manifests`; load it before
+writing patches. Repo-specific additions:
+
 - Removing `disableNameSuffixHash` from a secretGenerator changes every
   rendered generated name — check nothing references the plain name.
 
@@ -105,8 +98,7 @@ entries in the overlay owning the exposure path:
 
 ## New app recipe
 
-Worked pattern (each new app follows it; see `references/new-app-recipe.md`
-for a filled example):
+Worked pattern (each new app follows it):
 
 1. `apps/<app>/base/` — one kind per file named
    `<short-kube-resource-name>.yaml` (`deploy.yaml`/`sts.yaml`, `svc.yaml`,

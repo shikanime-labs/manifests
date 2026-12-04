@@ -24,6 +24,7 @@ before re-debugging the fix.
    (`kubectl -n flux-system get kustomization <ks> -o jsonpath='{.spec.path}'`)
    — render THAT path locally; the plain overlay rendering green proves
    nothing.
+
 2. **Read conditions fresh each cycle.** A wedged KS carries stale messages
    from earlier failed revisions; the top `Reconciling` line names the
    revision actually being attempted.
@@ -36,6 +37,7 @@ before re-debugging the fix.
 3. **Check the Git source revision is current** —
    `gitrepository flux-system .status.artifact.revision` vs the repo's main
    SHA — before blaming the KS.
+
 4. **Force a cycle** with the annotation (the `flux` CLI can hang here; the
    annotation is equivalent):
 
