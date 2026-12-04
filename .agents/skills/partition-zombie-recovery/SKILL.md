@@ -1,7 +1,7 @@
 ---
 name: partition-zombie-recovery
 description: Recover pods and Longhorn shares wedged by a node partition.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
@@ -61,6 +61,27 @@ identity is read-mostly and its writes 403.
 5. **Sweep dead `Error` pods** from missed Job slots in the background:
    each delete crawls through dead-kubelet timeouts, so loop with long
    timeouts. Keep the newest slot as evidence.
+
+## Detection sweep
+
+`scripts/sweep.py` is the fleet read-only surface for this class (the
+manifests#3664 audit gap): it walks every Longhorn engine CR, every pod
+holding a deletionTimestamp, and every share-manager, and exits nonzero
+when a wedge signature exists.
+
+```bash
+python3 .agents/skills/partition-zombie-recovery/scripts/sweep.py \
+  --ssh-host root@ashira
+```
+
+- FINDING: a non-running engine whose volume sits `attaching`/`detaching`,
+  a `stopped` engine on an attached volume (controller lost it — the
+  #3658 signature), a pod deleting longer than 15m, or a 0/1
+  share-manager whose volume is not attached.
+- Baseline, NOT findings: share-managed engines read `state=unknown`
+  while healthy on this fleet, and detached volumes idle their engines.
+  Never "fix" an `unknown` engine — there is nothing stuck.
+- Exit 1 = findings exist; the printed lines are the evidence.
 
 ## Pitfalls
 
