@@ -94,7 +94,7 @@ spec:
     - name: restart-pressure.rules
       rules:
         - alert: PodRestartStorm
-          expr: 'increase(kube_pod_container_status_restarts_total[1d]) > 10'
+          expr: 'increase(kube_pod_container_status_restarts_total[1d]) > 10 and on (namespace, pod) kube_pod_status_ready{condition="true"} == 1'
           for: 15m
           labels:
             severity: warning
