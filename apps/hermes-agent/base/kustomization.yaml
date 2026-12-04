@@ -8,8 +8,7 @@ resources:
   - vpa.yaml
 images:
   - name: automata
-    newName: ghcr.io/shikanime-labs/machines/automata-oci
-    newTag: latest
+    newName: ghcr.io/shikanime-labs/machines/automata@sha256:37d2a179ca6c504cc86defbf2962c3456c6b543dbf772e4ccae313f2ee191dcc
 configMapGenerator:
   - name: hermes-agent-config
     files:
