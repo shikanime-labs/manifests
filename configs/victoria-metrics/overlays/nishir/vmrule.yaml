@@ -83,3 +83,29 @@ spec:
           annotations:
             summary: >-
               PersistentVolume {{ $labels.persistentvolume }} sits in Released for over 24h: its claim was deleted but the Longhorn reclaim policy retains the volume and its data forever. Reclaim the capacity per the runbook (docs/longhorn-orphan-reclaim.md) or record a keep rationale.
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: restart-pressure
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: restart-pressure.rules
+      rules:
+        - alert: PodRestartStorm
+          expr: 'increase(kube_pod_container_status_restarts_total[1d]) > 10'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Container {{ $labels.pod }} ({{ $labels.namespace }}) accumulated {{ $value | humanize }} restarts in 24h — node-wide pressure (IO/CPU saturation) or a crashloop backoff cycle. Correlate co-timed restarts across pods on the same node before blaming the workload (manifests#3574 pattern).
+        - alert: PodSlowRestartAccumulator
+          expr: '(kube_pod_container_status_restarts_total > 100) and on (namespace, pod) (kube_pod_status_ready{condition="true"} == 1)'
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Container {{ $labels.container }} in {{ $labels.namespace }}/{{ $labels.pod }} carries {{ $value | humanize }} lifetime restarts while reporting Ready — a slow crashloop hiding behind a green surface. Root-cause the restarts (lastState.terminated reason) instead of restarting the pod; lifetime-average rates as low as ~3/day have masked real faults (manifests#3650).
