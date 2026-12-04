@@ -87,3 +87,14 @@ spec:
           annotations:
             summary: "Longhorn Node CPU Usage Warning"
             description: "The CPU usage of Longhorn node {{ $labels.node }} is at {{ $value }}% of its capacity."
+    - name: longhorn-integrity
+      type: vlogs
+      rules:
+        - alert: LonghornSnapshotDataIntegrityCheckFailed
+          expr: '_time:1h "Failed to check the data integrity" | extract "of snapshot <snapshot> for volume <volume>\" func=" | stats by (hostname, snapshot, volume) count() as failures | filter failures:>0'
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Longhorn snapshot integrity check failed on {{ $labels.volume }} (node {{ $labels.hostname }})"
+            description: "The integrity check failed for snapshot {{ $labels.snapshot }} of volume {{ $labels.volume }}. Known benign cause: the integrity pass (~1h) overlapping the hourly retention purge coalesces snapshot files mid-pass so the two replicas hash different bytes (shikanime-labs/manifests#3573; upstream longhorn/longhorn#14096, fixed in v1.14). Triage in one step: grep 'Snapshot <id> checksum' in the instance-manager logs of both replica nodes - unanimous agreement with a single mismatch is the purge race (no action); a genuine cross-replica mismatch is real corruption (restore from a verified snapshot)."
