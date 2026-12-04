@@ -57,7 +57,7 @@ identity_providers:
             - authorization_policy: two_factor
               client_id: synapse
               client_name: Synapse
-              client_secret: ENC[AES256_GCM,data:IhC9d43Nlm7CyWfj1hDdMde+4svLVnEjdXsfblMhTS1pxd2PCurl/q6jHj230W47yTnTs2lMs2QJWUEa++hO//YkQqFsuZzoc3p7ArdeDjyfZX4X1l+Xo1ZlDEZaBqlEkkeMSUjOoJzxSUhP7hoKGTg+pSqcwo0C3uRDMwXRWTIQvrk=,iv:c01KCsdgYk5TbN9v1MTOmqv4lYKf0G4qLqi2PI7maFs=,tag:Jbn9qxfLLwMu7Xnc+AzPRQ==,type:str]
+              client_secret: ENC[AES256_GCM,data:WtOTChSDZu1wShCZiMMqXbIRl5WO/dl37KsG7y5qgYiE15meYem41A86FeazVWrwiM2qqChDM7zsS+dorGiaPw==,iv:d8MQmJ6nADFMgN/98Y2nDsgHMVfVb99zD0qtH75VMsA=,tag:tfWCW1lZp5pQUFdgHifeAg==,type:str]
               redirect_uris:
                 - https://matrix.i.shikanime.studio/_synapse/client/oidc/callback
                 - https://matrix.taila659a.ts.net/_synapse/client/oidc/callback
@@ -289,7 +289,7 @@ identity_providers:
                       subject: group:lldap_admin
 identity_validation:
     reset_password:
-        jwt_secret: ENC[AES256_GCM,data:I8/HRqsPyU/qfpDtTUSNsGeX9OCEpw6d89nJaUhjzfQe578DxkdGBN/ZSxGTu5u3vJTwX9XzdTu0l+k7yGKAioN2AqqK,iv:QO4Fpble8Fp2fpfNIBe6svoWKz2+xoX9m9SXT4hfBEw=,tag:yLgVxUF1AEWWrEZMIqI1VQ==,type:str]
+        jwt_secret: ENC[AES256_GCM,data:NWFEDz2KfncEGerb2a+QEHB32Y1CguHgrYc9UWsZgbhGxXMN/5Y8BHwmLY+Z2pjngtHSYF4j1em/JONfc7tMUQ==,iv:1H7CV2eFfvEp5CwiMX6w/Le2pKM1odj0iG0CqGt2Xn4=,tag:XHJA0EzoVTXs3lsquUdC4Q==,type:str]
 notifier:
     smtp:
         address: submission://smtp.gmail.com:587
@@ -371,6 +371,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
     encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-    lastmodified: "2026-12-03T22:52:04Z"
-    mac: ENC[AES256_GCM,data:UG4GAlKfFfe3qm2oRHw2B4HZ811IcGJ29aflXJlSSVeKRKAKw/bsu/pC7aS2SW5q3YnaNsuI+5PJp290v6PKb4u/6bw3odMOJEQHzDCfADQtc71OWnvZD45z/ogELOc4yTTQJrCW6KnCrQ5fopCBsDcRYdAmHOazgGnr2i+npbg=,iv:culud1ORQI2eMRGBuGJ8YvaKDKFxPQjeBbAaB4u5UWM=,tag:wD2tAwCukYpHrPGtiRo+ag==,type:str]
+    lastmodified: "2026-12-04T10:19:24Z"
+    mac: ENC[AES256_GCM,data:nQvd4QKa03tGxeHW+iYsDFs4xlUqReK6/RDb+gqL+Vddjc7y6PNKgkvbHo8831GjUl0EzohZg3MJnllkdgWG0eNnAgZiNMPmhvFCPsdeY83BDDF556nV72fljucjqbxrhZXhAz/CkBkD937wjCuH0ARA+UJQPdhjSM+m2ngiJio=,iv:Jibl6E47G26flobwKWYTQU1g4X9Qk2Cta6Ok3PhgSnU=,tag:cJxJvGTpDzeGj8kl7F6k7A==,type:str]
     version: 3.13.3

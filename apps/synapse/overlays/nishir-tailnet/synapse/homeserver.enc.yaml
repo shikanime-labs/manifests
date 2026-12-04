@@ -54,7 +54,7 @@ macaroon_secret_key: ENC[AES256_GCM,data:EcxZhyLedaj3o1vslbgMqcvyAIyDowDEZQANnig
 media_store_path: /data/media_store
 oidc_providers:
     - client_id: synapse
-      client_secret: ENC[AES256_GCM,data:zhQkObBBHHGSBIRmYl6KYEvHxJAbHXY1x9RtF+H3gWoiaBXDDfDztcdYlzb+Q9CvG+rqm4N8U9e592cWh7JiwQ==,iv:WEUxAAQc52BvjecfOTS3Gax1xPP8xNi/q0NdoklEBF0=,tag:zBYG/DhWJmWtQu1J48VlNA==,type:str]
+      client_secret: ENC[AES256_GCM,data:I2akSsmgvm0zVm0xv9o0WzpPGiHXuhc+tLKO2iIRmuadxUY+ATb5vzpEH34OtS9aEWNIZuB5MRaNMkf0R2v6fg==,iv:tia5SsSZda+bDuSnZXnfcj1qPzoVo1tSwX/RN7moa1E=,tag:OFTMkotmK6FO2F9p8xMpAQ==,type:str]
       discover: true
       idp_id: synapse
       idp_name: Shikanime Studio
@@ -112,6 +112,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
     encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
-    lastmodified: "2026-12-03T22:48:45Z"
-    mac: ENC[AES256_GCM,data:Q0KLtWtfQHS5LukvcgNz8RRvq9aXM+6jmulJKvPCwCRlYVS1XwnuA/vnR2uW9ourIQbSTPRJTZoKE3L97h4tgy1zrZXS/k+n2p28MsAcBXzH76y0jrFOQ3ZHqfZzhwejoS64StKgXd3AMUrGM6sIKmpmMgo/l77dsQbwNZEBySU=,iv:9UDr7pF4BtYuiaLiahCPMUV0EfHRk7GrjjXBN+X1DxA=,tag:IKyHLyZM3VfsdfMMxfpi2g==,type:str]
+    lastmodified: "2026-12-04T10:19:31Z"
+    mac: ENC[AES256_GCM,data:WZ+5MuOUlz6oUOPvCw8V8525SLdI9eJKTi0LHDGVdql2zy7ut7eqZLwaYMfj9H7KBCyZhIHNBmhlq0s60UBwf8DejO2knOqTOuY/SOSIQV4A7hB26lE/nKaLePFTPlbAYS8iKKh3mksdgE2drBz1yi97etUv4R+KmCGX9rFBrMw=,iv:L349Y8Q8LyZut65/7mCSHW8iUOSz1B8242tZKng/2MI=,tag:85G4pyytOwT6noFkDZ1y2w==,type:str]
     version: 3.13.3
