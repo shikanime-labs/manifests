@@ -57,3 +57,29 @@ spec:
           annotations:
             summary: >-
               The node-local-dns cache on {{ $labels.instance }} has failing forward healthchecks to the cluster DNS upstream. When the forward plugin marks the upstream broken it never recovers on its own, so every pod on this node gets SERVFAIL for public names while the cache keeps answering its own health probe and liveness never restarts it. Restart the node-local-dns pod on this node.
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: longhorn-storage
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: longhorn-storage.rules
+      rules:
+        - alert: LonghornVolumeDetachedStale
+          expr: 'longhorn_volume_state{state="detached"} == 1'
+          for: 7d
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Longhorn volume {{ $labels.volume }} has been detached for over 7 days. Detached volumes pin their full provisioned capacity on the node disks while serving no workload. Confirm the owner workload is gone, snapshot if the data matters, then delete the volume (runbook: docs/longhorn-orphan-reclaim.md).
+        - alert: LonghornReleasedPV
+          expr: 'kube_persistentvolume_status_phase{phase="Released"} == 1'
+          for: 24h
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              PersistentVolume {{ $labels.persistentvolume }} sits in Released for over 24h: its claim was deleted but the Longhorn reclaim policy retains the volume and its data forever. Reclaim the capacity per the runbook (docs/longhorn-orphan-reclaim.md) or record a keep rationale.
