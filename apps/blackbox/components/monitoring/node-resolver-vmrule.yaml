@@ -1,0 +1,26 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: node-resolver
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: node-resolver.rules
+      rules:
+        - alert: NodeResolverDown
+          expr: 'node_dns_probe_success == 0'
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Node {{ $labels.instance }} systemd-resolved cannot resolve live (registry.k8s.io, --cache=no) for 10m. Node-local pulls, comin updates and kubelet lookups will wedge while in-cluster DNS stays green - this is the #3480 class. Triage: check the node's upstream in /etc/systemd/resolved.conf and its NTP/clock (the #3481 fushi skew produced resolver timeouts), then dig from the node itself before blaming blocky.
+        - alert: NodeResolverSlow
+          expr: 'node_dns_probe_duration_milliseconds > 5000'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Node {{ $labels.instance }} live resolver latency above 5s (registry.k8s.io, --cache=no). Degraded upstream or saturated node; pulls and comin updates will start timing out at their own deadlines soon.
