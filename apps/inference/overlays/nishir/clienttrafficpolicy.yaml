@@ -4,6 +4,11 @@ metadata:
   name: inference
   namespace: shikanime
 spec:
+  headers:
+    lateResponseHeaders:
+      add:
+        - name: Strict-Transport-Security
+          value: max-age=31536000
   connection:
     # ai-gateway ext_proc buffers responses (response_body_mode: BUFFERED);
     # embedding vectors exceed Envoy's default 32KiB and 500 with
