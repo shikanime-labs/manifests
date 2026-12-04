@@ -1,4 +1,4 @@
-# Longhorn XFS volume recovery
+# Longhorn XFS Volume Recovery
 
 Runbook for recovering a Longhorn volume whose XFS log was left dirty by an
 ungraceful node loss (watchdog hard reset, power cut, kernel panic). The volume
@@ -52,6 +52,7 @@ blockdev for an RWX volume; the `accessMode` flip is the required extra step.)
 2. Describe the pod events. A dirty-log mount failure shows
    `mount failed: exit status 32` with `log has dirty entries` (or similar) in
    the mount error.
+
 3. If the volume is RWX, confirm the share-manager stall rather than a plain
    mount error:
 
@@ -69,10 +70,12 @@ blockdev for an RWX volume; the `accessMode` flip is the required extra step.)
 Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
 
 1. Scale the affected workload to zero so nothing holds the volume.
+
 2. Detach the volume (UI: detach; or patch the volume's `.spec.attachedTo`
    through maintenance mode). Wait for
    `kubectl get volumes.longhorn.io -n longhorn-system` to show the volume
    detached and the engine stopped.
+
 3. Identify the device on the node holding a replica:
 
    ```sh
@@ -98,6 +101,7 @@ Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
 
    and exits **1**, **not 2**. That means a plain `xfs_repair` (no `-L`) repairs
    it — see step 5. `EXIT=2` (unrecoverable log) means you need `-L`.
+
 5. Repair without `-L`. This replays or rebuilds the log while preserving data:
 
    ```sh
@@ -116,6 +120,7 @@ Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
 
 6. Reattach the volume (attach through the UI/API, or just scale the workload
    back up and let Longhorn attach).
+
 7. Verify: the pod starts, and the filesystem mounts cleanly (`dmesg` shows XFS
    recovery, not a second refusal).
 
@@ -137,6 +142,7 @@ Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
    ```
 
    Wait for `sharemanager/<vol>` and `pod/share-manager-<vol>` to disappear.
+
 3. **Pin the engine** to a known node and confirm the device is present and
    **NOT mounted**:
 
@@ -148,7 +154,9 @@ Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
    ```
 
 4. **Dry-run** (step 4 above) to confirm `EXIT=1` (no `-L` needed).
+
 5. **Repair** (step 5 above) — no `-L`.
+
 6. **Re-enable RWX** (recreates ShareManager automatically):
 
    ```sh
@@ -158,6 +166,7 @@ Work inside any `longhorn-manager` pod; it carries a matching `xfs_repair`.
 
 7. **Restore the desired replica count** (see below re: the `diskSelector`
    trap).
+
 8. **Verify** the share-manager pod reaches `Ready` and NFS-Ganesha logs
    `NFS SERVER INITIALIZED`.
 

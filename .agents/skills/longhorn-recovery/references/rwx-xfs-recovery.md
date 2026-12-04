@@ -1,4 +1,4 @@
-# Longhorn RWX volume XFS recovery
+# Longhorn RWX Volume XFS Recovery
 
 Generic runbook for recovering a Longhorn **RWX (ReadWriteMany)** volume whose
 XFS log was left dirty by an ungraceful node loss. RWX volumes add a

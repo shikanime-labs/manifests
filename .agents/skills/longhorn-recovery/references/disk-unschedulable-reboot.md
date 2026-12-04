@@ -1,4 +1,4 @@
-# Longhorn disk unschedulable → reboot the node
+# Longhorn Disk Unschedulable → Reboot the Node
 
 Runbook for a node that has gone `NotReady` (or stopped scheduling volumes)
 because Longhorn fenced one of its disks and flipped the node to
