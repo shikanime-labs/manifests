@@ -1,74 +1,74 @@
 app_service_config_files:
-    - /data/appservices/matrix-discord.yaml
-    - /data/appservices/matrix-discord-doublepuppet.yaml
-    - /data/appservices/matrix-googlechat.yaml
-    - /data/appservices/matrix-googlechat-doublepuppet.yaml
-    - /data/appservices/matrix-linkedin.yaml
-    - /data/appservices/matrix-linkedin-doublepuppet.yaml
-    - /data/appservices/matrix-meta.yaml
-    - /data/appservices/matrix-meta-doublepuppet.yaml
-    - /data/appservices/matrix-signal.yaml
-    - /data/appservices/matrix-signal-doublepuppet.yaml
-    - /data/appservices/matrix-slack.yaml
-    - /data/appservices/matrix-slack-doublepuppet.yaml
-    - /data/appservices/matrix-twitter.yaml
-    - /data/appservices/matrix-twitter-doublepuppet.yaml
-    - /data/appservices/matrix-whatsapp.yaml
-    - /data/appservices/matrix-whatsapp-doublepuppet.yaml
+  - /data/appservices/matrix-discord.yaml
+  - /data/appservices/matrix-discord-doublepuppet.yaml
+  - /data/appservices/matrix-googlechat.yaml
+  - /data/appservices/matrix-googlechat-doublepuppet.yaml
+  - /data/appservices/matrix-linkedin.yaml
+  - /data/appservices/matrix-linkedin-doublepuppet.yaml
+  - /data/appservices/matrix-meta.yaml
+  - /data/appservices/matrix-meta-doublepuppet.yaml
+  - /data/appservices/matrix-signal.yaml
+  - /data/appservices/matrix-signal-doublepuppet.yaml
+  - /data/appservices/matrix-slack.yaml
+  - /data/appservices/matrix-slack-doublepuppet.yaml
+  - /data/appservices/matrix-twitter.yaml
+  - /data/appservices/matrix-twitter-doublepuppet.yaml
+  - /data/appservices/matrix-whatsapp.yaml
+  - /data/appservices/matrix-whatsapp-doublepuppet.yaml
 auto_accept_invites:
-    enabled: true
-    only_from_local_users: true
+  enabled: true
+  only_from_local_users: true
 database:
-    name: sqlite3
-    args:
-        database: /data/homeserver.db
+  name: sqlite3
+  args:
+    database: /data/homeserver.db
 encryption_enabled_by_default_for_room_type: all
 extra_well_known_client_content:
-    m.integrations:
-        managers: []
+  m.integrations:
+    managers: []
 form_secret: ENC[AES256_GCM,data:B/jptkfQfdu2SiPgJ/0fM+1Oy99GHINf2M4AWlO6rtGKVtLbhBxJHT9+8+9M7+VjLGg=,iv:OYBKpZMaOjab8C1QvxdLY6Bm2Ct6Ag2O+raVxoVVwZQ=,tag:tdUMckYUN9qIkIJDpduWSw==,type:str]
 enable_metrics: true
 listeners:
-    - resources:
-        - compress: false
-          names:
-            - client
-            - federation
-      port: 8008
-      tls: false
-      type: http
-      x_forwarded: true
-    - resources:
-        - compress: false
-          names:
-            - client
-            - federation
-      port: 8448
-      tls: true
-      type: http
-      x_forwarded: true
-    - type: metrics
-      port: 9090
+  - resources:
+      - compress: false
+        names:
+          - client
+          - federation
+    port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+  - resources:
+      - compress: false
+        names:
+          - client
+          - federation
+    port: 8448
+    tls: true
+    type: http
+    x_forwarded: true
+  - type: metrics
+    port: 9090
 log_config: /data/matrix.taila659a.ts.net.log.config
 macaroon_secret_key: ENC[AES256_GCM,data:EcxZhyLedaj3o1vslbgMqcvyAIyDowDEZQANnigsKUdnyEAsD2tqRlcb8I4JGBT9NdQ=,iv:UXN3UBDUJ/a+VJzd89fVcmX3qFMvydt23G1Wx3yAlMA=,tag:q63fqiP/BztZdlxmyqUxvg==,type:str]
 media_store_path: /data/media_store
 oidc_providers:
-    - client_id: synapse
-      client_secret: ENC[AES256_GCM,data:zhQkObBBHHGSBIRmYl6KYEvHxJAbHXY1x9RtF+H3gWoiaBXDDfDztcdYlzb+Q9CvG+rqm4N8U9e592cWh7JiwQ==,iv:WEUxAAQc52BvjecfOTS3Gax1xPP8xNi/q0NdoklEBF0=,tag:zBYG/DhWJmWtQu1J48VlNA==,type:str]
-      discover: true
-      idp_id: synapse
-      idp_name: Shikanime Studio
-      issuer: https://accounts.i.shikanime.studio
-      scopes:
-        - openid
-        - profile
-      skip_authorization: true
-      user_mapping:
-        display_name_template: '{{ user.name }}'
-        localpart_template: '{{ user.preferred_username }}'
-        subject_claim: sub
+  - client_id: synapse
+    client_secret: ENC[AES256_GCM,data:I2akSsmgvm0zVm0xv9o0WzpPGiHXuhc+tLKO2iIRmuadxUY+ATb5vzpEH34OtS9aEWNIZuB5MRaNMkf0R2v6fg==,iv:tia5SsSZda+bDuSnZXnfcj1qPzoVo1tSwX/RN7moa1E=,tag:OFTMkotmK6FO2F9p8xMpAQ==,type:str]
+    discover: true
+    idp_id: synapse
+    idp_name: Shikanime Studio
+    issuer: https://accounts.i.shikanime.studio
+    scopes:
+      - openid
+      - profile
+    skip_authorization: true
+    user_mapping:
+      display_name_template: "{{ user.name }}"
+      localpart_template: "{{ user.preferred_username }}"
+      subject_claim: sub
 password_config:
-    enabled: true
+  enabled: true
 pid_file: /data/homeserver.pid
 public_baseurl: https://matrix.taila659a.ts.net/
 registration_shared_secret: ENC[AES256_GCM,data:n9JlKN473/fu+sNSW9/dQWJ1ZoEUn0uDKZiWyEJbjVuhZf5kwKQlKDSy3jn5BhHIw68=,iv:CN+z7/Ht/cl2ERDyNUEtE7JAvE4zuPhQwuX5w855sK4=,tag:sasEWM+tM7QyKc5SUXw9SQ==,type:str]
@@ -80,38 +80,38 @@ suppress_key_server_warning: true
 tls_certificate_path: /etc/ssl/private/tls.crt
 tls_private_key_path: /etc/ssl/private/tls.key
 trusted_key_servers:
-    - server_name: matrix.org
-    - server_name: nixos.org
+  - server_name: matrix.org
+  - server_name: nixos.org
 sops:
-    age:
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiR0JPcjk2bzlaa1pHUGEz
-            ZCtwcVJxTFBwTjBCVk5uc3JVZjRFUFA4aEhNClEzZ3U5L2pBdjE1ZElJKzRCaVY5
-            Zk5XWnhJK3RKU1hodFpFSlcwbm9VNlUKLS0tIHAxMVIzOEpZV0FuMThKS2xSWDRM
-            YWQ3aGNmUC9hbzdoYmRXTXlrRXdGOVEK52ICjIaS94xBasqjpFuZ8qzN66jfPB7r
-            sLvySf/IhRayCzTpO2FVUAGX6wAf/sAoePVNZYiR9lwqK9UKsKMYoQ==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMZUJMSTc3aSs3dUFLYVdq
-            SnA4Z2NSbE1pV0tCR0tCem9zZjdpcUZ5azNzCmJHVjZydmFYdm1zWjJYU1ZiaEFR
-            SE82aGpWckNOTmJzSjRTM0ZNb0VHdzQKLS0tIGM2eGxaVUplMHJ0cjRBc21IaFVp
-            d0ZlcjBsU2t1ZW5pSjZWZ3E3UFo1RFUK1hV1whk4n6qxF3TZ8ZW6b/5XnBVWqteX
-            jKcVbDTk46ywEHPypMx7jcM3Jt9VMDSKBgreh5eTeIND1ecNRkmrHQ==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvbkV1cUtGQ0hxYzlydnZr
-            RDdmTU92TmZUNEpzODdGdXFUOHV2SjQxREF3CkpQYTUySWJ2eFFYRWl0YllHa0Vi
-            Sy9LMTJXZHNLSFJWc2RscG51U3A3TmsKLS0tIEpNWVowdk1iR1R3eTlXSzBHMnND
-            dUNwaDgwdExicGkyZCtGdURmdVpzbjAKW4GonCkcCdFqOKAkaOqsf4tqDgpgCzzJ
-            npVLi/0bjQ2uhup5n0RrM5D2nbCZ7s5klZg6rrdFAUiEZulOFvACFw==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
-    encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
-    lastmodified: "2026-12-03T22:48:45Z"
-    mac: ENC[AES256_GCM,data:Q0KLtWtfQHS5LukvcgNz8RRvq9aXM+6jmulJKvPCwCRlYVS1XwnuA/vnR2uW9ourIQbSTPRJTZoKE3L97h4tgy1zrZXS/k+n2p28MsAcBXzH76y0jrFOQ3ZHqfZzhwejoS64StKgXd3AMUrGM6sIKmpmMgo/l77dsQbwNZEBySU=,iv:9UDr7pF4BtYuiaLiahCPMUV0EfHRk7GrjjXBN+X1DxA=,tag:IKyHLyZM3VfsdfMMxfpi2g==,type:str]
-    version: 3.13.3
+  version: 3.13.3
+  encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
+  lastmodified: "2026-12-04T10:19:31Z"
+  mac: ENC[AES256_GCM,data:WZ+5MuOUlz6oUOPvCw8V8525SLdI9eJKTi0LHDGVdql2zy7ut7eqZLwaYMfj9H7KBCyZhIHNBmhlq0s60UBwf8DejO2knOqTOuY/SOSIQV4A7hB26lE/nKaLePFTPlbAYS8iKKh3mksdgE2drBz1yi97etUv4R+KmCGX9rFBrMw=,iv:L349Y8Q8LyZut65/7mCSHW8iUOSz1B8242tZKng/2MI=,tag:85G4pyytOwT6noFkDZ1y2w==,type:str]
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiR0JPcjk2bzlaa1pHUGEz
+        ZCtwcVJxTFBwTjBCVk5uc3JVZjRFUFA4aEhNClEzZ3U5L2pBdjE1ZElJKzRCaVY5
+        Zk5XWnhJK3RKU1hodFpFSlcwbm9VNlUKLS0tIHAxMVIzOEpZV0FuMThKS2xSWDRM
+        YWQ3aGNmUC9hbzdoYmRXTXlrRXdGOVEK52ICjIaS94xBasqjpFuZ8qzN66jfPB7r
+        sLvySf/IhRayCzTpO2FVUAGX6wAf/sAoePVNZYiR9lwqK9UKsKMYoQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMZUJMSTc3aSs3dUFLYVdq
+        SnA4Z2NSbE1pV0tCR0tCem9zZjdpcUZ5azNzCmJHVjZydmFYdm1zWjJYU1ZiaEFR
+        SE82aGpWckNOTmJzSjRTM0ZNb0VHdzQKLS0tIGM2eGxaVUplMHJ0cjRBc21IaFVp
+        d0ZlcjBsU2t1ZW5pSjZWZ3E3UFo1RFUK1hV1whk4n6qxF3TZ8ZW6b/5XnBVWqteX
+        jKcVbDTk46ywEHPypMx7jcM3Jt9VMDSKBgreh5eTeIND1ecNRkmrHQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvbkV1cUtGQ0hxYzlydnZr
+        RDdmTU92TmZUNEpzODdGdXFUOHV2SjQxREF3CkpQYTUySWJ2eFFYRWl0YllHa0Vi
+        Sy9LMTJXZHNLSFJWc2RscG51U3A3TmsKLS0tIEpNWVowdk1iR1R3eTlXSzBHMnND
+        dUNwaDgwdExicGkyZCtGdURmdVpzbjAKW4GonCkcCdFqOKAkaOqsf4tqDgpgCzzJ
+        npVLi/0bjQ2uhup5n0RrM5D2nbCZ7s5klZg6rrdFAUiEZulOFvACFw==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay

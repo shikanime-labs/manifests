@@ -1,376 +1,376 @@
 access_control:
-    default_policy: two_factor
-    rules:
-        - domain_regex: ^.*$
-          policy: two_factor
+  default_policy: two_factor
+  rules:
+    - domain_regex: ^.*$
+      policy: two_factor
 authentication_backend:
-    ldap:
-        additional_groups_dn: ou=groups
-        additional_users_dn: ou=people
-        address: ldaps://lldap.shikanime.svc.cluster.local:6360
-        base_dn: dc=shikanime,dc=studio
-        groups_filter: (member={dn})
-        password: ENC[AES256_GCM,data:W3yqVCndY/RMPVXuch0Ys1ye/WTGyCMPuPAJJg==,iv:Wb2i412lf3+IHqfqVdIbLW/ukb6kvz0w8rnx8IMdZjQ=,tag:FUSIALX2n21i9jTa9zATYA==,type:str]
-        timeout: 5s
-        tls:
-            server_name: lldap.shikanime.svc.cluster.local
-        user: uid=admin,ou=people,dc=shikanime,dc=studio
-        users_filter: (&({username_attribute}={input})(objectClass=person))
+  ldap:
+    additional_groups_dn: ou=groups
+    additional_users_dn: ou=people
+    address: ldaps://lldap.shikanime.svc.cluster.local:6360
+    base_dn: dc=shikanime,dc=studio
+    groups_filter: (member={dn})
+    password: ENC[AES256_GCM,data:W3yqVCndY/RMPVXuch0Ys1ye/WTGyCMPuPAJJg==,iv:Wb2i412lf3+IHqfqVdIbLW/ukb6kvz0w8rnx8IMdZjQ=,tag:FUSIALX2n21i9jTa9zATYA==,type:str]
+    timeout: 5s
+    tls:
+      server_name: lldap.shikanime.svc.cluster.local
+    user: uid=admin,ou=people,dc=shikanime,dc=studio
+    users_filter: (&({username_attribute}={input})(objectClass=person))
 identity_providers:
-    oidc:
-        claims_policies:
-            id_token_headers:
-                id_token:
-                    - preferred_username
-                    - groups
-            flux_id_token:
-                id_token:
-                    - email
-                    - email_verified
-                    - preferred_username
-                    - name
-                    - groups
-            grafana_groups:
-                id_token:
-                    - groups
-                    - preferred_username
-                    - email
-                    - email_verified
-                    - name
-        clients:
-            - authorization_policy: two_factor
-              client_id: forgejo
-              client_name: Forgejo
-              client_secret: ENC[AES256_GCM,data:LjsnZ1OJQy+Nff1B4WqcNDmsX0emV7EhWVXg+2WT/TaBu6asPVY+mT+Gtp76iiMt+d3Z6uy9JZAoc1k518UqDjGUInAdaSb6HoRc+IlsFFWOdoHv0XLRFRi/gc6aW8el6ybowfoDo5qpnmnEnZADMeLO8OylRmweczlMlRGFtdpr8CE=,iv:Q0M0OZ3AFQ3j5nX4Iw3AF3b3oTc6WxvM9AK53JVxwjQ=,tag:a+mDiId9Vr5sD7UXt8guMA==,type:str]
-              redirect_uris:
-                - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-studio/callback
-                - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-studio/callback
-            - authorization_policy: two_factor
-              client_id: gitea-mirror
-              client_name: Gitea Mirror
-              client_secret: ENC[AES256_GCM,data:L5K/HO8QAYF9aJBIA4gm3MMtGcWCjIIlgIu8qn9Xvv0bRkMZbYsQbbO95UEjIRfnhqr86de6dkK9OAtIEJ1C8c74KSysHlGX8pGlnfxO5suHUavFN7vrr94lu4M9E9OrmEtxCwHOlB3CydH+0minHOOKUcsfFhLUKOKFpc5bGAqyDYA=,iv:w2DdN4s57BoeSpj1ode5W053iVaVQu50g5bxfzmnUrw=,tag:fli8I57tj0qzaaQDucTUvQ==,type:str]
-              redirect_uris:
-                - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback/authelia
-                - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback
-                - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback/authelia
-                - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback
-            - authorization_policy: two_factor
-              client_id: synapse
-              client_name: Synapse
-              client_secret: ENC[AES256_GCM,data:IhC9d43Nlm7CyWfj1hDdMde+4svLVnEjdXsfblMhTS1pxd2PCurl/q6jHj230W47yTnTs2lMs2QJWUEa++hO//YkQqFsuZzoc3p7ArdeDjyfZX4X1l+Xo1ZlDEZaBqlEkkeMSUjOoJzxSUhP7hoKGTg+pSqcwo0C3uRDMwXRWTIQvrk=,iv:c01KCsdgYk5TbN9v1MTOmqv4lYKf0G4qLqi2PI7maFs=,tag:Jbn9qxfLLwMu7Xnc+AzPRQ==,type:str]
-              redirect_uris:
-                - https://matrix.i.shikanime.studio/_synapse/client/oidc/callback
-                - https://matrix.taila659a.ts.net/_synapse/client/oidc/callback
-            - authorization_policy: two_factor
-              client_id: hermes-agent
-              client_name: Hermes Agent Dashboard
-              grant_types:
-                - authorization_code
-                - refresh_token
-              lifespan: hermes_agent_session
-              pkce_challenge_method: S256
-              public: true
-              redirect_uris:
-                - https://automata.i.shikanime.studio/auth/callback
-                - https://automata.taila659a.ts.net/auth/callback
-              require_pkce: true
-              response_types:
-                - code
-              scopes:
-                - openid
-                - profile
-                - email
-                - offline_access
-            - authorization_policy: two_factor
-              client_id: vaultwarden
-              client_name: Vaultwarden
-              client_secret: ENC[AES256_GCM,data:VuEJS+UxPycupPzqKhzKGublUnG0jkOnaQdcsBi3gc/MGF3/tb0YGpdfs9SIrRc6zNF43xXEyO1MAgA8ByUsw42vr2FB8sVblk3369l+w1D4sd0xn/tk686s6Fioz7o+5Cl8jHRQ7h1klhYb7OTj27ayLHBrr4QMolZljBgUwXxMoI4=,iv:9alXyWUISYG33e1Q3I/KOAcqxYmTZ8nZyMzYjJR6yLo=,tag:ReZWdDyksARsDwIGHSJ9uA==,type:str]
-              redirect_uris:
-                - https://vaultwarden.i.shikanime.studio/sso/oidc/callback
-                - https://vaultwarden-gateway.taila659a.ts.net/sso/oidc/callback
-            - authorization_policy: two_factor
-              client_id: immich
-              client_name: Immich
-              client_secret: ENC[AES256_GCM,data:j24v4OmOcH9ekZ8lWPmZ4a4kP7SqaJJ/5GOiB6EvxhECCfXFBeqBJKKpFlTkFVAKMqpbcziaLFqrVq0G6cQdEL05uXyRRDz3JHNHvqrR30yMmzldbhya8Wz+ANJbD4W4TL9e2afqP6smeLe5E4OrJPM8C+VC9AD1fFyNospECZwNFCg=,iv:ILKhfPiaGbJaOtg3gW7j+1K9cSOM5vLLiP+sO224Jjo=,tag:xlG8mfV5xpsFrp+4E1En7g==,type:str]
-              redirect_uris:
-                - https://immich.i.shikanime.studio/auth/login
-                - https://immich.i.shikanime.studio/user-settings
-                - app.immich:///oauth-callback
-                - https://immich-gateway.taila659a.ts.net/auth/login
-                - https://immich-gateway.taila659a.ts.net/user-settings
-            - authorization_policy: one_factor
-              claims_policy: id_token_headers
-              client_id: copyparty
-              client_name: Copyparty
-              client_secret: ENC[AES256_GCM,data:CotulLW2sS7A+Ltd2o4hN1aErLdEKaSmSR0szJRhTl+xT6Asg+dilZ8b2wpGqMBrzAE+6x7eY0+Oo6qXRxJsuLNX1MOPDhgpsZ+T/gPx4s0YzMTZ1tsHKSMLhOM0t+OjP40szcg6YkBP2EZkgvvmVIRAI9rbWqVB9zSmjCpYeOaVWKY=,iv:8m0z/lNusRvgZifp3+xufDBKGEAJqSQAB4nmtpp5YBo=,tag:qUWcNmEKxpKlblNwGSMzDw==,type:str]
-              consent_mode: implicit
-              redirect_uris:
-                - https://copyparty.i.shikanime.studio/oauth2/callback
-              scopes:
-                - openid
-                - profile
-            - authorization_policy: two_factor
-              client_id: maintainerr
-              client_name: Maintainerr
-              client_secret: ENC[AES256_GCM,data:LbSrjg96VAVlFV0N4NL+JBUCpZ5vzIkGyjGShjZaie1Qtc/R5xCHYwxGyR1pvbMw8USmN70AJ2777QVpQyyrx1AtIS/mo0uyxwMI6wgGHF4lEUMTOhMzI33V9+jc68T1Ag+zJhBV6O6Jlllh4R4tx89inMpCoD0HFqq/jRTbIdsH7tA=,iv:XSR63hWVgHredRmsGaidxVstI5tEubYxNGsQ1h3e7JY=,tag:HbxFK8iRWXdwqYfC5j7G9Q==,type:str]
-              redirect_uris:
-                - https://maintainerr.i.shikanime.studio/oauth2/callback
-                - https://maintainerr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: prowlarr
-              client_name: Prowlarr
-              client_secret: ENC[AES256_GCM,data:8gH04wf4nVR9OPosB8lWoUozRUUyaKGz8w4shUn63iYUHYSwX0reoN2dOmKkWnL3EiKUOD5cEiCBoGNcqHreIq4XTzImKWl+8w8kevtNFhplK06OJcSrA/Mv/N5oEOmUd2Gl+0McWlpU94x5FtNdRmx3h9S70wXQFpffrDxOFi+I47Q=,iv:plVAdJvI9Tu+tHls4xMTUUcLHbemS3cjjvRwEB4RH8M=,tag:m27DNcgZvmiNDJWLBDZ1GQ==,type:str]
-              redirect_uris:
-                - https://prowlarr.i.shikanime.studio/oauth2/callback
-                - https://prowlarr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: sonarr
-              client_name: Sonarr
-              client_secret: ENC[AES256_GCM,data:0QImMLZv8DLHP1yUWxS/OdB3DUo3wMm+p/aYj1sn4yV7CgZ/0IIZR44Gi4Td0qwR5Fy3EjEKvl82S8lAQ2Yv+dE96m2uBhdu+K3ybKR4y0UezCkGllSwbwJdMc1ij9WT/K7JWkB9sheY7VP4r7zsTcLaxJHRLVjp1wD9yExNBf2X1mE=,iv:pxxSyNha1M6AV5jh9d3I4UsRPgFVt11F2YJSqbpILfA=,tag:z8CDkFZ8YzhtS7OaiuwGOA==,type:str]
-              redirect_uris:
-                - https://sonarr.i.shikanime.studio/oauth2/callback
-                - https://sonarr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: whisparr
-              client_name: Whisparr
-              client_secret: ENC[AES256_GCM,data:NKRa1uldDjJLXhq1YCC/C1Yi3x4XXPq1/1Ozy8Q90bIB1KP2DyCKr7QDYpTceztGAUy2JZkI/6weHKnXl6oMITD71vd17lb81xqfYGmi2JE46J8jT20BkhwtpHQ7VsFeA6S6G6bPk80VOEdOcShVBUR82li5WhGz+PJFSiXJHrkqSrA=,iv:ftCpsVZD2d7Sgvw/cY7eS7A90J/es/a94atJAcEW7Ng=,tag:gCGFxcqAO1jk0LVyBy/K6g==,type:str]
-              redirect_uris:
-                - https://whisparr.i.shikanime.studio/oauth2/callback
-                - https://whisparr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: qbittorrent
-              client_name: qBittorrent
-              client_secret: ENC[AES256_GCM,data:Q6YkJ1OoC9NvjQVB0jaoDjZmBxwz8Znt7uTyo810OY0PIVVp5XrJv9juHmBa7HXTaRyaysOmUm3SANsNSKgGYAALOchlQ7RQIAETtq4/pFpvQcecd6vm4mya9LP0Ehy0wdbikuUBG/3X/GbtSVZJfnHtGsDZ+el7npxYYdcq9dIXD6Y=,iv:/2DXiy9qgZZKXNWQSbzxXW6Mi4YDeX/6JyWaIQsCTSQ=,tag:sNVuwfxbnysRdnhnRUQH2A==,type:str]
-              redirect_uris:
-                - https://qbittorrent.i.shikanime.studio/oauth2/callback
-                - https://qbittorrent-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: radarr
-              client_name: Radarr
-              client_secret: ENC[AES256_GCM,data:Cc+x3hZ8VCQ+b1tWDv/9nWMTw9beBdD9d3gmUbeT44I+vWipTMS/nfa/TsxPF75zMEivvmQgOmGaDly87vfmRk2MwEAksXfnnX+RpH55Yev8VBQr90O9t+2/01UdxdXXYFityfeAjUBUxYcBm9cxsHhe+m2+IFK5i35W4+IHHRj/yUY=,iv:gmF4jV+HrP7gADz7zsvR4Nog/ArleL9cfypWZe/me5c=,tag:csg3JYwDwOkgenyFTvL8QA==,type:str]
-              redirect_uris:
-                - https://radarr.i.shikanime.studio/oauth2/callback
-                - https://radarr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: lidarr
-              client_name: Lidarr
-              client_secret: ENC[AES256_GCM,data:rQxa131b1QiNe+Pksr59DMTLw1529BMhoiiHW2e4A/gzBzrV59y+IJojOHk/OsRytNTJBfRPuWKacqFzTpO+k+Xn3dr07WwPVD8of3Qzbol3xEdPm4z5gIehD7pxnUmR1ZCdSuEfcTjJ72hiqD14ASjCrVIAwcssav8/ywl3qDFWkhk=,iv:rX+v+ZUhDoTgvFT3c0zTakL1hlf78O5a9lieDwCmbjw=,tag:C6F2c9mahZkxOt7aCDoFCw==,type:str]
-              redirect_uris:
-                - https://lidarr.i.shikanime.studio/oauth2/callback
-                - https://lidarr-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-            - authorization_policy: two_factor
-              client_id: llama-cpp
-              client_name: Llama-cpp
-              client_secret: ENC[AES256_GCM,data:QD7fC6NM26CKGYMSX41n1eI6NGLvTTeLZrxit6nOEWVV3QXdeK8w7ym8W8ZeTotbHgngC50CmJCRFEYBpnIa+KntknM2GFXmUlfPHqFALqyaGhLlwhVSUeQc0LMQzFTNH5F8j796j2RonLEc0tXdD864TrgY2rGxy64zoDdhQYS65gg=,iv:CPXL8gqVyj+rKzFeYqa+s4VhDxPpal+CtxwcFuGCqWg=,tag:g/fbjMmaSaZYYB8nXtoeMg==,type:str]
-              grant_types:
-                - authorization_code
-                - refresh_token
-              redirect_uris:
-                - https://llama-cpp.i.shikanime.studio/oauth2/callback
-                - https://llama-cpp-gateway.taila659a.ts.net/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-                - offline_access
-              response_types:
-                - code
-            - authorization_policy: two_factor
-              client_id: grafana
-              client_name: Grafana
-              client_secret: ENC[AES256_GCM,data:EBmMgP9S28c9Nu7wdsJbIs6UkDVdbUUdxx7RPS/LN73HEXUFsdldj4QiS66BgQ8t6ihurBRrd+Z1FvZiMgy8rwQO6oMwF3kbJjZQvnNSFLGZAHKN7L38+hX7VGn+Z4KD7Zy4Y4RQ04/7Lc0qwdZSxr9hP80Qax3t9rvlVzDhXgTGXro=,iv:wGTB6mjlJf+PDFt9s1/wSR1Ha6Ksn6SCkKSB8agrbqI=,tag:osmogWs4tP1Zr5kWCYpqDw==,type:str]
-              grant_types:
-                - authorization_code
-                - refresh_token
-              redirect_uris:
-                - https://grafana.i.shikanime.studio/login/generic_oauth
-              scopes:
-                - openid
-                - profile
-                - email
-                - groups
-                - offline_access
-              response_types:
-                - code
-              claims_policy: grafana_groups
-            - authorization_policy: admin
-              client_id: longhorn
-              client_name: Longhorn
-              client_secret: ENC[AES256_GCM,data:ku2u3k7LdJ5mYePMR6vbLfaXEPaPvCBq0vcJQbnEJ9E57sDTQDxRa9hqLiDuN3CHqjG5OxGixfBVjPNuRhZ5g2585cVmwDCM98jDpngQjcwWB2DeL5BTXa3B7RI7HaehnV0/8AXFqj1N9GoYQlbgJp+Q9ErUe+EN17quSJ7EZTUyd/U=,iv:mTWGMNu0QZHcEF08GxmjOUBWX/Y01UY82lORGXB4kYk=,tag:srqN53saSVZPi+E74UrW+w==,type:str]
-              grant_types:
-                - authorization_code
-                - refresh_token
-              redirect_uris:
-                - https://longhorn.i.shikanime.studio/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-                - offline_access
-              response_types:
-                - code
-            - authorization_policy: admin
-              client_id: flux
-              client_name: Flux
-              client_secret: ENC[AES256_GCM,data:SPwzscTQXpPUPPwBwjy9lutZqk+kI7LSCitAlt9E/ytcloZ7XJDq/aMCMoX5IGktQDbuxmcWkiCZkkBMGdJestoZgtgFZf9REzXKcu//q91OXqgKzrg6+EBTGmxNd/epD4J2SRMw64OYE6/FtXmZ7zXHl/qtplo4kwCmK6n8fDVHUio=,iv:PLRM3IvUC6ADxHRXZVUlmWfTglBZPKhsdD/9XnUp5ro=,tag:SALZXlbAbNzsCzCsMlQMUQ==,type:str]
-              grant_types:
-                - authorization_code
-                - refresh_token
-              redirect_uris:
-                - https://flux.i.shikanime.studio/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-                - groups
-                - offline_access
-              response_types:
-                - code
-              claims_policy: flux_id_token
-            - authorization_policy: two_factor
-              client_id: victorialogs
-              client_name: VictoriaLogs
-              client_secret: ENC[AES256_GCM,data:Tfjnk6GSba9GBXS96Ofs0vlinxb/ET52AX/DldnB0e0Kur5aLxpHY2eLcBo4hCZqCiZo14Q+AwTkPQScj5XftUXkEpqEYQM2s/AXDI4luR5FY4miClcaBzf15h92cRcRsEZoaGh+6zKSLsOPgjIXfAtOk87nRoh1P7U8yjsljId4abU=,iv:ymyv5QloFJcalghMcMXt5vpJLr1fz2yVYMZpw6sdFLw=,tag:YKX0xpUTpEVlHybdWv++4Q==,type:str]
-              redirect_uris:
-                - https://logs.i.shikanime.studio/oauth2/callback
-              scopes:
-                - openid
-                - profile
-                - email
-                - offline_access
-              grant_types:
-                - authorization_code
-                - refresh_token
-              response_types:
-                - code
-        hmac_secret: ENC[AES256_GCM,data:QqG5AAbgA5Ma9dLqBzgqIsTJNOxMrhJVV4v5tnwz9/1dhjE/RgER+cf9rRs5DN8+wm1chk7HJqnWlsX10yIriA==,iv:e3x/iyaRX9eHVSdxQPbSSsp3w42X11WNcckbiCIGNjw=,tag:5X9yGeak71QZGR38v/lqUA==,type:str]
-        jwks:
-            - key: ENC[AES256_GCM,data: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,iv:xiQRxJxub9UYG7UDdV1W7R9jRfDlrRqInOSo1P6F3jA=,tag:SlkmRIUIMY0m5u49HZv35w==,type:str]
-              algorithm: RS256
-              key_id: authelia-rs256
-              use: sig
-        lifespans:
-            custom:
-                hermes_agent_session:
-                    refresh_token: 30d
-        authorization_policies:
-            admin:
-                default_policy: deny
-                rules:
-                    - policy: two_factor
-                      subject: group:lldap_admin
+  oidc:
+    claims_policies:
+      id_token_headers:
+        id_token:
+          - preferred_username
+          - groups
+      flux_id_token:
+        id_token:
+          - email
+          - email_verified
+          - preferred_username
+          - name
+          - groups
+      grafana_groups:
+        id_token:
+          - groups
+          - preferred_username
+          - email
+          - email_verified
+          - name
+    clients:
+      - authorization_policy: two_factor
+        client_id: forgejo
+        client_name: Forgejo
+        client_secret: ENC[AES256_GCM,data:LjsnZ1OJQy+Nff1B4WqcNDmsX0emV7EhWVXg+2WT/TaBu6asPVY+mT+Gtp76iiMt+d3Z6uy9JZAoc1k518UqDjGUInAdaSb6HoRc+IlsFFWOdoHv0XLRFRi/gc6aW8el6ybowfoDo5qpnmnEnZADMeLO8OylRmweczlMlRGFtdpr8CE=,iv:Q0M0OZ3AFQ3j5nX4Iw3AF3b3oTc6WxvM9AK53JVxwjQ=,tag:a+mDiId9Vr5sD7UXt8guMA==,type:str]
+        redirect_uris:
+          - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-studio/callback
+          - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-studio/callback
+      - authorization_policy: two_factor
+        client_id: gitea-mirror
+        client_name: Gitea Mirror
+        client_secret: ENC[AES256_GCM,data:L5K/HO8QAYF9aJBIA4gm3MMtGcWCjIIlgIu8qn9Xvv0bRkMZbYsQbbO95UEjIRfnhqr86de6dkK9OAtIEJ1C8c74KSysHlGX8pGlnfxO5suHUavFN7vrr94lu4M9E9OrmEtxCwHOlB3CydH+0minHOOKUcsfFhLUKOKFpc5bGAqyDYA=,iv:w2DdN4s57BoeSpj1ode5W053iVaVQu50g5bxfzmnUrw=,tag:fli8I57tj0qzaaQDucTUvQ==,type:str]
+        redirect_uris:
+          - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback/authelia
+          - https://gitea-mirror.i.shikanime.studio/api/auth/sso/callback
+          - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback/authelia
+          - https://gitea-mirror-gateway.taila659a.ts.net/api/auth/sso/callback
+      - authorization_policy: two_factor
+        client_id: synapse
+        client_name: Synapse
+        client_secret: ENC[AES256_GCM,data:WtOTChSDZu1wShCZiMMqXbIRl5WO/dl37KsG7y5qgYiE15meYem41A86FeazVWrwiM2qqChDM7zsS+dorGiaPw==,iv:d8MQmJ6nADFMgN/98Y2nDsgHMVfVb99zD0qtH75VMsA=,tag:tfWCW1lZp5pQUFdgHifeAg==,type:str]
+        redirect_uris:
+          - https://matrix.i.shikanime.studio/_synapse/client/oidc/callback
+          - https://matrix.taila659a.ts.net/_synapse/client/oidc/callback
+      - authorization_policy: two_factor
+        client_id: hermes-agent
+        client_name: Hermes Agent Dashboard
+        grant_types:
+          - authorization_code
+          - refresh_token
+        lifespan: hermes_agent_session
+        pkce_challenge_method: S256
+        public: true
+        redirect_uris:
+          - https://automata.i.shikanime.studio/auth/callback
+          - https://automata.taila659a.ts.net/auth/callback
+        require_pkce: true
+        response_types:
+          - code
+        scopes:
+          - openid
+          - profile
+          - email
+          - offline_access
+      - authorization_policy: two_factor
+        client_id: vaultwarden
+        client_name: Vaultwarden
+        client_secret: ENC[AES256_GCM,data:VuEJS+UxPycupPzqKhzKGublUnG0jkOnaQdcsBi3gc/MGF3/tb0YGpdfs9SIrRc6zNF43xXEyO1MAgA8ByUsw42vr2FB8sVblk3369l+w1D4sd0xn/tk686s6Fioz7o+5Cl8jHRQ7h1klhYb7OTj27ayLHBrr4QMolZljBgUwXxMoI4=,iv:9alXyWUISYG33e1Q3I/KOAcqxYmTZ8nZyMzYjJR6yLo=,tag:ReZWdDyksARsDwIGHSJ9uA==,type:str]
+        redirect_uris:
+          - https://vaultwarden.i.shikanime.studio/sso/oidc/callback
+          - https://vaultwarden-gateway.taila659a.ts.net/sso/oidc/callback
+      - authorization_policy: two_factor
+        client_id: immich
+        client_name: Immich
+        client_secret: ENC[AES256_GCM,data:j24v4OmOcH9ekZ8lWPmZ4a4kP7SqaJJ/5GOiB6EvxhECCfXFBeqBJKKpFlTkFVAKMqpbcziaLFqrVq0G6cQdEL05uXyRRDz3JHNHvqrR30yMmzldbhya8Wz+ANJbD4W4TL9e2afqP6smeLe5E4OrJPM8C+VC9AD1fFyNospECZwNFCg=,iv:ILKhfPiaGbJaOtg3gW7j+1K9cSOM5vLLiP+sO224Jjo=,tag:xlG8mfV5xpsFrp+4E1En7g==,type:str]
+        redirect_uris:
+          - https://immich.i.shikanime.studio/auth/login
+          - https://immich.i.shikanime.studio/user-settings
+          - app.immich:///oauth-callback
+          - https://immich-gateway.taila659a.ts.net/auth/login
+          - https://immich-gateway.taila659a.ts.net/user-settings
+      - authorization_policy: one_factor
+        claims_policy: id_token_headers
+        client_id: copyparty
+        client_name: Copyparty
+        client_secret: ENC[AES256_GCM,data:CotulLW2sS7A+Ltd2o4hN1aErLdEKaSmSR0szJRhTl+xT6Asg+dilZ8b2wpGqMBrzAE+6x7eY0+Oo6qXRxJsuLNX1MOPDhgpsZ+T/gPx4s0YzMTZ1tsHKSMLhOM0t+OjP40szcg6YkBP2EZkgvvmVIRAI9rbWqVB9zSmjCpYeOaVWKY=,iv:8m0z/lNusRvgZifp3+xufDBKGEAJqSQAB4nmtpp5YBo=,tag:qUWcNmEKxpKlblNwGSMzDw==,type:str]
+        consent_mode: implicit
+        redirect_uris:
+          - https://copyparty.i.shikanime.studio/oauth2/callback
+        scopes:
+          - openid
+          - profile
+      - authorization_policy: two_factor
+        client_id: maintainerr
+        client_name: Maintainerr
+        client_secret: ENC[AES256_GCM,data:LbSrjg96VAVlFV0N4NL+JBUCpZ5vzIkGyjGShjZaie1Qtc/R5xCHYwxGyR1pvbMw8USmN70AJ2777QVpQyyrx1AtIS/mo0uyxwMI6wgGHF4lEUMTOhMzI33V9+jc68T1Ag+zJhBV6O6Jlllh4R4tx89inMpCoD0HFqq/jRTbIdsH7tA=,iv:XSR63hWVgHredRmsGaidxVstI5tEubYxNGsQ1h3e7JY=,tag:HbxFK8iRWXdwqYfC5j7G9Q==,type:str]
+        redirect_uris:
+          - https://maintainerr.i.shikanime.studio/oauth2/callback
+          - https://maintainerr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: prowlarr
+        client_name: Prowlarr
+        client_secret: ENC[AES256_GCM,data:8gH04wf4nVR9OPosB8lWoUozRUUyaKGz8w4shUn63iYUHYSwX0reoN2dOmKkWnL3EiKUOD5cEiCBoGNcqHreIq4XTzImKWl+8w8kevtNFhplK06OJcSrA/Mv/N5oEOmUd2Gl+0McWlpU94x5FtNdRmx3h9S70wXQFpffrDxOFi+I47Q=,iv:plVAdJvI9Tu+tHls4xMTUUcLHbemS3cjjvRwEB4RH8M=,tag:m27DNcgZvmiNDJWLBDZ1GQ==,type:str]
+        redirect_uris:
+          - https://prowlarr.i.shikanime.studio/oauth2/callback
+          - https://prowlarr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: sonarr
+        client_name: Sonarr
+        client_secret: ENC[AES256_GCM,data:0QImMLZv8DLHP1yUWxS/OdB3DUo3wMm+p/aYj1sn4yV7CgZ/0IIZR44Gi4Td0qwR5Fy3EjEKvl82S8lAQ2Yv+dE96m2uBhdu+K3ybKR4y0UezCkGllSwbwJdMc1ij9WT/K7JWkB9sheY7VP4r7zsTcLaxJHRLVjp1wD9yExNBf2X1mE=,iv:pxxSyNha1M6AV5jh9d3I4UsRPgFVt11F2YJSqbpILfA=,tag:z8CDkFZ8YzhtS7OaiuwGOA==,type:str]
+        redirect_uris:
+          - https://sonarr.i.shikanime.studio/oauth2/callback
+          - https://sonarr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: whisparr
+        client_name: Whisparr
+        client_secret: ENC[AES256_GCM,data:NKRa1uldDjJLXhq1YCC/C1Yi3x4XXPq1/1Ozy8Q90bIB1KP2DyCKr7QDYpTceztGAUy2JZkI/6weHKnXl6oMITD71vd17lb81xqfYGmi2JE46J8jT20BkhwtpHQ7VsFeA6S6G6bPk80VOEdOcShVBUR82li5WhGz+PJFSiXJHrkqSrA=,iv:ftCpsVZD2d7Sgvw/cY7eS7A90J/es/a94atJAcEW7Ng=,tag:gCGFxcqAO1jk0LVyBy/K6g==,type:str]
+        redirect_uris:
+          - https://whisparr.i.shikanime.studio/oauth2/callback
+          - https://whisparr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: qbittorrent
+        client_name: qBittorrent
+        client_secret: ENC[AES256_GCM,data:Q6YkJ1OoC9NvjQVB0jaoDjZmBxwz8Znt7uTyo810OY0PIVVp5XrJv9juHmBa7HXTaRyaysOmUm3SANsNSKgGYAALOchlQ7RQIAETtq4/pFpvQcecd6vm4mya9LP0Ehy0wdbikuUBG/3X/GbtSVZJfnHtGsDZ+el7npxYYdcq9dIXD6Y=,iv:/2DXiy9qgZZKXNWQSbzxXW6Mi4YDeX/6JyWaIQsCTSQ=,tag:sNVuwfxbnysRdnhnRUQH2A==,type:str]
+        redirect_uris:
+          - https://qbittorrent.i.shikanime.studio/oauth2/callback
+          - https://qbittorrent-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: radarr
+        client_name: Radarr
+        client_secret: ENC[AES256_GCM,data:Cc+x3hZ8VCQ+b1tWDv/9nWMTw9beBdD9d3gmUbeT44I+vWipTMS/nfa/TsxPF75zMEivvmQgOmGaDly87vfmRk2MwEAksXfnnX+RpH55Yev8VBQr90O9t+2/01UdxdXXYFityfeAjUBUxYcBm9cxsHhe+m2+IFK5i35W4+IHHRj/yUY=,iv:gmF4jV+HrP7gADz7zsvR4Nog/ArleL9cfypWZe/me5c=,tag:csg3JYwDwOkgenyFTvL8QA==,type:str]
+        redirect_uris:
+          - https://radarr.i.shikanime.studio/oauth2/callback
+          - https://radarr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: lidarr
+        client_name: Lidarr
+        client_secret: ENC[AES256_GCM,data:rQxa131b1QiNe+Pksr59DMTLw1529BMhoiiHW2e4A/gzBzrV59y+IJojOHk/OsRytNTJBfRPuWKacqFzTpO+k+Xn3dr07WwPVD8of3Qzbol3xEdPm4z5gIehD7pxnUmR1ZCdSuEfcTjJ72hiqD14ASjCrVIAwcssav8/ywl3qDFWkhk=,iv:rX+v+ZUhDoTgvFT3c0zTakL1hlf78O5a9lieDwCmbjw=,tag:C6F2c9mahZkxOt7aCDoFCw==,type:str]
+        redirect_uris:
+          - https://lidarr.i.shikanime.studio/oauth2/callback
+          - https://lidarr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+      - authorization_policy: two_factor
+        client_id: llama-cpp
+        client_name: Llama-cpp
+        client_secret: ENC[AES256_GCM,data:QD7fC6NM26CKGYMSX41n1eI6NGLvTTeLZrxit6nOEWVV3QXdeK8w7ym8W8ZeTotbHgngC50CmJCRFEYBpnIa+KntknM2GFXmUlfPHqFALqyaGhLlwhVSUeQc0LMQzFTNH5F8j796j2RonLEc0tXdD864TrgY2rGxy64zoDdhQYS65gg=,iv:CPXL8gqVyj+rKzFeYqa+s4VhDxPpal+CtxwcFuGCqWg=,tag:g/fbjMmaSaZYYB8nXtoeMg==,type:str]
+        grant_types:
+          - authorization_code
+          - refresh_token
+        redirect_uris:
+          - https://llama-cpp.i.shikanime.studio/oauth2/callback
+          - https://llama-cpp-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+          - offline_access
+        response_types:
+          - code
+      - authorization_policy: two_factor
+        client_id: grafana
+        client_name: Grafana
+        client_secret: ENC[AES256_GCM,data:EBmMgP9S28c9Nu7wdsJbIs6UkDVdbUUdxx7RPS/LN73HEXUFsdldj4QiS66BgQ8t6ihurBRrd+Z1FvZiMgy8rwQO6oMwF3kbJjZQvnNSFLGZAHKN7L38+hX7VGn+Z4KD7Zy4Y4RQ04/7Lc0qwdZSxr9hP80Qax3t9rvlVzDhXgTGXro=,iv:wGTB6mjlJf+PDFt9s1/wSR1Ha6Ksn6SCkKSB8agrbqI=,tag:osmogWs4tP1Zr5kWCYpqDw==,type:str]
+        grant_types:
+          - authorization_code
+          - refresh_token
+        redirect_uris:
+          - https://grafana.i.shikanime.studio/login/generic_oauth
+        scopes:
+          - openid
+          - profile
+          - email
+          - groups
+          - offline_access
+        response_types:
+          - code
+        claims_policy: grafana_groups
+      - authorization_policy: admin
+        client_id: longhorn
+        client_name: Longhorn
+        client_secret: ENC[AES256_GCM,data:ku2u3k7LdJ5mYePMR6vbLfaXEPaPvCBq0vcJQbnEJ9E57sDTQDxRa9hqLiDuN3CHqjG5OxGixfBVjPNuRhZ5g2585cVmwDCM98jDpngQjcwWB2DeL5BTXa3B7RI7HaehnV0/8AXFqj1N9GoYQlbgJp+Q9ErUe+EN17quSJ7EZTUyd/U=,iv:mTWGMNu0QZHcEF08GxmjOUBWX/Y01UY82lORGXB4kYk=,tag:srqN53saSVZPi+E74UrW+w==,type:str]
+        grant_types:
+          - authorization_code
+          - refresh_token
+        redirect_uris:
+          - https://longhorn.i.shikanime.studio/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+          - offline_access
+        response_types:
+          - code
+      - authorization_policy: admin
+        client_id: flux
+        client_name: Flux
+        client_secret: ENC[AES256_GCM,data:SPwzscTQXpPUPPwBwjy9lutZqk+kI7LSCitAlt9E/ytcloZ7XJDq/aMCMoX5IGktQDbuxmcWkiCZkkBMGdJestoZgtgFZf9REzXKcu//q91OXqgKzrg6+EBTGmxNd/epD4J2SRMw64OYE6/FtXmZ7zXHl/qtplo4kwCmK6n8fDVHUio=,iv:PLRM3IvUC6ADxHRXZVUlmWfTglBZPKhsdD/9XnUp5ro=,tag:SALZXlbAbNzsCzCsMlQMUQ==,type:str]
+        grant_types:
+          - authorization_code
+          - refresh_token
+        redirect_uris:
+          - https://flux.i.shikanime.studio/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+          - groups
+          - offline_access
+        response_types:
+          - code
+        claims_policy: flux_id_token
+      - authorization_policy: two_factor
+        client_id: victorialogs
+        client_name: VictoriaLogs
+        client_secret: ENC[AES256_GCM,data:Tfjnk6GSba9GBXS96Ofs0vlinxb/ET52AX/DldnB0e0Kur5aLxpHY2eLcBo4hCZqCiZo14Q+AwTkPQScj5XftUXkEpqEYQM2s/AXDI4luR5FY4miClcaBzf15h92cRcRsEZoaGh+6zKSLsOPgjIXfAtOk87nRoh1P7U8yjsljId4abU=,iv:ymyv5QloFJcalghMcMXt5vpJLr1fz2yVYMZpw6sdFLw=,tag:YKX0xpUTpEVlHybdWv++4Q==,type:str]
+        redirect_uris:
+          - https://logs.i.shikanime.studio/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
+          - offline_access
+        grant_types:
+          - authorization_code
+          - refresh_token
+        response_types:
+          - code
+    hmac_secret: ENC[AES256_GCM,data:QqG5AAbgA5Ma9dLqBzgqIsTJNOxMrhJVV4v5tnwz9/1dhjE/RgER+cf9rRs5DN8+wm1chk7HJqnWlsX10yIriA==,iv:e3x/iyaRX9eHVSdxQPbSSsp3w42X11WNcckbiCIGNjw=,tag:5X9yGeak71QZGR38v/lqUA==,type:str]
+    jwks:
+      - key: ENC[AES256_GCM,data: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,iv:xiQRxJxub9UYG7UDdV1W7R9jRfDlrRqInOSo1P6F3jA=,tag:SlkmRIUIMY0m5u49HZv35w==,type:str]
+        algorithm: RS256
+        key_id: authelia-rs256
+        use: sig
+    lifespans:
+      custom:
+        hermes_agent_session:
+          refresh_token: 30d
+    authorization_policies:
+      admin:
+        default_policy: deny
+        rules:
+          - policy: two_factor
+            subject: group:lldap_admin
 identity_validation:
-    reset_password:
-        jwt_secret: ENC[AES256_GCM,data:I8/HRqsPyU/qfpDtTUSNsGeX9OCEpw6d89nJaUhjzfQe578DxkdGBN/ZSxGTu5u3vJTwX9XzdTu0l+k7yGKAioN2AqqK,iv:QO4Fpble8Fp2fpfNIBe6svoWKz2+xoX9m9SXT4hfBEw=,tag:yLgVxUF1AEWWrEZMIqI1VQ==,type:str]
+  reset_password:
+    jwt_secret: ENC[AES256_GCM,data:NWFEDz2KfncEGerb2a+QEHB32Y1CguHgrYc9UWsZgbhGxXMN/5Y8BHwmLY+Z2pjngtHSYF4j1em/JONfc7tMUQ==,iv:1H7CV2eFfvEp5CwiMX6w/Le2pKM1odj0iG0CqGt2Xn4=,tag:XHJA0EzoVTXs3lsquUdC4Q==,type:str]
 notifier:
-    smtp:
-        address: submission://smtp.gmail.com:587
-        password: ENC[AES256_GCM,data:v0rxyk0Jjpkt+jbyAUHzHw==,iv:3O2QaAaEIpJwKe36egmiwoDyHi3byzhLyFiD04PVF+w=,tag:/ZD+NbKzFinGH5SX6Y3kmw==,type:str]
-        sender: nishir.deva+authelia@gmail.com
-        username: nishir.deva@gmail.com
+  smtp:
+    address: submission://smtp.gmail.com:587
+    password: ENC[AES256_GCM,data:v0rxyk0Jjpkt+jbyAUHzHw==,iv:3O2QaAaEIpJwKe36egmiwoDyHi3byzhLyFiD04PVF+w=,tag:/ZD+NbKzFinGH5SX6Y3kmw==,type:str]
+    sender: nishir.deva+authelia@gmail.com
+    username: nishir.deva@gmail.com
 password_policy:
-    zxcvbn:
-        enabled: true
-        min_score: 3
+  zxcvbn:
+    enabled: true
+    min_score: 3
 regulation:
-    ban_time: 15m
-    find_time: 2m
-    max_retries: 3
+  ban_time: 15m
+  find_time: 2m
+  max_retries: 3
 server:
-    buffers:
-        read: 4096
-        write: 4096
-    disable_healthcheck: true
+  buffers:
+    read: 4096
+    write: 4096
+  disable_healthcheck: true
 session:
-    cookies:
-        - authelia_url: https://accounts.i.shikanime.studio
-          domain: i.shikanime.studio
-        - authelia_url: https://accounts.taila659a.ts.net
-          domain: taila659a.ts.net
-    expiration: 12h
-    inactivity: 15m
-    remember_me: 1w
-    redis:
-        host: authelia-valkey.shikanime.svc.cluster.local
-        port: 6379
-    secret: ENC[AES256_GCM,data:NgzMiHX/AnxsrS2HfA9Z3WsZXCQzQJfPqIIx4/FtQFUbQuVKtRdhvjrUXLNV5R4WC0c/BADyVDdPLwyurUKW3w==,iv:rYnIyFSl7ydSqnVYSOwzxmvFVYCYeRg34/d1xdIJMm8=,tag:ercg8+O1/FlJxla0kl2WkA==,type:str]
+  cookies:
+    - authelia_url: https://accounts.i.shikanime.studio
+      domain: i.shikanime.studio
+    - authelia_url: https://accounts.taila659a.ts.net
+      domain: taila659a.ts.net
+  expiration: 12h
+  inactivity: 15m
+  remember_me: 1w
+  redis:
+    host: authelia-valkey.shikanime.svc.cluster.local
+    port: 6379
+  secret: ENC[AES256_GCM,data:NgzMiHX/AnxsrS2HfA9Z3WsZXCQzQJfPqIIx4/FtQFUbQuVKtRdhvjrUXLNV5R4WC0c/BADyVDdPLwyurUKW3w==,iv:rYnIyFSl7ydSqnVYSOwzxmvFVYCYeRg34/d1xdIJMm8=,tag:ercg8+O1/FlJxla0kl2WkA==,type:str]
 storage:
-    encryption_key: ENC[AES256_GCM,data:PGTT+r7ozaq1066TobbaSSPAY7T+c8nOB/d6ydCvC/fxIW76dPE/MklgeQ7Azci48RIHqKarZOcF5Y9Bvtsx97OWChvsQg==,iv:Yk/Vih1dL6ijShFjALSbOgiEWZIjIR8Gh7hlY8HgWj8=,tag:Q5L72uBCq3l22t9io51U9g==,type:str]
-    postgres:
-        address: tcp://authelia-postgres.shikanime.svc.cluster.local:5432
-        database: authelia
-        username: authelia
-        password: ENC[AES256_GCM,data:DNb4rZLeYOs8Q/3aB2/QEfPXKB8zwkd1yKJm6fLAYX0FefePVy+u8qLVzPMA4IpQ,iv:8GCdJUQRYMMEZ89/H9YE55MsAX43AzquMVz42y9A5kY=,tag:908QZZr8svIE+ACr2b9d7g==,type:str]
+  encryption_key: ENC[AES256_GCM,data:PGTT+r7ozaq1066TobbaSSPAY7T+c8nOB/d6ydCvC/fxIW76dPE/MklgeQ7Azci48RIHqKarZOcF5Y9Bvtsx97OWChvsQg==,iv:Yk/Vih1dL6ijShFjALSbOgiEWZIjIR8Gh7hlY8HgWj8=,tag:Q5L72uBCq3l22t9io51U9g==,type:str]
+  postgres:
+    address: tcp://authelia-postgres.shikanime.svc.cluster.local:5432
+    database: authelia
+    username: authelia
+    password: ENC[AES256_GCM,data:DNb4rZLeYOs8Q/3aB2/QEfPXKB8zwkd1yKJm6fLAYX0FefePVy+u8qLVzPMA4IpQ,iv:8GCdJUQRYMMEZ89/H9YE55MsAX43AzquMVz42y9A5kY=,tag:908QZZr8svIE+ACr2b9d7g==,type:str]
 telemetry:
-    metrics:
-        address: tcp://0.0.0.0:9959/metrics
-        enabled: true
+  metrics:
+    address: tcp://0.0.0.0:9959/metrics
+    enabled: true
 totp:
-    issuer: Shikanime Studio
-    period: 30
-    skew: 1
+  issuer: Shikanime Studio
+  period: 30
+  skew: 1
 webauthn:
-    display_name: Shikanime Studio
-    selection_criteria:
-        user_verification: required
+  display_name: Shikanime Studio
+  selection_criteria:
+    user_verification: required
 sops:
-    age:
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxaVVnMkZCbkhpVVZCZFFR
-            ZGNsRE5RdzRsM0NDZ25yVjlRcEJGNWVtODJJCmRaam1ycGdXa1NFTHQvZ1h6dGJn
-            RXp4SGdWTGszSjF0QThqaFB1d0NYYm8KLS0tIEJMUkpmQTB3Q3VkL3VGem5oSmpo
-            NkRGZTVrMUoyTmJyVjZ3emlNMzhpQVkKlhnmg79yb+Lnsa+2UN4bM06wFFeBwQxm
-            P3iP7akhOikPUWEojar/vAh/x+nRu1WmY2zP/4d8TnCsGjlsH5Lf+A==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBDc1BxakZNYnZFRjkxU0hL
-            VU43aXNjeFRGNnpqa0dwbVJpNThWdmQzNDBNClVnTFJ6ei9ZOWhqOERqUTVYU3RU
-            TzZxVkhmcWxxb0NWZk9LcU9URmdTc1EKLS0tIEp2N1AxRmdnRmpzNVg3WFB2UURJ
-            YXRwSGgwbXlkamxDcWV3LzVpZ2JCNnMKyllGLq4of6nNMRep09/N/hSRBLSzTSOc
-            cnkvnZxiT2rnD8WCdWa8e9HPlirmCbs0IXww1w3pTp+PU0tAMzOHSg==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
-        - enc: |
-            -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNcVJCQVN3S3VLeVFOMnRD
-            elVMS1hvdndraFpmd3VqYjJqZkhRWGNyQUdJCkQyT2wvcS9qWkFTbjhCZXpxUjdP
-            aGZrVDl6VGdUOFpFeTdwcll6Wmx6ZU0KLS0tIGd3a0dkcmVJcWZ6RU5VeUVVL2lv
-            cjJQTnZvQWMreTZZNnh0aGdVOGxQNkEK3S4bX79nPQFgqiKn5EW1c7j3G1MMdmAx
-            vQ8l/Y0RbT10w4C6X3IHDUL5Xx7MqU8a7Q6S2RLLJnvE8SNFtTQGHA==
-            -----END AGE ENCRYPTED FILE-----
-          recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
-    encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-    lastmodified: "2026-12-03T22:52:04Z"
-    mac: ENC[AES256_GCM,data:UG4GAlKfFfe3qm2oRHw2B4HZ811IcGJ29aflXJlSSVeKRKAKw/bsu/pC7aS2SW5q3YnaNsuI+5PJp290v6PKb4u/6bw3odMOJEQHzDCfADQtc71OWnvZD45z/ogELOc4yTTQJrCW6KnCrQ5fopCBsDcRYdAmHOazgGnr2i+npbg=,iv:culud1ORQI2eMRGBuGJ8YvaKDKFxPQjeBbAaB4u5UWM=,tag:wD2tAwCukYpHrPGtiRo+ag==,type:str]
-    version: 3.13.3
+  version: 3.13.3
+  encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
+  lastmodified: "2026-12-04T10:19:24Z"
+  mac: ENC[AES256_GCM,data:nQvd4QKa03tGxeHW+iYsDFs4xlUqReK6/RDb+gqL+Vddjc7y6PNKgkvbHo8831GjUl0EzohZg3MJnllkdgWG0eNnAgZiNMPmhvFCPsdeY83BDDF556nV72fljucjqbxrhZXhAz/CkBkD937wjCuH0ARA+UJQPdhjSM+m2ngiJio=,iv:Jibl6E47G26flobwKWYTQU1g4X9Qk2Cta6Ok3PhgSnU=,tag:cJxJvGTpDzeGj8kl7F6k7A==,type:str]
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxaVVnMkZCbkhpVVZCZFFR
+        ZGNsRE5RdzRsM0NDZ25yVjlRcEJGNWVtODJJCmRaam1ycGdXa1NFTHQvZ1h6dGJn
+        RXp4SGdWTGszSjF0QThqaFB1d0NYYm8KLS0tIEJMUkpmQTB3Q3VkL3VGem5oSmpo
+        NkRGZTVrMUoyTmJyVjZ3emlNMzhpQVkKlhnmg79yb+Lnsa+2UN4bM06wFFeBwQxm
+        P3iP7akhOikPUWEojar/vAh/x+nRu1WmY2zP/4d8TnCsGjlsH5Lf+A==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBDc1BxakZNYnZFRjkxU0hL
+        VU43aXNjeFRGNnpqa0dwbVJpNThWdmQzNDBNClVnTFJ6ei9ZOWhqOERqUTVYU3RU
+        TzZxVkhmcWxxb0NWZk9LcU9URmdTc1EKLS0tIEp2N1AxRmdnRmpzNVg3WFB2UURJ
+        YXRwSGgwbXlkamxDcWV3LzVpZ2JCNnMKyllGLq4of6nNMRep09/N/hSRBLSzTSOc
+        cnkvnZxiT2rnD8WCdWa8e9HPlirmCbs0IXww1w3pTp+PU0tAMzOHSg==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNcVJCQVN3S3VLeVFOMnRD
+        elVMS1hvdndraFpmd3VqYjJqZkhRWGNyQUdJCkQyT2wvcS9qWkFTbjhCZXpxUjdP
+        aGZrVDl6VGdUOFpFeTdwcll6Wmx6ZU0KLS0tIGd3a0dkcmVJcWZ6RU5VeUVVL2lv
+        cjJQTnZvQWMreTZZNnh0aGdVOGxQNkEK3S4bX79nPQFgqiKn5EW1c7j3G1MMdmAx
+        vQ8l/Y0RbT10w4C6X3IHDUL5Xx7MqU8a7Q6S2RLLJnvE8SNFtTQGHA==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
