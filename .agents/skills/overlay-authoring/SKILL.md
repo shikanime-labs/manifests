@@ -110,7 +110,7 @@ Worked pattern (each new app follows it):
 4. Wire the Flux KS (`clusters/<cluster>/overlays/<overlay>/ks.yaml`) with
    health checks matching the REAL workload kind.
 5. Render battery before shipping: every touched overlay + the cluster
-   aggregate + `skaffold` profiles (`nishir-tailnet`, `telsha-tailnet`).
+   aggregate + `skaffold` profiles (`nishir-tailnet`).
 
 ## No dangling files
 

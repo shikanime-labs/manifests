@@ -62,16 +62,12 @@ This repository is intentionally split into two concerns:
 The Kustomize overlays assume the underlying controllers/operators already
 exist. Those are installed out-of-band using the manifests in `bootstraps/`.
 
-- `bootstraps/telsha/` contains `HelmChart` resources
-  ([helmchart.yaml](bootstraps/telsha/helmchart.yaml))
-
 ### Clusters
 
-This repo currently defines two cluster trees:
+This repo currently defines one cluster tree:
 
 - `clusters/nishir/` (overlay: `tailnet`, components: kubevirt, longhorn,
   tailscale, tls, victoriametrics)
-- `clusters/telsha/` (overlay: `tailnet`, component: tailscale)
 
 ### Cluster Services (Add-ons)
 

@@ -79,6 +79,4 @@ patches.
 
 `bootstraps/<cluster>/` holds `HelmChart` resources that install the
 controllers and operators the Kustomize overlays assume already exist.
-The overlays do not install these — they assume them. Observed:
-`bootstraps/telsha/helmchart.yaml` + `bootstraps/telsha/kustomization.yaml`
-(resources: `helmchart.yaml`).
+The overlays do not install these — they assume them.
