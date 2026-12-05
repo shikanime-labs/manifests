@@ -77,19 +77,13 @@
                   settings =
                     let
                       # Workstations (Included in all environments)
-                      telsha = "age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c";
                       nixtar = "age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay";
                       workstations = [
-                        telsha
                         nixtar
                       ];
 
                       # Overlays mapping definition
                       overlays = [
-                        {
-                          name = "telsha";
-                          keys = [ "age1eak84xcr44yfqsg843rfu2xajxsyvjwh67a630htpnd0scy7yu5szjfh8d" ];
-                        }
                         {
                           name = "nishir";
                           keys = [ "age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64" ];
@@ -207,20 +201,6 @@
                     done
                   '';
                 };
-
-                "manifests:bootstrap:telsha".exec = ''
-                  ${getExe pkgs.kubectl} apply -k $DEVENV_ROOT/bootstraps/telsha
-
-                  if ! ${getExe pkgs.kubectl} -n flux-system get secret sops-age >/dev/null 2>&1; then
-                    ssh_key_file="/etc/ssh/ssh_host_ed25519_key"
-
-                    sudo ${getExe pkgs.ssh-to-age} -private-key -i "$ssh_key_file" | \
-                      ${getExe pkgs.kubectl} \
-                        -n flux-system \
-                        create secret generic sops-age \
-                        --from-file=age.agekey=/dev/stdin
-                  fi
-                '';
               };
 
               treefmt.config.settings.global.excludes = [

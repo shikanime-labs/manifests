@@ -104,7 +104,7 @@ labels:
       app.kubernetes.io/component: backend-service
       app.kubernetes.io/instance: automata
       app.kubernetes.io/name: automata
-      app.kubernetes.io/part-of: telsha-workstation
+      app.kubernetes.io/part-of: automata-workstation
       app.kubernetes.io/version: latest
 secretGenerator:
   - name: automata-sops-key
