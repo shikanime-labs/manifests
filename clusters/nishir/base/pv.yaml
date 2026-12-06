@@ -47,7 +47,7 @@ spec:
   accessModes:
     - ReadWriteMany
   capacity:
-    storage: 16Gi
+    storage: 64Gi
   claimRef:
     name: downloads-radarr-data
     namespace: shikanime
