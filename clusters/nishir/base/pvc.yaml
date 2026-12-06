@@ -37,7 +37,7 @@ metadata:
 spec:
   resources:
     requests:
-      storage: 16Gi
+      storage: 64Gi
   storageClassName: longhorn-ephemeral
   volumeMode: Filesystem
   volumeName: downloads-radarr-data
