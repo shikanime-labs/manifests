@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - clienttrafficpolicy.yaml
   - gateway.yaml
 patches:
   - path: patch-sts.yaml
