@@ -32,9 +32,6 @@ spec:
                 image: automata
             - name: workspaces
               persistentVolumeClaim:
-                claimName: workspaces-0
-            - name: workspaces-v2
-              persistentVolumeClaim:
                 claimName: workspaces-0-v2
             - name: cloudinit
               cloudInitNoCloud:
@@ -61,9 +58,6 @@ spec:
                   disk:
                     bus: virtio
                 - name: workspaces
-                  disk:
-                    bus: virtio
-                - name: workspaces-v2
                   disk:
                     bus: virtio
               filesystems:
