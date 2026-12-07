@@ -1166,3 +1166,28 @@ spec:
   sourceRef:
     name: flux-system
     kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-dsh
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-cert-manager
+    - name: infrastructure-envoy-gateway
+  healthChecks:
+    - apiVersion: gateway.networking.k8s.io/v1
+      kind: Gateway
+      name: dsh
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/dsh/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository

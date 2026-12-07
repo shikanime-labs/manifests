@@ -1,0 +1,35 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  annotations:
+    external-dns.alpha.kubernetes.io/target: dsh-proxy.taila659a.ts.net
+    external-dns.kubernetes.io/target: dsh-proxy.taila659a.ts.net
+  labels:
+    app.kubernetes.io/component: agent
+    app.kubernetes.io/instance: dsh
+    app.kubernetes.io/name: dsh
+    app.kubernetes.io/part-of: nishir-automata
+    app.kubernetes.io/version: 0.2.0-rc.2
+  name: dsh
+  namespace: shikanime
+spec:
+  gatewayClassName: dsh
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+    - name: https
+      port: 443
+      protocol: HTTPS
+      allowedRoutes:
+        namespaces:
+          from: Same
+      tls:
+        certificateRefs:
+          - group: ""
+            kind: Secret
+            name: studio-shikanime-i-dsh
+        mode: Terminate
