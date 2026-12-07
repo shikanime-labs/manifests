@@ -17,3 +17,16 @@ spec:
           - name: studio-shikanime-i-lidarr
             group: ""
             kind: Secret
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: lidarr-pqc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lidarr
+  tls:
+    ecdhCurves:
+      - X25519MLKEM768

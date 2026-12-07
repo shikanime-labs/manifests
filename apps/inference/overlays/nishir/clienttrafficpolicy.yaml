@@ -4,6 +4,9 @@ metadata:
   name: inference
   namespace: shikanime
 spec:
+  tls:
+    ecdhCurves:
+      - X25519MLKEM768
   headers:
     lateResponseHeaders:
       add:

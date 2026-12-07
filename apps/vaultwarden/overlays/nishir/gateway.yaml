@@ -17,3 +17,16 @@ spec:
           - name: studio-shikanime-i-vaultwarden
             group: ""
             kind: Secret
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: vaultwarden-pqc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: vaultwarden
+  tls:
+    ecdhCurves:
+      - X25519MLKEM768

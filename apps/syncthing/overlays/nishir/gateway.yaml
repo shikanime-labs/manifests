@@ -23,3 +23,16 @@ spec:
     - name: syncthing-udp
       port: 22000
       protocol: UDP
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: syncthing-pqc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: syncthing
+  tls:
+    ecdhCurves:
+      - X25519MLKEM768

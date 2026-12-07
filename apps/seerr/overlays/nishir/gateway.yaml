@@ -17,3 +17,16 @@ spec:
           - name: studio-shikanime-i-seerr
             group: ""
             kind: Secret
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: seerr-pqc
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: seerr
+  tls:
+    ecdhCurves:
+      - X25519MLKEM768
