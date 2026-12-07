@@ -20,16 +20,3 @@ spec:
     - name: ssh
       port: 22
       protocol: TCP
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: ClientTrafficPolicy
-metadata:
-  name: forgejo
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: forgejo
-  tls:
-    ecdhCurves:
-      - X25519MLKEM768

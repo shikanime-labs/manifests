@@ -23,16 +23,3 @@ spec:
     - name: bittorrent-udp
       port: 6881
       protocol: UDP
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: ClientTrafficPolicy
-metadata:
-  name: qbittorrent
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: qbittorrent
-  tls:
-    ecdhCurves:
-      - X25519MLKEM768
