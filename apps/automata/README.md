@@ -3,7 +3,7 @@
 KubeVirt VM running the hermes-agent natively via the upstream NixOS module
 (see shikanime-labs/machines, hosts/automata), published as
 `ghcr.io/shikanime-labs/machines/automata:latest` containerDisk (NixOS qcow2,
-no CDI). Boots on amd64 nodes with a 64Gi `automata-workspaces` PVC.
+no CDI). Boots on amd64 nodes with the `hermes-data` workspace PVC (overlay `nishir`).
 
 All exposure rides the `automata` Gateway: dashboard :9119, api-server
 :8642, a2a :9900 (HTTPRoute), ssh :22 (TCPRoute), mdns :5353/UDP (UDPRoute);
