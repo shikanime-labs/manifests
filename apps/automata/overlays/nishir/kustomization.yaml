@@ -2,6 +2,7 @@ resources:
   - ../../base
   - cert.yaml
   - workspaces-pvc.yaml
+  - workspaces-v2-pvc.yaml
 namespace: shikanime
 patches:
   - patch: |-
