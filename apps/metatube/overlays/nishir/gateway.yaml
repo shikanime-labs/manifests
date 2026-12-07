@@ -17,16 +17,3 @@ spec:
           - name: studio-shikanime-i-metatube
             group: ""
             kind: Secret
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: ClientTrafficPolicy
-metadata:
-  name: metatube
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: metatube
-  tls:
-    ecdhCurves:
-      - X25519MLKEM768

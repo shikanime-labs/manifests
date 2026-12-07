@@ -23,16 +23,3 @@ spec:
     - name: dns
       port: 53
       protocol: TCP
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: ClientTrafficPolicy
-metadata:
-  name: blocky
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: blocky
-  tls:
-    ecdhCurves:
-      - X25519MLKEM768
