@@ -6,6 +6,8 @@ metadata:
 spec:
   commonName: cluster.local
   isCA: true
+  duration: 87600h
+  renewBefore: 720h
   issuerRef:
     name: nishir-selfsigned
     kind: ClusterIssuer
