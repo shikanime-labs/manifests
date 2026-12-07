@@ -32,7 +32,7 @@ spec:
                 image: automata
             - name: workspaces
               persistentVolumeClaim:
-                claimName: workspaces-0-v2
+                claimName: hermes-data
             - name: cloudinit
               cloudInitNoCloud:
                 secretRef:

@@ -1,10 +1,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: workspaces-0-v2
+  name: hermes-data
 spec:
   accessModes: [ReadWriteOncePod]
   storageClassName: longhorn-standard
+  volumeName: pvc-1d4d16bc-08ac-4000-aee2-59c7006d1fb9
   resources:
     requests:
       storage: 128Gi
