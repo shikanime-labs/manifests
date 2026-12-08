@@ -37,10 +37,14 @@ spec:
           "longhorn-csi-plugin": {"requests": {"cpu": "50m", "memory": "64Mi"}},
           "longhorn-liveness-probe": {"requests": {"cpu": "50m", "memory": "32Mi"}},
           "node-driver-registrar": {"requests": {"cpu": "5m", "memory": "16Mi"}}
-        }
+        }      taintToleration: node-role.kubernetes.io/control-plane:NoSchedule
     longhornManager:
       resources:
         requests:
           memory: 512Mi
     persistence:
       createStorageClass: false
+    tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule

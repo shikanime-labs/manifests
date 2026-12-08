@@ -33,6 +33,10 @@ spec:
           - from:
               - ipBlock:
                   cidr: 0.0.0.0/0
+      tolerations:
+          - key: node-role.kubernetes.io/control-plane
+            operator: Exists
+            effect: NoSchedule
     defaultCreateVAPBindingForConstraints: false
     defaultCreateVAPForTemplates: false
     enableK8sNativeValidation: false

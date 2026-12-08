@@ -19,6 +19,11 @@ spec:
   values:
     featureGates:
       NodeFeatureGroupAPI: true
+    gc:
+      tolerations:
+          - key: node-role.kubernetes.io/control-plane
+            operator: Exists
+            effect: NoSchedule
     master:
       replicaCount: 2
       extraArgs:

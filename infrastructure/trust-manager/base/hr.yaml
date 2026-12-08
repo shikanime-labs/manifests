@@ -22,6 +22,10 @@ spec:
     crds: CreateReplace
   values:
     app:
+      tolerations:
+          - key: node-role.kubernetes.io/control-plane
+            operator: Exists
+            effect: NoSchedule
       trust:
         namespace: cert-manager-trust
     podDisruptionBudget:
