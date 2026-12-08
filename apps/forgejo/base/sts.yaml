@@ -58,7 +58,7 @@ spec:
           resources:
             requests:
               cpu: 49m
-              memory: 16Gi
+              memory: 4Gi
       securityContext:
         fsGroup: 1000
   volumeClaimTemplates:
