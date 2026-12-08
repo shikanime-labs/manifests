@@ -28,6 +28,10 @@ spec:
         enabled: true
         maxUnavailable: 1
       replicaCount: 2
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
     clusterResourceNamespace: cert-manager-trust
     crds:
       enabled: true
@@ -37,6 +41,10 @@ spec:
       enabled: true
       maxUnavailable: 1
     replicaCount: 2
+    securityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
     webhook:
       networkPolicy:
         enabled: true
@@ -44,3 +52,7 @@ spec:
         enabled: true
         maxUnavailable: 1
       replicaCount: 2
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
