@@ -7,6 +7,8 @@ spec:
   groups:
     - name: longhorn.rules
       rules:
+        - record: node:longhorn_storage_usage:percent
+          expr: (longhorn_node_storage_usage_bytes / longhorn_node_storage_capacity_bytes) * 100
         - alert: LonghornVolumeActualSpaceUsedWarning
           expr: (kubelet_volume_stats_used_bytes{persistentvolumeclaim=~".+"} / kubelet_volume_stats_capacity_bytes) * 100 > 90
           for: 5m
@@ -39,6 +41,14 @@ spec:
           annotations:
             summary: "Longhorn Node Storage Warning"
             description: "The used storage of node {{ $labels.node }} is at {{ $value }}% of its capacity."
+        - alert: LonghornNodeStorageCritical
+          expr: node:longhorn_storage_usage:percent > 85
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Longhorn Node Storage Critical"
+            description: "The used storage of node {{ $labels.node }} is at {{ $value }}% of its capacity."
         - alert: LonghornDiskStorageWarning
           expr: (longhorn_disk_usage_bytes / longhorn_disk_capacity_bytes) * 100 > 70
           for: 5m
@@ -46,6 +56,14 @@ spec:
             severity: warning
           annotations:
             summary: "Longhorn Disk Storage Warning"
+            description: "The used storage of disk {{ $labels.disk }} on node {{ $labels.node }} is at {{ $value }}% of its capacity."
+        - alert: LonghornDiskStorageCritical
+          expr: (longhorn_disk_usage_bytes / longhorn_disk_capacity_bytes) * 100 > 85
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Longhorn Disk Storage Critical"
             description: "The used storage of disk {{ $labels.disk }} on node {{ $labels.node }} is at {{ $value }}% of its capacity."
         - alert: LonghornNodeDown
           expr: ((avg(longhorn_node_count_total) or on() vector(0)) - (count(longhorn_node_status{condition="ready"}) == 1) or on() vector(0)) > 0
