@@ -115,6 +115,28 @@ spec:
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMProbe
 metadata:
+  name: blackbox-pod
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: http_2xx
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      relabelingConfigs:
+        - sourceLabels:
+            - instance
+          targetLabel: endpoint
+        - action: labeldrop
+          regex: instance
+      targets:
+        - http://synapse.shikanime.svc.cluster.local:8008/_matrix/client/versions
+        - http://mautrix-discord.shikanime.svc.cluster.local:29334/_matrix/mau/live
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
   name: blackbox-dns-tailnet
 spec:
   jobName: blackbox

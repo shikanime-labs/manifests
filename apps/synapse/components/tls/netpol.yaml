@@ -34,6 +34,12 @@ spec:
               app.kubernetes.io/name: mautrix-whatsapp
       ports:
         - port: https
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: blackbox
+      ports:
+        - port: http
   podSelector:
     matchLabels:
       app.kubernetes.io/instance: synapse

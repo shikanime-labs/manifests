@@ -8,6 +8,9 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: synapse
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: blackbox
       ports:
         - port: http
   podSelector:

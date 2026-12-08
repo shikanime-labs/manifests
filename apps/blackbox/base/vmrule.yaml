@@ -50,6 +50,23 @@ spec:
             severity: warning
           annotations:
             summary: "SLO latency: {{ $labels.instance }} p50 probe > 1s"
+    - name: blackbox-pod
+      interval: 30s
+      rules:
+        - alert: SLOPodNetworkDown
+          expr: |
+            avg_over_time(probe_success{job="blackbox",endpoint=~"http://(synapse|mautrix-discord)\\..*"}[5m]) == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "SLO: {{ $labels.endpoint }} down from the pod network"
+            description: |
+              The in-cluster pod-network probe against the pod Service fails
+              while the tailnet-vantage probe may still pass: the tailscale
+              probe dials the egress proxy and re-enters through the funnel,
+              so it cannot see a pod-network outage. Triage the workload pod
+              (status, restarts, readiness) before the tailscale surfaces.
     - name: blackbox-dns
       interval: 30s
       rules:
