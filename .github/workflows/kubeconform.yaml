@@ -31,9 +31,21 @@ jobs:
           dirs=""
           for f in $files; do
             d=$(dirname "$f")
-            if [ -f "$d/kustomization.yaml" ]; then
-              dirs="$dirs $d"
-            fi
+            case "$d" in
+              */components/*)
+                app=$(printf '%s' "$d" | cut -d/ -f1-2)
+                for o in "$app"/overlays/*/; do
+                  if [ -f "$o/kustomization.yaml" ]; then
+                    dirs="$dirs ${o%/}"
+                  fi
+                done
+                ;;
+              *)
+                if [ -f "$d/kustomization.yaml" ]; then
+                  dirs="$dirs $d"
+                fi
+                ;;
+            esac
           done
           if [ -z "$dirs" ]; then
             dirs="clusters/nishir/overlays/tailnet clusters/shana/overlays/tailnet"
