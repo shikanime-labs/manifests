@@ -51,7 +51,7 @@ spec:
       volumes:
         - name: workspaces
           persistentVolumeClaim:
-            claimName: hermes-agent-workspaces
+            claimName: hermes-data
         - name: config
           configMap:
             name: hermes-agent-config
