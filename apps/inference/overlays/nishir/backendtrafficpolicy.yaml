@@ -1,0 +1,11 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: inference-request-buffer
+spec:
+  targetRefs:
+    - name: inference
+      group: gateway.networking.k8s.io
+      kind: Gateway
+  requestBuffer:
+    limit: 1Mi
