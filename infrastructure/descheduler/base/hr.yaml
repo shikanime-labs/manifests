@@ -116,9 +116,9 @@ spec:
                     query: |
                       sum by (instance) (rate(container_cpu_usage_seconds_total{container!="",container!="POD"}[5m])) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="cpu"}, "instance", "$1", "node", "(.*)"))
                 targetThresholds:
-                  cpu: 40
+                  MetricResource: 40
                 thresholds:
-                  cpu: 30
+                  MetricResource: 30
                 useDeviationThresholds: true
         - name: memory
           plugins:
@@ -140,9 +140,9 @@ spec:
                     query: |
                       sum by (instance) (max by (instance, namespace, pod) (container_memory_working_set_bytes{container!="",container!="POD"})) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="memory"}, "instance", "$1", "node", "(.*)"))
                 targetThresholds:
-                  memory: 30
+                  MetricResource: 30
                 thresholds:
-                  memory: 25
+                  MetricResource: 25
                 useDeviationThresholds: true
         - name: pods
           plugins:
