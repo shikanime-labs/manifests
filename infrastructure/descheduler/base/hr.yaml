@@ -4,6 +4,7 @@ metadata:
   name: descheduler
   namespace: flux-system
 spec:
+  interval: 2h
   chart:
     spec:
       version: 0.36.0
@@ -21,6 +22,9 @@ spec:
       maxNoOfPodsToEvictPerNamespace: 4
       metricsProviders:
         - source: KubernetesMetrics
+        - source: Prometheus
+          prometheus:
+            url: http://vmselect-vmks-victoria-metrics-k8s-stack.monitoring-system.svc:8481/select/0/prometheus
       profiles:
         - name: default
           plugins:
@@ -108,7 +112,9 @@ spec:
             - name: LowNodeUtilization
               args:
                 metricsUtilization:
-                  source: KubernetesMetrics
+                  source: Prometheus
+                  query: |
+                    sum by (instance) (rate(container_cpu_usage_seconds_total{container!="",container!="POD"}[5m])) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="cpu"}, "instance", "$1", "node", "(.*)"))
                 targetThresholds:
                   cpu: 40
                 thresholds:
@@ -129,7 +135,9 @@ spec:
             - name: LowNodeUtilization
               args:
                 metricsUtilization:
-                  source: KubernetesMetrics
+                  source: Prometheus
+                  query: |
+                    sum by (instance) (max by (instance, namespace, pod) (container_memory_working_set_bytes{container!="",container!="POD"})) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="memory"}, "instance", "$1", "node", "(.*)"))
                 targetThresholds:
                   memory: 30
                 thresholds:
