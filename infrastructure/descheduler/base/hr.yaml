@@ -4,6 +4,7 @@ metadata:
   name: descheduler
   namespace: flux-system
 spec:
+  interval: 2h
   chart:
     spec:
       version: 0.36.0
