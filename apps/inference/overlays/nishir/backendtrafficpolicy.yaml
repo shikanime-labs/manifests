@@ -1,7 +1,7 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: inference-request-buffer
+  name: inference
 spec:
   targetRefs:
     - name: inference
