@@ -4,7 +4,6 @@ metadata:
   name: descheduler
   namespace: flux-system
 spec:
-  interval: 2h
   chart:
     spec:
       version: 0.36.0
@@ -14,7 +13,7 @@ spec:
         name: kubernetes-sigs-descheduler
         kind: HelmRepository
         namespace: flux-system
-  interval: 10m
+  interval: 2h
   releaseName: descheduler
   targetNamespace: descheduler-system
   values:
