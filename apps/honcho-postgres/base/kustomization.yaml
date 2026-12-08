@@ -6,7 +6,7 @@ resources:
 images:
   - name: postgres
     newName: pgvector/pgvector
-    newTag: pg15@sha256:e0b617fffc06dd37323ee99873c7a8683f19f1dce34633670262b0113ce32638
+    newTag: pg15@sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a
 configMapGenerator:
   - name: honcho-postgres
     files:
