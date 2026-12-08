@@ -1,0 +1,33 @@
+resources:
+  - httproutes.yaml
+  - pvc.yaml
+  - rbac.yaml
+  - statefulset.yaml
+  - svc.yaml
+  - tcproute.yaml
+  - vpa.yaml
+images:
+  - name: automata
+    newName: ghcr.io/shikanime-labs/machines/automata@sha256:37d2a179ca6c504cc86defbf2962c3456c6b543dbf772e4ccae313f2ee191dcc
+configMapGenerator:
+  - name: hermes-agent-config
+    files:
+      - config/entrypoint.sh
+      - config/config.yaml
+      - config/SOUL.md
+      - config/honcho.json
+      - config/env-base
+      - config/cron-jobs.json
+secretGenerator:
+  - name: hermes-agent-discord-env
+    envs:
+      - secrets/discord-env.env
+  - name: hermes-agent-email-env
+    envs:
+      - secrets/email-env.env
+  - name: hermes-agent-webhook-env
+    envs:
+      - secrets/webhook-env.env
+  - name: hermes-agent-gateway-env
+    envs:
+      - secrets/gateway-env.env
