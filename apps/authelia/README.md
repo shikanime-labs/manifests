@@ -31,6 +31,9 @@ re-encrypting, the `encrypted_regex` collaterally matches `server.tls.key`
   `accounts.taila659a.ts.net` plus monitoring component, and the
   secretGenerator feeding `authelia` from
   `authelia/configuration.enc.yaml` as `configuration.yaml`.
+- `scripts/immich-oidc-probe.py` — authorize-redirect probe for a registered
+  client (`immich` by default); run it from a tailnet host, it fails on the
+  first rejected redirect URI.
 
 ## Cutover note
 
