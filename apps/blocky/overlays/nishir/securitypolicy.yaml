@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: blocky-basicauth
+  namespace: shikanime
+spec:
+  targetRefs:
+    - name: blocky
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  basicAuth:
+    users:
+      name: blocky-auth

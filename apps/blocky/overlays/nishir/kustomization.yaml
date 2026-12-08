@@ -2,9 +2,16 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
+  - securitypolicy.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
+configurations:
+  - namereference.yaml
+secretGenerator:
+  - name: blocky-auth
+    envs:
+      - blocky-auth/.enc.env
 patches:
   - patch: |-
       - op: add
