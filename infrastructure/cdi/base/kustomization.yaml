@@ -5,4 +5,5 @@ patches:
   - path: patch-ns.yaml
     target:
       kind: Namespace
-      name: cdi
+      name: kubevirt-system
+namespace: kubevirt-system
