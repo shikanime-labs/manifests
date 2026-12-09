@@ -34,6 +34,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - inference-key/.enc.env
+    options:
+      # Referenced by credentialRefs in securitypolicy.yaml: a content-hash
+      # suffix orphans the live SecurityPolicy reference on every key edit.
+      disableNameSuffixHash: true
   - name: hetzner-key
     namespace: shikanime
     envs:
