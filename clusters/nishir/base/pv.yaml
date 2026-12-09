@@ -27,7 +27,7 @@ spec:
   accessModes:
     - ReadWriteMany
   capacity:
-    storage: 128Gi
+    storage: 256Gi
   claimRef:
     name: downloads-data
     namespace: shikanime
