@@ -376,3 +376,59 @@ spec:
         - name: openrouter
           priority: 2
           modelNameOverride: ~deepseek/deepseek-pro-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: meta
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-wonder-1.0
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-wonder-1.0
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-ember-1.1
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-ember-1.1
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-spark-1.3
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-spark-1.3
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
