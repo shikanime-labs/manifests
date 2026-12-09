@@ -40,6 +40,8 @@ spec:
         }
     longhornManager:
       resources:
+        limits:
+          memory: 1Gi
         requests:
           memory: 512Mi
     persistence:
