@@ -142,3 +142,19 @@ spec:
     secretRef:
       name: openai-key
       namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: meta
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: meta
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: meta-key
+      namespace: shikanime
