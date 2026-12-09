@@ -109,3 +109,13 @@ spec:
           annotations:
             summary: >-
               Container {{ $labels.container }} in {{ $labels.namespace }}/{{ $labels.pod }} carries {{ $value | humanize }} lifetime restarts while reporting Ready — a slow crashloop hiding behind a green surface. Root-cause the restarts (lastState.terminated reason) instead of restarting the pod; lifetime-average rates as low as ~3/day have masked real faults (manifests#3650).
+        - alert: CanalRestartStorm
+          expr: >-
+            (increase(kube_pod_container_status_restarts_total{namespace="kube-system",pod=~"rke2-canal-.*"}[1h]) > 3)
+            * on (namespace, pod) group_left(node) kube_pod_info
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              rke2-canal container {{ $labels.container }} on node {{ $labels.node }} (pod {{ $labels.pod }}) gained {{ $value | humanize }} restarts in 1h. Sustained canal churn flaps pod networking and stalls disk registration (manifests#3746: 153 restarts on fushi went untracked because the pod was NotReady, so the Ready-joined restart rules stayed silent). This rule joins kube_pod_info (live pods only) instead of Ready so a NotReady crashloop still fires; a rolling update contributes one initial restart per pod and stays under the threshold.
