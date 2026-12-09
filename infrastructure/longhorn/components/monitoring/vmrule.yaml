@@ -65,6 +65,14 @@ spec:
           annotations:
             summary: "Longhorn Disk Storage Critical"
             description: "The used storage of disk {{ $labels.disk }} on node {{ $labels.node }} is at {{ $value }}% of its capacity."
+        - alert: LonghornDiskNotRegistered
+          expr: longhorn_disk_capacity_bytes unless on (node, disk) (longhorn_disk_status{condition="ready"} == 1)
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Longhorn disk {{ $labels.disk }} on node {{ $labels.node }} is configured but not ready"
+            description: "Disk {{ $labels.disk }} on node {{ $labels.node }} has had no ready entry for 10m. Volumes silently lose their second-replica target — see #3252."
         - alert: LonghornNodeDown
           expr: ((avg(longhorn_node_count_total) or on() vector(0)) - (count(longhorn_node_status{condition="ready"}) == 1) or on() vector(0)) > 0
           for: 5m
