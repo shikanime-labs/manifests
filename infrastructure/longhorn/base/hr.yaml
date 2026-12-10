@@ -30,13 +30,13 @@ spec:
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {
-          "csi-attacher": {"requests": {"cpu": "5m", "memory": "32Mi"}},
-          "csi-provisioner": {"requests": {"cpu": "10m", "memory": "48Mi"}},
-          "csi-resizer": {"requests": {"cpu": "5m", "memory": "32Mi"}},
-          "csi-snapshotter": {"requests": {"cpu": "5m", "memory": "32Mi"}},
-          "longhorn-csi-plugin": {"requests": {"cpu": "50m", "memory": "64Mi"}},
+          "csi-attacher": {"requests": {"cpu": "5m", "memory": "96Mi"}},
+          "csi-provisioner": {"requests": {"cpu": "10m", "memory": "96Mi"}},
+          "csi-resizer": {"requests": {"cpu": "5m", "memory": "96Mi"}},
+          "csi-snapshotter": {"requests": {"cpu": "5m", "memory": "96Mi"}},
+          "longhorn-csi-plugin": {"requests": {"cpu": "50m", "memory": "96Mi"}},
           "longhorn-liveness-probe": {"requests": {"cpu": "50m", "memory": "32Mi"}},
-          "node-driver-registrar": {"requests": {"cpu": "5m", "memory": "16Mi"}}
+          "node-driver-registrar": {"requests": {"cpu": "5m", "memory": "32Mi"}}
         }
     longhornManager:
       resources:
