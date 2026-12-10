@@ -432,3 +432,30 @@ spec:
           priority: 1
         - name: openrouter
           priority: 2
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: shikanime
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/auto
+      modelsOwnedBy: Shikanime Studio
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 300s
+      backendRefs:
+        - name: halogen-flash
+          priority: 0
+          modelNameOverride: halogen-qwen4-35b-a3b
+        - name: nous
+          priority: 1
+          modelNameOverride: qwen/qwen4-35b-a3b
+        - name: openrouter
+          priority: 2
+          modelNameOverride: qwen/qwen4-35b-a3b
