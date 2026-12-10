@@ -1,0 +1,343 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: DaemonSet
+  metadata:
+    annotations:
+      deprecated.daemonset.template.generation: "7"
+      meta.helm.sh/release-name: rke2-canal
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-07-06T23:40:03Z"
+    generation: 7
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      k8s-app: canal
+    name: rke2-canal
+    namespace: kube-system
+    resourceVersion: "346290267"
+    uid: c39f92cd-0844-405a-8dbd-31bc4840cf0c
+  spec:
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        k8s-app: canal
+    template:
+      metadata:
+        labels:
+          k8s-app: canal
+      spec:
+        containers:
+        - command:
+          - start_runit
+          env:
+          - name: DATASTORE_TYPE
+            value: kubernetes
+          - name: USE_POD_CIDR
+            value: "true"
+          - name: WAIT_FOR_DATASTORE
+            value: "true"
+          - name: NODENAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          - name: CALICO_CNI_SERVICE_ACCOUNT
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.serviceAccountName
+          - name: CALICO_NETWORKING_BACKEND
+            value: none
+          - name: CLUSTER_TYPE
+            value: k8s,canal
+          - name: FELIX_IPTABLESREFRESHINTERVAL
+            value: "60"
+          - name: FELIX_NFTABLESREFRESHINTERVAL
+            value: "60"
+          - name: FELIX_IPTABLESBACKEND
+            value: auto
+          - name: CALICO_DISABLE_FILE_LOGGING
+            value: "true"
+          - name: FELIX_DEFAULTENDPOINTTOHOSTACTION
+            value: ACCEPT
+          - name: FELIX_IPV6SUPPORT
+            value: "true"
+          - name: FELIX_LOGSEVERITYSCREEN
+            value: info
+          - name: FELIX_HEALTHENABLED
+            value: "true"
+          - name: FELIX_PROMETHEUSMETRICSENABLED
+            value: "true"
+          - name: FELIX_XDPENABLED
+            value: "false"
+          - name: FELIX_FAILSAFEINBOUNDHOSTPORTS
+          - name: FELIX_FAILSAFEOUTBOUNDHOSTPORTS
+          - name: FELIX_IPTABLESMARKMASK
+            value: "0xffff0000"
+          - name: FELIX_NFTABLESMARKMASK
+            value: "0xffff0000"
+          - name: IP_AUTODETECTION_METHOD
+            value: first-found
+          - name: IP6_AUTODETECTION_METHOD
+            value: first-found
+          - name: FELIX_FEATUREDETECTOVERRIDE
+          image: rancher/hardened-calico:v3.32.2-build20261022
+          imagePullPolicy: IfNotPresent
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                - /usr/bin/calico-node
+                - -shutdown
+          livenessProbe:
+            exec:
+              command:
+              - /usr/bin/calico-node
+              - -felix-live
+            failureThreshold: 6
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 10
+          name: calico-node
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              host: localhost
+              path: /readiness
+              port: 9099
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 250m
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /host/etc/cni/net.d
+            name: cni-net-dir
+          - mountPath: /lib/modules
+            name: lib-modules
+            readOnly: true
+          - mountPath: /run/xtables.lock
+            name: xtables-lock
+          - mountPath: /var/run/calico
+            name: var-run-calico
+          - mountPath: /var/lib/calico
+            name: var-lib-calico
+          - mountPath: /var/run/nodeagent
+            name: policysync
+          - mountPath: /var/log/calico/cni
+            name: cni-log-dir
+            readOnly: true
+        - command:
+          - /opt/bin/flanneld
+          - --ip-masq
+          - --kube-subnet-mgr
+          - --iptables-forward-rules=false
+          - --ip-blackhole-route
+          - --healthz-port=8081
+          env:
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.name
+          - name: POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          - name: FLANNELD_IFACE
+            valueFrom:
+              configMapKeyRef:
+                key: canal_iface
+                name: rke2-canal-config
+          - name: FLANNELD_IFACE_REGEX
+            valueFrom:
+              configMapKeyRef:
+                key: canal_iface_regex
+                name: rke2-canal-config
+          - name: FLANNELD_IP_MASQ
+            valueFrom:
+              configMapKeyRef:
+                key: masquerade
+                name: rke2-canal-config
+          image: rancher/hardened-flannel:v0.28.10-build20261022
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: healthz
+              scheme: HTTP
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: kube-flannel
+          ports:
+          - containerPort: 8081
+            name: healthz
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /readyz
+              port: healthz
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /run/xtables.lock
+            name: xtables-lock
+          - mountPath: /etc/kube-flannel/
+            name: flannel-cfg
+        dnsPolicy: ClusterFirst
+        hostNetwork: true
+        initContainers:
+        - command:
+          - /opt/cni/bin/install
+          env:
+          - name: CALICO_CNI_SERVICE_ACCOUNT
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.serviceAccountName
+          - name: CNI_CONF_NAME
+            value: 10-canal.conflist
+          - name: CNI_NETWORK_CONFIG
+            valueFrom:
+              configMapKeyRef:
+                key: cni_network_config
+                name: rke2-canal-config
+          - name: KUBERNETES_NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          - name: CNI_MTU
+            valueFrom:
+              configMapKeyRef:
+                key: veth_mtu
+                name: rke2-canal-config
+          - name: SLEEP
+            value: "false"
+          image: rancher/hardened-calico:v3.32.2-build20261022
+          imagePullPolicy: IfNotPresent
+          name: install-cni
+          resources: {}
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /host/opt/cni/bin
+            name: cni-bin-dir
+          - mountPath: /host/etc/cni/net.d
+            name: cni-net-dir
+        - command:
+          - /usr/local/bin/flexvol.sh
+          - -s
+          - /usr/local/bin/flexvol
+          - -i
+          - flexvoldriver
+          image: rancher/hardened-calico:v3.32.2-build20261022
+          imagePullPolicy: IfNotPresent
+          name: flexvol-driver
+          resources: {}
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /host/driver
+            name: flexvol-driver-host
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: canal
+        serviceAccountName: canal
+        terminationGracePeriodSeconds: 0
+        tolerations:
+        - effect: NoSchedule
+          operator: Exists
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoExecute
+          operator: Exists
+        volumes:
+        - hostPath:
+            path: /lib/modules
+            type: ""
+          name: lib-modules
+        - hostPath:
+            path: /var/run/calico
+            type: ""
+          name: var-run-calico
+        - hostPath:
+            path: /var/lib/calico
+            type: ""
+          name: var-lib-calico
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - configMap:
+            defaultMode: 420
+            name: rke2-canal-config
+          name: flannel-cfg
+        - hostPath:
+            path: /opt/cni/bin
+            type: ""
+          name: cni-bin-dir
+        - hostPath:
+            path: /etc/cni/net.d
+            type: ""
+          name: cni-net-dir
+        - hostPath:
+            path: /var/log/calico/cni
+            type: ""
+          name: cni-log-dir
+        - hostPath:
+            path: /var/run/nodeagent
+            type: DirectoryOrCreate
+          name: policysync
+        - hostPath:
+            path: /var/lib/kubelet/volumeplugins/nodeagent~uds
+            type: DirectoryOrCreate
+          name: flexvol-driver-host
+    updateStrategy:
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 1
+      type: RollingUpdate
+  status:
+    currentNumberScheduled: 8
+    desiredNumberScheduled: 8
+    numberAvailable: 7
+    numberMisscheduled: 0
+    numberReady: 7
+    numberUnavailable: 1
+    observedGeneration: 7
+    updatedNumberScheduled: 8
+kind: List
+metadata:
+  resourceVersion: ""

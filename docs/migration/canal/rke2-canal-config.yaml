@@ -1,0 +1,72 @@
+apiVersion: v1
+data:
+  canal_iface: ""
+  canal_iface_regex: ""
+  cni_network_config: |-
+    {
+      "name": "k8s-pod-network",
+      "cniVersion": "0.3.1",
+      "plugins": [
+        {
+          "type": "calico",
+          "log_level": "info",
+          "datastore_type": "kubernetes",
+          "nodename": "__KUBERNETES_NODE_NAME__",
+          "mtu": __CNI_MTU__,
+          "ipam": {
+              "type": "host-local",
+              "ranges": [
+                  [
+                      {
+                          "subnet": "usePodCidr"
+                      }
+                  ],
+                  [
+                      {
+                          "subnet": "usePodCidrIPv6"
+                      }
+                  ]
+              ]
+          },
+          "policy": {
+              "type": "k8s"
+          },
+          "kubernetes": {
+              "kubeconfig": "__KUBECONFIG_FILEPATH__"
+          }
+        },
+        {
+          "type": "portmap",
+          "snat": true,
+          "capabilities": {"portMappings": true}
+        },
+        {
+          "type": "bandwidth",
+          "capabilities": {"bandwidth": true}
+        }
+      ]
+    }
+  masquerade: "true"
+  net-conf.json: |
+    {
+      "Network": "10.244.0.0/16",
+      "IPv6Network": "fd00::/56",
+      "EnableIPv6": true,
+      "Backend": {
+        "Type": "host-gw"
+      }
+    }
+  typha_service_name: none
+  veth_mtu: "1450"
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: rke2-canal
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2026-07-06T23:40:03Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+  name: rke2-canal-config
+  namespace: kube-system
+  resourceVersion: "966"
+  uid: e5d115cd-396c-4866-8a22-d34f61c4d120
