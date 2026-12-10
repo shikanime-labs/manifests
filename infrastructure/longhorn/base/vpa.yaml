@@ -34,3 +34,24 @@ spec:
       - containerName: longhorn-ui
         maxAllowed:
           memory: 1Gi
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: longhorn-manager
+  namespace: longhorn-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: longhorn-manager
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: longhorn-manager
+        minAllowed:
+          memory: 512Mi
+        maxAllowed:
+          memory: 1Gi
+        controlledValues: RequestsAndLimits
