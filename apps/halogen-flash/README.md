@@ -1,26 +1,34 @@
 # halogen-flash
 
 [peonist-ai halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
-serving `qwen/qwen3.8-flash` (Qwen3.8-Flash-Next) as a single-node Strix Halo
-replacement for the llama.cpp RPC pair. Adopted from the live evaluation in
+serving `qwen/qwen3.8-flash` (Qwen4-35B-A3B, checkpoint
+`peonist-ai/halogen-qwen4-35b-a3b-ht4`, served model id
+`halogen-qwen4-35b-a3b`) as a single-node Strix Halo replacement for the
+llama.cpp RPC pair. Adopted from the live evaluation in
 [shikanime-labs/manifests#2701](https://github.com/shikanime-labs/manifests/issues/2701):
 10-20x prefill, 3x decode, 13x lower TTFT at 32K depth versus the RPC baseline.
 
-Exclusive: the w4b checkpoint pins ~68 GiB locked RAM plus KV pool on one
-128 GB Halo node. Cutover complete: the route sends `qwen/qwen3.8-flash`
-here and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
+Exclusive: the checkpoint pins locked RAM plus KV pool on one 128 GB Halo node
+(Qwen4-35B-A3B: 18.0 GiB weights + 10.6 GiB KV pool + 5.7 GiB working memory =
+34.3 GiB at boot). Cutover complete: the route sends `qwen/qwen3.8-flash` here
+and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
 `apps/llama-cpp-rpc-worker/`) is removed.
 
-The 80Gi memory request is that locked-RAM budget, not an estimate of RSS
-(measured RSS is ~4.6 Gi). Do not trim it: it is what reserves the Halo
-node's memory for the lock, and evicting one replica to schedule it back
-requires 80 Gi of request headroom on a single node — two nodes must be
-nearly empty at once for both replicas to land after any churn.
+The 88Gi memory request is that locked-RAM budget, not an estimate of RSS. Do
+not trim it on the boot ledger alone: it is what reserves the Halo node's memory
+for the lock, and evicting one replica to schedule it back requires that much
+request headroom on a single node — two nodes must be nearly empty at once for
+both replicas to land after any churn. Qwen4-35B-A3B boots far under it; lowering
+the request is a separate change with its own node-budget proof.
 
-Weights prefetch into a local-path PVC (`qwen38-flash-next-w4b.hgn` 115.5 GiB
-
-- mtp sidecar + tokenizer). No `HALOGEN_DOWNLOAD`: the engine container makes
-no outbound connections.
+Weights are fetched on first boot by the entrypoint (`HALOGEN_DOWNLOAD` +
+`HALOGEN_CHECKPOINT=/models/qwen4/qwen4-35b-a3b-ht4.hgn`) into the local-path
+PVC: 37.1 GiB (checkpoint, lookup table, vision tower, tokenizer) in about 5.5
+minutes at ~110 MB/s. The `models-dir` initContainer creates `/models/qwen4`
+first — the entrypoint refuses a download into a directory that does not exist.
+The Qwen4 files live in their own subdirectory so the previous checkpoint and
+its tokenizer stay on the volume: reverting this PR rolls back without a
+re-download.
 
 ## Layout
 
