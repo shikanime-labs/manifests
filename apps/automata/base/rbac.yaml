@@ -39,5 +39,6 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
 subjects:
-  - name: automata
-    kind: ServiceAccount
+  - name: automata-flux-readers
+    kind: Group
+    apiGroup: rbac.authorization.k8s.io
