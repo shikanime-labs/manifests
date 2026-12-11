@@ -63,6 +63,12 @@
       "allowedVersions": "!/^v26\\./",
       "description": "mau.dev schemes mautrix bridges as vYY.MM.x; reject the retired v0.YYMM.x-era v26.* tags so a calendar scheme reset can never sort as a major downgrade again (#3534, #3546).",
       "matchPackageNames": ["/^dock\\.mau\\.dev\\/mautrix\\//"]
+    },
+    {
+      "allowedVersions": "!/_linux_/",
+      "description": "automata tags are git-describe builds (v1.0.4-<count>-g<sha>-dirty); docker versioning reads them as prereleases of v1.0.4 and never bumps (#1966). Order by build count; ignore per-platform tags.",
+      "matchPackageNames": ["ghcr.io/shikanime-labs/machines/automata"],
+      "versioning": "regex:^v1\\.0\\.4-(?<major>\\d+)-g[0-9a-f]+(-dirty)?$"
     }
   ]
 }
