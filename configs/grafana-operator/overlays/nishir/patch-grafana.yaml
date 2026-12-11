@@ -59,7 +59,7 @@ spec:
     server:
       root_url: https://grafana.i.shikanime.studio/
     auth.generic_oauth:
-      name: Shikanime Studio
+      name: Shikanime Labs
       enabled: "true"
       client_id: grafana
       client_secret: ${GRAFANA_OIDC_SECRET}
