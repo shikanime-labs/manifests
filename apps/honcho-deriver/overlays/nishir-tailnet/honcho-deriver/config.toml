@@ -66,7 +66,7 @@ FLUSH_ENABLED = false
 
 [deriver.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [deriver.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -90,7 +90,7 @@ TOOL_CHOICE = "auto"
 
 [dialectic.levels.minimal.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dialectic.levels.minimal.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -102,7 +102,7 @@ TOOL_CHOICE = "auto"
 
 [dialectic.levels.low.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dialectic.levels.low.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -113,7 +113,7 @@ MAX_TOOL_ITERATIONS = 2
 
 [dialectic.levels.medium.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dialectic.levels.medium.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -124,7 +124,7 @@ MAX_TOOL_ITERATIONS = 4
 
 [dialectic.levels.high.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dialectic.levels.high.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -135,7 +135,7 @@ MAX_TOOL_ITERATIONS = 10
 
 [dialectic.levels.max.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dialectic.levels.max.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -151,7 +151,7 @@ MAX_TOKENS_LONG = 4000
 
 [summary.model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [summary.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -169,7 +169,7 @@ HISTORY_TOKEN_LIMIT = 16384
 
 [dream.deduction_model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dream.deduction_model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
@@ -177,7 +177,7 @@ api_key_env = "LLM_SKS_API_KEY"
 
 [dream.induction_model_config]
 transport = "openai"
-model = "qwen/qwen3.8-flash"
+model = "shikanime/auto"
 
 [dream.induction_model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
