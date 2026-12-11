@@ -1,8 +1,10 @@
 # Keep a conversation's turns on the replica holding its prompt cache
 # (manifests#2712): clients send `x-sks-session-id` via hermes'
 # `session_affinity_header`; requests without it balance as before.
-# It also raises the request body limit to 1Mi so dialectic prompts on
-# this route clear Envoy's 32KiB default buffering (manifests#3712).
+# It also raises the request body limit to 50Mi so dialectic prompts on
+# this route clear Envoy's 32KiB default buffering (manifests#3712), and
+# embedding responses fit the per-request buffer: Envoy Gateway ties
+# request and response buffering to this one limit (manifests#3831).
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
@@ -17,7 +19,7 @@ spec:
       group: gateway.networking.k8s.io
       kind: HTTPRoute
   requestBuffer:
-    limit: 1Mi
+    limit: 50Mi
   retry:
     numRetries: 2
     numAttemptsPerPriority: 1
