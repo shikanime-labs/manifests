@@ -210,14 +210,16 @@ files.
 - Branch fresh off latest `origin/main`; rebase before submitting.
 - Verify with `kustomize build` before shipping (fleet sweep: build every
   directory containing a `kustomization.yaml`).
-- Squash-merge after checks pass: `gh pr merge N --squash --admin`; capture the
-  mergeCommit oid and reset local main to `origin/main` afterwards.
+- `main` requires the merge queue: after approval and green checks, arm the PR
+  with `gh pr merge N --match-head-commit <head sha>`; the queue runs
+  `Integration` on the batch and squash-merges. Read the mergeCommit oid once
+  the PR is merged and reset local main to `origin/main` afterwards.
 - The fix is the commit: Flux reverts a live `kubectl patch` at the next
   reconcile (suspend the Kustomization only for interim relief). A running
   object with no manifest in this repo is drift — delete it, never build on
   it.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
-  review comments, so apply the verdict at review time (merge clean PRs,
+  review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.
 
 ## Environment
