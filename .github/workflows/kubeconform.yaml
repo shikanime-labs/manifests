@@ -2,6 +2,9 @@ name: Kubeconform
 permissions:
   contents: read
 "on":
+  merge_group:
+    types:
+      - checks_requested
   pull_request:
   workflow_dispatch:
 jobs:
@@ -26,7 +29,7 @@ jobs:
       - name: Render and validate changed manifests
         run: |
           set -euo pipefail
-          base="${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}"
+          base="${{ (github.event_name == 'pull_request' && github.event.pull_request.base.sha) || (github.event_name == 'merge_group' && github.event.merge_group.base_sha) || github.sha }}"
           files=$(git diff --name-only "$base" --diff-filter=d -- '*.yaml' '*.yml' | grep -v '^\.github/' || true)
           dirs=""
           for f in $files; do
