@@ -42,6 +42,21 @@ spec:
           operator: Equal
           value: "true"
           effect: NoSchedule
+      initContainers:
+        - name: models-dir
+          image: halogen-flash
+          command:
+            - sh
+            - -c
+            - mkdir -p /models/qwen4
+          volumeMounts:
+            - name: models
+              mountPath: /models
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
       containers:
         - name: halogen-flash
           image: halogen-flash
@@ -91,7 +106,9 @@ spec:
               mountPath: /dev/dri
           env:
             - name: HALOGEN_DOWNLOAD
-              value: peonist-ai/halogen-qwen3.8-flash-next
+              value: peonist-ai/halogen-qwen4-35b-a3b-ht4
+            - name: HALOGEN_CHECKPOINT
+              value: /models/qwen4/qwen4-35b-a3b-ht4.hgn
             - name: HALOGEN_VISION_TOWER
               value: "1"
             - name: HALOGEN_KV_POOL_POSITIONS
