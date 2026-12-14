@@ -61,7 +61,7 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 300s
+      streamIdleTimeout: 3600s
       backendRefs:
         - name: halogen-flash
           priority: 0
@@ -448,7 +448,7 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 300s
+      streamIdleTimeout: 3600s
       backendRefs:
         - name: halogen-flash
           priority: 0
