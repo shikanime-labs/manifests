@@ -32,7 +32,7 @@
         "apps/halogen-flash/overlays/nishir-tailnet/kustomization.yaml"
       ],
       "matchStrings": [
-        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+        "\\n {6}app\\.kubernetes\\.io/version: \"?(?<currentValue>[^\"\\s]+)\"?"
       ],
       "versioningTemplate": "docker"
     },
