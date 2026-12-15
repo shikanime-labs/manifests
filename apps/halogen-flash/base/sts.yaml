@@ -117,6 +117,8 @@ spec:
               value: "4194304"
             - name: HALOGEN_KV8
               value: "1"
+            - name: HALOGEN_CTX
+              value: "1048576"
             - name: HALOGEN_MAX_TOK
               value: "16384"
             - name: HALOGEN_WEIGHTS_LOCK
