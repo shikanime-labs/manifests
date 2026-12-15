@@ -5,25 +5,9 @@ metadata:
   name: z-ai
   namespace: shikanime
 spec:
-  type: AnthropicAPIKey
-  targetRefs:
-    - name: z-ai
-      group: aigateway.envoyproxy.io
-      kind: AIServiceBackend
-  anthropicAPIKey:
-    secretRef:
-      name: z-ai-key
-      namespace: shikanime
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: BackendSecurityPolicy
-metadata:
-  name: z-ai-openai
-  namespace: shikanime
-spec:
   type: APIKey
   targetRefs:
-    - name: z-ai-openai
+    - name: z-ai
       group: aigateway.envoyproxy.io
       kind: AIServiceBackend
   apiKey:

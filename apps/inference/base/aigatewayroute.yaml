@@ -143,7 +143,7 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: z-ai-openai
+        - name: z-ai
           priority: 0
           modelNameOverride: glm-5.3-flash
         - name: nous
@@ -161,7 +161,7 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: z-ai-openai
+        - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
         - name: nous
@@ -450,10 +450,10 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: z-ai-openai
+        - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
-        - name: z-ai-openai
+        - name: z-ai
           priority: 1
           modelNameOverride: glm-5.3-flash
         - name: nous
