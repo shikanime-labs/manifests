@@ -12,8 +12,7 @@ components:
   - ../../components/tailscale
   - ../../components/trust-manager
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: cluster
       app.kubernetes.io/instance: shana
       app.kubernetes.io/name: shana

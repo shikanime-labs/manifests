@@ -29,8 +29,7 @@ patches:
       name: vaultwarden
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: secret-manager
       app.kubernetes.io/instance: vaultwarden
       app.kubernetes.io/name: vaultwarden

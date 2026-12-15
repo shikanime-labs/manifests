@@ -29,8 +29,7 @@ patches:
       name: signal
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-signal
       app.kubernetes.io/name: mautrix-signal

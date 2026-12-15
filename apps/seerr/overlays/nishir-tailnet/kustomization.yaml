@@ -29,8 +29,7 @@ patches:
       name: seerr
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: library-manager
       app.kubernetes.io/instance: seerr
       app.kubernetes.io/name: seerr

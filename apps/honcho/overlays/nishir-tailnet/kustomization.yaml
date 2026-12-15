@@ -12,8 +12,7 @@ configMapGenerator:
     files:
       - honcho/config.toml
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: agent
       app.kubernetes.io/instance: honcho
       app.kubernetes.io/name: honcho

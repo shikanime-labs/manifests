@@ -2,8 +2,7 @@ resources:
   - ../nishir
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: inference
       app.kubernetes.io/instance: halogen-flash
       app.kubernetes.io/name: halogen-flash

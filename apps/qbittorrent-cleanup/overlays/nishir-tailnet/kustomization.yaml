@@ -2,8 +2,7 @@ resources:
   - ../nishir
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: torrent-downloader
       app.kubernetes.io/instance: qbittorrent-cleanup
       app.kubernetes.io/name: qbittorrent-cleanup

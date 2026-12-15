@@ -2,8 +2,7 @@ resources:
   - ../nishir
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: cache
       app.kubernetes.io/instance: immich-valkey
       app.kubernetes.io/name: valkey

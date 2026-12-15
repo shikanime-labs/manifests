@@ -29,8 +29,7 @@ patches:
       name: slack
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-slack
       app.kubernetes.io/name: mautrix-slack

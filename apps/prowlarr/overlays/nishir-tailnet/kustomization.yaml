@@ -41,8 +41,7 @@ patches:
       name: prowlarr-api
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: torrent-tracker
       app.kubernetes.io/instance: prowlarr
       app.kubernetes.io/name: prowlarr
