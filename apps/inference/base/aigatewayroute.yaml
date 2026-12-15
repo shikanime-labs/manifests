@@ -450,12 +450,12 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: halogen-flash
+        - name: z-ai-openai
           priority: 0
-          modelNameOverride: halogen-qwen4-35b-a3b
-        - name: nous
+          modelNameOverride: glm-5.4
+        - name: z-ai-openai
           priority: 1
-          modelNameOverride: qwen/qwen4-35b-a3b
-        - name: openrouter
+          modelNameOverride: glm-5.3-flash
+        - name: nous
           priority: 2
           modelNameOverride: qwen/qwen4-35b-a3b
