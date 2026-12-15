@@ -9,8 +9,10 @@ llama.cpp RPC pair. Adopted from the live evaluation in
 10-20x prefill, 3x decode, 13x lower TTFT at 32K depth versus the RPC baseline.
 
 Exclusive: the checkpoint pins locked RAM plus KV pool on one 128 GB Halo node
-(Qwen4-35B-A3B: 18.0 GiB weights + 10.6 GiB KV pool + 5.7 GiB working memory =
-34.3 GiB at boot). Cutover complete: the route sends `qwen/qwen3.8-flash` here
+(Qwen4-35B-A3B at HALOGEN_KV_SLOTS=16 / KV_POOL_POSITIONS=4194304 / KV8=1:
+18.0 GiB weights + ~56.6 GiB KV pool + 5.7 GiB working memory = ~80.3 GiB at
+boot, under the 88Gi lock budget). Cutover complete: the route sends
+`qwen/qwen3.8-flash` here
 and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
 `apps/llama-cpp-rpc-worker/`) is removed.
 
