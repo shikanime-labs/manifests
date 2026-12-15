@@ -32,3 +32,18 @@ spec:
       type: Headers
       headers:
         - name: x-sks-session-id
+  # Per-API-key fairness on the halogen-backed routes: 60 req/min per client
+  # id (SecurityPolicy inference-apikey forwards it as x-inference-client-id).
+  # Sized from measured load: ~7.6k requests/day across all keys on
+  # inference.i.shikanime.studio, so one key cannot monopolize the 8 halogen
+  # slots (4 per pod x 2) while leaving normal traffic untouched.
+  rateLimit:
+    local:
+      rules:
+        - clientSelectors:
+            - headers:
+                - name: x-inference-client-id
+                  type: Distinct
+          limit:
+            requests: 60
+            unit: Minute
