@@ -11,6 +11,66 @@
         "url: https://raw\\.githubusercontent\\.com/(?\u003cregistry\u003e[^/]+/[^/]+)/(?\u003ccurrentValue\u003ev[^/]+)/"
       ],
       "versioningTemplate": "regex:^(?\u003ccompatibility\u003e\\d+)\\.(?\u003cmajor\u003e\\d+)\\.(?\u003cminor\u003e\\d+)?$"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "valkey/valkey",
+      "managerFilePatterns": [
+        "apps/blocky-valkey/overlays/nishir-tailnet/kustomization.yaml"
+      ],
+      "matchStrings": [
+        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+      ],
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/peonist-ai/halogen-flash-server",
+      "managerFilePatterns": [
+        "apps/halogen-flash/overlays/nishir-tailnet/kustomization.yaml"
+      ],
+      "matchStrings": [
+        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+      ],
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "pgvector/pgvector",
+      "managerFilePatterns": [
+        "apps/honcho-postgres/overlays/nishir-tailnet/kustomization.yaml"
+      ],
+      "matchStrings": [
+        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+      ],
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "jellyfin/jellyfin",
+      "managerFilePatterns": [
+        "apps/jellyfin/overlays/nishir-tailnet/kustomization.yaml"
+      ],
+      "matchStrings": [
+        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+      ],
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "lldap/lldap",
+      "managerFilePatterns": [
+        "apps/lldap/overlays/nishir-tailnet/kustomization.yaml"
+      ],
+      "matchStrings": [
+        "app\\.kubernetes\\.io/version: \"?(?\u003ccurrentValue\u003e[^\"\\s]+)\"?"
+      ],
+      "versioningTemplate": "docker"
     }
   ],
   "extends": ["config:best-practices", "security:openssf-scorecard"],
@@ -29,6 +89,11 @@
       "matchManagers": ["flux"]
     },
     { "groupName": "rclone-sidecars", "matchPackageNames": ["rclone/rclone"] },
+    {
+      "description": "Tailnet overlay version labels are plain tags; a pinned digest would corrupt them.",
+      "matchManagers": ["regex"],
+      "pinDigests": false
+    },
     {
       "description": "Pinned to a Postgres major (pg15); do not auto-jump majors.",
       "matchCurrentVersion": "!/^pg\\d+$/",
