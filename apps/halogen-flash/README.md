@@ -27,13 +27,13 @@ both replicas to land after any churn. Qwen4-35B-A3B boots far under it; lowerin
 the request is a separate change with its own node-budget proof.
 
 Weights are fetched on first boot by the entrypoint (`HALOGEN_DOWNLOAD` +
-`HALOGEN_CHECKPOINT=/models/qwen4/qwen4-35b-a3b-ht4.hgn`) into the local-path
+`HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn`) into the local-path
 PVC: 37.1 GiB (checkpoint, lookup table, vision tower, tokenizer) in about 5.5
-minutes at ~110 MB/s. The `models-dir` initContainer creates `/models/qwen4`
-first — the entrypoint refuses a download into a directory that does not exist.
-The Qwen4 files live in their own subdirectory so the previous checkpoint and
-its tokenizer stay on the volume: reverting this PR rolls back without a
-re-download.
+minutes at ~110 MB/s. The `models` volume is mounted with
+`subPath: peonist-ai/halogen-qwen4-35b-a3b-ht4`, so the container's `/models`
+is that directory on the PVC. Every checkpoint gets its own `owner/repo`-named
+subdirectory at the PVC root — the path equals `HALOGEN_DOWNLOAD` — so a
+future swap or revert is a subPath + checkpoint change with no re-download.
 
 ## Layout
 
