@@ -1,7 +1,7 @@
 # halogen-flash
 
 [peonist-ai halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
-serving `qwen/qwen3.8-flash` (Qwen4-35B-A3B, checkpoint
+serving `qwen/qwen4-35b-a3b` (Qwen4-35B-A3B, checkpoint
 `peonist-ai/halogen-qwen4-35b-a3b-ht4`, served model id
 `halogen-qwen4-35b-a3b`) as a single-node Strix Halo replacement for the
 llama.cpp RPC pair. Adopted from the live evaluation in
@@ -11,12 +11,12 @@ Exclusive: the checkpoint pins locked RAM plus KV pool on one 128 GB Halo node
 (Qwen4-35B-A3B at HALOGEN_KV_SLOTS=16 / KV_POOL_POSITIONS=4194304 / KV8=1:
 18.0 GiB weights + ~56.6 GiB KV pool + 5.7 GiB working memory = ~80.3 GiB at
 boot, under the 88Gi lock budget). HALOGEN_CTX=1048576 matches the 1M context
-the gateway advertises for qwen3.8-flash and z-ai/glm-5.4 (the checkpoint
+the gateway advertises for qwen4-35b-a3b and z-ai/glm-5.4 (the checkpoint
 supports 1M natively, no YaRN); the 4194304-position pool then holds ~3 full
 1M conversations per pod plus smaller requests. Cutover complete: the route
-sends `qwen/qwen3.8-flash` here
-and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
-`apps/llama-cpp-rpc-worker/`) is removed.
+sends `qwen/qwen4-35b-a3b` here, the `shikanime/auto` alias falls back to
+it behind its two z-ai tiers, and the llama.cpp RPC pair
+(`apps/llama-cpp-rpc-head/`, `apps/llama-cpp-rpc-worker/`) is removed.
 
 The 88Gi memory request is that locked-RAM budget, not an estimate of RSS. Do
 not trim it on the boot ledger alone: it is what reserves the Halo node's memory
