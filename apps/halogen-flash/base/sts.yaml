@@ -111,8 +111,10 @@ spec:
               value: /models/qwen4/qwen4-35b-a3b-ht4.hgn
             - name: HALOGEN_VISION_TOWER
               value: "1"
+            - name: HALOGEN_KV_SLOTS
+              value: "16"
             - name: HALOGEN_KV_POOL_POSITIONS
-              value: "786432"
+              value: "4194304"
             - name: HALOGEN_KV8
               value: "1"
             - name: HALOGEN_MAX_TOK
