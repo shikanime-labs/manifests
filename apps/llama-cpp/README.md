@@ -92,30 +92,20 @@ response buffer to 50Mi so embedding vectors clear the ext-proc 32KiB
 default.
 
 Remote providers: `nous` and `openrouter` are OpenAI-schema
-(`AIServiceBackend`; OpenRouter needs `prefix: api/v1`), `z-ai` is
-Anthropic-schema (`prefix: api/anthropic/v1`), and `z-ai-openai` targets
-the CODING-PLAN endpoint (`prefix: api/coding/paas/v4`), `openai`
+`AIServiceBackend`; OpenRouter needs `prefix: api/v1`. `z-ai` targets
+the CODING-PLAN endpoint with `prefix: api/coding/paas/v4`, `openai`
 targets the native OpenAI API, and `google` is OpenAI-schema against
-the AI Studio endpoint (`prefix: v1beta/openai`). Provider keys
+the AI Studio endpoint with `prefix: v1beta/openai`. Provider keys
 come from `BackendSecurityPolicy` objects bound to the generated
 `*-key` Secrets.
 
 ### GLM (Z.ai)
 
-The OpenAI-compatible endpoint selects the backend with the
-`x-ai-eg-model` header; the Anthropic endpoint (`/anthropic/v1/messages`)
-selects it from the body `model` field instead.
-
-```text
-POST https://inference.i.shikanime.studio/anthropic/v1/messages
-Headers:
-  Content-Type: application/json
-  anthropic-version: 2023-06-01
-  (mTLS client cert)
-Body:
-  { "model": "z-ai/glm-5.3", "max_tokens": 64,
-    "messages": [{ "role": "user", "content": "hi" }] }
-```
+GLM rides the OpenAI-compatible endpoint only; see the request shape
+below with `x-ai-eg-model: z-ai/glm-5.4`. The `z-ai` `AIServiceBackend`
+reaches Z.ai on the coding-plan path. The Anthropic path
+`/anthropic/v1/messages` is not routed to Z.ai and falls through to
+the catch-all route.
 
 ### OpenAI-compatible models
 
@@ -127,11 +117,10 @@ Body: { "model": "<provider/model>", "messages": [...] }
 
 Served locally: `qwen/qwen3-embedding-4b`. The
 remaining routes go to remote providers only: `qwen/qwen3.8-flash` to
-`apps/halogen-flash`, `z-ai/glm-5.3-flash` to the Z.ai
-OpenAI-compatible endpoint, `z-ai/glm-5.3` to the Anthropic endpoint,
-`mistralai/*` to Mistral, `deepseek/*` to DeepSeek, `z-ai/*` to Z.ai,
-`openai/*` to OpenAI, `google/*` to the AI Studio endpoint, and the
-catch-all to nous/openrouter.
+`apps/halogen-flash`, `z-ai/glm-5.4` and `z-ai/glm-5.3-flash` to the
+Z.ai coding-plan endpoint, `mistralai/*` to Mistral, `deepseek/*` to
+DeepSeek, `openai/*` to OpenAI, `google/*` to the AI Studio endpoint,
+and the catch-all to nous/openrouter.
 
 ## Web UI
 
