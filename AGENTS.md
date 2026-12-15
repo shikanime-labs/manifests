@@ -149,8 +149,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   6902). A component referencing a named probe port must declare that
   `containerPort` in the same patch tree.
 - **Labels:** tailnet overlays carry the five-key `app.kubernetes.io` label set
-  (`component`, `instance`, `name`, `part-of`, `version`) with
-  `includeTemplates: true`. Keep `version` synced to the base image tag — bump
+  (`component`, `instance`, `name`, `part-of`, `version`) on resource metadata
+  only, without `includeTemplates`: Flux's renderer also stamps that flag onto
+  pod templates and `volumeClaimTemplates`, which are immutable on a live
+  StatefulSet. Keep `version` synced to the base image tag — bump
   it in the same PR as any `newTag` change. Plain `nishir` overlays are
   label-free by pattern.
 - **Resources lists sorted** in `kustomization.yaml`.

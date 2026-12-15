@@ -4,8 +4,7 @@ resources:
   - gatewayclass.yaml
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: synapse
       app.kubernetes.io/name: synapse

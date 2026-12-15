@@ -29,8 +29,7 @@ patches:
       name: linkedin
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-linkedin
       app.kubernetes.io/name: mautrix-linkedin

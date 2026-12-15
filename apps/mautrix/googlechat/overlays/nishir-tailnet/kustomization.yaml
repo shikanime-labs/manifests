@@ -31,8 +31,7 @@ patches:
       name: googlechat
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-googlechat
       app.kubernetes.io/name: mautrix-googlechat

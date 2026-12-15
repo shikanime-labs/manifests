@@ -99,8 +99,7 @@ patches:
       name: automata-webhook
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: backend-service
       app.kubernetes.io/instance: automata
       app.kubernetes.io/name: automata

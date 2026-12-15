@@ -2,6 +2,5 @@ resources:
   - ../../base
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/part-of: authelia

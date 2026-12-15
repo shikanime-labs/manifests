@@ -29,8 +29,7 @@ patches:
       name: twitter
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-twitter
       app.kubernetes.io/name: mautrix-twitter

@@ -2,8 +2,7 @@ resources:
   - ../nishir
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: deriver
       app.kubernetes.io/instance: honcho-deriver
       app.kubernetes.io/name: honcho-deriver

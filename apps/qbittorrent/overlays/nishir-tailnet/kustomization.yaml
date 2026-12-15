@@ -4,8 +4,7 @@ resources:
   - gatewayclass.yaml
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: torrent-downloader
       app.kubernetes.io/instance: qbittorrent
       app.kubernetes.io/name: qbittorrent

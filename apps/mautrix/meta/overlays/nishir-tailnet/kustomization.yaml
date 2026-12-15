@@ -29,8 +29,7 @@ patches:
       name: meta
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: communication
       app.kubernetes.io/instance: mautrix-meta
       app.kubernetes.io/name: mautrix-meta

@@ -8,8 +8,7 @@ configMapGenerator:
     files:
       - ./copyparty/config.conf
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: file-server
       app.kubernetes.io/instance: copyparty
       app.kubernetes.io/name: copyparty

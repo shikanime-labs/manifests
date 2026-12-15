@@ -29,8 +29,7 @@ patches:
       name: llama-cpp-redirect
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: inference
       app.kubernetes.io/instance: llama-cpp
       app.kubernetes.io/name: llama-cpp

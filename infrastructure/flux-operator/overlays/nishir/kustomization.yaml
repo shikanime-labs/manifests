@@ -34,8 +34,7 @@ patches:
       kind: HTTPRoute
       namespace: flux-system
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: flux-operator
       app.kubernetes.io/instance: nishir
       app.kubernetes.io/name: flux-operator

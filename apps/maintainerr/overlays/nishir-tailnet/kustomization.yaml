@@ -41,8 +41,7 @@ patches:
       name: maintainerr
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: library-manager
       app.kubernetes.io/instance: maintainerr
       app.kubernetes.io/name: maintainerr

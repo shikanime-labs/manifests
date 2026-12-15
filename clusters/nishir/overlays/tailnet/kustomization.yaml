@@ -23,8 +23,7 @@ components:
   - ../../components/trust-manager
   - ../../components/external-dns
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: cluster
       app.kubernetes.io/instance: nishir
       app.kubernetes.io/name: nishir

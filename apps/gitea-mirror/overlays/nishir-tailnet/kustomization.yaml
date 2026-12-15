@@ -4,8 +4,7 @@ resources:
   - gatewayclass.yaml
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: version-control-server
       app.kubernetes.io/instance: gitea-mirror
       app.kubernetes.io/name: gitea-mirror

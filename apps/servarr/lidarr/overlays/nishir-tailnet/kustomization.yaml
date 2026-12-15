@@ -36,8 +36,7 @@ patches:
       name: lidarr
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: library-manager
       app.kubernetes.io/instance: lidarr
       app.kubernetes.io/name: lidarr

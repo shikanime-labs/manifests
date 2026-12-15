@@ -7,8 +7,7 @@ configMapGenerator:
     files:
       - blocky/config.yml
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: dns
       app.kubernetes.io/instance: blocky
       app.kubernetes.io/name: blocky

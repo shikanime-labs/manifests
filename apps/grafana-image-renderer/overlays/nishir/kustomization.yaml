@@ -10,8 +10,7 @@ secretGenerator:
     options:
       disableNameSuffixHash: true
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: renderer
       app.kubernetes.io/instance: grafana-image-renderer
       app.kubernetes.io/name: grafana-image-renderer
