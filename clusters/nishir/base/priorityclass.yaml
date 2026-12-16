@@ -11,6 +11,15 @@ description: Primary inference serving (halogen-flash) — preempts sibling infe
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
+  name: inference-secondary
+value: 750000000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: Secondary inference serving (llama-cpp embeddings) — ranked above general services so the embedding replica keeps a GPU node beside the primary Flash tier, and below it so it never preempts Flash.
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
   name: shikanime-critical
 value: 500000000
 preemptionPolicy: PreemptLowerPriority
