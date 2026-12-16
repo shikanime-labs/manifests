@@ -9,3 +9,17 @@ spec:
       kind: Gateway
   requestBuffer:
     limit: 50Mi
+  retry:
+    numRetries: 2
+    numAttemptsPerPriority: 1
+    retryOn:
+      triggers:
+        - reset
+        - reset-before-request
+        - connect-failure
+        - retriable-status-codes
+      httpStatusCodes:
+        - 429
+        - 502
+        - 503
+        - 504
