@@ -109,6 +109,8 @@ spec:
               value: "16384"
             - name: HALOGEN_WEIGHTS_LOCK
               value: "1"
+            - name: HALOGEN_CACHE_DIR
+              value: /root/.cache/huggingface/halogen-prompt-cache
       volumes:
         - name: dev-kfd
           hostPath:
