@@ -1,9 +1,9 @@
 resources:
   - https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-operator.yaml
   - https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-cr.yaml
+namespace: cdi-system
 patches:
   - path: patch-ns.yaml
     target:
-      kind: Namespace
       name: cdi
-namespace: cdi-system
+      kind: Namespace
