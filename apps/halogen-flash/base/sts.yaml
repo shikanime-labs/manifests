@@ -86,7 +86,7 @@ spec:
               subPath: peonist-ai/halogen-qwen4-35b-a3b-ht4
             - name: cache-huggingface
               mountPath: /root/.cache/huggingface
-            - name: cache-halogen-prompt
+            - name: cache-prompt
               mountPath: /cache
             - name: dev-kfd
               mountPath: /dev/kfd
@@ -144,7 +144,7 @@ spec:
         accessModes:
           - ReadWriteOncePod
     - metadata:
-        name: cache-halogen-prompt
+        name: cache-prompt
       spec:
         resources:
           requests:
