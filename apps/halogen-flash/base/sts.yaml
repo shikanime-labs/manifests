@@ -86,6 +86,8 @@ spec:
               subPath: peonist-ai/halogen-qwen4-35b-a3b-ht4
             - name: cache-huggingface
               mountPath: /root/.cache/huggingface
+            - name: prompt-cache
+              mountPath: /cache
             - name: dev-kfd
               mountPath: /dev/kfd
             - name: dev-dri
@@ -110,7 +112,7 @@ spec:
             - name: HALOGEN_WEIGHTS_LOCK
               value: "1"
             - name: HALOGEN_CACHE_DIR
-              value: /root/.cache/huggingface/halogen-prompt-cache
+              value: /cache
       volumes:
         - name: dev-kfd
           hostPath:
@@ -132,6 +134,15 @@ spec:
           - ReadWriteOncePod
     - metadata:
         name: cache-huggingface
+      spec:
+        resources:
+          requests:
+            storage: 128Gi
+        storageClassName: local-path
+        accessModes:
+          - ReadWriteOncePod
+    - metadata:
+        name: prompt-cache
       spec:
         resources:
           requests:
