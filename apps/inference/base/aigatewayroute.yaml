@@ -450,12 +450,12 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: z-ai
+        - name: halogen-flash
           priority: 0
-          modelNameOverride: glm-5.4
+          modelNameOverride: halogen-qwen4-35b-a3b
         - name: z-ai
           priority: 1
           modelNameOverride: glm-5.3-flash
-        - name: halogen-flash
+        - name: z-ai
           priority: 2
-          modelNameOverride: halogen-qwen4-35b-a3b
+          modelNameOverride: glm-5.4
