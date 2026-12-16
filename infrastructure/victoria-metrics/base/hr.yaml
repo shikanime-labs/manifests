@@ -129,5 +129,20 @@ spec:
                   - ReadWriteOncePod
     kube-state-metrics:
       replicas: 2
+      vmScrape:
+        spec:
+          endpoints:
+            - port: http
+              honorLabels: true
+              metricRelabelConfigs:
+                - action: labeldrop
+                  regex: (uid|container_id|image_id)
+                - if: '{__name__!~"up|scrape_.*|kube_state_metrics_.*|go_.*|process_.*"}'
+                  action: replace
+                  target_label: instance
+                  replacement: kube-state-metrics
+                - if: '{__name__!~"kube_pod_.*|up|scrape_.*|kube_state_metrics_.*|go_.*|process_.*"}'
+                  action: labeldrop
+                  regex: pod
     vmsingle:
       enabled: false
