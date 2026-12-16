@@ -125,7 +125,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
 subjects:
-  - name: tailscale:automata
+  - name: automata
     apiGroup: rbac.authorization.k8s.io
     kind: Group
 ---
@@ -139,6 +139,6 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
 subjects:
-  - name: tailscale:automata
+  - name: automata
     apiGroup: rbac.authorization.k8s.io
     kind: Group
