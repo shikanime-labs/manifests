@@ -111,8 +111,7 @@ spec:
               Container {{ $labels.container }} in {{ $labels.namespace }}/{{ $labels.pod }} carries {{ $value | humanize }} lifetime restarts while reporting Ready — a slow crashloop hiding behind a green surface. Root-cause the restarts (lastState.terminated reason) instead of restarting the pod; lifetime-average rates as low as ~3/day have masked real faults (manifests#3650).
         - alert: CanalRestartStorm
           expr: >-
-            (increase(kube_pod_container_status_restarts_total{namespace="kube-system",pod=~"rke2-canal-.*"}[1h]) > 3)
-            * on (namespace, pod) group_left(node) kube_pod_info
+            (increase(kube_pod_container_status_restarts_total{namespace="kube-system",pod=~"rke2-canal-.*"}[1h]) > 3) * on (namespace, pod) group_left(node) kube_pod_info
           for: 15m
           labels:
             severity: warning

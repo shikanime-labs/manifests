@@ -24,9 +24,9 @@ spec:
           networks:
             - name: default
               pod: {}
+          priorityClassName: shikanime-critical
           nodeSelector:
             kubernetes.io/arch: amd64
-          priorityClassName: shikanime-critical
           volumes:
             - name: rootdisk
               containerDisk:

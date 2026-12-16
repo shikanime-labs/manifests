@@ -45,8 +45,6 @@ jobs:
       - uses: shikanime-labs/actions/checkout@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - id: direnv
-        uses: shikanime-labs/actions/direnv@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
       - name: Run flake check
         run: nix flake check --accept-flake-config --no-pure-eval --system "${{ matrix.system }}"
         shell: bash
