@@ -59,12 +59,12 @@ writing patches. Repo-specific additions:
   `/spec/hostnames` clobbers the cluster flavor. Never either.
 - The five-key label set carries `version` synced to the base image tag —
   bump it in the same PR as any `newTag` change.
-- A `labels:` transformer with `includeTemplates: true` force-writes its
-  pairs onto every pod template. Distinguish a worker from the parent app
-  with a key OUTSIDE the transformer's pairs and select on that in the
-  Service/selector — otherwise `spec.selector does not match template
-  labels` at create time, a class of bug renders valid and only fails at
-  apply.
+- A `labels:` transformer writes its pairs onto resource metadata only —
+  neither pod templates nor selectors see them. Never add
+  `includeTemplates`: Flux's renderer also stamps that flag onto pod
+  templates and `volumeClaimTemplates`, which are immutable on a live
+  StatefulSet, so the next label bump fails the apply until each
+  affected StatefulSet is recreated.
 - Route-less apps (headless Service, DNS-only consumers) need no
   `*-tailnet` overlay; their labels live in `overlays/<cluster>/` — the
   terminal overlay the Flux path targets.

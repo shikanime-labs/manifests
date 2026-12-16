@@ -81,11 +81,14 @@ Don't use for: editing the Nix that *generates* manifests — that is
   per-cluster or per-flavor deltas go in the overlay that owns that
   flavor.
 - Workloads carry the two-key `app.kubernetes.io` label set
-  (`instance`, `name`) on selector, pod template, and the matching
-  Service selector. The five-key set with `includeTemplates: true` is
-  applied by overlay `labels:` blocks, not by base. Keep `version`
-  synced to the base image tag and bump it in the same PR as any
-  `newTag` change.
+  (`instance`, `name`) in base, on selector, pod template, and the
+  matching Service selector. Tailnet overlays carry the five-key set
+  (`component`, `instance`, `name`, `part-of`, `version`) on resource
+  metadata only, without `includeTemplates`: Flux's renderer also stamps
+  that flag onto pod templates and `volumeClaimTemplates`, which are
+  immutable on a live StatefulSet. Keep `version` synced to the base
+  image tag — bump it in the same PR as any `newTag` change. Plain
+  `nishir` overlays are label-free by pattern.
 - Probes dial the container port by name (`tcpSocket.port: http`), never
   a secondary-CNI or macvlan address — kubelet dials probes from the
   node network namespace and a host address restart-loops a healthy
