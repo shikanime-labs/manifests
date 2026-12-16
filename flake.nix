@@ -161,10 +161,7 @@
                 devlib.devenvModules.nix
                 devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
-                devlib.devenvModules.shikanime
               ];
-
-              github.workflows.skaffold.enable = true;
 
               packages = [
                 pkgs.age
