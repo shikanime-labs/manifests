@@ -37,7 +37,7 @@ spec:
           resources:
             requests:
               cpu: 25m
-              memory: 250Mi
+              memory: 64Mi
       volumes:
         - name: config
           configMap:
