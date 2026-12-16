@@ -54,11 +54,12 @@ history. The gateway hash-rings the pod endpoints on `x-sks-session-id`
 replica, requests without it balance normally. hermes ships the value per
 conversation (`session_affinity_header`).
 
-The prompt cache also persists to disk (`HALOGEN_CACHE_DIR` on the
-`cache-huggingface` local-path PVC, LRU-bounded by `HALOGEN_CACHE_DISK_GIB`
+The prompt cache also persists to disk (`HALOGEN_CACHE_DIR=/cache`, the
+default path from upstream's configuration docs, on the dedicated
+`prompt-cache` local-path PVC, LRU-bounded by `HALOGEN_CACHE_DISK_GIB`
 at its 64 GiB default), so a conversation survives a pod roll and is
 restored byte-identical on its next turn instead of re-prefilling from
-scratch (#3893).
+scratch (#3893, #3896).
 
 The engine serves Prometheus `llamacpp:*` series on its published API port
 (`:8731/metrics`); the engine port `:8730` is loopback-only.
