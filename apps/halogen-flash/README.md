@@ -56,7 +56,7 @@ conversation (`session_affinity_header`).
 
 The prompt cache also persists to disk (`HALOGEN_CACHE_DIR=/cache`, the
 default path from upstream's configuration docs, on the dedicated
-`prompt-cache` local-path PVC, LRU-bounded by `HALOGEN_CACHE_DISK_GIB`
+`cache-halogen-prompt` local-path PVC, LRU-bounded by `HALOGEN_CACHE_DISK_GIB`
 at its 64 GiB default), so a conversation survives a pod roll and is
 restored byte-identical on its next turn instead of re-prefilling from
 scratch (#3893, #3896).
