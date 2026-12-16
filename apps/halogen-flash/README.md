@@ -61,5 +61,10 @@ at its 64 GiB default), so a conversation survives a pod roll and is
 restored byte-identical on its next turn instead of re-prefilling from
 scratch (#3893, #3896).
 
+`HALOGEN_NGRAM_PREWARM=1` reads the model's lookup table into the page
+cache once at startup (background, lowest priority, capped to free memory
+less 4 GiB), so first prompts after a restart prefill at full speed and
+the KV pool stops evicting the table's pages (#3900).
+
 The engine serves Prometheus `llamacpp:*` series on its published API port
 (`:8731/metrics`); the engine port `:8730` is loopback-only.

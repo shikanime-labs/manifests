@@ -113,6 +113,8 @@ spec:
               value: "1"
             - name: HALOGEN_CACHE_DIR
               value: /cache
+            - name: HALOGEN_NGRAM_PREWARM
+              value: "1"
       volumes:
         - name: dev-kfd
           hostPath:
