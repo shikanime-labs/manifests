@@ -14,7 +14,7 @@ patches:
           - name: meta
             sectionName: http
     target:
-      name: meta-redirect
+      name: mautrix-meta-redirect
       kind: HTTPRoute
   - patch: |-
       - op: add
@@ -26,7 +26,7 @@ patches:
           - name: meta
             sectionName: https
     target:
-      name: meta
+      name: mautrix-meta
       kind: HTTPRoute
 labels:
   - pairs:
