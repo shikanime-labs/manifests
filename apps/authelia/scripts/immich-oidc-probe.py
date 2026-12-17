@@ -82,7 +82,9 @@ def request(opener, url):
 
 def redirect_error(headers):
     location = headers.get("Location") or ""
-    query = urllib.parse.parse_qs(urllib.parse.urlsplit(location).query)
+    query = urllib.parse.parse_qs(
+        urllib.parse.urlsplit(location).query, keep_blank_values=True
+    )
     return query.get("error", [None])[0]
 
 
@@ -115,7 +117,8 @@ def report(results, as_json, code=None):
                 f"{verdict} {result['check']}: {result['target']} -> {result['detail']}"
             )
     passed = sum(result["ok"] for result in results)
-    print(f"{passed}/{len(results)} checks passed")
+    summary = f"{passed}/{len(results)} checks passed"
+    print(summary, file=sys.stderr if as_json else sys.stdout)
     if code is not None:
         return code
     return 0 if passed == len(results) else 1
@@ -171,12 +174,17 @@ def main():
             document = json.loads(body) if status == 200 else {}
         except ValueError:
             document = {}
+        if not isinstance(document, dict):
+            document = {}
+        issuer = document.get("issuer")
         endpoints = document.get("authorization_endpoint"), document.get("jwks_uri")
         record(
             "discovery",
             origin,
-            document.get("issuer", "").rstrip("/") == origin and all(endpoints),
-            f"HTTP {status} issuer={document.get('issuer')}",
+            isinstance(issuer, str)
+            and issuer.rstrip("/") == origin
+            and all(isinstance(e, str) and e for e in endpoints),
+            f"HTTP {status} issuer={issuer}",
         )
         if not results[-1]["ok"]:
             return report(results, args.json, 2)
@@ -206,7 +214,10 @@ def main():
             error = redirect_error(headers)
             expected = "invalid_client" if client_id == control else "invalid_request"
             record(check, target, error == expected, f"HTTP {status} error={error}")
-    return report(results, args.json)
+    inconclusive = not all(
+        result["ok"] for result in results if result["check"].startswith("control")
+    )
+    return report(results, args.json, 2 if inconclusive else None)
 
 
 if __name__ == "__main__":
