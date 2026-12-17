@@ -7,3 +7,7 @@ patches:
     target:
       name: cdi
       kind: Namespace
+  - path: patch-operator-priority.yaml
+    target:
+      kind: Deployment
+      name: cdi-operator
