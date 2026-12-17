@@ -15,6 +15,7 @@ rules:
       - namespaces
       - events
       - persistentvolumeclaims
+      - persistentvolumes
       - configmaps
       - nodes
     apiGroups:
@@ -95,6 +96,33 @@ rules:
     verbs:
       - get
       - list
+  - resources:
+      - virtualmachines
+      - virtualmachineinstances
+    apiGroups:
+      - kubevirt.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - nodes
+      - replicas
+    apiGroups:
+      - longhorn.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - machines
+      - machinesets
+    apiGroups:
+      - cluster.x-k8s.io
+    verbs:
+      - get
+      - list
+      - watch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
