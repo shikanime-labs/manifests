@@ -187,7 +187,7 @@ spec:
   accessModes:
     - ReadWriteMany
   capacity:
-    storage: 64Gi
+    storage: 128Gi
   claimRef:
     name: movies-data
     namespace: shikanime
