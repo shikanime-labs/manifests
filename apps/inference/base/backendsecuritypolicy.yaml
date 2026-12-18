@@ -158,3 +158,19 @@ spec:
     secretRef:
       name: nvidia-key
       namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: albert
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: albert
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: albert-key
+      namespace: shikanime

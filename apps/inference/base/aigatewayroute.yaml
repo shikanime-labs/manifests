@@ -512,3 +512,48 @@ spec:
         - name: z-ai
           priority: 2
           modelNameOverride: glm-5.4
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: albert
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: albert/gpt-oss-120b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: gpt-oss-120b
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: albert/bge-m3
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: bge-m3
+
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: albert/whisper-large-v3
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: whisper-large-v3

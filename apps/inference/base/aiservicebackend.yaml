@@ -135,3 +135,16 @@ spec:
     name: nvidia
     kind: Backend
     group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: albert
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: albert
+    kind: Backend
+    group: gateway.envoyproxy.io
