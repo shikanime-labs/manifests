@@ -24,3 +24,17 @@ spec:
         - 502
         - 503
         - 504
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: z-ai-mcp
+spec:
+  targetRefs:
+    - name: z-ai-mcp
+      group: gateway.networking.k8s.io
+      kind: HTTPRoute
+  requestBuffer:
+    limit: 50Mi
+  retry:
+    numRetries: 0
