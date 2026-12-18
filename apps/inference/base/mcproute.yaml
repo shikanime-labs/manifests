@@ -9,6 +9,8 @@ spec:
       kind: Gateway
       group: gateway.networking.k8s.io
   path: /mcp/z-ai
+  hostnames:
+    - inference.i.shikanime.studio
   backendRefs:
     - name: z-ai-web-reader
       kind: Backend
