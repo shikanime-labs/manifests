@@ -146,11 +146,14 @@ spec:
         - name: z-ai
           priority: 0
           modelNameOverride: glm-5.3-flash
-        - name: nous
+        - name: mistral
           priority: 1
+          modelNameOverride: zai-glm-5-3-flash
+        - name: nous
+          priority: 2
           modelNameOverride: z-ai/glm-5.3-flash
         - name: openrouter
-          priority: 2
+          priority: 3
           modelNameOverride: z-ai/glm-5.3-flash
     - matches:
         - headers:
@@ -164,11 +167,14 @@ spec:
         - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
-        - name: nous
+        - name: mistral
           priority: 1
+          modelNameOverride: zai-glm-5-4
+        - name: nous
+          priority: 2
           modelNameOverride: z-ai/glm-5.4
         - name: openrouter
-          priority: 2
+          priority: 3
           modelNameOverride: z-ai/glm-5.4
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
@@ -334,11 +340,14 @@ spec:
         - name: deepseek
           priority: 0
           modelNameOverride: deepseek-flash
-        - name: nous
+        - name: mistral
           priority: 1
+          modelNameOverride: deepseek-v4-1-flash-1017
+        - name: nous
+          priority: 2
           modelNameOverride: ~deepseek/deepseek-flash-latest
         - name: openrouter
-          priority: 2
+          priority: 3
           modelNameOverride: ~deepseek/deepseek-flash-latest
     - matches:
         - headers:
@@ -352,11 +361,14 @@ spec:
         - name: deepseek
           priority: 0
           modelNameOverride: deepseek-flash
-        - name: nous
+        - name: mistral
           priority: 1
+          modelNameOverride: deepseek-v4-1-flash-1017
+        - name: nous
+          priority: 2
           modelNameOverride: ~deepseek/deepseek-flash-latest
         - name: openrouter
-          priority: 2
+          priority: 3
           modelNameOverride: ~deepseek/deepseek-flash-latest
     - matches:
         - headers:
@@ -432,6 +444,47 @@ spec:
           priority: 1
         - name: openrouter
           priority: 2
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: nvidia
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-3-ultra-550b-a55b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-3.5-lightning-30b-a3b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-3.5-super-vl-120b-a12b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute

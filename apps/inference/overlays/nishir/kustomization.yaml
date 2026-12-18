@@ -54,6 +54,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - meta-key/.enc.env
+  - name: nvidia-key
+    namespace: shikanime
+    envs:
+      - nvidia-key/.enc.env
 patches:
   - patch: |-
       - op: add
