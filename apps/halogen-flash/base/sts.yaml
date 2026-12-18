@@ -109,6 +109,8 @@ spec:
               value: "1048576"
             - name: HALOGEN_MAX_TOK
               value: "16384"
+            - name: HALOGEN_MAX_TOKENS_CAP
+              value: "128000"
             - name: HALOGEN_WEIGHTS_LOCK
               value: "1"
             - name: HALOGEN_CACHE_DIR
