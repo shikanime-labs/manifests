@@ -459,3 +459,23 @@ spec:
         - name: z-ai
           priority: 2
           modelNameOverride: glm-5.4
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: nvidia
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/minimax-m3.1-flash
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: minimaxai/minimax-m3.1-flash
