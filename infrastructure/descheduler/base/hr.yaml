@@ -163,8 +163,10 @@ spec:
                     - kube-system
                     - longhorn-system
                     - tailscale-system
+                    - external-dns-system
+                    - flux-system
                 targetThresholds:
-                  pods: 85
+                  pods: 95
                 thresholds:
                   pods: 60
         - name: spread
