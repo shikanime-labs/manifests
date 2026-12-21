@@ -62,7 +62,8 @@ spec:
           end
           if dirty then
             local out = cjson.encode(req)
-            handle:replaceBody(out, #out, false)
+            body:setBytes(out)
+            handle:headers():replace("content-length", tostring(#out))
           end
         end
 
