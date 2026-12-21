@@ -187,6 +187,40 @@ local function handle_chat_request(handle)
   handle:headers():replace("content-length", tostring(#stripped))
 end
 
+-- normalize provider-specific out-of-credit responses to 402
+local CREDIT_SIGNATURES = {
+  "exhausted credit", "insufficient balance", "prepayment credits are depleted",
+  "resource package"
+}
+
+local function credit_exhausted(text)
+  local lower = string.lower(text)
+  for _, sig in ipairs(CREDIT_SIGNATURES) do
+    if string.find(lower, sig, 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+function envoy_on_response(handle)
+  local path = handle:headers():get(":path") or ""
+  if not string.find(path, "/v1/") then
+    return
+  end
+  local status = tonumber(handle:headers():get(":status") or "")
+  if status == nil or status < 400 or status == 402 then
+    return
+  end
+  local body = handle:body()
+  if body == nil then
+    return
+  end
+  if credit_exhausted(body:getBytes(0, body:length())) then
+    handle:headers():replace(":status", "402")
+  end
+end
+
 function envoy_on_request(handle)
   local path = handle:headers():get(":path") or ""
   if string.find(path, "/v1/chat/completions") then
