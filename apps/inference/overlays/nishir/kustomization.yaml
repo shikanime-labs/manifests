@@ -8,11 +8,6 @@ resources:
   - gatewayconfig.yaml
   - securitypolicy.yaml
 namespace: shikanime
-configMapGenerator:
-  - name: inference-normalize-lua
-    namespace: shikanime
-    files:
-      - lua=inference-normalize/policy.lua
 configurations:
   - namereference.yaml
 secretGenerator:

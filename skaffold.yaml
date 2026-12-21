@@ -2,6 +2,11 @@ apiVersion: skaffold/v4beta9
 kind: Config
 metadata:
   name: shikanime
+build:
+  artifacts:
+    - custom:
+        buildCommand: wharf skaffold build --flake .#inference-normalize-oci-image --option accept-flake-config=true
+      image: ghcr.io/shikanime-labs/manifests/inference-normalize
 profiles:
   - name: nishir-tailnet
     activation:

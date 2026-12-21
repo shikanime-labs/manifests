@@ -8,16 +8,18 @@ spec:
     - name: inference
       group: gateway.networking.k8s.io
       kind: Gateway
-  lua:
-    - type: ValueRef
-      valueRef:
-        name: inference-normalize-lua
-        group: v1
-        kind: ConfigMap
-      filterContext:
+  wasm:
+    - name: inference-normalize
+      # A module that fails to load must not take the whole gateway down.
+      failOpen: true
+      code:
+        url: ghcr.io/shikanime-labs/manifests/inference-normalize:08eaa1c9-dirty@sha256:02d5bd2f3471b8f1cfed4f874fb41ae4cbe375cebdfec6bbee5dfc6acf594848
+        type: Image
+      config:
+        # providers whose chains reach strict schema upstreams
         prefixes:
-          albert/: true
-          deepseek/: true
-          openai/: true
-          shikanime/: true
-          z-ai/: true
+          - albert/
+          - deepseek/
+          - openai/
+          - shikanime/
+          - z-ai/

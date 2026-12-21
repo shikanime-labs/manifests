@@ -36,6 +36,18 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    wharf = {
+      url = "github:shikanime-labs/wharf";
+      inputs = {
+        devenv.follows = "devenv";
+        devlib.follows = "devlib";
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   nixConfig = {
@@ -67,8 +79,21 @@
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
-      perSystem = { lib, pkgs, ... }: with lib;
+      perSystem =
         {
+          lib,
+          pkgs,
+          system,
+          ...
+        }:
+        with lib;
+        {
+          packages = optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
+            inference-normalize-oci-image = pkgs.callPackage ./pkgs/inference-normalize-oci-image/default.nix {
+              inference-normalize = pkgs.callPackage ./pkgs/inference-normalize/default.nix { };
+            };
+          };
+
           devenv = {
             modules = [
               {
@@ -160,10 +185,9 @@
                 devlib.devenvModules.git
                 devlib.devenvModules.nix
                 devlib.devenvModules.opentofu
+                devlib.devenvModules.rust
                 devlib.devenvModules.shell
               ];
-
-              languages.lua.enable = true;
 
               packages = [
                 pkgs.age
@@ -181,9 +205,10 @@
                 pkgs.kubernetes-helm
                 pkgs.kustomize
                 pkgs.prometheus-alertmanager
-                pkgs.ssh-to-age
                 pkgs.skaffold
+                pkgs.ssh-to-age
                 pkgs.victorialogs
+                inputs.wharf.packages.${pkgs.system}.default
               ];
 
               tasks = {

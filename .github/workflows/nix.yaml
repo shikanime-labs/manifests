@@ -78,7 +78,7 @@ jobs:
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
+        uses: shikanime-labs/actions/direnv@542ea6d1b77e4475555b747c02a43554bb03f66c
       - id: nix
         uses: shikanime-labs/actions/nix/integration@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:

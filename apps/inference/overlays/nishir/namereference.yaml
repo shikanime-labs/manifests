@@ -14,9 +14,3 @@ nameReference:
       - kind: SecurityPolicy
         path: spec/apiKeyAuth/credentialRefs/name
         group: gateway.envoyproxy.io
-  - version: v1
-    kind: ConfigMap
-    fieldSpecs:
-      - kind: EnvoyExtensionPolicy
-        path: spec/lua/valueRef/name
-        group: gateway.envoyproxy.io

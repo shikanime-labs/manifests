@@ -37,9 +37,10 @@ jobs:
           username: ${{ github.actor }}
       - uses: shikanime-labs/actions/nix/setup@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
+          extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
+        uses: shikanime-labs/actions/direnv@542ea6d1b77e4475555b747c02a43554bb03f66c
       - id: skaffold
         uses: shikanime-labs/actions/skaffold/integration@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
@@ -88,9 +89,10 @@ jobs:
           username: ${{ github.actor }}
       - uses: shikanime-labs/actions/nix/setup@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
+          extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
+        uses: shikanime-labs/actions/direnv@542ea6d1b77e4475555b747c02a43554bb03f66c
       - id: skaffold
         uses: shikanime-labs/actions/skaffold/integration@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
@@ -115,6 +117,7 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: shikanime-labs/actions/nix/setup@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
         with:
+          extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-profiles-jobs
         uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@a91a9b57c78121e303aa30aea2d8ed2ee03ff45f
