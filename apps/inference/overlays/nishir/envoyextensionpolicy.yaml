@@ -4,10 +4,10 @@ metadata:
   name: inference
   namespace: shikanime
 spec:
-  targetRef:
-    name: inference
-    group: gateway.networking.k8s.io
-    kind: Gateway
+  targetRefs:
+    - name: inference
+      group: gateway.networking.k8s.io
+      kind: Gateway
   lua:
     - type: ValueRef
       valueRef:
