@@ -123,6 +123,14 @@ when z-ai is unavailable, `z-ai/glm-5.4` and
 Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
 AI Studio endpoint, and the catch-all to nous/openrouter.
 
+Each provider also carries a `provider/auto` alias pinned to its
+curated best model — `z-ai/auto` to glm-5.4, `mistralai/auto` to
+Mistral 5 Flash, `qwen/auto` to the halogen qwen4, `deepseek/auto` to
+deepseek-flash, `google/auto` to gemini-4-carbon, `openai/auto` to
+gpt-6.2-sol, `meta/auto` to muse-wonder-1.0, `nvidia/auto` to
+nemotron-3.5-super-vl and `albert/auto` to gpt-oss-120b — re-pointed
+when the curation moves.
+
 ## Web UI
 
 The llama.cpp built-in chat UI (same `:9931` port) is exposed through the

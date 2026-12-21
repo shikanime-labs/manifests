@@ -512,6 +512,151 @@ spec:
         - name: z-ai
           priority: 2
           modelNameOverride: glm-5.4
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: z-ai
+          priority: 0
+          modelNameOverride: glm-5.4
+        - name: nous
+          priority: 1
+          modelNameOverride: z-ai/glm-5.4
+        - name: openrouter
+          priority: 2
+          modelNameOverride: z-ai/glm-5.4
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: mistralai/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: mistral
+          priority: 0
+          modelNameOverride: mistral-5-flash
+        - name: nous
+          priority: 1
+          modelNameOverride: mistralai/mistral-5-flash
+        - name: openrouter
+          priority: 2
+          modelNameOverride: mistralai/mistral-5-flash
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: qwen/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 3600s
+      backendRefs:
+        - name: halogen-flash
+          priority: 0
+          modelNameOverride: halogen-qwen4-35b-a3b
+        - name: nous
+          priority: 1
+          modelNameOverride: qwen/qwen4-35b-a3b
+        - name: openrouter
+          priority: 2
+          modelNameOverride: qwen/qwen4-35b-a3b
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: deepseek/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: deepseek
+          priority: 0
+          modelNameOverride: deepseek-flash
+        - name: nous
+          priority: 1
+          modelNameOverride: ~deepseek/deepseek-flash-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~deepseek/deepseek-flash-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: google/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: google
+          priority: 0
+          modelNameOverride: gemini-4-carbon
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: openai
+          priority: 0
+          modelNameOverride: gpt-6.2-sol
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-wonder-1.0
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: nemotron-3.5-super-vl-120b-a12b
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: albert/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: gpt-oss-120b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
