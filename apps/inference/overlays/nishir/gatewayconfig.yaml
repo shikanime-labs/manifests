@@ -4,6 +4,17 @@ metadata:
   name: inference
   namespace: shikanime
 spec:
+  # Token usage metadata emitted per request, consumed by usage-based rate
+  # limiting (BackendTrafficPolicy rateLimit cost from Metadata).
+  globalLLMRequestCosts:
+    - metadataKey: llm_input_token
+      type: InputToken
+    - metadataKey: llm_cached_input_token
+      type: CachedInputToken
+    - metadataKey: llm_output_token
+      type: OutputToken
+    - metadataKey: llm_total_token
+      type: TotalToken
   # Enables the ai-gateway ext-proc extension for the inference Gateway
   # (referenced via the aigateway.envoyproxy.io/gateway-config annotation).
   # The ai-gateway admission webhook requires extProc.kubernetes to be a

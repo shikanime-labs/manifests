@@ -47,6 +47,13 @@ spec:
           # An Invalid Lua policy sets a 500 direct_response on every attached
           # route (universal 500 on the inference Gateway after #4030).
           enableLua: true
+        # Redis-backed store for the global rate limit service, used by
+        # usage-based (token) rate limiting on the inference Gateway.
+        rateLimit:
+          backend:
+            type: Redis
+            redis:
+              url: redis://ratelimit-valkey.envoy-gateway-system.svc.cluster.local:6379
         # Wire the ai-gateway extension into Envoy Gateway's xDS translation so
         # the inference Gateway emits its ext-proc filter bundle. Without this,
         # the ai-gateway controller never gets called back and the data plane

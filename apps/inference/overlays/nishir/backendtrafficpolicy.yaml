@@ -4,9 +4,9 @@ metadata:
   name: inference
 spec:
   targetRefs:
-    - name: inference
-      group: gateway.networking.k8s.io
-      kind: Gateway
+  - name: inference
+    group: gateway.networking.k8s.io
+    kind: Gateway
   requestBuffer:
     limit: 50Mi
   retry:
@@ -14,13 +14,537 @@ spec:
     numAttemptsPerPriority: 1
     retryOn:
       triggers:
-        - reset
-        - reset-before-request
-        - connect-failure
-        - retriable-status-codes
+      - reset
+      - reset-before-request
+      - connect-failure
+      - retriable-status-codes
       httpStatusCodes:
-        - 402
-        - 429
-        - 502
-        - 503
-        - 504
+      - 402
+      - 429
+      - 502
+      - 503
+      - 504
+  rateLimit:
+    type: Global
+    global:
+      rules:
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: deepseek/deepseek-flash-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: deepseek/deepseek-pro-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: google/gemini-carbon-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: google/gemini-helium-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: google/gemini-neon-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: meta/muse-ember-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: meta/muse-spark-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: meta/muse-wonder-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: mistralai/mistral-flash-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: mistralai/mistral-nano-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: moonshotai/kimi-pro-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: nvidia/nemotron-lightning-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: nvidia/nemotron-super-vl-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: nvidia/nemotron-ultra-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/gpt-astra-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/gpt-luna-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/gpt-oss-120b
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/gpt-sol-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/gpt-terra-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: openai/whisper-large-v3
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: qwen/qwen-27b-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: qwen/qwen-35b-a3b-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: qwen/qwen3-embedding-4b
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: shikanime/auto
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: z-ai/glm-flash-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
+      - clientSelectors:
+        - headers:
+          - name: x-inference-client-id
+            type: Distinct
+        - headers:
+          - name: x-ai-eg-model
+            type: Exact
+            value: z-ai/glm-latest
+        limit:
+          requests: 100000
+          unit: Hour
+        cost:
+          request:
+            from: Number
+            number: 0
+          response:
+            from: Metadata
+            metadata:
+              namespace: io.envoy.ai_gateway
+              key: llm_total_token
