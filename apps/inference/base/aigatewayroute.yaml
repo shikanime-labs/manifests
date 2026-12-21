@@ -482,6 +482,12 @@ spec:
         - name: nvidia
           priority: 0
           modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -494,6 +500,12 @@ spec:
         - name: nvidia
           priority: 0
           modelNameOverride: nvidia/nemotron-3.5-lightning-30b-a3b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3.5-lightning
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3.5-lightning
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -506,6 +518,12 @@ spec:
         - name: nvidia
           priority: 0
           modelNameOverride: nvidia/nemotron-3.5-super-vl-120b-a12b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3.5-super-vl
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3.5-super-vl
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
