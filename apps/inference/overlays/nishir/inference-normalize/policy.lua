@@ -179,8 +179,15 @@ local function handle_chat_request(handle)
   if not dirty then
     return
   end
-  local ctx = handle:filterContext()
-  if type(ctx) ~= "table" or type(ctx.prefixes) ~= "table" or not scoped(model or "", ctx.prefixes) then
+  -- filterContext is a read-only proxy: type() reports userdata and field
+  -- access returns nil, but the nested tables resolve through iteration
+  local prefixes
+  for key, value in pairs(handle:filterContext()) do
+    if key == "prefixes" then
+      prefixes = value
+    end
+  end
+  if type(prefixes) ~= "table" or not scoped(model or "", prefixes) then
     return
   end
   body:setBytes(stripped)
