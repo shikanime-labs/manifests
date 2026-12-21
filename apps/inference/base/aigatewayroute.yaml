@@ -41,10 +41,10 @@ spec:
           modelNameOverride: mistral-5-flash
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-flash-latest
+          modelNameOverride: mistralai/mistral-5-flash
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-flash-latest
+          modelNameOverride: mistralai/mistral-5-flash
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -59,10 +59,10 @@ spec:
           modelNameOverride: mistral-5-nano
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-nano-latest
+          modelNameOverride: mistralai/mistral-5-nano
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-nano-latest
+          modelNameOverride: mistralai/mistral-5-nano
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -104,9 +104,6 @@ spec:
           modelNameOverride: qwen/qwen3-embedding-4b
         - name: nous
           priority: 1
-          modelNameOverride: qwen/qwen3-embedding-4b
-        - name: openrouter
-          priority: 2
           modelNameOverride: qwen/qwen3-embedding-4b
     - matches:
         - headers:
@@ -172,10 +169,10 @@ spec:
           modelNameOverride: z-ai/glm-5.3-flash
         - name: nous
           priority: 3
-          modelNameOverride: ~z-ai/glm-flash-latest
+          modelNameOverride: z-ai/glm-5.3-flash
         - name: openrouter
           priority: 4
-          modelNameOverride: ~z-ai/glm-flash-latest
+          modelNameOverride: z-ai/glm-5.3-flash
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -193,10 +190,10 @@ spec:
           modelNameOverride: zai-glm-5-4
         - name: nous
           priority: 2
-          modelNameOverride: ~z-ai/glm-latest
+          modelNameOverride: z-ai/glm-5.4
         - name: openrouter
           priority: 3
-          modelNameOverride: ~z-ai/glm-latest
+          modelNameOverride: z-ai/glm-5.4
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -400,10 +397,10 @@ spec:
           modelNameOverride: deepseek-v4-flash-0731
         - name: nous
           priority: 3
-          modelNameOverride: ~deepseek/deepseek-flash-latest
+          modelNameOverride: deepseek/deepseek-v4-flash-0731
         - name: openrouter
           priority: 4
-          modelNameOverride: ~deepseek/deepseek-flash-latest
+          modelNameOverride: deepseek/deepseek-v4-flash-0731
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -418,10 +415,10 @@ spec:
           modelNameOverride: deepseek-v4-pro
         - name: nous
           priority: 1
-          modelNameOverride: ~deepseek/deepseek-pro-latest
+          modelNameOverride: deepseek/deepseek-v4-pro
         - name: openrouter
           priority: 2
-          modelNameOverride: ~deepseek/deepseek-pro-latest
+          modelNameOverride: deepseek/deepseek-v4-pro
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -444,8 +441,10 @@ spec:
           modelNameOverride: muse-wonder-1.0
         - name: nous
           priority: 1
+          modelNameOverride: meta/muse-wonder
         - name: openrouter
           priority: 2
+          modelNameOverride: meta/muse-wonder
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -554,10 +553,10 @@ spec:
           modelNameOverride: halogen-qwen4-35b-a3b
         - name: nous
           priority: 5
-          modelNameOverride: ~deepseek/deepseek-flash-latest
+          modelNameOverride: deepseek/deepseek-v4-flash-0731
         - name: openrouter
           priority: 6
-          modelNameOverride: ~deepseek/deepseek-flash-latest
+          modelNameOverride: deepseek/deepseek-v4-flash-0731
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -580,7 +579,7 @@ spec:
           modelNameOverride: moonshotai/kimi-k3.1-pro
         - name: nous
           priority: 1
-          modelNameOverride: ~moonshotai/kimi-pro-latest
+          modelNameOverride: moonshotai/kimi-k3.1-pro
         - name: openrouter
           priority: 2
-          modelNameOverride: ~moonshotai/kimi-pro-latest
+          modelNameOverride: moonshotai/kimi-k3.1-pro
