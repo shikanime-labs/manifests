@@ -118,7 +118,8 @@ Body: { "model": "<provider/model>", "messages": [...] }
 Served locally: `qwen/qwen3-embedding-4b`. The
 remaining routes go to remote providers only: `qwen/qwen4-35b-a3b` to
 `apps/halogen-flash` with the `shikanime/auto` alias falling back there
-after z-ai and Mistral, with DeepSeek as the last resort, `z-ai/glm-5.4` and
+after z-ai, Mistral and Albert, with the nous and openrouter deepseek
+tiers as the last resort, `z-ai/glm-5.4` and
 `z-ai/glm-5.3-flash` to the Z.ai coding-plan endpoint, `mistralai/*` to
 Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
 AI Studio endpoint, and the catch-all to nous/openrouter.
