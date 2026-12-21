@@ -224,6 +224,13 @@ end
 function envoy_on_request(handle)
   local path = handle:headers():get(":path") or ""
   if string.find(path, "/v1/chat/completions") then
+    -- temporary diagnostic for #4051: what does this filter actually see
+    local dbg_body = handle:body()
+    local dbg_ctx = handle:filterContext()
+    handle:logWarn("inference-normalize diag path=" .. path ..
+      " body=" .. (dbg_body and "yes len=" .. dbg_body:length() or "nil") ..
+      " ctx=" .. type(dbg_ctx) ..
+      " ctx_prefixes=" .. (type(dbg_ctx) == "table" and type(dbg_ctx.prefixes) or "n/a"))
     handle_chat_request(handle)
   end
 end
