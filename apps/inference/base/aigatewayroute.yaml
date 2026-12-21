@@ -31,7 +31,7 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: mistralai/mistral-5-flash
+              value: mistralai/mistral-flash-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -41,15 +41,15 @@ spec:
           modelNameOverride: mistral-5-flash
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-5-flash
+          modelNameOverride: mistralai/mistral-flash-latest
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-5-flash
+          modelNameOverride: mistralai/mistral-flash-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: mistralai/mistral-5-nano
+              value: mistralai/mistral-nano-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -59,10 +59,10 @@ spec:
           modelNameOverride: mistral-5-nano
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-5-nano
+          modelNameOverride: mistralai/mistral-nano-latest
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-5-nano
+          modelNameOverride: mistralai/mistral-nano-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -156,7 +156,7 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: z-ai/glm-5.3-flash
+              value: z-ai/glm-flash-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -167,17 +167,20 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: zai-glm-5-3-flash
-        - name: nous
+        - name: nvidia
           priority: 2
           modelNameOverride: z-ai/glm-5.3-flash
-        - name: openrouter
+        - name: nous
           priority: 3
-          modelNameOverride: z-ai/glm-5.3-flash
+          modelNameOverride: ~z-ai/glm-flash-latest
+        - name: openrouter
+          priority: 4
+          modelNameOverride: ~z-ai/glm-flash-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: z-ai/glm-5.4
+              value: z-ai/glm-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -190,10 +193,10 @@ spec:
           modelNameOverride: zai-glm-5-4
         - name: nous
           priority: 2
-          modelNameOverride: z-ai/glm-5.4
+          modelNameOverride: ~z-ai/glm-latest
         - name: openrouter
           priority: 3
-          modelNameOverride: z-ai/glm-5.4
+          modelNameOverride: ~z-ai/glm-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -555,3 +558,29 @@ spec:
         - name: openrouter
           priority: 6
           modelNameOverride: ~deepseek/deepseek-flash-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: moonshot
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: moonshotai/kimi-pro-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: moonshotai/kimi-k3.1-pro
+        - name: nous
+          priority: 1
+          modelNameOverride: ~moonshotai/kimi-pro-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~moonshotai/kimi-pro-latest
