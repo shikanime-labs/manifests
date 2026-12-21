@@ -4,9 +4,6 @@ local REASONING_KEYS = {
   ["reasoning_details"] = true
 }
 
--- Pure-Lua JSON field removal: keeps strict validator happy (no require/cjson)
--- and preserves the original byte layout of everything else.
-
 local function skip_ws(s, i)
   local n = #s
   while i <= n do
@@ -20,7 +17,6 @@ local function skip_ws(s, i)
   return i
 end
 
--- s[i] must be '"'; returns the index just past the closing quote
 local function scan_string(s, i)
   local n = #s
   local j = i + 1
@@ -47,7 +43,6 @@ local function decode_string_token(token)
   end))
 end
 
--- returns the index just past the JSON value starting at or after i
 local function scan_value(s, i)
   local n = #s
   i = skip_ws(s, i)
@@ -85,7 +80,6 @@ local function scan_value(s, i)
   return j
 end
 
--- single pass: capture the top-level "model" string and drop reasoning keys
 local function process(s)
   local out = {}
   local out_len = 0
@@ -158,8 +152,6 @@ local function process(s)
   return table.concat(out), dirty, model
 end
 
--- providers whose chains reach strict schema upstreams
--- prefixes is the filterContext YAML map like { ["albert/"] = true }
 local function scoped(model, prefixes)
   for prefix, _ in pairs(prefixes) do
     if string.sub(model, 1, #prefix) == prefix then
@@ -179,8 +171,6 @@ local function handle_chat_request(handle)
   if not dirty then
     return
   end
-  -- filterContext is a read-only proxy: type() reports userdata and field
-  -- access returns nil, but the nested tables resolve through iteration
   local prefixes
   for key, value in pairs(handle:filterContext()) do
     if key == "prefixes" then
@@ -194,7 +184,6 @@ local function handle_chat_request(handle)
   handle:headers():replace("content-length", tostring(#stripped))
 end
 
--- normalize provider-specific out-of-credit responses to 402
 local CREDIT_SIGNATURES = {
   "exhausted credit", "insufficient balance", "prepayment credits are depleted",
   "resource package"
