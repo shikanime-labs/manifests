@@ -209,7 +209,7 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-carbon
+              value: google/gemini-carbon-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -219,13 +219,15 @@ spec:
           modelNameOverride: gemini-4-carbon
         - name: nous
           priority: 1
+          modelNameOverride: gemini-4-carbon
         - name: openrouter
           priority: 2
+          modelNameOverride: gemini-4-carbon
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-neon
+              value: google/gemini-neon-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -235,13 +237,15 @@ spec:
           modelNameOverride: gemini-4-neon
         - name: nous
           priority: 1
+          modelNameOverride: gemini-4-neon
         - name: openrouter
           priority: 2
+          modelNameOverride: gemini-4-neon
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-hydrogen
+              value: google/gemini-hydrogen-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -251,13 +255,15 @@ spec:
           modelNameOverride: gemini-4-hydrogen
         - name: nous
           priority: 1
+          modelNameOverride: gemini-4-hydrogen
         - name: openrouter
           priority: 2
+          modelNameOverride: gemini-4-hydrogen
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-argon
+              value: google/gemini-argon-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -267,8 +273,10 @@ spec:
           modelNameOverride: gemini-4-argon
         - name: nous
           priority: 1
+          modelNameOverride: gemini-4-argon
         - name: openrouter
           priority: 2
+          modelNameOverride: gemini-4-argon
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -281,7 +289,7 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.2-sol
+              value: openai/gpt-sol-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -291,13 +299,15 @@ spec:
           modelNameOverride: gpt-6.2-sol
         - name: nous
           priority: 1
+          modelNameOverride: gpt-6.2-sol
         - name: openrouter
           priority: 2
+          modelNameOverride: gpt-6.2-sol
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.2-astra
+              value: openai/gpt-astra-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -307,13 +317,15 @@ spec:
           modelNameOverride: gpt-6.2-astra
         - name: nous
           priority: 1
+          modelNameOverride: gpt-6.2-astra
         - name: openrouter
           priority: 2
+          modelNameOverride: gpt-6.2-astra
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.1-terra
+              value: openai/gpt-terra-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -323,13 +335,15 @@ spec:
           modelNameOverride: gpt-6.1-terra
         - name: nous
           priority: 1
+          modelNameOverride: gpt-6.1-terra
         - name: openrouter
           priority: 2
+          modelNameOverride: gpt-6.1-terra
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6-luna
+              value: openai/gpt-luna-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -339,8 +353,10 @@ spec:
           modelNameOverride: gpt-6-luna
         - name: nous
           priority: 1
+          modelNameOverride: gpt-6-luna
         - name: openrouter
           priority: 2
+          modelNameOverride: gpt-6-luna
     - matches:
         - headers:
             - name: x-ai-eg-model
