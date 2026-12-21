@@ -159,16 +159,10 @@ local function process(s)
 end
 
 -- providers whose chains reach strict schema upstreams
--- default scope: filterContext is not always populated at runtime
-local DEFAULT_PREFIXES = {
-  "albert/", "deepseek/", "openai/", "shikanime/", "z-ai/"
-}
-
--- prefixes is a YAML map like { ["albert/"] = true } or an array of strings
+-- prefixes is the filterContext YAML map like { ["albert/"] = true }
 local function scoped(model, prefixes)
-  for key, value in pairs(prefixes) do
-    local prefix = type(key) == "string" and key or value
-    if type(prefix) == "string" and string.sub(model, 1, #prefix) == prefix then
+  for prefix, _ in pairs(prefixes) do
+    if string.sub(model, 1, #prefix) == prefix then
       return true
     end
   end
@@ -186,7 +180,7 @@ local function handle_chat_request(handle)
     return
   end
   local ctx = handle:filterContext()
-  if not scoped(model or "", type(ctx) == "table" and ctx.prefixes and next(ctx.prefixes) and ctx.prefixes or DEFAULT_PREFIXES) then
+  if type(ctx) ~= "table" or type(ctx.prefixes) ~= "table" or not scoped(model or "", ctx.prefixes) then
     return
   end
   body:setBytes(stripped)
