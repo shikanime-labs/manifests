@@ -5,6 +5,10 @@ metadata:
   name: inference
   namespace: shikanime
 spec:
+  # The strip-reasoning script uses require "cjson.safe", which the strict
+  # validator executes with require nil-ed out (security.lua). InsecureSyntax
+  # validates parse-only; the script still runs inside Envoy's sandboxed Lua.
+  luaValidation: InsecureSyntax
   backendTLS:
     alpnProtocols:
       - http/1.1
