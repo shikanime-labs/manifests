@@ -34,11 +34,11 @@ metadata:
   namespace: shikanime
 spec:
   schema:
-    name: OpenAI
-    # The fleet z-ai credential is a CODING-PLAN key: it is entitled on
-    # api/coding/paas/v4 (verified live). The pay-as-you-go api/paas/v4
-    # rejects it with 1113 "Insufficient balance or no resource package".
-    prefix: api/coding/paas/v4
+    name: Anthropic
+    # The fleet z-ai credential is a CODING-PLAN key: the coding plan is
+    # entitled on api/anthropic (verified live, model glm-5.4 accepted) and
+    # the OpenAI-style api/coding/paas/v4 serves no /responses path.
+    prefix: api/anthropic
   backendRef:
     name: z-ai
     kind: Backend

@@ -530,12 +530,18 @@ spec:
         - name: mistral
           priority: 2
           modelNameOverride: mistral-5-flash
-        - name: halogen-flash
+        - name: albert
           priority: 3
-          modelNameOverride: halogen-qwen4-35b-a3b
-        - name: deepseek
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: halogen-flash
           priority: 4
-          modelNameOverride: deepseek-flash
+          modelNameOverride: halogen-qwen4-35b-a3b
+        - name: nous
+          priority: 5
+          modelNameOverride: ~deepseek/deepseek-flash-latest
+        - name: openrouter
+          priority: 6
+          modelNameOverride: ~deepseek/deepseek-flash-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
