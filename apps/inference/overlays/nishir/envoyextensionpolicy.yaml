@@ -1,7 +1,7 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyExtensionPolicy
 metadata:
-  name: inference
+  name: inference-strip-reasoning
   namespace: shikanime
 spec:
   targetRefs:
@@ -20,3 +20,4 @@ spec:
           deepseek/: true
           openai/: true
           shikanime/: true
+          z-ai/: true
