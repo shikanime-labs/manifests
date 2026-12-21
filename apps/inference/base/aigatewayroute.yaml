@@ -521,15 +521,21 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: halogen-flash
+        - name: z-ai
           priority: 0
-          modelNameOverride: halogen-qwen4-35b-a3b
+          modelNameOverride: glm-5.4
         - name: z-ai
           priority: 1
           modelNameOverride: glm-5.3-flash
-        - name: z-ai
+        - name: mistral
           priority: 2
-          modelNameOverride: glm-5.4
+          modelNameOverride: mistral-5-flash
+        - name: halogen-flash
+          priority: 3
+          modelNameOverride: halogen-qwen4-35b-a3b
+        - name: deepseek
+          priority: 4
+          modelNameOverride: deepseek-flash
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute

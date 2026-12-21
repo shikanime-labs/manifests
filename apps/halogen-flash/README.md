@@ -15,8 +15,8 @@ the gateway advertises for qwen4-35b-a3b and z-ai/glm-5.4 (the checkpoint
 supports 1M natively, no YaRN); the 4194304-position pool then holds ~3 full
 1M conversations per pod plus smaller requests. Cutover complete: the route
 sends `qwen/qwen4-35b-a3b` here and the gateway's `shikanime/auto` alias
-falls back to this server when z-ai is unavailable
-and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
+falls back to this server after z-ai and Mistral, with DeepSeek as the
+last resort, and the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
 `apps/llama-cpp-rpc-worker/`) is removed.
 
 The 88Gi memory request is that locked-RAM budget, not an estimate of RSS. Do
