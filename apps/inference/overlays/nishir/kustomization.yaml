@@ -8,6 +8,11 @@ resources:
   - gatewayconfig.yaml
   - securitypolicy.yaml
 namespace: shikanime
+configMapGenerator:
+  - name: inference-strip-reasoning-lua
+    namespace: shikanime
+    files:
+      - lua=inference-strip-reasoning/policy.lua
 configurations:
   - namereference.yaml
 secretGenerator:
