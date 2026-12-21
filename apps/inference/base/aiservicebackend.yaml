@@ -20,7 +20,6 @@ metadata:
 spec:
   schema:
     name: OpenAI
-    # OpenRouter needs the /api/v1 base path; the default /v1 hits its web root.
     prefix: api/v1
   backendRef:
     name: openrouter
@@ -35,10 +34,7 @@ metadata:
 spec:
   schema:
     name: Anthropic
-    # The fleet z-ai credential is a CODING-PLAN key: the coding plan is
-    # entitled on api/anthropic (verified live, model glm-5.4 accepted) and
-    # the OpenAI-style api/coding/paas/v4 serves no /responses path.
-    prefix: api/anthropic
+    prefix: api/anthropic/v1
   backendRef:
     name: z-ai
     kind: Backend
