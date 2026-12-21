@@ -33,8 +33,8 @@ metadata:
   namespace: shikanime
 spec:
   schema:
-    name: Anthropic
-    prefix: api/anthropic/v1
+    name: OpenAI
+    prefix: api/coding/paas/v4
   backendRef:
     name: z-ai
     kind: Backend
