@@ -33,14 +33,8 @@ metadata:
   namespace: shikanime
 spec:
   schema:
-    name: OpenAI
-    # The fleet z-ai credential is a CODING-PLAN key: the coding plan is
-    # entitled on api/coding/paas/v4 (verified live). The gateway's
-    # Anthropic-schema translation runs Anthropic->OpenAI only, so an
-    # Anthropic-schema z-ai backend rejects every gateway /v1 request with
-    # 422 "unsupported API schema"; the OpenAI schema translates
-    # /v1/responses to chat and the 429 fallback carries the alias.
-    prefix: api/coding/paas/v4
+    name: Anthropic
+    prefix: api/anthropic/v1
   backendRef:
     name: z-ai
     kind: Backend
