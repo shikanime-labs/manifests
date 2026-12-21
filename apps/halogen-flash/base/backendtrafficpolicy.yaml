@@ -23,6 +23,8 @@ spec:
         - connect-failure
         - retriable-status-codes
       httpStatusCodes:
+        - 402
+        - 404
         - 429
         - 502
         - 503
