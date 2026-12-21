@@ -1,7 +1,7 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyExtensionPolicy
 metadata:
-  name: inference-strip-reasoning
+  name: inference-normalize
   namespace: shikanime
 spec:
   targetRefs:
@@ -11,7 +11,7 @@ spec:
   lua:
     - type: ValueRef
       valueRef:
-        name: inference-strip-reasoning-lua
+        name: inference-normalize-lua
         group: v1
         kind: ConfigMap
       filterContext:
