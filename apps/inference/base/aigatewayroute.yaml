@@ -338,6 +338,37 @@ spec:
           priority: 1
         - name: openrouter
           priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/gpt-oss-120b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: gpt-oss-120b
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/whisper-large-v3
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: whisper-large-v3
+        - name: openai
+          priority: 1
+          modelNameOverride: whisper-1
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -361,11 +392,14 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: deepseek-v4-1-flash-1017
-        - name: nous
+        - name: albert
           priority: 2
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: nous
+          priority: 3
           modelNameOverride: ~deepseek/deepseek-flash-latest
         - name: openrouter
-          priority: 3
+          priority: 4
           modelNameOverride: ~deepseek/deepseek-flash-latest
     - matches:
         - headers:
@@ -521,60 +555,3 @@ spec:
         - name: openrouter
           priority: 6
           modelNameOverride: ~deepseek/deepseek-flash-latest
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIGatewayRoute
-metadata:
-  name: albert
-  namespace: shikanime
-spec:
-  rules:
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: albert/gpt-oss-120b
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: albert
-          priority: 0
-          modelNameOverride: gpt-oss-120b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: albert/deepseek-v4-flash-0731
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: albert
-          priority: 0
-          modelNameOverride: deepseek-v4-flash-0731
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: albert/bge-m3
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: albert
-          priority: 0
-          modelNameOverride: bge-m3
-
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: albert/whisper-large-v3
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: albert
-          priority: 0
-          modelNameOverride: whisper-large-v3
