@@ -159,6 +159,11 @@ local function process(s)
 end
 
 -- providers whose chains reach strict schema upstreams
+-- default scope: filterContext is not always populated at runtime
+local DEFAULT_PREFIXES = {
+  "albert/", "deepseek/", "openai/", "shikanime/", "z-ai/"
+}
+
 local function scoped(model, prefixes)
   for prefix, _ in pairs(prefixes) do
     if string.sub(model, 1, #prefix) == prefix then
@@ -179,8 +184,7 @@ local function handle_chat_request(handle)
     return
   end
   local ctx = handle:filterContext()
-  local prefixes = type(ctx) == "table" and ctx.prefixes or {}
-  if type(prefixes) ~= "table" or not scoped(model or "", prefixes) then
+  if not scoped(model or "", type(ctx) == "table" and ctx.prefixes and next(ctx.prefixes) and ctx.prefixes or DEFAULT_PREFIXES) then
     return
   end
   body:setBytes(stripped)
