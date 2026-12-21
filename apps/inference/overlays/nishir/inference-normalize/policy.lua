@@ -164,9 +164,11 @@ local DEFAULT_PREFIXES = {
   "albert/", "deepseek/", "openai/", "shikanime/", "z-ai/"
 }
 
+-- prefixes is a YAML map like { ["albert/"] = true } or an array of strings
 local function scoped(model, prefixes)
-  for prefix, _ in pairs(prefixes) do
-    if string.sub(model, 1, #prefix) == prefix then
+  for key, value in pairs(prefixes) do
+    local prefix = type(key) == "string" and key or value
+    if type(prefix) == "string" and string.sub(model, 1, #prefix) == prefix then
       return true
     end
   end
