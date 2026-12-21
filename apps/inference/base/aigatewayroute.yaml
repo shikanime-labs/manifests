@@ -560,6 +560,18 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
+              value: albert/deepseek-v4-flash-0731
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: deepseek-v4-flash-0731
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
               value: albert/bge-m3
       modelsOwnedBy: Shikanime Labs
       timeouts:
