@@ -31,20 +31,38 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: mistralai/mistral-large
+              value: mistralai/mistral-5-flash
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
         - name: mistral
           priority: 0
-          modelNameOverride: mistral-large-latest
+          modelNameOverride: mistral-5-flash
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-large
+          modelNameOverride: mistralai/mistral-5-flash
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-large
+          modelNameOverride: mistralai/mistral-5-flash
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: mistralai/mistral-5-nano
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: mistral
+          priority: 0
+          modelNameOverride: mistral-5-nano
+        - name: nous
+          priority: 1
+          modelNameOverride: mistralai/mistral-5-nano
+        - name: openrouter
+          priority: 2
+          modelNameOverride: mistralai/mistral-5-nano
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
