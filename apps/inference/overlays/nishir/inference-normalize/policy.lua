@@ -180,11 +180,8 @@ local function handle_chat_request(handle)
   if type(prefixes) ~= "table" or not scoped(model or "", prefixes) then
     return
   end
-  handle:logWarn("mutdiag pre len=" .. body:length() .. " stripped=" .. #stripped)
   body:setBytes(stripped)
-  handle:logWarn("mutdiag post len=" .. body:length())
   handle:headers():replace("content-length", tostring(#stripped))
-  handle:logWarn("mutdiag cl=" .. tostring(handle:headers():get("content-length")))
 end
 
 local CREDIT_SIGNATURES = {
