@@ -118,3 +118,21 @@ spec:
           annotations:
             summary: >-
               rke2-canal container {{ $labels.container }} on node {{ $labels.node }} (pod {{ $labels.pod }}) gained {{ $value | humanize }} restarts in 1h. Sustained canal churn flaps pod networking and stalls disk registration (manifests#3746: 153 restarts on fushi went untracked because the pod was NotReady, so the Ready-joined restart rules stayed silent). This rule joins kube_pod_info (live pods only) instead of Ready so a NotReady crashloop still fires; a rolling update contributes one initial restart per pod and stays under the threshold.
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: halo-node-memory
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: halo-node-memory.rules
+      rules:
+        - alert: HaloNodeMemoryStarved
+          expr: '100 * node_memory_MemAvailable_bytes{instance=~"kushira|sashina"} / node_memory_MemTotal_bytes{instance=~"kushira|sashina"} < 3'
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: >-
+              {{ $labels.instance }} has {{ $value | printf "%.1f" }} percent memory available. halogen-flash's GTT pages carry no memcg charge, so the kubelet reads tens of GiB free while the kernel thrashes; at this floor Longhorn engines and StatefulSets on the node die (manifests#4069). Restart statefulset/halogen-flash to reset the GTT working set; the structural fix is to dedicate the node to halogen.
