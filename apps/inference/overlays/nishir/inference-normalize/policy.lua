@@ -186,7 +186,7 @@ end
 
 local CREDIT_SIGNATURES = {
   "exhausted credit", "insufficient balance", "prepayment credits are depleted",
-  "resource package"
+  "resource package", "requires available credits"
 }
 
 local function credit_exhausted(text)
