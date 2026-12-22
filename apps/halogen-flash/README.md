@@ -7,17 +7,19 @@ serving `qwen/qwen4-35b-a3b` (Qwen4-35B-A3B, checkpoint
 llama.cpp RPC pair. Adopted from the live evaluation in
 [shikanime-labs/manifests#2701](https://github.com/shikanime-labs/manifests/issues/2701).
 
-Exclusive: the checkpoint pins locked RAM plus KV pool on one 128 GB Halo node
-(Qwen4-35B-A3B at HALOGEN_KV_SLOTS=16 / KV_POOL_POSITIONS=4194304 / KV8=1:
-18.0 GiB weights + ~56.6 GiB KV pool + 5.7 GiB working memory = ~80.3 GiB at
-boot, under the 88Gi lock budget). HALOGEN_CTX=1048576 matches the 1M context
-the gateway advertises for qwen4-35b-a3b and z-ai/glm-5.4 (the checkpoint
-supports 1M natively, no YaRN); the 4194304-position pool then holds ~3 full
-1M conversations per pod plus smaller requests. Cutover complete: the route
-sends `qwen/qwen4-35b-a3b` here and the gateway's `shikanime/auto` alias
-falls back to this server after z-ai, Mistral and Albert, with the
-nous and openrouter deepseek tiers as the last resort, and the llama.cpp
-RPC pair (`apps/llama-cpp-rpc-head/`,
+Co-tenanted: the checkpoint pins locked RAM plus a halved KV pool on a 128 GB
+Halo node it shares with llama-cpp and the fleet's small workloads
+(Qwen4-35B-A3B at HALOGEN_KV_SLOTS=16 / KV_POOL_POSITIONS=2097152 / KV8=1:
+18.0 GiB weights + ~28.3 GiB KV pool + 5.7 GiB working memory = ~52 GiB at
+boot and ~58 GiB under load, under the 88Gi lock budget). HALOGEN_CTX=1048576
+matches the 1M context the gateway advertises for qwen4-35b-a3b and
+z-ai/glm-5.4; the checkpoint supports 1M natively, no YaRN. The
+2097152-position pool holds ~1.5 full 1M conversations per pod plus smaller
+requests, upstream's co-tenancy shape at HALOGEN_MAX_TOK=16384 (#4069).
+Cutover complete: the route sends `qwen/qwen4-35b-a3b` here and the gateway's
+`shikanime/auto` alias falls back to this server after z-ai, Mistral and
+Albert, with the nous and openrouter deepseek tiers as the last resort, and
+the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
 `apps/llama-cpp-rpc-worker/`) is removed.
 
 The 88Gi memory request is that locked-RAM budget, not an estimate of RSS. Do
