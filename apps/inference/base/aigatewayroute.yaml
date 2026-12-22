@@ -103,21 +103,6 @@ spec:
           priority: 0
         - name: nous
           priority: 1
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: qwen/qwen-27b-latest
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: openrouter
-          priority: 0
-          modelNameOverride: qwen/qwen3.8-27b
-        - name: nous
-          priority: 1
-          modelNameOverride: qwen/qwen3.8-27b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
