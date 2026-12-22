@@ -65,19 +65,7 @@ spec:
     name: deepseek
     kind: Backend
     group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
-  name: hetzner
-  namespace: shikanime
-spec:
-  schema:
-    name: OpenAI
-  backendRef:
-    name: hetzner
-    kind: Backend
-    group: gateway.envoyproxy.io
+
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
