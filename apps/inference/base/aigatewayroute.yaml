@@ -112,10 +112,10 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: nous
+        - name: openrouter
           priority: 0
           modelNameOverride: qwen/qwen3.8-27b
-        - name: openrouter
+        - name: nous
           priority: 1
           modelNameOverride: qwen/qwen3.8-27b
 ---
