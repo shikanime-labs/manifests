@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hermes-agent
+spec:
+  selector:
+    app.kubernetes.io/instance: hermes-agent
+    app.kubernetes.io/name: hermes-agent
+  ports:
+    - name: webhook
+      appProtocol: http
+      port: 8644
+      targetPort: webhook
+    - name: api-server
+      appProtocol: http
+      port: 8644
+      targetPort: webhook
+    - name: a2a
+      appProtocol: http
+      port: 8644
+      targetPort: webhook

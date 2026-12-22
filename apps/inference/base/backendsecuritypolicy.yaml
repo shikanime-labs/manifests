@@ -78,7 +78,6 @@ spec:
     secretRef:
       name: nous-key
       namespace: shikanime
-
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: BackendSecurityPolicy

@@ -1,0 +1,11 @@
+resources:
+  - sts.yaml
+  - svc.yaml
+images:
+  - name: hermes-agent
+    newName: ghcr.io/shikanime-labs/machines/hermes-agent
+    newTag: latest@sha256:46a6f62599199a9d6d6c7b17b9764ffc39a78d43d48547d19d19f2c28670b96b
+configMapGenerator:
+  - name: hermes-config
+    files:
+      - config.yaml=config.yaml

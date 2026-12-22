@@ -1,0 +1,200 @@
+_config_version: 57
+a2a_agents:
+  ashira:
+    url: https://ashira.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+  dulva:
+    url: https://dulva.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  fushi:
+    url: https://fushi.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  kushira:
+    url: https://kushira.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  manash:
+    url: https://manash.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-leader
+  minish:
+    url: https://minish.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  nalsha:
+    url: https://nalsha.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+  nemishi:
+    url: https://nemishi.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+  sashina:
+    url: https://sashina.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  silven:
+    url: https://silven.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  vorsha:
+    url: https://vorsha.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+bot_peers:
+  ashira:
+    url: https://ashira.taila659a.ts.net:8642
+  dulva:
+    url: https://dulva.taila659a.ts.net:8642
+  fushi:
+    url: https://fushi.taila659a.ts.net:8642
+  ishtar:
+    url: https://ishtar.taila659a.ts.net:8642
+  kushira:
+    url: https://kushira.taila659a.ts.net:8642
+  manash:
+    url: https://manash.taila659a.ts.net:8642
+  minish:
+    url: https://minish.taila659a.ts.net:8642
+  nalsha:
+    url: https://nalsha.taila659a.ts.net:8642
+  nemishi:
+    url: https://nemishi.taila659a.ts.net:8642
+  nixtar:
+    url: https://nixtar.taila659a.ts.net:8642
+  sashina:
+    url: https://sashina.taila659a.ts.net:8642
+  silven:
+    url: https://silven.taila659a.ts.net:8642
+  telsha:
+    url: https://telsha.taila659a.ts.net:8642
+  vorsha:
+    url: https://vorsha.taila659a.ts.net:8642
+dashboard:
+  oauth:
+    self_hosted:
+      client_id: hermes-agent
+      issuer: https://accounts.i.shikanime.studio
+      scopes: openid profile email offline_access
+fallback_providers:
+  - model: z-ai/glm-5.3-flash
+    provider: shikanime
+  - model: shikanime/auto
+    provider: shikanime
+gateway:
+  media_delivery_allow_dirs: []
+  multiplex_profiles: true
+  strict: false
+  trust_recent_files: true
+  trust_recent_files_seconds: 600
+honcho: {}
+matrix:
+  allowed_rooms:
+    - "#automata:matrix.taila659a.ts.net"
+  allowed_users:
+    - "@admin:matrix.taila659a.ts.net"
+    - "@shikanime:matrix.taila659a.ts.net"
+memory:
+  provider: honcho
+model:
+  base_url: https://inference.i.shikanime.studio/v1
+  default: shikanime/auto
+  provider: custom:shikanime
+platform_toolsets:
+  api_server:
+    - hermes-api-server
+    - a2a
+    - kanban
+  cli:
+    - hermes-cli
+    - a2a
+    - kanban
+platforms:
+  a2a:
+    enabled: true
+  api_server:
+    direct_model_requests: true
+    enabled: true
+plugins:
+  enabled:
+    - disk-cleanup
+    - hermes-lcm
+    - hermes-mobile-app-connector
+    - honcho
+    - memory-wiki
+    - platforms/a2a-platform
+    - ponytail
+    - security-guidance
+  entries:
+    hermes-lcm:
+      allow_tool_override: true
+    ponytail:
+      allow_tool_override: true
+providers:
+  shikanime:
+    api: https://inference.i.shikanime.studio/v1
+    default_model: shikanime/auto
+    key_env: SKS_API_KEY
+    session_affinity_header: x-sks-session-id
+    transport: chat_completions
+sessions:
+  auto_archive: true
+  auto_prune: true
+terminal:
+  backend: ssh
+  ssh_host: automata
+webapp:
+  enabled: true

@@ -1,0 +1,7 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: hermes-agent-env
+    envs:
+      - hermes-agent-env/.enc.env

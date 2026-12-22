@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  replicas: 1
+  serviceName: hermes-agent
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: hermes-agent
+      app.kubernetes.io/name: hermes-agent
+  volumeClaimTemplates:
+    - metadata:
+        name: hermes-home
+      spec:
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: longhorn-standard
+        accessModes:
+          - ReadWriteOnce
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: hermes-agent
+        app.kubernetes.io/name: hermes-agent
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: hermes-agent
+          image: hermes-agent
+          ports:
+            - name: webhook
+              containerPort: 8644
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: webhook
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: webhook
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          volumeMounts:
+            - name: hermes-home
+              mountPath: /var/lib/hermes
+            - name: hermes-config
+              mountPath: /var/lib/hermes/config.yaml
+              subPath: config.yaml
+            - name: tmp
+              mountPath: /tmp
+          envFrom:
+            - secretRef:
+                name: hermes-agent-env
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            runAsUser: 65532
+      volumes:
+        - name: hermes-config
+          configMap:
+            name: hermes-config
+        - name: tmp
+          emptyDir: {}
