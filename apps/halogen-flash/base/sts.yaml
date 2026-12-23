@@ -47,7 +47,7 @@ spec:
           image: halogen-flash
           resources:
             requests:
-              memory: 88Gi
+              memory: 96Gi
               cpu: 1554m
           securityContext:
             privileged: true
@@ -102,7 +102,7 @@ spec:
             - name: HALOGEN_KV_SLOTS
               value: "16"
             - name: HALOGEN_KV_POOL_POSITIONS
-              value: "2097152"
+              value: "4194304"
             - name: HALOGEN_KV8
               value: "1"
             - name: HALOGEN_CTX
