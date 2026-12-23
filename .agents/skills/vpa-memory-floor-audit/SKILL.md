@@ -37,7 +37,7 @@ the wrong skill.
    - **Floor** — recent `OOMKilled` or working set tracking the lowerBound.
      Set `minAllowed.memory` at the observed working set rounded down to a
      round Gi (the floor pins the recommendation, it is not the request).
-   - **Cap** — target exceeds node allocatable (~24Gi on a UM880). The fix is
+   - **Cap** — target exceeds node allocatable (~16Gi here). The fix is
      `maxAllowed`; an oversized request parks the pod Pending forever. First
      confirm the memory is cgroup-resident — GPU-resident weights
      (llama.cpp RPC) and page-cache-heavy services (forgejo) are "normal" at
