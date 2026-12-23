@@ -16,6 +16,8 @@ spec:
       - containerName: vlinsert
         minAllowed:
           memory: 256Mi
+        maxAllowed:
+          memory: 4Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -29,6 +31,11 @@ spec:
     name: vlogs-vlselect
   updatePolicy:
     updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: vlselect
+        maxAllowed:
+          memory: 4Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -47,3 +54,5 @@ spec:
       - containerName: vlstorage
         minAllowed:
           memory: 1Gi
+        maxAllowed:
+          memory: 4Gi
