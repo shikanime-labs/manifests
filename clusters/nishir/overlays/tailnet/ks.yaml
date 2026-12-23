@@ -14,6 +14,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-bazarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1041,6 +1042,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-seerr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1196,6 +1198,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-vaultwarden-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet

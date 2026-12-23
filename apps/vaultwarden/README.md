@@ -1,7 +1,8 @@
 # vaultwarden
 
 Bitwarden-compatible password manager: a single-replica StatefulSet serving HTTP
-on :80 with env from the SOPS-encrypted `vaultwarden` Secret. Data lives on the
+on :80 with env from the SOPS-encrypted `vaultwarden` Secret. The database is
+`vaultwarden-postgres`; attachments and keys live on the
 `vaultwarden-data` PVC (1Gi, ReadWriteOncePod); the NetworkPolicy admits HTTP
 only from the `tailscale-system` namespace.
 
