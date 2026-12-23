@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metatube
+spec:
+  template:
+    spec:
+      containers:
+        - name: metatube
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: metatube-postgres-env
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: metatube-postgres-env
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: metatube-postgres-env
+                  key: database
+            - name: DSN
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@metatube-postgres:5432/$(DB_NAME)?sslmode=disable
+          envFrom:
+            - secretRef:
+                name: metatube-env

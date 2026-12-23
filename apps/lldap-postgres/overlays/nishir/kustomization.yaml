@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+namespace: shikanime
+patches:
+  - path: patch-sts.yaml
+secretGenerator:
+  - name: lldap-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - lldap-postgres-env/.enc.env
+    options:
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: lldap

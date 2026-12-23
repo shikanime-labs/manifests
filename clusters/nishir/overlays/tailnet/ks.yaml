@@ -532,6 +532,31 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-lldap-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: lldap-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/lldap-postgres/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-mautrix-discord
   namespace: flux-system
 spec:
@@ -759,13 +784,39 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-victoria-metrics
+    - name: apps-metatube-postgres
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: metatube
       namespace: shikanime
   interval: 10m
   path: ./apps/metatube/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-metatube-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: metatube-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/metatube-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system

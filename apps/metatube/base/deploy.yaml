@@ -1,30 +1,33 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: metatube
 spec:
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/instance: metatube
       app.kubernetes.io/name: metatube
-  serviceName: metatube
   template:
     metadata:
       labels:
         app.kubernetes.io/instance: metatube
         app.kubernetes.io/name: metatube
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/instance: metatube
+              app.kubernetes.io/name: metatube
       containers:
         - name: metatube
           image: metatube
-          args:
-            - -dsn
-            - /data/metatube.db
           env:
+            - name: DB_AUTO_MIGRATE
+              value: "true"
             - name: MT_MOVIE_PROVIDER_JAVBUS__PRIORITY
               value: "0"
             - name: MT_MOVIE_PROVIDER_DUGA__PRIORITY
@@ -47,21 +50,7 @@ spec:
             tcpSocket:
               port: http
             timeoutSeconds: 5
-          volumeMounts:
-            - name: data
-              mountPath: /data
           resources:
             requests:
               cpu: 25m
               memory: 96Mi
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        resources:
-          requests:
-            storage: 512Mi
-        storageClassName: longhorn-standard
-        volumeMode: Filesystem
-        accessModes:
-          - ReadWriteOncePod
