@@ -29,6 +29,8 @@ spec:
             requests:
               cpu: 100m
               memory: 250Mi
+            limits:
+              memory: 4Gi
           volumeMounts:
             - name: tmp
               mountPath: /tmp

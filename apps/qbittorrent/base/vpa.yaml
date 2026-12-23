@@ -9,3 +9,10 @@ spec:
     name: qbittorrent
   updatePolicy:
     updateMode: InPlace
+  resourcePolicy:
+    containerPolicies:
+      - containerName: qbittorrent
+        minAllowed:
+          memory: 576Mi
+        maxAllowed:
+          memory: 2Gi
