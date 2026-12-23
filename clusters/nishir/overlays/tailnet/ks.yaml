@@ -28,6 +28,31 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-bazarr-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: bazarr-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/bazarr-postgres/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-blackbox
   namespace: flux-system
 spec:
@@ -980,6 +1005,31 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-seerr-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: seerr-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/seerr-postgres/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-sonarr
   namespace: flux-system
 spec:
@@ -1077,6 +1127,31 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/vaultwarden/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-vaultwarden-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: vaultwarden-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/vaultwarden-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
