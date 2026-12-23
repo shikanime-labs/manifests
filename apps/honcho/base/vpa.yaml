@@ -9,3 +9,10 @@ spec:
     name: honcho
   updatePolicy:
     updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: honcho
+        minAllowed:
+          memory: 640Mi
+        maxAllowed:
+          memory: 4Gi

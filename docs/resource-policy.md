@@ -7,7 +7,7 @@ per-workload judgement calls.
 
 | workload class | template request | VPA |
 |---|---|---|
-| VPA-managed (default) | = `status.recommendation.target` | InPlace, no `maxAllowed` |
+| VPA-managed (default) | = `status.recommendation.target` | InPlace, cap 2-4x |
 | GPU / unified-memory | host-side peak + GTT share | memory out of VPA scope |
 | cache / page-cache floor | peak RSS × 1.3 (explicit) | minAllowed = floor |
 
@@ -21,11 +21,10 @@ per-workload judgement calls.
   consecutive audits = land a re-alignment PR. Under 0.8× = raise before the
   next node-pressure event.
 - A request above the VPA target is legitimate only when written down as a
-  floor class (GPU, page cache).
-- **VPA caps do not exist** either, with one exception: forgejo keeps
-  `maxAllowed: 4Gi` because its uncapped target (29.4Gi on 2026-12-23) exceeds
-  the 24.2Gi allocatable on a UM880, and an uncapped request would leave the pod
-  Pending. Add a cap only on that evidence.
+  floor class (GPU, page cache) or a VPA cap (forgejo's 4Gi cap against a
+  29.4Gi uncapped target, about 98% of it reclaimable page cache).
+- **floors from history**: a container whose 30-day peak RSS passes its request
+  or cap gets a VPA `minAllowed` near that peak and a cap above it.
 
 ## Enforcement
 
