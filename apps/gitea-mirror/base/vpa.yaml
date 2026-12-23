@@ -9,8 +9,3 @@ spec:
     name: gitea-mirror
   updatePolicy:
     updateMode: InPlace
-  resourcePolicy:
-    containerPolicies:
-      - containerName: gitea-mirror
-        maxAllowed:
-          memory: 4Gi
