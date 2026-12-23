@@ -53,5 +53,6 @@ spec:
       replicas: 2
       extraArgs:
         - --feature-gates=InPlace=true
+        - --in-place-skip-disruption-budget=true
       podDisruptionBudget:
         minAvailable: 1
