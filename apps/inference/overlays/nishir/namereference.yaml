@@ -5,9 +5,6 @@ nameReference:
       - kind: BackendSecurityPolicy
         path: spec/apiKey/secretRef/name
         group: aigateway.envoyproxy.io
-      - kind: BackendSecurityPolicy
-        path: spec/anthropicAPIKey/secretRef/name
-        group: aigateway.envoyproxy.io
       - kind: MCPRoute
         path: spec/backendRefs/securityPolicy/apiKey/secretRef/name
         group: aigateway.envoyproxy.io
@@ -16,4 +13,10 @@ nameReference:
         group: gateway.envoyproxy.io
       - kind: SecurityPolicy
         path: spec/apiKeyAuth/credentialRefs/name
+        group: gateway.envoyproxy.io
+  - version: v1
+    kind: ConfigMap
+    fieldSpecs:
+      - kind: EnvoyExtensionPolicy
+        path: spec/lua/valueRef/name
         group: gateway.envoyproxy.io

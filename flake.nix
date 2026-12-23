@@ -78,9 +78,7 @@
                     let
                       # Workstations (Included in all environments)
                       nixtar = "age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay";
-                      workstations = [
-                        nixtar
-                      ];
+                      workstations = [ nixtar ];
 
                       # Overlays mapping definition
                       overlays = [
@@ -163,10 +161,9 @@
                 devlib.devenvModules.nix
                 devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
-                devlib.devenvModules.shikanime
               ];
 
-              github.workflows.skaffold.enable = true;
+              languages.lua.enable = true;
 
               packages = [
                 pkgs.age

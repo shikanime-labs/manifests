@@ -50,8 +50,7 @@ patches:
       name: lldap
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: ldap-provider
       app.kubernetes.io/instance: lldap
       app.kubernetes.io/name: lldap

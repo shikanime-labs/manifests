@@ -149,8 +149,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   6902). A component referencing a named probe port must declare that
   `containerPort` in the same patch tree.
 - **Labels:** tailnet overlays carry the five-key `app.kubernetes.io` label set
-  (`component`, `instance`, `name`, `part-of`, `version`) with
-  `includeTemplates: true`. Keep `version` synced to the base image tag — bump
+  (`component`, `instance`, `name`, `part-of`, `version`) on resource metadata
+  only, without `includeTemplates`: Flux's renderer also stamps that flag onto
+  pod templates and `volumeClaimTemplates`, which are immutable on a live
+  StatefulSet. Keep `version` synced to the base image tag — bump
   it in the same PR as any `newTag` change. Plain `nishir` overlays are
   label-free by pattern.
 - **Resources lists sorted** in `kustomization.yaml`.
@@ -210,14 +212,16 @@ files.
 - Branch fresh off latest `origin/main`; rebase before submitting.
 - Verify with `kustomize build` before shipping (fleet sweep: build every
   directory containing a `kustomization.yaml`).
-- Squash-merge after checks pass: `gh pr merge N --squash --admin`; capture the
-  mergeCommit oid and reset local main to `origin/main` afterwards.
+- `main` requires the merge queue: after approval and green checks, arm the PR
+  with `gh pr merge N --match-head-commit <head sha>`; the queue runs
+  `Integration` on the batch and squash-merges. Read the mergeCommit oid once
+  the PR is merged and reset local main to `origin/main` afterwards.
 - The fix is the commit: Flux reverts a live `kubectl patch` at the next
   reconcile (suspend the Kustomization only for interim relief). A running
   object with no manifest in this repo is drift — delete it, never build on
   it.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
-  review comments, so apply the verdict at review time (merge clean PRs,
+  review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.
 
 ## Environment

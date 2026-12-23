@@ -8,4 +8,19 @@ spec:
       group: gateway.networking.k8s.io
       kind: Gateway
   requestBuffer:
-    limit: 1Mi
+    limit: 50Mi
+  retry:
+    numRetries: 6
+    numAttemptsPerPriority: 1
+    retryOn:
+      triggers:
+        - gateway-error
+        - connect-failure
+        - retriable-status-codes
+      httpStatusCodes:
+        - 402
+        - 404
+        - 429
+        - 502
+        - 503
+        - 504

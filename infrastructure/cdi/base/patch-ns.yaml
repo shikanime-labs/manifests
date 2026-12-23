@@ -3,6 +3,7 @@ kind: Namespace
 metadata:
   name: cdi
   labels:
+    cdi.kubevirt.io: ""
     pod-security.kubernetes.io/audit: restricted
     pod-security.kubernetes.io/audit-version: latest
     pod-security.kubernetes.io/enforce: restricted

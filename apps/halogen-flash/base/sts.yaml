@@ -83,24 +83,39 @@ spec:
           volumeMounts:
             - name: models
               mountPath: /models
+              subPath: peonist-ai/halogen-qwen4-35b-a3b-ht4
             - name: cache-huggingface
               mountPath: /root/.cache/huggingface
+            - name: cache-prompt
+              mountPath: /cache
             - name: dev-kfd
               mountPath: /dev/kfd
             - name: dev-dri
               mountPath: /dev/dri
           env:
             - name: HALOGEN_DOWNLOAD
-              value: peonist-ai/halogen-qwen3.8-flash-next
+              value: peonist-ai/halogen-qwen4-35b-a3b-ht4
+            - name: HALOGEN_CHECKPOINT
+              value: /models/qwen4-35b-a3b-ht4.hgn
             - name: HALOGEN_VISION_TOWER
               value: "1"
+            - name: HALOGEN_KV_SLOTS
+              value: "16"
             - name: HALOGEN_KV_POOL_POSITIONS
-              value: "786432"
+              value: "2097152"
             - name: HALOGEN_KV8
               value: "1"
+            - name: HALOGEN_CTX
+              value: "1048576"
             - name: HALOGEN_MAX_TOK
               value: "16384"
+            - name: HALOGEN_MAX_TOKENS_CAP
+              value: "128000"
             - name: HALOGEN_WEIGHTS_LOCK
+              value: "1"
+            - name: HALOGEN_CACHE_DIR
+              value: /cache
+            - name: HALOGEN_NGRAM_PREWARM
               value: "1"
       volumes:
         - name: dev-kfd
@@ -123,6 +138,15 @@ spec:
           - ReadWriteOncePod
     - metadata:
         name: cache-huggingface
+      spec:
+        resources:
+          requests:
+            storage: 128Gi
+        storageClassName: local-path
+        accessModes:
+          - ReadWriteOncePod
+    - metadata:
+        name: cache-prompt
       spec:
         resources:
           requests:

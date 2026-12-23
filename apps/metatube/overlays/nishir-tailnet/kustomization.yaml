@@ -29,8 +29,7 @@ patches:
       name: metatube
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: media-server
       app.kubernetes.io/instance: metatube
       app.kubernetes.io/name: metatube

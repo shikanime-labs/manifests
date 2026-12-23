@@ -39,6 +39,307 @@ spec:
               tlsConfig:
                 caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
                 serverName: 127.0.0.1
+    kube-state-metrics:
+      rbac:
+        extraRules:
+          - resources:
+              - kustomizations
+              - helmreleases
+              - gitrepositories
+              - helmrepositories
+              - ocirepositories
+              - externalartifacts
+              - buckets
+              - helmcharts
+              - receivers
+            apiGroups:
+              - kustomize.toolkit.fluxcd.io
+              - helm.toolkit.fluxcd.io
+              - source.toolkit.fluxcd.io
+              - notification.toolkit.fluxcd.io
+            verbs:
+              - list
+              - watch
+      customResourceState:
+        enabled: true
+        config:
+          spec:
+            resources:
+              - groupVersionKind:
+                  version: v1
+                  group: kustomize.toolkit.fluxcd.io
+                  kind: Kustomization
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                  revision:
+                    - status
+                    - lastAppliedRevision
+                  source_name:
+                    - spec
+                    - sourceRef
+                    - name
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux Kustomization resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v2
+                  group: helm.toolkit.fluxcd.io
+                  kind: HelmRelease
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                  revision:
+                    - status
+                    - history
+                    - "0"
+                    - chartVersion
+                  chart_name:
+                    - status
+                    - history
+                    - "0"
+                    - chartName
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux HelmRelease resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: GitRepository
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                  revision:
+                    - status
+                    - artifact
+                    - revision
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux GitRepository resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: HelmRepository
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux HelmRepository resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+                          url:
+                            - spec
+                            - url
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: OCIRepository
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                  revision:
+                    - status
+                    - artifact
+                    - revision
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux OCIRepository resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: ExternalArtifact
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                  revision:
+                    - status
+                    - artifact
+                    - revision
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux ExternalArtifact resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: Bucket
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux Bucket resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: source.toolkit.fluxcd.io
+                  kind: HelmChart
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux HelmChart resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
+              - groupVersionKind:
+                  version: v1
+                  group: notification.toolkit.fluxcd.io
+                  kind: Receiver
+                metricNamePrefix: gotk
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  ready:
+                    - status
+                    - conditions
+                    - "[type=Ready]"
+                    - status
+                  suspended:
+                    - spec
+                    - suspend
+                metrics:
+                  - name: resource_info
+                    help: The current state of a Flux Receiver resource.
+                    each:
+                      type: Info
+                      info:
+                        labelsFromPath:
+                          name:
+                            - metadata
+                            - name
     vmalert:
       spec:
         resources:

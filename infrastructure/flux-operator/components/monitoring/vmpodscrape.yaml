@@ -1,0 +1,32 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: flux-controllers
+  namespace: flux-system
+  labels:
+    app.kubernetes.io/name: flux-operator
+    app.kubernetes.io/part-of: flux-operator
+spec:
+  podMetricsEndpoints:
+    - interval: 30s
+      path: /metrics
+      port: http-prom
+      scrapeTimeout: 10s
+      relabelConfigs:
+        - source_labels:
+            - __meta_kubernetes_pod_label_app
+          target_label: component
+        - target_label: job
+          replacement: flux-system/flux-controllers
+  namespaceSelector:
+    matchNames:
+      - flux-system
+  selector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - helm-controller
+          - kustomize-controller
+          - notification-controller
+          - source-controller

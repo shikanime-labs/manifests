@@ -20,7 +20,6 @@ metadata:
 spec:
   schema:
     name: OpenAI
-    # OpenRouter needs the /api/v1 base path; the default /v1 hits its web root.
     prefix: api/v1
   backendRef:
     name: openrouter
@@ -34,28 +33,10 @@ metadata:
   namespace: shikanime
 spec:
   schema:
-    name: Anthropic
-    # GLM-5.3 / glm-5.3-flash are served only on Z.ai's Anthropic /messages endpoint.
-    prefix: api/anthropic/v1
-  backendRef:
-    name: z-ai
-    kind: Backend
-    group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
-  name: z-ai-openai
-  namespace: shikanime
-spec:
-  schema:
     name: OpenAI
-    # The fleet z-ai credential is a CODING-PLAN key: it is entitled on
-    # api/coding/paas/v4 (verified live). The pay-as-you-go api/paas/v4
-    # rejects it with 1113 "Insufficient balance or no resource package".
     prefix: api/coding/paas/v4
   backendRef:
-    name: z-ai-openai
+    name: z-ai
     kind: Backend
     group: gateway.envoyproxy.io
 ---
@@ -88,19 +69,6 @@ spec:
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
-  name: hetzner
-  namespace: shikanime
-spec:
-  schema:
-    name: OpenAI
-  backendRef:
-    name: hetzner
-    kind: Backend
-    group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
   name: google
   namespace: shikanime
 spec:
@@ -122,5 +90,44 @@ spec:
     name: OpenAI
   backendRef:
     name: openai
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: meta
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: meta
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: nvidia
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: nvidia
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: albert
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: albert
     kind: Backend
     group: gateway.envoyproxy.io

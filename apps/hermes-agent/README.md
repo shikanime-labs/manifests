@@ -5,7 +5,7 @@ KubeVirt VM running the hermes-agent natively via the upstream NixOS module
 `ghcr.io/shikanime-labs/machines/automata:latest` containerDisk (NixOS qcow2,
 no CDI). Boots on amd64 nodes with the `hermes-data` workspace PVC (overlay `nishir`).
 
-All exposure rides the `automata` Gateway: dashboard :9119, api-server
+All exposure rides the `automata` Gateway: dashboard :9120, api-server
 :8642, a2a :9900 (HTTPRoute), ssh :22 (TCPRoute), mdns :5353/UDP (UDPRoute);
 the gateway's envoyService adopts the `automata` Service and is the single
 tailscale device (`automata-gateway`). webhook :8644 additionally surfaces
@@ -14,7 +14,7 @@ through the envoy-gateway funnel Ingress (`automata-webhook.taila659a.ts.net`).
 ## Layout
 
 - `base/` — VirtualMachine (runStrategy Always), ClusterIP Service (:22 tcp,
-  :5353 udp, :9119, :8642, :9900, :8644), workspaces PVC, HTTPRoutes
+  :5353 udp, :9120, :8642, :9900, :8644), workspaces PVC, HTTPRoutes
   (`automata-dashboard` with a `/webhooks` prefix route to the webhook
   receiver, `automata-api-server`, `automata-a2a`) each with a 301
   redirect twin on the http listener, TCPRoute/TCPRoute-ssh/UDPRoute for the

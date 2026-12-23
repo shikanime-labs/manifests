@@ -4,8 +4,7 @@ resources:
   - gatewayclass.yaml
 namespace: shikanime
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: photo-manager
       app.kubernetes.io/instance: immich
       app.kubernetes.io/name: immich

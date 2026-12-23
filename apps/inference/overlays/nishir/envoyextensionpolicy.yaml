@@ -1,0 +1,23 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: inference-normalize
+  namespace: shikanime
+spec:
+  targetRefs:
+    - name: inference
+      group: gateway.networking.k8s.io
+      kind: Gateway
+  lua:
+    - type: ValueRef
+      valueRef:
+        name: inference-normalize-lua
+        group: v1
+        kind: ConfigMap
+      filterContext:
+        prefixes:
+          albert/: true
+          deepseek/: true
+          openai/: true
+          shikanime/: true
+          z-ai/: true

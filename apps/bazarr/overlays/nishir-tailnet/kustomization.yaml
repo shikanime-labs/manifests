@@ -29,8 +29,7 @@ patches:
       name: bazarr
       kind: HTTPRoute
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: library-manager
       app.kubernetes.io/instance: bazarr
       app.kubernetes.io/name: bazarr

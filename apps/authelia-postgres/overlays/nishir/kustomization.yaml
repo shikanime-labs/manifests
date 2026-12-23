@@ -11,6 +11,5 @@ secretGenerator:
     options:
       disableNameSuffixHash: true
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/part-of: authelia

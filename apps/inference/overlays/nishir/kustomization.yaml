@@ -3,12 +3,18 @@ resources:
   - ../../components/monitoring
   - backendtrafficpolicy.yaml
   - cert.yaml
+  - envoyextensionpolicy.yaml
   - gateway.yaml
   - gatewayconfig.yaml
   - securitypolicy.yaml
 namespace: shikanime
 configurations:
   - namereference.yaml
+configMapGenerator:
+  - name: inference-normalize-lua
+    namespace: shikanime
+    files:
+      - lua=inference-normalize/policy.lua
 secretGenerator:
   - name: z-ai-key
     namespace: shikanime
@@ -34,10 +40,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - inference-key/.enc.env
-  - name: hetzner-key
-    namespace: shikanime
-    envs:
-      - hetzner-key/.enc.env
+    options:
+      # Referenced by credentialRefs in securitypolicy.yaml: a content-hash
+      # suffix orphans the live SecurityPolicy reference on every key edit.
+      disableNameSuffixHash: true
   - name: google-key
     namespace: shikanime
     envs:
@@ -46,6 +52,18 @@ secretGenerator:
     namespace: shikanime
     envs:
       - openai-key/.enc.env
+  - name: meta-key
+    namespace: shikanime
+    envs:
+      - meta-key/.enc.env
+  - name: nvidia-key
+    namespace: shikanime
+    envs:
+      - nvidia-key/.enc.env
+  - name: albert-key
+    namespace: shikanime
+    envs:
+      - albert-key/.enc.env
 patches:
   - patch: |-
       - op: add

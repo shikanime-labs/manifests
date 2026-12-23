@@ -1,0 +1,20 @@
+resources:
+  - httproutes.yaml
+  - tcproute.yaml
+  - udproute.yaml
+  - rbac.yaml
+  - svc.yaml
+  - vmpool.yaml
+configurations:
+  - namereference.yaml
+  - images.yaml
+images:
+  - name: automata
+    newName: ghcr.io/shikanime-labs/machines/automata
+    newTag: v1.0.4-176-g53324eb6@sha256:3c41064c0755a559df7e463297a5b0b5483a67014625927f005733ea56d0558b
+secretGenerator:
+  - name: automata-authorized-keys
+    options:
+      disableNameSuffixHash: true
+    files:
+      - authorized-keys/userdata

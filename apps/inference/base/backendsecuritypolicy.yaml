@@ -5,25 +5,9 @@ metadata:
   name: z-ai
   namespace: shikanime
 spec:
-  type: AnthropicAPIKey
-  targetRefs:
-    - name: z-ai
-      group: aigateway.envoyproxy.io
-      kind: AIServiceBackend
-  anthropicAPIKey:
-    secretRef:
-      name: z-ai-key
-      namespace: shikanime
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: BackendSecurityPolicy
-metadata:
-  name: z-ai-openai
-  namespace: shikanime
-spec:
   type: APIKey
   targetRefs:
-    - name: z-ai-openai
+    - name: z-ai
       group: aigateway.envoyproxy.io
       kind: AIServiceBackend
   apiKey:
@@ -98,22 +82,6 @@ spec:
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: BackendSecurityPolicy
 metadata:
-  name: hetzner
-  namespace: shikanime
-spec:
-  type: APIKey
-  targetRefs:
-    - name: hetzner
-      group: aigateway.envoyproxy.io
-      kind: AIServiceBackend
-  apiKey:
-    secretRef:
-      name: hetzner-key
-      namespace: shikanime
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: BackendSecurityPolicy
-metadata:
   name: google
   namespace: shikanime
 spec:
@@ -141,4 +109,52 @@ spec:
   apiKey:
     secretRef:
       name: openai-key
+      namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: meta
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: meta
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: meta-key
+      namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: nvidia
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: nvidia
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: nvidia-key
+      namespace: shikanime
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: BackendSecurityPolicy
+metadata:
+  name: albert
+  namespace: shikanime
+spec:
+  type: APIKey
+  targetRefs:
+    - name: albert
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+  apiKey:
+    secretRef:
+      name: albert-key
       namespace: shikanime

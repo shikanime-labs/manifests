@@ -11,7 +11,7 @@ spec:
             - name: x-ai-eg-model
               type: RegularExpression
               value: ".*"
-      modelsOwnedBy: Shikanime Studio
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -31,20 +31,38 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: mistralai/mistral-large
-      modelsOwnedBy: Shikanime Studio
+              value: mistralai/mistral-flash-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
         - name: mistral
           priority: 0
-          modelNameOverride: mistral-large-latest
+          modelNameOverride: mistral-5-flash
         - name: nous
           priority: 1
-          modelNameOverride: mistralai/mistral-large
+          modelNameOverride: mistralai/mistral-5-flash
         - name: openrouter
           priority: 2
-          modelNameOverride: mistralai/mistral-large
+          modelNameOverride: mistralai/mistral-5-flash
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: mistralai/mistral-nano-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: mistral
+          priority: 0
+          modelNameOverride: mistral-5-nano
+        - name: nous
+          priority: 1
+          modelNameOverride: mistralai/mistral-5-nano
+        - name: openrouter
+          priority: 2
+          modelNameOverride: mistralai/mistral-5-nano
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -57,75 +75,34 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: qwen/qwen3.8-flash
-      modelsOwnedBy: Shikanime Studio
+              value: qwen/qwen-35b-a3b-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 300s
+      streamIdleTimeout: 3600s
       backendRefs:
         - name: halogen-flash
           priority: 0
-          modelNameOverride: halogen-qwen3.8-flash-next
+          modelNameOverride: halogen-qwen4-35b-a3b
         - name: nous
           priority: 1
-          modelNameOverride: qwen/qwen3.8-flash
+          modelNameOverride: qwen/qwen4-35b-a3b
         - name: openrouter
           priority: 2
-          modelNameOverride: qwen/qwen3.8-flash
+          modelNameOverride: qwen/qwen4-35b-a3b
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
               value: qwen/qwen3-embedding-4b
-      modelsOwnedBy: Shikanime Studio
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
         - name: llama-cpp
           priority: 0
-          modelNameOverride: qwen/qwen3-embedding-4b
         - name: nous
           priority: 1
-          modelNameOverride: qwen/qwen3-embedding-4b
-        - name: openrouter
-          priority: 2
-          modelNameOverride: qwen/qwen3-embedding-4b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: qwen/qwen3.6-35b-a3b
-      modelsOwnedBy: Shikanime Studio
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: hetzner
-          priority: 0
-          modelNameOverride: Qwen/Qwen3.6-35B-A3B-FP8
-        - name: nous
-          priority: 1
-          modelNameOverride: qwen/qwen3.6-35b-a3b
-        - name: openrouter
-          priority: 2
-          modelNameOverride: qwen/qwen3.6-35b-a3b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: qwen/qwen3.8-27b
-      modelsOwnedBy: Shikanime Studio
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: hetzner
-          priority: 0
-          modelNameOverride: Qwen3.8-27B
-        - name: nous
-          priority: 1
-          modelNameOverride: qwen/qwen3.8-27b
-        - name: openrouter
-          priority: 2
-          modelNameOverride: qwen/qwen3.8-27b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -138,38 +115,47 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: z-ai/glm-5.3-flash
-      modelsOwnedBy: Shikanime Studio
+              value: z-ai/glm-flash-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
-        - name: z-ai-openai
+        - name: z-ai
           priority: 0
           modelNameOverride: glm-5.3-flash
-        - name: nous
+        - name: mistral
           priority: 1
-          modelNameOverride: z-ai/glm-5.3-flash
-        - name: openrouter
+          modelNameOverride: zai-glm-5-3-flash
+        - name: nvidia
           priority: 2
           modelNameOverride: z-ai/glm-5.3-flash
+        - name: nous
+          priority: 3
+          modelNameOverride: ~z-ai/glm-flash-latest
+        - name: openrouter
+          priority: 4
+          modelNameOverride: ~z-ai/glm-flash-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: z-ai/glm-5.4
-      modelsOwnedBy: Shikanime Studio
+              value: z-ai/glm-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
-        - name: z-ai-openai
+        - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
-        - name: nous
+        - name: mistral
           priority: 1
-          modelNameOverride: z-ai/glm-5.4
-        - name: openrouter
+          modelNameOverride: zai-glm-5-4
+        - name: nous
           priority: 2
-          modelNameOverride: z-ai/glm-5.4
+          modelNameOverride: ~z-ai/glm-latest
+        - name: openrouter
+          priority: 3
+          modelNameOverride: ~z-ai/glm-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -182,8 +168,8 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-carbon
-      modelsOwnedBy: Shikanime Studio
+              value: google/gemini-carbon-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -192,14 +178,16 @@ spec:
           modelNameOverride: gemini-4-carbon
         - name: nous
           priority: 1
+          modelNameOverride: ~google/gemini-carbon-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~google/gemini-carbon-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-neon
-      modelsOwnedBy: Shikanime Studio
+              value: google/gemini-neon-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -208,40 +196,28 @@ spec:
           modelNameOverride: gemini-4-neon
         - name: nous
           priority: 1
+          modelNameOverride: ~google/gemini-neon-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~google/gemini-neon-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: google/gemini-4-hydrogen
-      modelsOwnedBy: Shikanime Studio
+              value: google/gemini-helium-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
         - name: google
           priority: 0
-          modelNameOverride: gemini-4-hydrogen
+          modelNameOverride: gemini-4-helium
         - name: nous
           priority: 1
+          modelNameOverride: ~google/gemini-helium-latest
         - name: openrouter
           priority: 2
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: google/gemini-4-argon
-      modelsOwnedBy: Shikanime Studio
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: google
-          priority: 0
-          modelNameOverride: gemini-4-argon
-        - name: nous
-          priority: 1
-        - name: openrouter
-          priority: 2
+          modelNameOverride: ~google/gemini-helium-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -254,8 +230,8 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.2-sol
-      modelsOwnedBy: Shikanime Studio
+              value: openai/gpt-sol-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -264,14 +240,16 @@ spec:
           modelNameOverride: gpt-6.2-sol
         - name: nous
           priority: 1
+          modelNameOverride: ~openai/gpt-sol-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~openai/gpt-sol-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.2-astra
-      modelsOwnedBy: Shikanime Studio
+              value: openai/gpt-astra-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -280,14 +258,16 @@ spec:
           modelNameOverride: gpt-6.2-astra
         - name: nous
           priority: 1
+          modelNameOverride: ~openai/gpt-astra-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~openai/gpt-astra-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6.1-terra
-      modelsOwnedBy: Shikanime Studio
+              value: openai/gpt-terra-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -296,14 +276,16 @@ spec:
           modelNameOverride: gpt-6.1-terra
         - name: nous
           priority: 1
+          modelNameOverride: ~openai/gpt-terra-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~openai/gpt-terra-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-6-luna
-      modelsOwnedBy: Shikanime Studio
+              value: openai/gpt-luna-latest
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -312,8 +294,41 @@ spec:
           modelNameOverride: gpt-6-luna
         - name: nous
           priority: 1
+          modelNameOverride: ~openai/gpt-luna-latest
         - name: openrouter
           priority: 2
+          modelNameOverride: ~openai/gpt-luna-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/gpt-oss-120b
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: gpt-oss-120b
+        - name: nous
+          priority: 1
+        - name: openrouter
+          priority: 2
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/whisper-large-v3
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: albert
+          priority: 0
+          modelNameOverride: whisper-large-v3
+        - name: openai
+          priority: 1
+          modelNameOverride: whisper-1
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -327,43 +342,31 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-flash-latest
-      modelsOwnedBy: Shikanime Studio
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
         - name: deepseek
           priority: 0
           modelNameOverride: deepseek-flash
-        - name: nous
+        - name: mistral
           priority: 1
+          modelNameOverride: deepseek-v4-1-flash-1017
+        - name: albert
+          priority: 2
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: nous
+          priority: 3
           modelNameOverride: ~deepseek/deepseek-flash-latest
         - name: openrouter
-          priority: 2
-          modelNameOverride: ~deepseek/deepseek-flash-latest
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: deepseek/deepseek-flash
-      modelsOwnedBy: Shikanime Studio
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: deepseek
-          priority: 0
-          modelNameOverride: deepseek-flash
-        - name: nous
-          priority: 1
-          modelNameOverride: ~deepseek/deepseek-flash-latest
-        - name: openrouter
-          priority: 2
+          priority: 4
           modelNameOverride: ~deepseek/deepseek-flash-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-pro-latest
-      modelsOwnedBy: Shikanime Studio
+      modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
@@ -376,3 +379,192 @@ spec:
         - name: openrouter
           priority: 2
           modelNameOverride: ~deepseek/deepseek-pro-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: meta
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-wonder-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-wonder-1.0
+        - name: nous
+          priority: 1
+          modelNameOverride: meta/muse-wonder
+        - name: openrouter
+          priority: 2
+          modelNameOverride: meta/muse-wonder
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-ember-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-ember-1.1
+        - name: nous
+          priority: 1
+          modelNameOverride: meta/muse-ember-1.1
+        - name: openrouter
+          priority: 2
+          modelNameOverride: meta/muse-ember-1.1
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: meta/muse-spark-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-spark-1.3
+        - name: nous
+          priority: 1
+          modelNameOverride: meta/muse-spark-1.3
+        - name: openrouter
+          priority: 2
+          modelNameOverride: meta/muse-spark-1.3
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: nvidia
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-ultra-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-lightning-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: nvidia/nemotron-3.5-lightning-30b-a3b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3.5-lightning
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3.5-lightning
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: nvidia/nemotron-super-vl-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: nvidia/nemotron-3.5-super-vl-120b-a12b
+        - name: nous
+          priority: 1
+          modelNameOverride: nvidia/nemotron-3.5-super-vl
+        - name: openrouter
+          priority: 2
+          modelNameOverride: nvidia/nemotron-3.5-super-vl
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: shikanime
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 3600s
+      backendRefs:
+        - name: z-ai
+          priority: 0
+          modelNameOverride: glm-5.4
+        - name: z-ai
+          priority: 1
+          modelNameOverride: glm-5.3-flash
+        - name: mistral
+          priority: 2
+          modelNameOverride: mistral-5-flash
+        - name: albert
+          priority: 3
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: halogen-flash
+          priority: 4
+          modelNameOverride: halogen-qwen4-35b-a3b
+        - name: nous
+          priority: 5
+          modelNameOverride: ~deepseek/deepseek-flash-latest
+        - name: openrouter
+          priority: 6
+          modelNameOverride: ~deepseek/deepseek-flash-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: moonshot
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: moonshotai/kimi-pro-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: nvidia
+          priority: 0
+          modelNameOverride: moonshotai/kimi-k3.1-pro
+        - name: nous
+          priority: 1
+          modelNameOverride: ~moonshotai/kimi-pro-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~moonshotai/kimi-pro-latest

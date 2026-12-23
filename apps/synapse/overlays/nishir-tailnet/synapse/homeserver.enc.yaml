@@ -26,7 +26,7 @@ encryption_enabled_by_default_for_room_type: all
 extra_well_known_client_content:
   m.integrations:
     managers: []
-form_secret: ENC[AES256_GCM,data:B/jptkfQfdu2SiPgJ/0fM+1Oy99GHINf2M4AWlO6rtGKVtLbhBxJHT9+8+9M7+VjLGg=,iv:OYBKpZMaOjab8C1QvxdLY6Bm2Ct6Ag2O+raVxoVVwZQ=,tag:tdUMckYUN9qIkIJDpduWSw==,type:str]
+form_secret: ENC[AES256_GCM,data:+uB8azbrhgITpKmYL1h0u/kBFMuMAoGs5goX5HxMaghBbxutL76wUJeMZSg7cDkf/yg=,iv:9epzFY0MxqL6twj2WUrB1OukxuRwVk0nYMTWjZNIDwU=,tag:Jt8Vw/PsQyD7WrE8DQ4Mvg==,type:str]
 enable_metrics: true
 listeners:
   - resources:
@@ -50,14 +50,14 @@ listeners:
   - type: metrics
     port: 9090
 log_config: /data/matrix.taila659a.ts.net.log.config
-macaroon_secret_key: ENC[AES256_GCM,data:EcxZhyLedaj3o1vslbgMqcvyAIyDowDEZQANnigsKUdnyEAsD2tqRlcb8I4JGBT9NdQ=,iv:UXN3UBDUJ/a+VJzd89fVcmX3qFMvydt23G1Wx3yAlMA=,tag:q63fqiP/BztZdlxmyqUxvg==,type:str]
+macaroon_secret_key: ENC[AES256_GCM,data:uW1gJkJzMaRAxd5DfJ1DOkgpLumPnEOqwSER7hZnLf9quwq1nsHwgU4bOMawXvbTdcQ=,iv:2wdfSyTTU1lYZau/NdNsQhZmE48lJ91InzuNMN2aLAs=,tag:rJ62TfErTdFpsHFdLavZ8A==,type:str]
 media_store_path: /data/media_store
 oidc_providers:
   - client_id: synapse
-    client_secret: ENC[AES256_GCM,data:I2akSsmgvm0zVm0xv9o0WzpPGiHXuhc+tLKO2iIRmuadxUY+ATb5vzpEH34OtS9aEWNIZuB5MRaNMkf0R2v6fg==,iv:tia5SsSZda+bDuSnZXnfcj1qPzoVo1tSwX/RN7moa1E=,tag:OFTMkotmK6FO2F9p8xMpAQ==,type:str]
+    client_secret: ENC[AES256_GCM,data:U18pqKQfO1xCNvXQRM/nDXP4zjwffVGF9hq+YXKnhDVpNM6r43LAvHKUliZI7pHgRalKwX5SAYne74bPek077A==,iv:lryRpIv7QK+hMU0/TGzlDtWVJcDlXakojXdrtemV+6I=,tag:FATx2zekkJ6HWQc6xjDGaA==,type:str]
     discover: true
     idp_id: synapse
-    idp_name: Shikanime Studio
+    idp_name: Shikanime Labs
     issuer: https://accounts.i.shikanime.studio
     scopes:
       - openid
@@ -71,7 +71,7 @@ password_config:
   enabled: true
 pid_file: /data/homeserver.pid
 public_baseurl: https://matrix.taila659a.ts.net/
-registration_shared_secret: ENC[AES256_GCM,data:n9JlKN473/fu+sNSW9/dQWJ1ZoEUn0uDKZiWyEJbjVuhZf5kwKQlKDSy3jn5BhHIw68=,iv:CN+z7/Ht/cl2ERDyNUEtE7JAvE4zuPhQwuX5w855sK4=,tag:sasEWM+tM7QyKc5SUXw9SQ==,type:str]
+registration_shared_secret: ENC[AES256_GCM,data:4c+yS6HtnPRntasGsZWYjCDIMOJ7piJam1yK43JeNByYAJMwDDPODrZVBSHS1k7183U=,iv:2GjsG9pSs2q2Pelt6h6oZD32S3S/A7+yp10ay78Z+Oc=,tag:IIyzbIhRQJGt0zlUCMZarA==,type:str]
 report_stats: false
 serve_server_wellknown: true
 server_name: matrix.taila659a.ts.net
@@ -85,33 +85,33 @@ trusted_key_servers:
 sops:
   version: 3.13.3
   encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
-  lastmodified: "2026-12-04T10:19:31Z"
-  mac: ENC[AES256_GCM,data:WZ+5MuOUlz6oUOPvCw8V8525SLdI9eJKTi0LHDGVdql2zy7ut7eqZLwaYMfj9H7KBCyZhIHNBmhlq0s60UBwf8DejO2knOqTOuY/SOSIQV4A7hB26lE/nKaLePFTPlbAYS8iKKh3mksdgE2drBz1yi97etUv4R+KmCGX9rFBrMw=,iv:L349Y8Q8LyZut65/7mCSHW8iUOSz1B8242tZKng/2MI=,tag:85G4pyytOwT6noFkDZ1y2w==,type:str]
+  lastmodified: "2026-12-11T10:57:10Z"
+  mac: ENC[AES256_GCM,data:wwKhiWQiqnpoANVz/BttLUBv38xfoeWZmhqHPuPsQ2sTEJysL09DVwa/iQADYkBhoqVZvJe9Q0VHjRysxIOxGg7RNocKa4GX3AdT9Z3ZPhuefcTQEDvQZxtgwPe6KPP056rE4UcN6A585McpTGkNzbfQYXDv13tOBR8SJf1KsdM=,iv:AwoWjc8lAABBk86w2Wjmfdtq8RJojzejlqkGz5MleSo=,tag:ZgZfd9QCHp8W5hvnzphqzg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiR0JPcjk2bzlaa1pHUGEz
-        ZCtwcVJxTFBwTjBCVk5uc3JVZjRFUFA4aEhNClEzZ3U5L2pBdjE1ZElJKzRCaVY5
-        Zk5XWnhJK3RKU1hodFpFSlcwbm9VNlUKLS0tIHAxMVIzOEpZV0FuMThKS2xSWDRM
-        YWQ3aGNmUC9hbzdoYmRXTXlrRXdGOVEK52ICjIaS94xBasqjpFuZ8qzN66jfPB7r
-        sLvySf/IhRayCzTpO2FVUAGX6wAf/sAoePVNZYiR9lwqK9UKsKMYoQ==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAzWlI3ckZMem05Y3hlWWJ2
+        aWxzU2R4Um9aME9XRDQrREs2QWdabXZ3M2kwCjNkOWJ2TkVab01tdXFvVUhBY1N3
+        WDdWZXZpaU9PR2Nvcmw2SDZJMEtXRmMKLS0tIHJNd2NvMFNDYk9qQ3J4ZDZaODNH
+        S3RLSGtMM0VoQmVKMkdmUElsbDU0dnMKEPsbEEE0p3uUOLmtQRXbfNGB4vOpSAxA
+        ryiO7P6wjY23QdZAIIkeL5tpliPEK5gXZ8fHfKEwcO2i+I728Td1ng==
         -----END AGE ENCRYPTED FILE-----
       recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMZUJMSTc3aSs3dUFLYVdq
-        SnA4Z2NSbE1pV0tCR0tCem9zZjdpcUZ5azNzCmJHVjZydmFYdm1zWjJYU1ZiaEFR
-        SE82aGpWckNOTmJzSjRTM0ZNb0VHdzQKLS0tIGM2eGxaVUplMHJ0cjRBc21IaFVp
-        d0ZlcjBsU2t1ZW5pSjZWZ3E3UFo1RFUK1hV1whk4n6qxF3TZ8ZW6b/5XnBVWqteX
-        jKcVbDTk46ywEHPypMx7jcM3Jt9VMDSKBgreh5eTeIND1ecNRkmrHQ==
-        -----END AGE ENCRYPTED FILE-----
-      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
-    - enc: |
-        -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvbkV1cUtGQ0hxYzlydnZr
-        RDdmTU92TmZUNEpzODdGdXFUOHV2SjQxREF3CkpQYTUySWJ2eFFYRWl0YllHa0Vi
-        Sy9LMTJXZHNLSFJWc2RscG51U3A3TmsKLS0tIEpNWVowdk1iR1R3eTlXSzBHMnND
-        dUNwaDgwdExicGkyZCtGdURmdVpzbjAKW4GonCkcCdFqOKAkaOqsf4tqDgpgCzzJ
-        npVLi/0bjQ2uhup5n0RrM5D2nbCZ7s5klZg6rrdFAUiEZulOFvACFw==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMR3FkRllWdUFBd1RwSzBF
+        THVIcFFSN1Fidk0wUXlMY2t5WEsva1RqZFN3CmNCdXYvaDBuYTVSd0o2ckF2aE9r
+        bVl3SG1TMkpNU2pRazc2QTZvZkZlOUkKLS0tIGdaQnk0TkZtV1BlbnU5MFkyNHB5
+        SE5XNVJrNlRQVXFCazFiaUcxNVFwM3cK/QxC8y3vzVtej26bmFoQXNaRtBA7aVmf
+        AZybguIz6tI6goX22yU1lyDNjFr7KS9x8zzeG2VXTHGm0gpMPg+3/w==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA1NzRzeUVOOEhoaTRSUXJ1
+        QmIrSVoxYnpqUnhhdEQ5T09KS1NkbFpudUdNCmN6WmRheEwzM3ErRkxqa1JsaGJM
+        MHRqMitqbmNPMW5hd3EvMFpCZk9EZFEKLS0tIDBXRS9DUXJBMDd6d0FuZFE4ZVpi
+        Ykwyam1rdGFXVmxvOStHcmZCeTlNOWMK5mkJLOtiZmum/cB7R+xMqYla77mzz1SI
+        UwH0Wua/UNhzPPWebNlMSZ5jxbFKYCRGKDY4UVuNVqV1RNTMy1DSag==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64

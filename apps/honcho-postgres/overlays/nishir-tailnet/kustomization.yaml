@@ -1,8 +1,7 @@
 resources:
   - ../nishir
 labels:
-  - includeTemplates: true
-    pairs:
+  - pairs:
       app.kubernetes.io/component: database
       app.kubernetes.io/instance: honcho-postgres
       app.kubernetes.io/name: postgres
