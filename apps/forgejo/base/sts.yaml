@@ -61,6 +61,7 @@ spec:
               memory: 4Gi
       securityContext:
         fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
   volumeClaimTemplates:
     - metadata:
         name: data
