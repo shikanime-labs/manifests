@@ -1,0 +1,64 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: reserve-strix-halo
+spec:
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - local-path-provisioner
+            - longhorn-system
+    resourceRules:
+      - apiGroups:
+          - ""
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+        resources:
+          - pods
+  matchConditions:
+    - name: not-bound-to-a-node
+      expression: "!has(object.spec.nodeName) || object.spec.nodeName == ''"
+    - name: no-required-node-affinity
+      expression: "!has(object.spec.affinity) || !has(object.spec.affinity.nodeAffinity) || !has(object.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution)"
+  variables:
+    - name: required
+      expression: >-
+        {"nodeSelectorTerms": [{"matchExpressions": [{
+          "key": "feature.node.kubernetes.io/pci-0380_1002.present",
+          "operator": "DoesNotExist"
+        }]}]}
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          !has(object.spec.affinity) ? [
+            JSONPatch{op: "add", path: "/spec/affinity", value: {"nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": variables.required
+            }}}
+          ] : !has(object.spec.affinity.nodeAffinity) ? [
+            JSONPatch{op: "add", path: "/spec/affinity/nodeAffinity", value: {
+              "requiredDuringSchedulingIgnoredDuringExecution": variables.required
+            }}
+          ] : [
+            JSONPatch{
+              op: "add",
+              path: "/spec/affinity/nodeAffinity/requiredDuringSchedulingIgnoredDuringExecution",
+              value: variables.required
+            }
+          ]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: reserve-strix-halo
+spec:
+  policyName: reserve-strix-halo

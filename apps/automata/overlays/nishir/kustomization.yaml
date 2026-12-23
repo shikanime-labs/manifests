@@ -4,6 +4,7 @@ resources:
   - workspaces-pvc.yaml
 namespace: shikanime
 patches:
+  - path: patch-vmpool.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames

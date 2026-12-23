@@ -47,6 +47,8 @@ spec:
               requiredDuringSchedulingIgnoredDuringExecution:
                 nodeSelectorTerms:
                   - matchExpressions:
+                      - key: feature.node.kubernetes.io/pci-0380_1002.present
+                        operator: DoesNotExist
                       - key: kubernetes.io/hostname
                         operator: NotIn
                         values:
