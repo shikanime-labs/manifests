@@ -107,7 +107,7 @@ spec:
         minAllowed:
           memory: 5Gi
         maxAllowed:
-          memory: 8Gi
+          memory: 6Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
