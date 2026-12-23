@@ -51,5 +51,7 @@ spec:
           cpu: 20m
           memory: 64Mi
       replicas: 2
+      extraArgs:
+        - --feature-gates=InPlace=true
       podDisruptionBudget:
         minAvailable: 1
