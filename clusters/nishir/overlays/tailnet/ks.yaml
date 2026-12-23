@@ -864,6 +864,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-prowlarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -965,6 +966,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-radarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1094,6 +1096,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-sonarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet

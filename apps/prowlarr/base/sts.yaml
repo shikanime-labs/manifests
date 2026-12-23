@@ -53,6 +53,25 @@ spec:
               value: Europe/Paris
             - name: PROWLARR__AUTH__METHOD
               value: External
+            - name: PROWLARR__POSTGRES__HOST
+              value: prowlarr-postgres
+            - name: PROWLARR__POSTGRES__LOGDB
+              value: prowlarr-log
+            - name: PROWLARR__POSTGRES__MAINDB
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: database
+            - name: PROWLARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: password
+            - name: PROWLARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: username
           livenessProbe:
             httpGet:
               path: /ping
