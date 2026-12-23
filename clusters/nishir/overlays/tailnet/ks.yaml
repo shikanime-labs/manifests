@@ -517,9 +517,10 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-lldap-postgres
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: lldap
       namespace: shikanime
   interval: 10m
