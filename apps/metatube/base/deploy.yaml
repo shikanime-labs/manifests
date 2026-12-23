@@ -14,14 +14,6 @@ spec:
         app.kubernetes.io/instance: metatube
         app.kubernetes.io/name: metatube
     spec:
-      topologySpreadConstraints:
-        - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: DoNotSchedule
-          labelSelector:
-            matchLabels:
-              app.kubernetes.io/instance: metatube
-              app.kubernetes.io/name: metatube
       containers:
         - name: metatube
           image: metatube
