@@ -1,0 +1,13 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: prowlarr-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - prowlarr-postgres-env/.enc.env
+    options:
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: prowlarr
