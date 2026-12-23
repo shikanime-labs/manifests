@@ -1,5 +1,4 @@
 ---
-# The autoscaler installs the VPA CRDs and needs cert-manager first.
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
