@@ -74,6 +74,7 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - `nishir` — overlay: `tailnet`; components: autoscaler, cert-manager,
   cluster-api, descheduler, envoy-ai-gateway, gatekeeper, longhorn, monitoring,
   kubevirt, node-feature-discovery, tailscale, trust-manager
+- `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
 
 ## Cluster Services
 
