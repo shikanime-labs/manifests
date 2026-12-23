@@ -1,9 +1,10 @@
 # llama-cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-a `llama-server` router (StatefulSet `llama-cpp`, 1 replica) on the UM880
+a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
 nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
-`feature.node.kubernetes.io/pci-0300_1002.present` affinity. The Strix Halo
+`feature.node.kubernetes.io/pci-0300_1002.present` affinity, one pod per node
+(required `podAntiAffinity` on `kubernetes.io/hostname`). The Strix Halo
 nodes are left to `apps/halogen-flash/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
@@ -12,7 +13,7 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — StatefulSet (1 replica, 64Gi `local-path`
+- `base/` — StatefulSet (2 replicas, per-replica 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
