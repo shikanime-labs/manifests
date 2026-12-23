@@ -26,15 +26,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
               - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0380_1002.present
-                    operator: In
-                    values:
-                      - "true"
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 50
-              preference:
-                matchExpressions:
-                  - key: feature.node.kubernetes.io/network.speed.10g
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
                     operator: In
                     values:
                       - "true"
@@ -45,11 +37,6 @@ spec:
                   app.kubernetes.io/instance: llama-cpp
                   app.kubernetes.io/name: llama-cpp
               topologyKey: kubernetes.io/hostname
-      tolerations:
-        - key: shikanime.studio/inference
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
       initContainers:
         - name: model-prefetch
           image: huggingface
@@ -114,6 +101,8 @@ spec:
             - name: dev-dri
               mountPath: /dev/dri
           env:
+            - name: HSA_OVERRIDE_GFX_VERSION
+              value: 11.0.2
             - name: LLAMA_ARG_HOST
               value: 0.0.0.0
             - name: LLAMA_ARG_PORT

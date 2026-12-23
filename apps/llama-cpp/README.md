@@ -1,10 +1,10 @@
 # llama-cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas, one pod
-per Strix Halo MS-S1 node `kushira`/`sashina` via
-`feature.node.kubernetes.io/pci-0380_1002.present` affinity plus
-required `podAntiAffinity` on `kubernetes.io/hostname`). Serves
+a `llama-server` router (StatefulSet `llama-cpp`, 1 replica) on the UM880
+nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
+`feature.node.kubernetes.io/pci-0300_1002.present` affinity. The Strix Halo
+nodes are left to `apps/halogen-flash/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
 peer and no macvlan lane are needed. Flash inference is served by
@@ -12,7 +12,7 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — StatefulSet (2 replicas, per-replica 64Gi `longhorn-scratch`
+- `base/` — StatefulSet (1 replica, 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
@@ -28,7 +28,7 @@ An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
 huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
 `hf download` per preset model, in parallel with per-PID error
 propagation, into flat `/models/<Model>-<Quant>/` directories on the
-per-replica 64Gi `longhorn-scratch` VCT `cache-huggingface` (~2x the
+per-replica 64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
 second time at the image's native HF cache path
@@ -70,6 +70,9 @@ first decode on RADV
 ([ggml-org/llama.cpp#29028][radv-abort]);
 the fleet flip is
 [shikanime-labs/machines#1357][m1357].
+
+The image carries no gfx1103 (Radeon 780M) kernels, so
+`HSA_OVERRIDE_GFX_VERSION=11.0.2` makes ROCm load the gfx1102 ones.
 
 [radv-abort]: https://github.com/ggml-org/llama.cpp/issues/29028
 [m1357]: https://github.com/shikanime-labs/machines/pull/1357
