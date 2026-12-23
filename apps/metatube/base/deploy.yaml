@@ -17,6 +17,28 @@ spec:
       containers:
         - name: metatube
           image: metatube
+          livenessProbe:
+            initialDelaySeconds: 60
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            initialDelaySeconds: 30
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          startupProbe:
+            failureThreshold: 180
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 25m
+              memory: 96Mi
           env:
             - name: DB_USER
               valueFrom:
@@ -41,25 +63,3 @@ spec:
               value: "0"
             - name: MT_MOVIE_PROVIDER_DUGA__PRIORITY
               value: "0"
-          livenessProbe:
-            initialDelaySeconds: 60
-            tcpSocket:
-              port: http
-            timeoutSeconds: 5
-          ports:
-            - name: http
-              containerPort: 8080
-          readinessProbe:
-            initialDelaySeconds: 30
-            tcpSocket:
-              port: http
-            timeoutSeconds: 5
-          startupProbe:
-            failureThreshold: 180
-            tcpSocket:
-              port: http
-            timeoutSeconds: 5
-          resources:
-            requests:
-              cpu: 25m
-              memory: 96Mi

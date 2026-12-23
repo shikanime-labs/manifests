@@ -17,24 +17,6 @@ spec:
       containers:
         - name: lldap
           image: lldap
-          env:
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: lldap-postgres-env
-                  key: username
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: lldap-postgres-env
-                  key: password
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: lldap-postgres-env
-                  key: database
-            - name: LLDAP_DATABASE_URL
-              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-postgres:5432/$(DB_NAME)
           livenessProbe:
             initialDelaySeconds: 10
             tcpSocket:
@@ -65,6 +47,24 @@ spec:
                 - SETUID
                 - SETGID
             readOnlyRootFilesystem: false
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: database
+            - name: LLDAP_DATABASE_URL
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-postgres:5432/$(DB_NAME)
       securityContext:
         fsGroup: 1000
       volumes:
