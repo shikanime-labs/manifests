@@ -9,8 +9,3 @@ spec:
     name: authelia
   updatePolicy:
     updateMode: InPlaceOrRecreate
-  resourcePolicy:
-    containerPolicies:
-      - containerName: authelia
-        maxAllowed:
-          memory: 1Gi

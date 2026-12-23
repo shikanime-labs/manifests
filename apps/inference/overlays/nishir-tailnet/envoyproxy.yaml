@@ -20,8 +20,6 @@ spec:
             requests:
               cpu: 20m
               memory: 128Mi
-            limits:
-              memory: 512Mi
       envoyService:
         # Stable name (default is envoy-<ns>-<name>-<hash>) so the tailnet
         # hostname below is independent of EG's generated names.
@@ -53,8 +51,6 @@ spec:
             requests:
               cpu: 20m
               memory: 128Mi
-            limits:
-              memory: 512Mi
       envoyService:
         name: llama-cpp
         type: LoadBalancer
