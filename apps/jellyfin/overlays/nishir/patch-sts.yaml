@@ -10,6 +10,13 @@ spec:
           preferredDuringSchedulingIgnoredDuringExecution:
             - preference:
                 matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
+              weight: 100
+            - preference:
+                matchExpressions:
                   - key: network.speed.2.5g
                     operator: In
                     values:
@@ -23,7 +30,7 @@ spec:
                     values:
                       - "true"
               - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0380_1002.present
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
                     operator: In
                     values:
                       - "true"
