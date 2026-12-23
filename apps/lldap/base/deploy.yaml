@@ -1,17 +1,13 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: lldap
 spec:
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/instance: lldap
       app.kubernetes.io/name: lldap
-  serviceName: lldap
   template:
     metadata:
       labels:
@@ -21,6 +17,24 @@ spec:
       containers:
         - name: lldap
           image: lldap
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-env
+                  key: database
+            - name: LLDAP_DATABASE_URL
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-postgres:5432/$(DB_NAME)
           livenessProbe:
             initialDelaySeconds: 10
             tcpSocket:
@@ -53,14 +67,6 @@ spec:
             readOnlyRootFilesystem: false
       securityContext:
         fsGroup: 1000
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        resources:
-          requests:
-            storage: 512Mi
-        storageClassName: longhorn-standard
-        volumeMode: Filesystem
-        accessModes:
-          - ReadWriteOncePod
+      volumes:
+        - name: data
+          emptyDir: {}
