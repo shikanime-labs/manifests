@@ -14,8 +14,7 @@ the 32Gi `jellyfin-config` PVC, and the NetworkPolicy admits the servarr family
   switch to https.
 - `overlays/nishir/` — TLS/ldap/gpu components, media PVCs (movies, music,
   shows, sukebe-*, timeline), UM880 Radeon 780M (pci-0300_1002)
-  preferred, Intel iGPU (pci-0300_8086) as fallback, never Strix Halo
-  (pci-0380_1002), + 2.5g node affinity (ffmpeg VAAPI works on both), SOPS
-  secrets.
+  preferred with Intel iGPU (pci-0300_8086) fallback (ffmpeg VAAPI works on
+  both), never Strix Halo (pci-0380_1002), SOPS secrets.
 - `overlays/nishir-tailnet/` — Tailscale Ingress (defaultBackend https), netpol
   for tailscale-system/vmagent, published URL jellyfin-gateway.taila659a.ts.net.

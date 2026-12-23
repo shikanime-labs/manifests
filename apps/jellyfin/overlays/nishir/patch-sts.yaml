@@ -15,13 +15,6 @@ spec:
                     values:
                       - "true"
               weight: 100
-            - preference:
-                matchExpressions:
-                  - key: network.speed.2.5g
-                    operator: In
-                    values:
-                      - "true"
-              weight: 50
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
               - matchExpressions:
