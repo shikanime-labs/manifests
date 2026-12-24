@@ -33,6 +33,10 @@ spec:
             timeoutSeconds: 15
           volumeMounts:
             - name: startup-config
+              mountPath: /data/appservices
+              readOnly: true
+              subPath: appservices
+            - name: startup-config
               mountPath: /data/homeserver.yaml
               readOnly: true
               subPath: homeserver.yaml
