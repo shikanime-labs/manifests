@@ -28,6 +28,25 @@ spec:
               value: "1000"
             - name: TZ
               value: Europe/Paris
+            - name: POSTGRES_ENABLED
+              value: "true"
+            - name: POSTGRES_HOST
+              value: bazarr-postgres
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: password
+            - name: POSTGRES_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: database
           livenessProbe:
             initialDelaySeconds: 60
             tcpSocket:
