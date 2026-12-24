@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mautrix-whatsapp-postgres
+spec:
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: mautrix-whatsapp
+      ports:
+        - port: postgres
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: mautrix-whatsapp-postgres
+      app.kubernetes.io/name: postgres
+  policyTypes:
+    - Ingress
