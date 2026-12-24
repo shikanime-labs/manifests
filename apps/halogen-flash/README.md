@@ -11,24 +11,25 @@ Co-tenanted: the checkpoint pins locked RAM plus the KV pool on a 128 GB Halo
 node it shares with the fleet's small workloads (Qwen4-35B-A3B at
 HALOGEN_KV_SLOTS=16 / KV_POOL_POSITIONS=4194304 / KV8=1: 18.0 GiB weights +
 ~56.6 GiB KV pool + 5.7 GiB working memory = ~80 GiB at boot and ~86 GiB under
-load, under the 96Gi request). HALOGEN_CTX=1048576 matches the 1M context the
+load, under the 112Gi request). HALOGEN_CTX=1048576 matches the 1M context the
 gateway advertises for qwen4-35b-a3b and z-ai/glm-5.4; the checkpoint supports
 1M natively, no YaRN. The 4194304-position pool holds ~3 full 1M conversations
 per pod plus smaller requests. This size stalled kushira on 2026-12-22 while
 llama-cpp shared the node (#4069). llama-cpp now runs on the UM880 nodes, and
-the 96Gi request keeps other large pods off.
+the 112Gi request keeps other large pods off.
 Cutover complete: the route sends `qwen/qwen4-35b-a3b` here and the gateway's
 `shikanime/auto` alias falls back to this server after z-ai, Mistral and
 Albert, with the nous and openrouter deepseek tiers as the last resort, and
 the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
 `apps/llama-cpp-rpc-worker/`) is removed.
 
-The 96Gi memory request covers the ~86 GiB footprint under load plus ~10 GiB of
-page cache for the 19.1 GiB lookup table, which the engine reads from disk. It
-is not an estimate of RSS: GTT pages carry no memcg charge, so the request is
-the only thing that reserves this memory. Raising it further would leave no
-room for the pods already on sashina (~97Gi was free for halogen on
-2026-12-23).
+The 112Gi memory request covers the ~86 GiB footprint under load plus ~26 GiB
+of page cache, enough for the whole 19.1 GiB lookup table, which the engine
+reads from disk. At 96Gi, page faults passed 16,000/s on kushira on 2026-12-24;
+issue #4069 aims for under 1,000/s. The request is not an estimate of RSS: GTT
+pages carry no memcg charge, so it is the only thing that reserves this memory.
+It leaves about 6 GiB of requests per node for DaemonSets, Longhorn and other
+small pods. halogen-flash's higher priority evicts what no longer fits.
 
 Weights are fetched on first boot by the entrypoint (`HALOGEN_DOWNLOAD` +
 `HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn`) into the local-path

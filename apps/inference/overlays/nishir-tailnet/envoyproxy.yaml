@@ -11,9 +11,6 @@ spec:
   provider:
     type: Kubernetes
     kubernetes:
-      # The rpi4 nodes fushi/minish run a kernel/build that kills the envoy
-      # data plane (CrashLoop). Pin OFF only those two; nemishi (arm64) and the
-      # amd64 control-planes stay eligible so the pod can actually schedule.
       envoyDeployment:
         container:
           resources:
