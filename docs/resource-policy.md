@@ -13,7 +13,8 @@ per-workload judgement calls.
 
 - **request** is what the scheduler books; it must equal the workload's p90
   measured usage (VPA `status.recommendation.target`).
-- **limits do not exist** on this fleet — a limit only ever throttles; bursts
+- **limits do not exist** on this fleet, apart from Envoy proxies (512Mi, 2Gi for
+  inference) and what charts set themselves — a limit only ever throttles; bursts
   draw from spare node capacity.
 - **efficiency** is `usage / request`. Healthy band 40-85%. Under 30% is
   over-requested; over 100% is fine only when the container has no limit.
@@ -26,8 +27,8 @@ per-workload judgement calls.
 - **floors from history**: a container whose 30-day peak RSS passes its request
   or cap gets a VPA `minAllowed` near that peak and a cap above it.
 - **every VPA sets both bounds**: `minAllowed` is about the 30-day p95 RSS with
-  15% headroom (64Mi at least, 160Mi for Postgres, whose shared memory RSS
-  misses); `maxAllowed` is above the 30-day peak. The recommender's own per-pod
+  15% headroom (64Mi at least, 32Mi for sidecars, 160Mi for Postgres, whose
+  shared memory RSS misses); `maxAllowed` is above the 30-day peak. The recommender's own per-pod
   minimum is 64Mi instead of the default 250Mi, so small apps stop
   over-booking.
 
