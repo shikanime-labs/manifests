@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: renderer
+        minAllowed:
+          memory: 128Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

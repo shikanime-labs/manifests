@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: vaultwarden
+        minAllowed:
+          memory: 192Mi
         maxAllowed:
           memory: 1Gi

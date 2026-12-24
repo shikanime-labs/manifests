@@ -13,5 +13,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: ai-gateway-helm
+        minAllowed:
+          memory: 96Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi

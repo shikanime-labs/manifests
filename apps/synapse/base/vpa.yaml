@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: synapse
+        minAllowed:
+          memory: 704Mi
         maxAllowed:
-          memory: 8Gi
+          memory: 4Gi

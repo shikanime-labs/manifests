@@ -23,7 +23,7 @@ spec:
           image: qbittorrent
           resources:
             requests:
-              memory: 7Gi
+              memory: 576Mi
               cpu: 126m
           env:
             - name: QBT_LEGAL_NOTICE

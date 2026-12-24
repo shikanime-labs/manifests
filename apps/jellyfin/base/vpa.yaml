@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: jellyfin
+        minAllowed:
+          memory: 1Gi
         maxAllowed:
-          memory: 8Gi
+          memory: 4Gi

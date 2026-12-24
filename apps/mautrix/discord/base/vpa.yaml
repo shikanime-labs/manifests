@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: mautrix
+        minAllowed:
+          memory: 224Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

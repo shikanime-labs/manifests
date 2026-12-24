@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: metatube
+        minAllowed:
+          memory: 96Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 512Mi

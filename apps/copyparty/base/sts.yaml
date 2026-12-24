@@ -22,7 +22,7 @@ spec:
           image: copyparty
           resources:
             requests:
-              memory: 4Gi
+              memory: 1792Mi
               cpu: 25m
           livenessProbe:
             httpGet:
