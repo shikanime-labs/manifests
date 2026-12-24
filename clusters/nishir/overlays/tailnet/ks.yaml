@@ -385,7 +385,7 @@ spec:
     - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: immich-ml
       namespace: shikanime
   interval: 10m

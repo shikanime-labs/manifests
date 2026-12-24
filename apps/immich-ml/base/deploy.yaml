@@ -1,13 +1,9 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: immich-ml
 spec:
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
-  replicas: 1
-  serviceName: immich-ml
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich-ml
@@ -58,36 +54,11 @@ spec:
             - name: config-matplotlib
               mountPath: /root/.config/matplotlib
       volumes:
+        - name: cache
+          emptyDir: {}
+        - name: cache-huggingface
+          emptyDir: {}
+        - name: cache-matplotlib
+          emptyDir: {}
         - name: config-matplotlib
           emptyDir: {}
-  volumeClaimTemplates:
-    - metadata:
-        name: cache
-      spec:
-        resources:
-          requests:
-            storage: 16Gi
-        volumeMode: Filesystem
-        storageClassName: local-path
-        accessModes:
-          - ReadWriteOncePod
-    - metadata:
-        name: cache-huggingface
-      spec:
-        resources:
-          requests:
-            storage: 512Mi
-        volumeMode: Filesystem
-        storageClassName: local-path
-        accessModes:
-          - ReadWriteOncePod
-    - metadata:
-        name: cache-matplotlib
-      spec:
-        resources:
-          requests:
-            storage: 512Mi
-        volumeMode: Filesystem
-        storageClassName: local-path
-        accessModes:
-          - ReadWriteOncePod
