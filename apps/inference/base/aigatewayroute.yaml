@@ -17,8 +17,16 @@ spec:
       backendRefs:
         - name: nous
           priority: 0
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
         - name: openrouter
           priority: 1
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -39,12 +47,30 @@ spec:
         - name: mistral
           priority: 0
           modelNameOverride: mistral-5-flash
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: nous
           priority: 1
           modelNameOverride: mistralai/mistral-5-flash
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: openrouter
           priority: 2
           modelNameOverride: mistralai/mistral-5-flash
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -57,12 +83,30 @@ spec:
         - name: mistral
           priority: 0
           modelNameOverride: mistral-5-nano
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: nous
           priority: 1
           modelNameOverride: mistralai/mistral-5-nano
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: openrouter
           priority: 2
           modelNameOverride: mistralai/mistral-5-nano
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -84,12 +128,24 @@ spec:
         - name: halogen-flash
           priority: 0
           modelNameOverride: halogen-qwen4-35b-a3b
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: qwen/qwen4-35b-a3b
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: qwen/qwen4-35b-a3b
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -123,18 +179,38 @@ spec:
         - name: z-ai
           priority: 0
           modelNameOverride: glm-5.3-flash
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: mistral
           priority: 1
           modelNameOverride: zai-glm-5-3-flash
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: nvidia
           priority: 2
           modelNameOverride: z-ai/glm-5.3-flash
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: nous
           priority: 3
           modelNameOverride: ~z-ai/glm-flash-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: openrouter
           priority: 4
           modelNameOverride: ~z-ai/glm-flash-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -147,15 +223,31 @@ spec:
         - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: mistral
           priority: 1
           modelNameOverride: zai-glm-5-4
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 2
           modelNameOverride: ~z-ai/glm-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 3
           modelNameOverride: ~z-ai/glm-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -176,12 +268,24 @@ spec:
         - name: google
           priority: 0
           modelNameOverride: gemini-4-carbon
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~google/gemini-carbon-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~google/gemini-carbon-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -194,12 +298,24 @@ spec:
         - name: google
           priority: 0
           modelNameOverride: gemini-4-neon
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: nous
           priority: 1
           modelNameOverride: ~google/gemini-neon-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: openrouter
           priority: 2
           modelNameOverride: ~google/gemini-neon-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -212,12 +328,24 @@ spec:
         - name: google
           priority: 0
           modelNameOverride: gemini-4-helium
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~google/gemini-helium-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~google/gemini-helium-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -238,12 +366,24 @@ spec:
         - name: openai
           priority: 0
           modelNameOverride: gpt-6.2-sol
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~openai/gpt-sol-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~openai/gpt-sol-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -256,12 +396,24 @@ spec:
         - name: openai
           priority: 0
           modelNameOverride: gpt-6.2-astra
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~openai/gpt-astra-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~openai/gpt-astra-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -274,12 +426,24 @@ spec:
         - name: openai
           priority: 0
           modelNameOverride: gpt-6.1-terra
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: nous
           priority: 1
           modelNameOverride: ~openai/gpt-terra-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: openrouter
           priority: 2
           modelNameOverride: ~openai/gpt-terra-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -292,12 +456,24 @@ spec:
         - name: openai
           priority: 0
           modelNameOverride: gpt-6-luna
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: nous
           priority: 1
           modelNameOverride: ~openai/gpt-luna-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
         - name: openrouter
           priority: 2
           modelNameOverride: ~openai/gpt-luna-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "medium"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -349,18 +525,38 @@ spec:
         - name: deepseek
           priority: 0
           modelNameOverride: deepseek-flash
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: mistral
           priority: 1
           modelNameOverride: deepseek-v4-1-flash-1017
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: albert
           priority: 2
           modelNameOverride: deepseek-v4-flash-0731
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 3
           modelNameOverride: ~deepseek/deepseek-flash-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 4
           modelNameOverride: ~deepseek/deepseek-flash-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -373,12 +569,24 @@ spec:
         - name: deepseek
           priority: 0
           modelNameOverride: deepseek-v4-pro
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~deepseek/deepseek-pro-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~deepseek/deepseek-pro-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -399,12 +607,30 @@ spec:
         - name: meta
           priority: 0
           modelNameOverride: muse-wonder-1.0
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: nous
           priority: 1
           modelNameOverride: meta/muse-wonder
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: openrouter
           priority: 2
           modelNameOverride: meta/muse-wonder
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -417,12 +643,30 @@ spec:
         - name: meta
           priority: 0
           modelNameOverride: muse-ember-1.1
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: nous
           priority: 1
           modelNameOverride: meta/muse-ember-1.1
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: openrouter
           priority: 2
           modelNameOverride: meta/muse-ember-1.1
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -435,12 +679,30 @@ spec:
         - name: meta
           priority: 0
           modelNameOverride: muse-spark-1.3
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: nous
           priority: 1
           modelNameOverride: meta/muse-spark-1.3
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
         - name: openrouter
           priority: 2
           modelNameOverride: meta/muse-spark-1.3
+          bodyMutation:
+            set:
+              - path: "temperature"
+                value: "0.7"
+              - path: "top_p"
+                value: "0.9"
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -562,9 +824,21 @@ spec:
         - name: nvidia
           priority: 0
           modelNameOverride: moonshotai/kimi-k3.1-pro
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: nous
           priority: 1
           modelNameOverride: ~moonshotai/kimi-pro-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
         - name: openrouter
           priority: 2
           modelNameOverride: ~moonshotai/kimi-pro-latest
+          bodyMutation:
+            set:
+              - path: "reasoning_effort"
+                value: "high"
