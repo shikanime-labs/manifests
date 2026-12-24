@@ -53,7 +53,7 @@ future swap or revert is a subPath + checkpoint change with no re-download.
 
 Each replica holds its own prompt cache, and an agent conversation is one
 long prompt, so a turn that lands on the other replica re-reads the whole
-history. The gateway hash-rings the pod endpoints on `x-sks-session-id`
+history. The gateway hash-rings the pod endpoints on `x-session-id`
 (`backendtrafficpolicy.yaml`): every turn carrying the header stays on one
 replica, requests without it balance normally. hermes ships the value per
 conversation (`session_affinity_header`).
