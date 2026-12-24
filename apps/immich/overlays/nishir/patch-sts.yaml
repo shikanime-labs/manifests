@@ -29,6 +29,9 @@ spec:
                       - "true"
       containers:
         - name: immich
+          securityContext:
+            allowPrivilegeEscalation: true
+            privileged: true
           volumeMounts:
             - name: data
               mountPath: /usr/src/app/upload
