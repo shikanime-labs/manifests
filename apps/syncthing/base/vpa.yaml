@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: syncthing
+        minAllowed:
+          memory: 1Gi
         maxAllowed:
           memory: 4Gi
