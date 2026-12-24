@@ -302,22 +302,6 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/gpt-oss-120b
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: albert
-          priority: 0
-          modelNameOverride: gpt-oss-120b
-        - name: nous
-          priority: 1
-        - name: openrouter
-          priority: 2
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
               value: openai/whisper-large-v3
       modelsOwnedBy: Shikanime Labs
       timeouts:
@@ -441,68 +425,6 @@ spec:
         - name: openrouter
           priority: 2
           modelNameOverride: meta/muse-spark-1.3
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIGatewayRoute
-metadata:
-  name: nvidia
-  namespace: shikanime
-spec:
-  rules:
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: nvidia/nemotron-ultra-latest
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: nvidia
-          priority: 0
-          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
-        - name: nous
-          priority: 1
-          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
-        - name: openrouter
-          priority: 2
-          modelNameOverride: nvidia/nemotron-3-ultra-550b-a55b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: nvidia/nemotron-lightning-latest
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: nvidia
-          priority: 0
-          modelNameOverride: nvidia/nemotron-3.5-lightning-30b-a3b
-        - name: nous
-          priority: 1
-          modelNameOverride: nvidia/nemotron-3.5-lightning
-        - name: openrouter
-          priority: 2
-          modelNameOverride: nvidia/nemotron-3.5-lightning
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: nvidia/nemotron-super-vl-latest
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: nvidia
-          priority: 0
-          modelNameOverride: nvidia/nemotron-3.5-super-vl-120b-a12b
-        - name: nous
-          priority: 1
-          modelNameOverride: nvidia/nemotron-3.5-super-vl
-        - name: openrouter
-          priority: 2
-          modelNameOverride: nvidia/nemotron-3.5-super-vl
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
