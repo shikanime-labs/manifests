@@ -80,12 +80,12 @@ bridge:
   tag_only_on_create: true
   unknown_error_auto_reconnect: null
 database:
-  type: sqlite3-fk-wal
+  type: postgres
   max_conn_idle_time: null
   max_conn_lifetime: null
   max_idle_conns: 1
   max_open_conns: 5
-  uri: file:/data/slack.db?_txlock=immediate
+  uri: postgres://mautrix-slack@mautrix-slack-postgres/mautrix-slack?sslmode=disable
 direct_media:
   allow_proxy: true
   enabled: false
@@ -177,8 +177,8 @@ public_media:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:04:22Z"
-  mac: ENC[AES256_GCM,data:GEwtBqNtjWoLH6SzkXx2BORx1fkpI+M3dJR7tuHVqlTAjhzlMQ6dtKwZHe1jNjJWGrs3neE4rXFQoGNnU8ixwhgyu1svO0PcNK4d20V3JKRLCXWVcbzjWxgQAMSaYoRfwPBmqLlmlmNMbqpCYPPtv0LoTFN26M2EmP0grHgi+nU=,iv:7QMfkD33+rNCT/bw69ly597kjlR1ZBUWRUzjE8Ig680=,tag:7NMRZ5Dhj+G3p4w7ezgt2A==,type:str]
+  lastmodified: "2026-12-24T15:00:01Z"
+  mac: ENC[AES256_GCM,data:sRSqwLyJ/kTx7/7i4eRzeK13H4gkMh3FlZro1Dq/1rFORX3yqm4LFcQITj792UyrhwPCIkPS7Hc5LDOZyUKLRSopjJ+d9aSfKdDIe2kd9tUWdr365+HhV4yHtSOgLzQYmdPJ1CL0+1GBHBLM+ozNekEFd0Ebp1xdYulgB/NatL8=,iv:xhFjQiQQVow62gWaQIx2BFDlykn6c8ZdFgtV5+9Teeo=,tag:Cg2uqf9wPTpaDCwULy/z9g==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

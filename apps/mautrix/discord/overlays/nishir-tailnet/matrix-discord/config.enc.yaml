@@ -12,12 +12,12 @@ appservice:
     displayname: Discord bridge bot
     username: discordbot
   database:
-    type: sqlite3-fk-wal
+    type: postgres
     max_conn_idle_time: null
     max_conn_lifetime: null
     max_idle_conns: 2
     max_open_conns: 20
-    uri: file:/data/discord.db?_txlock=immediate
+    uri: postgres://mautrix-discord@mautrix-discord-postgres/mautrix-discord?sslmode=disable
 bridge:
   animated_sticker:
     args:
@@ -138,8 +138,8 @@ logging:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:03:33Z"
-  mac: ENC[AES256_GCM,data:NAwxeDYzKU2Zt6nzdRCxeJig1y1E4OEho3wOxffXnI5ghsxawErw6SwNLgBbskHHNZfJlH1bxt26g1xxxstKg6DoakRJh04CzKsXp6wmt4eRrKCtlrPsmbajchQcsy7EdghctWxdBMj49z76WSpks9KrAi5xfQLk5D6tYYUkH6Y=,iv:KfRBNb0/mD0gFeEwhWsRR8olkRju+hjpzqlVpHe5Kho=,tag:i6nPSsw8xkzQT7HaJYN5EA==,type:str]
+  lastmodified: "2026-12-24T15:00:00Z"
+  mac: ENC[AES256_GCM,data:wNOcR56WLGKIxu834wga4DDFSRRos5Y6yVSmfBUa0N7nsrfVgx7gu0r4BFWxnZWo97zkFcY3aje5J8o1/RGdZN0BjEIcybOveVw0dubLVsSoM+Dvv7aaCckdC01LXxbJZt//kO4dfofMyAtZmnk/SVQmym3+9Hal3mEr4RHEn9I=,iv:xGlupGo/l96X3/KQqe6qBvuFLdYXoDZzxMsZitWJedw=,tag:SzZOZbHamPmxNAqWDpqh5Q==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

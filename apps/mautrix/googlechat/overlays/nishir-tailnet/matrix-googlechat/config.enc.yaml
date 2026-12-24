@@ -5,7 +5,7 @@ appservice:
   bot_avatar: mxc://maunium.net/BDIWAQcbpPGASPUUBuEGWXnQ
   bot_displayname: Google Chat bridge bot
   bot_username: googlechatbot
-  database: sqlite:/data/googlechat.db
+  database: postgres://mautrix-googlechat@mautrix-googlechat-postgres/mautrix-googlechat
   ephemeral_events: true
   hostname: 0.0.0.0
   hs_token: ENC[AES256_GCM,data:sWOqGzW9Y1MggBNc3bVHAOzWqlOKo8yZIqsUICgzzC67p24fSdPa3WVr3xPr3k6VVYe2ucOOPwM8VVT65D0OLg==,iv:UuiTXLU+3UayBVmvQnR5yATW+GGDKm4x7i/o9EMEMG4=,tag:mATwRszW11q+qkuRwo9+lw==,type:str]
@@ -118,8 +118,8 @@ metrics:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:04:10Z"
-  mac: ENC[AES256_GCM,data:6JoEl1/K0ugDZmtXPE+4sp+enbB5hda4yuQyC+Lp4XF0QpeOcBPpyqZMTsc1k0vZsm3qqeftCuW5q1Cuir/IziXRIUgWV1DdTLdpRSCh7QZL1X9fwhuogITz0ee5rRPXBp65lLU0Fl5S/e70xp6YPCTx7fyGh8ni8XWIeCII9O8=,iv:LMjiUM8/WRWiM/Sh4xFcc+Rr9EBqXt1ELvn3R/wAzgI=,tag:qflJE4spX+VjuJGnmsElgA==,type:str]
+  lastmodified: "2026-12-24T15:00:01Z"
+  mac: ENC[AES256_GCM,data:J3nEv7RU01P+1+DBRwaJwHG3YKCEZIsnwBNd+JpabKUdaFPzeDaezBMlAuZJelD6wriGrfvddv/WDf8pxUvYwXqQPvyXETZJX9Iz8gQGVi0sxSNEukuLHv6QIgFJ88j4Xqnx3pNCXKZ0B26FzbusfF8EvyTPbaNjPs+1co5xKtM=,iv:QUU1nl4b9KNGNmrZ6v9ifTPahjHaY7Oy7JUpM8qoFbU=,tag:baay76VMKPDzLSSA08RN8Q==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
