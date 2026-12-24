@@ -6,7 +6,7 @@ metadata:
 spec:
   chart:
     spec:
-      version: 1.12.0
+      version: 1.12.2
       chart: longhorn
       interval: 1h
       sourceRef:
@@ -23,10 +23,11 @@ spec:
   values:
     defaultSettings:
       allowCollectingLonghornUsageMetrics: false
+      concurrentAutomaticEngineUpgradePerNodeLimit: 1
       concurrentReplicaRebuildPerNodeLimit: 3
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
-      replicaAutoBalance: disabled
+      replicaAutoBalance: best-effort
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {
