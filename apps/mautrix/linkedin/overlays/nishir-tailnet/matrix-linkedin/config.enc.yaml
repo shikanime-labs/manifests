@@ -82,12 +82,12 @@ bridge:
   tag_only_on_create: true
   unknown_error_auto_reconnect: null
 database:
-  type: sqlite3-fk-wal
+  type: postgres
   max_conn_idle_time: null
   max_conn_lifetime: null
   max_idle_conns: 1
   max_open_conns: 5
-  uri: file:/data/linkedin.db?_txlock=immediate
+  uri: postgres://mautrix-linkedin@mautrix-linkedin-postgres/mautrix-linkedin?sslmode=disable
 direct_media:
   allow_proxy: true
   enabled: false
@@ -177,8 +177,8 @@ public_media:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:04:16Z"
-  mac: ENC[AES256_GCM,data:ggpaBmCtfuQ3Mq74TitEol2qJpk2R5RV0uqaU/D/xgu2dIh9A1KpbZBuyTgqXnC48w+FWmBtww/UfF1e5+AzM+4gnagdfBDAhVlo+eeGzpqN4csvnGFO0ujcauPOct4ULgwivqik7m2wZUf9AdQNRAW18Y5+BpiIuLUU2lgSfiA=,iv:zjhtgWmd7s0p/efZuY4cNV8T9ucDzj1oZPIuN59e2zU=,tag:wdtwoxy9TBSRSpJQ+39wBQ==,type:str]
+  lastmodified: "2026-12-24T15:00:01Z"
+  mac: ENC[AES256_GCM,data:3e+3Ce8/GwJeSEkUAUGNnL4DB1qOQl0MGpDYJlibf2cFHI0Lyh5upUAN1LW2RCRMvKjhEuD70ftBD9ZCQlrMTHSpovV4cOxzIWaxuc0I1Dj0A0A3uudvMUG/WVEZ3S3AL1L3FhDV0cTnWWRqkKGyz9cbE4d+RZIWOA+tkIcVVpE=,iv:eopA0NiU2OMF56W7VhB9IhCvFsVkteqYC70XOLYcJXM=,tag:I47Xv7nn29ycihOwyjsEUQ==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

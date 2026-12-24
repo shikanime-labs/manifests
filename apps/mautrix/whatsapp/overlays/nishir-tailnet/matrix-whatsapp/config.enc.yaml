@@ -80,12 +80,12 @@ bridge:
   tag_only_on_create: true
   unknown_error_auto_reconnect: null
 database:
-  type: sqlite3-fk-wal
+  type: postgres
   max_conn_idle_time: null
   max_conn_lifetime: null
   max_idle_conns: 1
   max_open_conns: 5
-  uri: file:/data/whatsapp.db?_txlock=immediate
+  uri: postgres://mautrix-whatsapp@mautrix-whatsapp-postgres/mautrix-whatsapp?sslmode=disable
 direct_media:
   allow_proxy: true
   enabled: false
@@ -208,8 +208,8 @@ public_media:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:04:23Z"
-  mac: ENC[AES256_GCM,data:tFmjkzGqPnVcVZrS5/6I3WJ/B1GIrYq8ufW6wZSronvMG/JC2duv/uJr+88sWYK4ke4opm3nABXJQf2Xm0xaD22bamzcvg4s4YT/WnhMei7Mk8co1NxcwD18VveZOxHmlW1bqxoA2vJ2MdA+W9QA/uMOW5iJrlz3b1iUKIe5XZQ=,iv:tFYUsUK+GLNiv4S+ntXk3LlCnhcLl7Hnoa+cKR2Q2c0=,tag:Xjy7Yzc8UULE1ZqHJqVoXw==,type:str]
+  lastmodified: "2026-12-24T15:00:01Z"
+  mac: ENC[AES256_GCM,data:GXcLzZoFKg4iMLdXL3XVDJCiFxhrk3cDZEdvBKnUUem0ir45RQz3HEfSeuQvi2pk+u8wqPwnyQmQNDJg/jFmsu8Z23EyoZ/zEkDrPhMRtJNzv7j61FBS9rLTiJ8gafoKUl/u1bF00rI9ogM2OeLYmcWRe20N+ilqRL+Cz1mmqac=,iv:0hClotg6EGdjCJbe2EeeQlKWLkF/TMTJVcu4H0BPBvA=,tag:9WqzyGSLis3kOTlAdN2DDA==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

@@ -80,12 +80,12 @@ bridge:
   tag_only_on_create: true
   unknown_error_auto_reconnect: null
 database:
-  type: sqlite3-fk-wal
+  type: postgres
   max_conn_idle_time: null
   max_conn_lifetime: null
   max_idle_conns: 1
   max_open_conns: 5
-  uri: file:/data/signal.db?_txlock=immediate
+  uri: postgres://mautrix-signal@mautrix-signal-postgres/mautrix-signal?sslmode=disable
 direct_media:
   allow_proxy: true
   enabled: false
@@ -176,8 +176,8 @@ public_media:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:04:17Z"
-  mac: ENC[AES256_GCM,data:0ED7hAzdkG74dY5SZBbMe1c9uWxKR1MVK4PRhcsNY3mspjXyFf85Anhm3XGiSO5tX0m1CsxHN1Ko2IEIusU/E8gLq7937e2KCWrTLRotrABrj5hy7qWDZ+SLjCVkQUme9BBsjSX3NVTCdSCE2DK9MdwYHs4rpCy72WzvX11fDmk=,iv:UXfQBQygwSXUtBpjsTUYhFvQ6rLRQFmm2FBZgX7J1pk=,tag:t/oJ/8vTuzN8+AYi4ZOq8w==,type:str]
+  lastmodified: "2026-12-24T15:00:01Z"
+  mac: ENC[AES256_GCM,data:VkYRZsheURQkLqZdtcY6UkX6sCENPxq2yisQ9jP2FSNeEukMPpf4PGD1uIvO1rF3Oud24ZqOjKObb4SxmEA4TNK1pW7+eh2mlsiS/lhGrhvchu9dOTSvuS/B8A6gfGWGIeubNaCNzGWKOIW94Rle+xbPSsDJhgmZ+zjgEoBDkAU=,iv:+dMuBKbrFD5vYZWdD/phiRr9mWxfpouCBMIgok55xxg=,tag:j1EsdJ3KDJR4ZYG8AtSZAg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
