@@ -26,7 +26,7 @@ spec:
       concurrentReplicaRebuildPerNodeLimit: 3
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
-      replicaAutoBalance: best-effort
+      replicaAutoBalance: disabled
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {
