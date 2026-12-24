@@ -21,6 +21,12 @@ spec:
       containers:
         - name: mautrix
           image: mautrix
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mautrix-whatsapp-postgres-env
+                  key: password
           livenessProbe:
             failureThreshold: 10
             httpGet:

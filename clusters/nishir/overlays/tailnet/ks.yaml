@@ -593,6 +593,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-discord-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -645,6 +646,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-googlechat-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -697,6 +699,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-linkedin-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -749,6 +752,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-meta-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -801,6 +805,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-signal-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -853,6 +858,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-slack-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -905,6 +911,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-twitter-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -957,6 +964,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-mautrix-whatsapp-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
