@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaultwarden
+spec:
+  template:
+    spec:
+      containers:
+        - name: vaultwarden
+          envFrom:
+            - secretRef:
+                name: vaultwarden-env
+          env:
+            - name: RSA_KEY_FILENAME
+              value: /etc/vaultwarden/rsa_key
+          volumeMounts:
+            - name: rsa-key
+              mountPath: /etc/vaultwarden
+              readOnly: true
+      volumes:
+        - name: rsa-key
+          secret:
+            secretName: vaultwarden-rsa-key

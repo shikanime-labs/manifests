@@ -1,17 +1,13 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: vaultwarden
 spec:
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/instance: vaultwarden
       app.kubernetes.io/name: vaultwarden
-  serviceName: vaultwarden
   template:
     metadata:
       labels:
@@ -64,6 +60,12 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            - name: uploads
+              mountPath: /data/attachments
+              subPath: attachments
+            - name: uploads
+              mountPath: /data/sends
+              subPath: sends
           resources:
             requests:
               cpu: 25m
@@ -72,14 +74,9 @@ spec:
             capabilities:
               add:
                 - NET_BIND_SERVICE
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        resources:
-          requests:
-            storage: 1Gi
-        storageClassName: longhorn-standard
-        volumeMode: Filesystem
-        accessModes:
-          - ReadWriteOncePod
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: vaultwarden-uploads
