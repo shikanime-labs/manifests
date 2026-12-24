@@ -11,10 +11,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-bazarr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-bazarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -64,8 +64,8 @@ spec:
       name: sops-age
   dependsOn:
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-grafana-operator
+    - name: infrastructure-victoria-metrics
   interval: 10m
   path: ./apps/blackbox/overlays/nishir
   prune: true
@@ -161,13 +161,13 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: apps-lldap
-    - name: infrastructure-victoria-metrics
-    - name: infrastructure-tailscale
     - name: apps-authelia-postgres
     - name: apps-authelia-valkey
+    - name: apps-lldap
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+    - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
@@ -194,8 +194,8 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-cnpg
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -221,8 +221,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -248,8 +248,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -275,8 +275,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -327,8 +327,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -354,8 +354,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -381,8 +381,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -406,13 +406,13 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
-    - name: infrastructure-tailscale
+    - name: apps-immich-ml
     - name: apps-immich-postgres
     - name: apps-immich-valkey
-    - name: apps-immich-ml
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+    - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -490,8 +490,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -541,10 +541,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-lldap-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-lldap-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
@@ -595,8 +595,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -647,8 +647,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -699,8 +699,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -751,8 +751,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -803,8 +803,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -855,8 +855,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -907,8 +907,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -959,8 +959,8 @@ spec:
   dependsOn:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: v1
       kind: Service
@@ -1009,10 +1009,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-metatube-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-victoria-metrics
-    - name: apps-metatube-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
@@ -1061,10 +1061,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-prowlarr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-prowlarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1163,10 +1163,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-radarr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-radarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1218,7 +1218,6 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-whisparr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1242,10 +1241,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-seerr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-seerr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1294,10 +1293,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-sonarr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-sonarr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1349,8 +1348,8 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-envoy-gateway
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1399,10 +1398,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-vaultwarden-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-vaultwarden-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1451,6 +1450,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-whisparr-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -1503,8 +1503,8 @@ spec:
       name: sops-age
   dependsOn:
     - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-tailscale
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1529,8 +1529,8 @@ spec:
       name: sops-age
   dependsOn:
     - name: infrastructure-cert-manager
-    - name: infrastructure-envoy-gateway
     - name: infrastructure-envoy-ai-gateway
+    - name: infrastructure-envoy-gateway
   healthChecks:
     - apiVersion: gateway.networking.k8s.io/v1
       kind: Gateway
@@ -1588,8 +1588,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: infrastructure-tailscale
     - name: apps-blocky-valkey
+    - name: infrastructure-tailscale
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
