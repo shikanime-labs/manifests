@@ -1,16 +1,18 @@
 # vaultwarden
 
-Bitwarden-compatible password manager: a single-replica StatefulSet serving HTTP
-on :80 with env from the SOPS-encrypted `vaultwarden` Secret. The database is
-`vaultwarden-postgres`; attachments and keys live on the
-`vaultwarden-data` PVC (1Gi, ReadWriteOncePod); the NetworkPolicy admits HTTP
-only from the `tailscale-system` namespace.
+Bitwarden-compatible password manager: a two-replica Deployment serving HTTPS
+with env from the SOPS-encrypted `vaultwarden-env` Secret. The database is
+`vaultwarden-postgres`. Both replicas sign tokens with the key in the
+`vaultwarden-rsa-key` Secret, and share attachments and Sends on the
+`vaultwarden-uploads` PVC (1Gi, ReadWriteMany).
+
+`/data` is an `emptyDir`, so settings saved in the admin page reach one replica
+and are lost when it restarts. Change them in `vaultwarden-env` instead.
 
 ## Layout
 
-- `base/` — sts.yaml, svc.yaml (http :80), pvc.yaml (1Gi), netpol.yaml,
-  vpa.yaml.
-- `components/tls/` — patches the STS and adds an https Service port.
-- `overlays/nishir/` — cluster CA cert, tls component, PVC patch,
-  secretGenerator from `vaultwarden/.enc.env`.
-- `overlays/nishir-tailnet/` — Tailscale Ingress, netpol patch.
+- `base/` — Deployment, HTTPRoute, PVC, Service, VPA.
+- `components/tls/` — serves HTTPS from the `vaultwarden-tls` certificate.
+- `overlays/nishir/` — certificate, Gateway, BackendTLSPolicy and the
+  `vaultwarden-env` and `vaultwarden-rsa-key` Secrets.
+- `overlays/nishir-tailnet/` — Tailscale GatewayClass, EnvoyProxy and hostnames.
