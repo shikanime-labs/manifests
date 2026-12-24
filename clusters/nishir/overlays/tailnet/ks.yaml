@@ -1218,7 +1218,6 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
-    - name: apps-whisparr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
@@ -1454,6 +1453,7 @@ spec:
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
+    - name: apps-whisparr-postgres
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
