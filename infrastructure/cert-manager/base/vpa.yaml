@@ -14,8 +14,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: cert-manager-controller
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -32,8 +34,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: cert-manager-cainjector
+        minAllowed:
+          memory: 128Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -50,5 +54,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: cert-manager-webhook
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi

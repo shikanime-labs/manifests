@@ -14,7 +14,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: kube-state-metrics
+        minAllowed:
+          memory: 256Mi
         maxAllowed:
+          cpu: 400m
           memory: 2Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
@@ -32,8 +35,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: operator
+        minAllowed:
+          memory: 128Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -50,8 +55,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: vmalert
+        minAllowed:
+          memory: 160Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -68,8 +75,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: vmauth
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 512Mi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -86,8 +95,10 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: vminsert
+        minAllowed:
+          memory: 320Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -127,7 +138,7 @@ spec:
         minAllowed:
           memory: 768Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 2Gi
 ---
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
@@ -144,5 +155,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: config-reloader
+        minAllowed:
+          memory: 32Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 256Mi

@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: postgres
+        minAllowed:
+          memory: 256Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 2Gi

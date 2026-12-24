@@ -13,5 +13,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: manager
+        minAllowed:
+          memory: 128Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi

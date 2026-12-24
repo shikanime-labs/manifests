@@ -13,5 +13,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: grafana-operator
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi

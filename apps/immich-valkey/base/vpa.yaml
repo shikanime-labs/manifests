@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: valkey
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 512Mi

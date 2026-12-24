@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: deriver
+        minAllowed:
+          memory: 448Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi
