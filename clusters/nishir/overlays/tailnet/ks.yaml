@@ -1,3 +1,4 @@
+
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -877,6 +878,31 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-prowlarr-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: prowlarr-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/prowlarr-postgres/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-qbittorrent
   namespace: flux-system
 spec:
@@ -945,6 +971,31 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/servarr/radarr/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-radarr-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: radarr-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/servarr/radarr-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1048,6 +1099,31 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/servarr/sonarr/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-sonarr-postgres
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: sonarr-postgres
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/servarr/sonarr-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
