@@ -84,10 +84,7 @@
                       overlays = [
                         {
                           name = "nishir";
-                          keys = [
-                            "age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64"
-                            "age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p"
-                          ];
+                          keys = [ "age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p" ];
                         }
                       ];
 
