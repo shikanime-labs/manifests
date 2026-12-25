@@ -10,3 +10,9 @@ secretGenerator:
       - grafana-oidc-client/.enc.env
     options:
       disableNameSuffixHash: true
+  - name: grafana-secret-key
+    namespace: monitoring-system
+    envs:
+      - grafana-secret-key/.enc.env
+    options:
+      disableNameSuffixHash: true

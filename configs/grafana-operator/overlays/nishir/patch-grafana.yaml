@@ -6,9 +6,8 @@ metadata:
 spec:
   deployment:
     spec:
-      replicas: 1
       strategy:
-        type: Recreate
+        type: RollingUpdate
       template:
         spec:
           containers:
@@ -32,6 +31,11 @@ spec:
                   port: 3000
                   scheme: HTTP
               env:
+                - name: GRAFANA_DATABASE_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: grafana-postgres-env
+                      key: password
                 - name: GRAFANA_OIDC_SECRET
                   valueFrom:
                     secretKeyRef:
@@ -42,11 +46,24 @@ spec:
                     secretKeyRef:
                       name: grafana-image-renderer-token
                       key: auth-token
+                - name: GRAFANA_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: grafana-secret-key
+                      key: secret-key
           securityContext:
             fsGroup: 10001
   config:
     auth:
       disable_login_form: "true"
+    database:
+      type: postgres
+      host: grafana-postgres.monitoring-system.svc.cluster.local:5432
+      name: grafana
+      user: grafana
+      password: ${GRAFANA_DATABASE_PASSWORD}
+    security:
+      secret_key: ${GRAFANA_SECRET_KEY}
     server:
       root_url: https://grafana.i.shikanime.studio/
     auth.generic_oauth:
