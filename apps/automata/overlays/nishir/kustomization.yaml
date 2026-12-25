@@ -110,3 +110,14 @@ patches:
     target:
       name: automata-a2a-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: automata-authorized-keys
+    options:
+      disableNameSuffixHash: true
+    files:
+      - authorized-keys/hermes-agent.pub
+  - name: automata-cloud-init
+    options:
+      disableNameSuffixHash: true
+    files:
+      - userdata=cloud-init/userdata.enc
