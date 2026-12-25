@@ -114,6 +114,24 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: automata-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: automata-gateway.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: automata-gateway.taila659a.ts.net
+  ports:
+    - name: https
+      port: 443
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: bazarr-egress-proxy
   namespace: tailscale-system
   labels:
@@ -196,24 +214,6 @@ metadata:
 spec:
   type: ExternalName
   externalName: gitea-mirror-gateway.taila659a.ts.net
-  ports:
-    - name: https
-      port: 443
-      protocol: TCP
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: hermes-agent-egress-proxy
-  namespace: tailscale-system
-  labels:
-    app.kubernetes.io/part-of: tailscale-egress
-  annotations:
-    tailscale.com/tailnet-fqdn: hermes-agent-gateway.taila659a.ts.net
-    tailscale.com/proxy-group: egress
-spec:
-  type: ExternalName
-  externalName: hermes-agent-gateway.taila659a.ts.net
   ports:
     - name: https
       port: 443

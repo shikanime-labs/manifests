@@ -50,7 +50,7 @@ U: "This boss in the game is so hard."
 - A2A: enabled (inbound)
 - Peers: ashira, catbox, fushi, kushira, manash, minish, nalsha, nemishi,
   nixtar, sashina, nishir, telsha
-- Channel: hermes-gateway (tailnet via `hermes-agent-gateway`)
+- Channel: hermes-gateway (tailnet via `automata-gateway`)
 - Announces on startup; responds to direct queries.
 - Allowed topics: status, patches, deployments, incidents.
 - Forbidden: credentials, plaintext-secrets.

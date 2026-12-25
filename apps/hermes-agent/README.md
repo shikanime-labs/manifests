@@ -7,7 +7,7 @@ The pod runs no commands itself. Its terminal backend is SSH to `catbox` as
 
 The `hermes-agent` Gateway publishes `automata.i.shikanime.studio` (dashboard
 :9120, `/webhooks` :8644), `api.automata.i.shikanime.studio` (:8642) and
-`a2a.automata.i.shikanime.studio` (:9900) on the `hermes-agent-gateway` tailnet
+`a2a.automata.i.shikanime.studio` (:9900) on the `automata-gateway` tailnet
 device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 (`automata-webhook.taila659a.ts.net`).
 
