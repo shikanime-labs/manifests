@@ -20,7 +20,10 @@ spec:
     spec:
       priorityClassName: inference-critical
       securityContext:
-        fsGroup: 65532
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -45,15 +48,22 @@ spec:
       containers:
         - name: halogen-flash
           image: halogen-flash
+          command: ["/bin/bash"]
+          args:
+            - -lc
+            - >-
+              exec gufo serve --host 0.0.0.0 --port 8731 llm --model qwen4-35b-a3b-q4 --served-model-name halogen-qwen4-35b-a3b --context 262144 --sessions 16 --max-tokens 16384
+          env:
+            - name: GUFO_MODELS_DIR
+              value: /models
+            - name: XDG_CACHE_HOME
+              value: /models/gufo-cache
+            - name: HF_HOME
+              value: /models/gufo-cache/hf
           resources:
             requests:
-              memory: 112Gi
+              memory: 60Gi
               cpu: 1554m
-          securityContext:
-            privileged: true
-            allowPrivilegeEscalation: true
-            seccompProfile:
-              type: Unconfined
           ports:
             - name: http
               containerPort: 8731
@@ -66,15 +76,13 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 15
           readinessProbe:
-            failureThreshold: 5
+            initialDelaySeconds: 2
             httpGet:
-              path: /health
+              path: /ready
               port: http
-            initialDelaySeconds: 10
-            periodSeconds: 15
-            timeoutSeconds: 15
+            periodSeconds: 10
           startupProbe:
-            failureThreshold: 180
+            failureThreshold: 300
             httpGet:
               path: /health
               port: http
@@ -83,40 +91,22 @@ spec:
           volumeMounts:
             - name: models
               mountPath: /models
-              subPath: peonist-ai/halogen-qwen4-35b-a3b-ht4
-            - name: cache-huggingface
-              mountPath: /root/.cache/huggingface
-            - name: cache-prompt
-              mountPath: /cache
             - name: dev-kfd
               mountPath: /dev/kfd
             - name: dev-dri
               mountPath: /dev/dri
-          env:
-            - name: HALOGEN_DOWNLOAD
-              value: peonist-ai/halogen-qwen4-35b-a3b-ht4
-            - name: HALOGEN_CHECKPOINT
-              value: /models/qwen4-35b-a3b-ht4.hgn
-            - name: HALOGEN_VISION_TOWER
-              value: "1"
-            - name: HALOGEN_KV_SLOTS
-              value: "16"
-            - name: HALOGEN_KV_POOL_POSITIONS
-              value: "4194304"
-            - name: HALOGEN_KV8
-              value: "1"
-            - name: HALOGEN_CTX
-              value: "1048576"
-            - name: HALOGEN_MAX_TOK
-              value: "16384"
-            - name: HALOGEN_MAX_TOKENS_CAP
-              value: "128000"
-            - name: HALOGEN_WEIGHTS_LOCK
-              value: "1"
-            - name: HALOGEN_CACHE_DIR
-              value: /cache
-            - name: HALOGEN_NGRAM_PREWARM
-              value: "1"
+            - name: dev-accel
+              mountPath: /dev/accel
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              drop:
+                - ALL
+            privileged: true
+            readOnlyRootFilesystem: true
+            seccompProfile:
+              type: Unconfined
+            procMount: Default
       volumes:
         - name: dev-kfd
           hostPath:
@@ -126,6 +116,9 @@ spec:
           hostPath:
             type: Directory
             path: /dev/dri
+        - name: dev-accel
+          hostPath:
+            path: /dev/accel
   volumeClaimTemplates:
     - metadata:
         name: models

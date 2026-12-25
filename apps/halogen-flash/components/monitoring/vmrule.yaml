@@ -14,36 +14,38 @@ spec:
           annotations:
             summary: halogen-flash has been down for 5 minutes
         - alert: HalogenFlashGpuQueuesEvicted
-          expr: increase(halogen:gpu_queues_evicted_seconds_total[30m]) > 120
+          expr: increase(gufo_device_lost_total[30m]) > 0
           for: 0m
           labels:
             severity: warning
           annotations:
             summary: >-
-              {{ $labels.instance }} lost {{ $value | humanize }}s of GPU service to driver queue eviction in 30m: host memory compaction or reclaim moved pages the GPU maps, and every in-flight request stalled for them. This is the #3079 stall class as a metric, not a crash; the node's budget line is what moved, and #3084/#3086 own the memory.
+              {{ $labels.instance }} hit a confirmed GPU context loss in 30m: the runtime lost its device context and aborted every in-flight request. This is the #3079 stall class as an event, not a crash; the node's memory budget line is what moved, and #3084/#3086 own the memory.
         - alert: HalogenFlashQueueSaturated
-          expr: halogen:queue_wait_longest_seconds > 300
+          expr: >-
+            histogram_quantile(0.99, sum by (le) (rate(gufo_request_queue_seconds_bucket[15m]))) > 300
           for: 15m
           labels:
             severity: warning
           annotations:
             summary: >-
-              {{ $labels.instance }} has queued requests past 300s for 15m. Demand exceeds the admitted slots; check halogen:queue_gave_up_total for clients that already left.
+              {{ $labels.instance }} has queued requests past 300s for 15m. Demand exceeds the admitted slots; check gufo_request_preemptions_total for requests the runtime already stopped.
         - alert: HalogenFlashDrops
           expr: |
-            sum by (pod) (rate(halogen:queue_gave_up_total[10m]))
-              / clamp_min(sum by (pod) (rate(halogen:requests_total[10m])), 0.01) > 0.05
+            sum by (pod) (1 - (rate(gufo_request_success_total[10m])
+              / clamp_min(rate(gufo_request_success_total[10m])
+                + rate(gufo_request_preemptions_total[10m]), 0.01))) > 0.05
           for: 10m
           labels:
             severity: warning
           annotations:
             summary: >-
-              {{ $labels.pod }} is dropping {{ $value | humanizePercentage }} of admitted requests — clients gave up waiting for pool room or a slot. Capacity, not faults: check HalogenFlashQueueSaturated and halogen:kv_pool_waiting_for_room for which bound.
+              {{ $labels.pod }} is dropping {{ $value | humanizePercentage }} of admitted requests — the runtime stopped them to free shared session state. Capacity, not faults: check HalogenFlashQueueSaturated and gufo_shared_state_waits_total for which bound.
         - alert: HalogenFlashPoolWaiting
-          expr: halogen:kv_pool_waiting_for_room > 0
+          expr: increase(gufo_shared_state_waits_total[15m]) > 0
           for: 15m
           labels:
             severity: warning
           annotations:
             summary: >-
-              {{ $labels.pod }} has requests held waiting for KV pool room for 15m — the pool is the binding constraint and gave-up drops follow. This signature preceded the #3143 pool raise.
+              {{ $labels.pod }} held requests waiting for shared session state for 15m — the shared state is the binding constraint and preemptions follow. This signature preceded the #3143 pool raise.
