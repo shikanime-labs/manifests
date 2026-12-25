@@ -117,7 +117,7 @@ spec:
       type: vlogs
       rules:
         - alert: LonghornSnapshotIntegrityCheckFailed
-          expr: '_time:10m and _stream:{file=~".+longhorn-system_longhorn-manager.+log"} "FailedSnapshotDataIntegrityCheck" | extract "for volume <volume>" | stats by (volume) count() as failures | filter failures:>0'
+          expr: '_time:10m and _stream:{kubernetes.container_name="longhorn-manager",kubernetes.pod_namespace="longhorn-system"} "FailedSnapshotDataIntegrityCheck" | extract "for volume <volume>" | stats by (volume) count() as failures | filter failures:>0'
           for: 0m
           labels:
             severity: warning
