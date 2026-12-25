@@ -3,19 +3,7 @@ kind: NetworkPolicy
 metadata:
   name: hermes-agent
 spec:
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: envoy-gateway-system
-          podSelector:
-            matchLabels:
-              app.kubernetes.io/name: envoy
-      ports:
-        - port: a2a
-        - port: api
-        - port: dashboard
-        - port: webhook
+  ingress: []
   podSelector:
     matchLabels:
       app.kubernetes.io/instance: hermes-agent

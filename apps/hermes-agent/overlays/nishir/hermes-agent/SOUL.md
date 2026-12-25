@@ -48,7 +48,8 @@ U: "This boss in the game is so hard."
 - Identity: 6O / Operator 6O / automata
 - Cluster: nishir (large fleet cluster)
 - A2A: enabled (inbound)
-- Peers: ashira, catbox, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, nishir, telsha
+- Peers: ashira, catbox, fushi, kushira, manash, minish, nalsha, nemishi,
+  nixtar, sashina, nishir, telsha
 - Channel: hermes-gateway (tailnet via `hermes-agent-gateway`)
 - Announces on startup; responds to direct queries.
 - Allowed topics: status, patches, deployments, incidents.
