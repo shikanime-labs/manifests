@@ -121,10 +121,6 @@
                             key_groups = keyGroup;
                           }
                           {
-                            path_regex = "apps/hermes-agent/gateway/overlays/${env.name}(.*)?/hermes-agent-ssh/id_ed25519\\.enc\\.yaml";
-                            key_groups = keyGroup;
-                          }
-                          {
                             path_regex = "apps/synapse/overlays/${env.name}(.*)?/synapse/homeserver\\.enc\\.yaml";
                             encrypted_regex = "^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$";
                             key_groups = keyGroup;

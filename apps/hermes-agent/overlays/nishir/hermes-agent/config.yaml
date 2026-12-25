@@ -1,0 +1,480 @@
+a2a_agents:
+  ashira:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+    url: https://ashira.taila659a.ts.net:9900
+  catbox:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - command
+    url: https://catbox.taila659a.ts.net:9900
+  fushi:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+    url: https://fushi.taila659a.ts.net:9900
+  kirvesh:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build-x86
+      - k8s-node
+    url: https://kirvesh.taila659a.ts.net:9900
+  krensha:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build-x86
+      - k8s-node
+    url: https://krensha.taila659a.ts.net:9900
+  kushira:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build-x86
+      - k8s-node
+    url: https://kushira.taila659a.ts.net:9900
+  manash:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-x86
+      - k8s-leader
+    url: https://manash.taila659a.ts.net:9900
+  minish:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+    url: https://minish.taila659a.ts.net:9900
+  nalsha:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-x86
+      - k8s-follower
+    url: https://nalsha.taila659a.ts.net:9900
+  nemishi:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build
+      - build-arm
+      - k8s-node
+    url: https://nemishi.taila659a.ts.net:9900
+  sashina:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build-x86
+      - k8s-node
+    url: https://sashina.taila659a.ts.net:9900
+  tulvash:
+    auth:
+      token: ${env:A2A_OWN_TOKEN}
+      type: bearer
+    capabilities:
+      - build-x86
+      - k8s-node
+    url: https://tulvash.taila659a.ts.net:9900
+agent:
+  reasoning_effort: max
+bot_desktop:
+  auto_start: true
+bot_peers:
+  ashira:
+    url: https://ashira.taila659a.ts.net:8642
+  catbox:
+    url: https://catbox.taila659a.ts.net:8642
+  fushi:
+    url: https://fushi.taila659a.ts.net:8642
+  ishtar:
+    url: https://ishtar.taila659a.ts.net:8642
+  kirvesh:
+    url: https://kirvesh.taila659a.ts.net:8642
+  krensha:
+    url: https://krensha.taila659a.ts.net:8642
+  kushira:
+    url: https://kushira.taila659a.ts.net:8642
+  manash:
+    url: https://manash.taila659a.ts.net:8642
+  minish:
+    url: https://minish.taila659a.ts.net:8642
+  nalsha:
+    url: https://nalsha.taila659a.ts.net:8642
+  nemishi:
+    url: https://nemishi.taila659a.ts.net:8642
+  nixtar:
+    url: https://nixtar.taila659a.ts.net:8642
+  sashina:
+    url: https://sashina.taila659a.ts.net:8642
+  telsha:
+    url: https://telsha.taila659a.ts.net:8642
+  tulvash:
+    url: https://tulvash.taila659a.ts.net:8642
+context:
+  engine: lcm
+curator:
+  consolidate: true
+  prune_builtins: true
+dashboard:
+  oauth:
+    self_hosted:
+      client_id: hermes-agent
+      issuer: https://accounts.i.shikanime.studio
+discord:
+  approval_mentions: true
+  missed_message_backfill:
+    enabled: true
+display:
+  bell_on_complete: true
+  bell_on_prompt: true
+  busy_input_mode: steer
+  interface: tui
+  show_cost: true
+  show_reasoning: true
+  streaming: true
+fallback_providers:
+  - model: z-ai/glm-flash-latest
+    provider: shikanime
+  - model: shikanime/auto
+    provider: shikanime
+matrix:
+  allowed_rooms:
+    - "#automata:matrix.taila659a.ts.net"
+  allowed_users:
+    - "@admin:matrix.taila659a.ts.net"
+    - "@shikanime:matrix.taila659a.ts.net"
+memory:
+  provider: honcho
+moa:
+  default_preset: default
+  presets:
+    broad:
+      aggregator:
+        model: z-ai/glm-latest
+        provider: shikanime
+      enabled: true
+      reference_models:
+        - model: deepseek/deepseek-flash-latest
+          provider: shikanime
+        - model: z-ai/glm-flash-latest
+          provider: shikanime
+        - model: openai/gpt-luna-latest
+          provider: shikanime
+        - model: mistralai/mistral-flash-latest
+          provider: shikanime
+    default:
+      aggregator:
+        model: z-ai/glm-latest
+        provider: shikanime
+      enabled: true
+      fanout: user_turn
+      reference_models:
+        - model: z-ai/glm-flash-latest
+          provider: shikanime
+        - model: deepseek/deepseek-flash-latest
+          provider: shikanime
+        - model: openai/gpt-luna-latest
+          provider: shikanime
+        - model: mistralai/mistral-flash-latest
+          provider: shikanime
+model:
+  base_url: https://inference.i.shikanime.studio/v1
+  default: z-ai/glm-latest
+  provider: custom:shikanime
+platform_toolsets:
+  api_server:
+    - hermes-api-server
+    - a2a
+    - kanban
+  cli:
+    - hermes-cli
+    - a2a
+    - kanban
+  discord:
+    - hermes-discord
+    - a2a
+    - kanban
+platforms:
+  a2a:
+    enabled: true
+  discord:
+    unauthorized_dm_behavior: pair
+  matrix:
+    unauthorized_dm_behavior: pair
+  webhook:
+    enabled: true
+    extra:
+      port: 8644
+      rate_limit: 120
+      routes:
+        github-issue:
+          coalesce:
+            key: issue.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - issues
+          filters:
+            - field: action
+              in:
+                - opened
+                - reopened
+                - edited
+            - field: issue.pull_request
+              missing: true
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: |
+            Triage GitHub issue #{issue.number} in {repository.full_name}.
+          skills:
+            - sks-triage
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-mention:
+          coalesce:
+            key: repository.full_name
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - issue_comment
+            - pull_request_review_comment
+          filters:
+            - field: action
+              in:
+                - created
+                - edited
+            - contains: "@yorha-operator"
+              field: comment.body
+            - field: sender.login
+              in:
+                - shikanime
+          prompt: |
+            Answer the mention in {comment.html_url}.
+          skills:
+            - sks-triage
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-pr:
+          coalesce:
+            key: pull_request.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - pull_request
+          filters:
+            - field: action
+              in:
+                - opened
+                - reopened
+                - synchronize
+                - review_requested
+                - edited
+            - field: pull_request.draft
+              not_equals: true
+            - field: pull_request.mergeable
+              not_equals: false
+            - field: pull_request.requested_reviewers
+              regex: '"login": "yorha-operator"'
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: |
+            Review pull request #{number} in {repository.full_name}.
+          skills:
+            - sks-review
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-pr-land:
+          coalesce:
+            key: pull_request.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - pull_request_review
+          filters:
+            - field: action
+              in:
+                - submitted
+            - field: review.state
+              in:
+                - approved
+                - commented
+                - changes_requested
+            - equals: yorha-operator
+              field: pull_request.user.login
+            - field: sender.login
+              not_equals: yorha-operator
+            - field: review.author_association
+              in:
+                - COLLABORATOR
+                - MEMBER
+                - OWNER
+          prompt: |
+            Land pull request #{pull_request.number} in {repository.full_name} after
+            review by {sender.login} ({review.state}).
+          skills:
+            - sks-land
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-project:
+          coalesce:
+            key: repository.full_name
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - projects_v2_item
+          filters:
+            - equals: edited
+              field: action
+            - equals: PVT_kwDOEX1U4M4BoW9_
+              field: projects_v2_item.project_node_id
+            - equals: Issue
+              field: projects_v2_item.content_type
+            - equals: PVTSSF_lADOEX1U4M4BoW9_zhm3c4U
+              field: changes.field_value.field_node_id
+            - equals: In Progress
+              field: changes.field_value.to.name
+            - field: sender.login
+              in:
+                - shikanime
+          prompt: |
+            Dispatch issue for project item {projects_v2_item.id}: resolve its
+            number and repository with the GraphQL node API
+            (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
+            number, repository{name, owner{login}}) and implement it.
+
+            Follow the dev loop. Cap the run: implement the issue, land the
+            PR if it is small and fastlane-eligible; anything bigger stays
+            a reviewed PR. Never write to the project board.
+          skills:
+            - sks-dev
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+        github-refine:
+          coalesce:
+            key: issue.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
+          events:
+            - issues
+          filters:
+            - equals: assigned
+              field: action
+            - field: issue.pull_request
+              missing: true
+            - equals: yorha-operator
+              field: assignee.login
+            - field: sender.login
+              in:
+                - shikanime
+                - yorha-operator
+          prompt: |
+            Refine GitHub issue #{issue.number} in {repository.full_name}:
+            converge the solution with all assignees before any development.
+            Implementation needs an explicit go-ahead.
+          skills:
+            - sks-issue-refine
+          toolsets:
+            - terminal
+            - file
+            - web
+            - skills
+plugins:
+  enabled:
+    - disk-cleanup
+    - hermes-lcm
+    - honcho
+    - platforms/a2a-platform
+    - platforms/discord
+    - platforms/email
+    - platforms/matrix
+    - security-guidance
+  entries:
+    hermes-lcm:
+      allow_tool_override: true
+    ponytail:
+      allow_tool_override: true
+privacy:
+  redact_pii: true
+providers:
+  shikanime:
+    api: https://inference.i.shikanime.studio/v1
+    default_model: shikanime/auto
+    key_env: SKS_API_KEY
+    session_affinity_header: x-session-id
+    transport: chat_completions
+sessions:
+  auto_archive: true
+  auto_prune: true
+skills:
+  external_dirs:
+    - /var/hermes/skills/skills
+stt:
+  local:
+    model: medium
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+terminal:
+  backend: ssh
+  ssh_host: catbox
+  ssh_key: /etc/ssh/id_ed25519
+  ssh_user: operator-6o
+tts:
+  provider: piper
+vault:
+  key_storage: file
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  public_url: https://automata.i.shikanime.studio

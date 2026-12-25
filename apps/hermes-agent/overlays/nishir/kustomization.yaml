@@ -1,0 +1,93 @@
+resources:
+  - ../../base
+  - cert.yaml
+  - gateway.yaml
+namespace: shikanime
+patches:
+  - path: patch-sts.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - a2a.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-a2a
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - api.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-api
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-dashboard
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+          - a2a.automata.i.shikanime.studio
+          - api.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-webhook
+      kind: HTTPRoute
+configMapGenerator:
+  - name: hermes-agent
+    files:
+      - hermes-agent/SOUL.md
+      - hermes-agent/coder-SOUL.md
+      - hermes-agent/coder-config.yaml
+      - hermes-agent/config.yaml
+      - hermes-agent/designer-SOUL.md
+      - hermes-agent/designer-config.yaml
+      - hermes-agent/reviewer-SOUL.md
+      - hermes-agent/reviewer-config.yaml
+secretGenerator:
+  - name: hermes-agent
+    envs:
+      - hermes-agent/.enc.env
+  - name: hermes-agent-ssh
+    files:
+      - id_ed25519=hermes-agent-ssh/id_ed25519.enc
+      - ssh_known_hosts=hermes-agent-ssh/known_hosts
