@@ -66,8 +66,11 @@
     },
     {
       "allowedVersions": "!/_linux_/",
-      "description": "automata tags are git-describe builds (v1.0.4-\u003ccount\u003e-g\u003csha\u003e-dirty); docker versioning reads them as prereleases of v1.0.4 and never bumps (#1966). Order by build count; ignore per-platform tags.",
-      "matchPackageNames": ["ghcr.io/shikanime-labs/machines/automata"],
+      "description": "automata and hermes-agent tags are git-describe builds (v1.0.4-\u003ccount\u003e-g\u003csha\u003e-dirty); docker versioning reads them as prereleases of v1.0.4 and never bumps (#1966). Order by build count; ignore per-platform tags.",
+      "matchPackageNames": [
+        "ghcr.io/shikanime-labs/machines/automata",
+        "ghcr.io/shikanime-labs/machines/hermes-agent"
+      ],
       "versioning": "regex:^v1\\.0\\.4-(?\u003cmajor\u003e\\d+)-g[0-9a-f]+(-dirty)?$"
     }
   ]

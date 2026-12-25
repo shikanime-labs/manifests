@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: hermes-agent
+spec:
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: envoy
+      ports:
+        - port: a2a
+        - port: api
+        - port: dashboard
+        - port: webhook
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: hermes-agent
+      app.kubernetes.io/name: hermes-agent
+  policyTypes:
+    - Ingress

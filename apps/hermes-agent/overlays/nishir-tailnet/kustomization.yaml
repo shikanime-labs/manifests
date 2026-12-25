@@ -1,0 +1,41 @@
+resources:
+  - ../nishir
+  - envoyproxy.yaml
+  - gatewayclass.yaml
+namespace: shikanime
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: hermes-agent-gateway.taila659a.ts.net
+    target:
+      name: hermes-agent-dashboard
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: hermes-agent-gateway.taila659a.ts.net
+    target:
+      name: hermes-agent-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: hermes-agent-gateway.taila659a.ts.net
+    target:
+      name: hermes-agent-webhook
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: automata-webhook.taila659a.ts.net
+    target:
+      name: hermes-agent-webhook
+      kind: HTTPRoute
+labels:
+  - pairs:
+      app.kubernetes.io/component: agent
+      app.kubernetes.io/instance: hermes-agent
+      app.kubernetes.io/name: hermes-agent
+      app.kubernetes.io/part-of: nishir-automata
+      app.kubernetes.io/version: v1.0.4-224-ga9aebff9

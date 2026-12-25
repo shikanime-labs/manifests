@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: hermes-agent
+          env:
+            - name: A2A_PUBLIC_URL
+              value: https://a2a.automata.i.shikanime.studio
+            - name: EMAIL_ADDRESS
+              value: operator6o.automata@gmail.com
+            - name: EMAIL_AUTHSERV_ID
+              value: mx.google.com
+            - name: EMAIL_IMAP_HOST
+              value: imap.gmail.com
+            - name: EMAIL_SMTP_HOST
+              value: smtp.gmail.com
+            - name: MATRIX_DEVICE_ID
+              value: AUTOMATA6O
+            - name: MATRIX_E2EE_MODE
+              value: required
+            - name: MATRIX_HOME_ROOM
+              value: "#automata:matrix.taila659a.ts.net"
+            - name: MATRIX_HOMESERVER
+              value: https://matrix.taila659a.ts.net/
+          envFrom:
+            - secretRef:
+                name: hermes-agent
+          volumeMounts:
+            - name: config
+              mountPath: /var/hermes/.hermes/SOUL.md
+              subPath: SOUL.md
+            - name: config
+              mountPath: /var/hermes/.hermes/config.yaml
+              subPath: config.yaml
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/coder/SOUL.md
+              subPath: coder-SOUL.md
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/coder/config.yaml
+              subPath: coder-config.yaml
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/designer/SOUL.md
+              subPath: designer-SOUL.md
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/designer/config.yaml
+              subPath: designer-config.yaml
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/reviewer/SOUL.md
+              subPath: reviewer-SOUL.md
+            - name: config
+              mountPath: /var/hermes/.hermes/profiles/reviewer/config.yaml
+              subPath: reviewer-config.yaml
+            - name: ssh
+              mountPath: /etc/ssh
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: hermes-agent
+        - name: ssh
+          secret:
+            secretName: hermes-agent-ssh
