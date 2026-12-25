@@ -1646,6 +1646,10 @@ metadata:
   name: apps-blocky
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: apps-blocky-valkey
     - name: infrastructure-tailscale
