@@ -1,0 +1,25 @@
+resources:
+  - ../nishir
+namespace: shikanime
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/virtualMachineTemplate/spec/template/spec/volumes/2
+        value:
+          name: sops-key
+          secret:
+            secretName: catbox-sops-key
+    target:
+      name: catbox
+      kind: VirtualMachinePool
+labels:
+  - pairs:
+      app.kubernetes.io/component: terminal
+      app.kubernetes.io/instance: catbox
+      app.kubernetes.io/name: catbox
+      app.kubernetes.io/part-of: nishir-automata
+      app.kubernetes.io/version: latest
+secretGenerator:
+  - name: catbox-sops-key
+    envs:
+      - sops-key/.enc.env

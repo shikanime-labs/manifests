@@ -1,0 +1,11 @@
+resources:
+  - netpol.yaml
+  - svc.yaml
+  - vmpool.yaml
+configurations:
+  - namereference.yaml
+  - images.yaml
+images:
+  - name: catbox
+    newName: ghcr.io/shikanime-labs/machines/catbox
+    newTag: latest

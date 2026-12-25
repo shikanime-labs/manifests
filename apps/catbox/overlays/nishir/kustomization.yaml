@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+  - pvc.yaml
+namespace: shikanime
+secretGenerator:
+  - name: catbox-authorized-keys
+    options:
+      disableNameSuffixHash: true
+    files:
+      - authorized-keys/hermes-agent.pub
+  - name: catbox-cloud-init
+    options:
+      disableNameSuffixHash: true
+    files:
+      - userdata=cloud-init/userdata.enc

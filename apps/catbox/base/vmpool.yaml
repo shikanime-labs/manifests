@@ -1,26 +1,27 @@
 apiVersion: pool.kubevirt.io/v1beta1
 kind: VirtualMachinePool
 metadata:
-  name: automata
+  name: catbox
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/instance: automata
-      app.kubernetes.io/name: automata
+      app.kubernetes.io/instance: catbox
+      app.kubernetes.io/name: catbox
   virtualMachineTemplate:
     metadata:
       labels:
-        app.kubernetes.io/instance: automata
-        app.kubernetes.io/name: automata
+        app.kubernetes.io/instance: catbox
+        app.kubernetes.io/name: catbox
     spec:
       runStrategy: Always
       template:
         metadata:
           labels:
-            app.kubernetes.io/instance: automata
-            app.kubernetes.io/name: automata
+            app.kubernetes.io/instance: catbox
+            app.kubernetes.io/name: catbox
         spec:
+          hostname: catbox
           networks:
             - name: default
               pod: {}
@@ -30,19 +31,19 @@ spec:
           volumes:
             - name: rootdisk
               containerDisk:
-                image: automata
+                image: catbox
             - name: workspaces
               persistentVolumeClaim:
                 claimName: hermes-data
             - name: cloudinit
               cloudInitNoCloud:
                 secretRef:
-                  name: automata-cloud-init
+                  name: catbox-cloud-init
           accessCredentials:
             - sshPublicKey:
                 source:
                   secret:
-                    secretName: automata-authorized-keys
+                    secretName: catbox-authorized-keys
                 propagationMethod:
                   qemuGuestAgent:
                     users:
@@ -76,19 +77,4 @@ spec:
                   ports:
                     - name: ssh
                       port: 22
-                      protocol: TCP
-                    - name: mdns
-                      port: 5353
-                      protocol: UDP
-                    - name: dashboard
-                      port: 9120
-                      protocol: TCP
-                    - name: a2a
-                      port: 9900
-                      protocol: TCP
-                    - name: api-server
-                      port: 8642
-                      protocol: TCP
-                    - name: webhook
-                      port: 8644
                       protocol: TCP

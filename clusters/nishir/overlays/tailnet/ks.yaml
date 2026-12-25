@@ -126,7 +126,7 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-automata
+  name: apps-catbox
   namespace: flux-system
 spec:
   decryption:
@@ -140,10 +140,10 @@ spec:
   healthChecks:
     - apiVersion: kubevirt.io/v1
       kind: VirtualMachine
-      name: automata-0
+      name: catbox-0
       namespace: shikanime
   interval: 10m
-  path: ./apps/automata/overlays/nishir-tailnet
+  path: ./apps/catbox/overlays/nishir-tailnet
   prune: true
   sourceRef:
     name: flux-system
@@ -487,6 +487,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-catbox
     - name: apps-honcho
     - name: apps-inference
     - name: infrastructure-autoscaler
