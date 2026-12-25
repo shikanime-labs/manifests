@@ -39,6 +39,9 @@ spec:
     - from:
         - podSelector:
             matchLabels:
+              app.kubernetes.io/name: vlagent
+        - podSelector:
+            matchLabels:
               app.kubernetes.io/name: vmauth
       ports:
         - port: 9481
