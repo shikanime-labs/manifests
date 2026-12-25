@@ -37,7 +37,16 @@ spec:
             - name: cloudinit
               cloudInitNoCloud:
                 secretRef:
-                  name: automata-authorized-keys
+                  name: automata-cloud-init
+          accessCredentials:
+            - sshPublicKey:
+                source:
+                  secret:
+                    secretName: automata-authorized-keys
+                propagationMethod:
+                  qemuGuestAgent:
+                    users:
+                      - operator-6o
           domain:
             resources:
               requests:
