@@ -1,0 +1,20 @@
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: victoria-logs
+  namespace: monitoring-system
+spec:
+  targetRefs:
+    - name: victoria-logs
+      group: gateway.networking.k8s.io
+      kind: Gateway
+      sectionName: https
+  headers:
+    lateResponseHeaders:
+      add:
+        - name: Strict-Transport-Security
+          value: max-age=31536000
+  tls:
+    alpnProtocols:
+      - http/1.1
