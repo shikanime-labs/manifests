@@ -1379,6 +1379,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-synapse-postgres
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-envoy-gateway
