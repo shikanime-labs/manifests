@@ -72,6 +72,25 @@ patches:
     target:
       name: hermes-agent-webhook
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: envoy-gateway-system
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: envoy
+          ports:
+            - port: a2a
+            - port: api
+            - port: dashboard
+            - port: webhook
+    target:
+      name: hermes-agent
+      kind: NetworkPolicy
 configMapGenerator:
   - name: hermes-agent
     files:
