@@ -37,9 +37,9 @@ spec:
   releaseName: ai-gateway
   targetNamespace: envoy-ai-gateway-system
   dependsOn:
-    - name: envoy
-      namespace: flux-system
     - name: ai-gateway-crds
+      namespace: flux-system
+    - name: envoy
       namespace: flux-system
   values:
     controller:

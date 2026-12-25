@@ -10,8 +10,8 @@ spec:
       name: sops-age
   deletionPolicy: Orphan
   dependsOn:
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-cert-manager
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
