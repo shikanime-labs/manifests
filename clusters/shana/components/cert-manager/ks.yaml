@@ -36,8 +36,8 @@ spec:
       name: sops-age
   deletionPolicy: Orphan
   dependsOn:
-    - name: infrastructure-victoria-metrics
     - name: infrastructure-cert-manager
+    - name: infrastructure-victoria-metrics
   interval: 10m
   path: ./configs/cert-manager/overlays/shana
   prune: true

@@ -10,9 +10,9 @@ spec:
       name: sops-age
   deletionPolicy: Orphan
   dependsOn:
-    - name: infrastructure-envoy-gateway
-    - name: infrastructure-envoy-ai-gateway
     - name: config-cert-manager
+    - name: infrastructure-envoy-ai-gateway
+    - name: infrastructure-envoy-gateway
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

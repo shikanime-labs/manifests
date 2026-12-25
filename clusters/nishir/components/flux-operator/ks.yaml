@@ -34,8 +34,8 @@ spec:
       name: sops-age
   deletionPolicy: Orphan
   dependsOn:
-    - name: infrastructure-flux-operator
     - name: config-cert-manager
+    - name: infrastructure-flux-operator
   healthChecks:
     - apiVersion: gateway.networking.k8s.io/v1
       kind: Gateway
