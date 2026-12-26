@@ -10,6 +10,7 @@ components:
   - ../../components/monitoring
   - ../../components/postgres
   - ../../components/tls
+  - ../../components/valkey
 patches:
   - path: patch-deploy.yaml
   - patch: |-
