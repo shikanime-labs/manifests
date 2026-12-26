@@ -95,14 +95,8 @@ configMapGenerator:
   - name: hermes-agent
     files:
       - hermes-agent/SOUL.md
-      - hermes-agent/coder-SOUL.md
-      - hermes-agent/coder-config.yaml
       - hermes-agent/config.yaml
-      - hermes-agent/designer-SOUL.md
-      - hermes-agent/designer-config.yaml
       - hermes-agent/himalaya.toml
-      - hermes-agent/reviewer-SOUL.md
-      - hermes-agent/reviewer-config.yaml
 secretGenerator:
   - name: hermes-agent
     envs:

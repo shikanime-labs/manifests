@@ -18,6 +18,14 @@ spec:
               value: imap.gmail.com
             - name: EMAIL_SMTP_HOST
               value: smtp.gmail.com
+            - name: GIT_AUTHOR_EMAIL
+              value: 243783539+yorha-operator@users.noreply.github.com
+            - name: GIT_AUTHOR_NAME
+              value: YoRHa Operator
+            - name: GIT_COMMITTER_EMAIL
+              value: 243783539+yorha-operator@users.noreply.github.com
+            - name: GIT_COMMITTER_NAME
+              value: YoRHa Operator
             - name: HIMALAYA_CONFIG
               value: /etc/hermes-agent/himalaya.toml
             - name: MATRIX_DEVICE_ID
@@ -38,32 +46,14 @@ spec:
             - name: config
               mountPath: /var/hermes/.hermes/config.yaml
               subPath: config.yaml
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/coder/SOUL.md
-              subPath: coder-SOUL.md
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/coder/config.yaml
-              subPath: coder-config.yaml
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/designer/SOUL.md
-              subPath: designer-SOUL.md
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/designer/config.yaml
-              subPath: designer-config.yaml
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/reviewer/SOUL.md
-              subPath: reviewer-SOUL.md
-            - name: config
-              mountPath: /var/hermes/.hermes/profiles/reviewer/config.yaml
-              subPath: reviewer-config.yaml
-            - name: himalaya
+            - name: accounts
               mountPath: /etc/hermes-agent
               readOnly: true
       volumes:
         - name: config
           configMap:
             name: hermes-agent
-        - name: himalaya
+        - name: accounts
           projected:
             sources:
               - configMap:
@@ -76,3 +66,5 @@ spec:
                   items:
                     - key: EMAIL_PASSWORD
                       path: email-password
+                    - key: GITHUB_TOKEN
+                      path: github-token

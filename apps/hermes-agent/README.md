@@ -14,9 +14,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 ## Layout
 
 - `base/` — StatefulSet with the 64Gi `data` claim on `/var/hermes`, Service,
-  HTTPRoutes, NetworkPolicy, ServiceAccount, VPA. Init containers log
-  in to GitHub, link the image's plugins into `~/.hermes/plugins` and fetch the
-  Whisper model.
+  HTTPRoutes, NetworkPolicy, ServiceAccount, VPA.
 - `overlays/nishir/` — certificate, Gateway, settings (`hermes-agent/`) and the
   account secrets (`hermes-agent/.enc.env`).
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostnames.
@@ -38,7 +36,13 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 `overlays/nishir/hermes-agent/` instead. Everything else lives on the claim,
 including sessions, memory, the vault, Matrix keys, cron jobs and skills.
 Shared skills are a checkout of `shikanime-labs/skills` in
-`/var/hermes/skills`.
+`/var/hermes/skills`. The coder, designer and reviewer profiles and the plugins
+come from there too: the agent installs and updates them with `sks-selfupdate`.
+Only the list of enabled plugins is in `config.yaml`.
+
+The image holds Hermes, its tools and the Whisper model, so the pod has no init
+container. `gh` and git log in with the token mounted at
+`/etc/hermes-agent/github-token`.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.
