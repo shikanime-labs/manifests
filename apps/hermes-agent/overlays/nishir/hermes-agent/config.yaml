@@ -99,8 +99,6 @@ bot_peers:
     url: https://telsha.taila659a.ts.net:8642
   tulvash:
     url: https://tulvash.taila659a.ts.net:8642
-context:
-  engine: lcm
 curator:
   consolidate: true
   prune_builtins: true
@@ -394,7 +392,6 @@ platforms:
 plugins:
   enabled:
     - disk-cleanup
-    - hermes-lcm
     - honcho
     - platforms/a2a-platform
     - platforms/discord
@@ -402,8 +399,6 @@ plugins:
     - platforms/matrix
     - security-guidance
   entries:
-    hermes-lcm:
-      allow_tool_override: true
     ponytail:
       allow_tool_override: true
 privacy:
