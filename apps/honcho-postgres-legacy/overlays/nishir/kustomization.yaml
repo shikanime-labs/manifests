@@ -1,0 +1,12 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: honcho-postgres-env
+    type: basic-auth
+    envs:
+      - honcho-postgres-env/.enc.env
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
+      disableNameSuffixHash: true

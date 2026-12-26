@@ -1,0 +1,12 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: immich-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - immich-postgres-env/.enc.env
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
+      disableNameSuffixHash: true

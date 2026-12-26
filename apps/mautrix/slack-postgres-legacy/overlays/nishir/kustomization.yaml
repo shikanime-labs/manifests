@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: mautrix-slack-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-slack-postgres-env/.enc.env
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-office

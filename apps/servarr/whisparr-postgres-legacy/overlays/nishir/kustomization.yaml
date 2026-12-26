@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+namespace: shikanime
+secretGenerator:
+  - name: whisparr-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - whisparr-postgres-env/.enc.env
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: whisparr
