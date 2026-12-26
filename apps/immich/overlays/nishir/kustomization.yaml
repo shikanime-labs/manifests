@@ -4,7 +4,11 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
+  - ../../components/gpu
+  - ../../components/machine-learning
   - ../../components/monitoring
+  - ../../components/postgres
+  - ../../components/valkey
 patches:
   - path: patch-sts.yaml
   - patch: |-

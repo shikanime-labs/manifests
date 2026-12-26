@@ -3,6 +3,8 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/forgejo
 patches:
   - path: patch-sts.yaml
   - patch: |-

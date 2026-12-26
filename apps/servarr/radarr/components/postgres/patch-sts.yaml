@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: radarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: radarr
+          env:
+            - name: RADARR__POSTGRES__HOST
+              value: radarr-postgres
+            - name: RADARR__POSTGRES__LOGDB
+              value: radarr-log
+            - name: RADARR__POSTGRES__MAINDB
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-env
+                  key: database
+            - name: RADARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-env
+                  key: password
+            - name: RADARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-env
+                  key: username

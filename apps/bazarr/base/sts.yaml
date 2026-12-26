@@ -49,6 +49,13 @@ spec:
             requests:
               cpu: 25m
               memory: 309Mi
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: Europe/Paris
           securityContext:
             capabilities:
               add:
@@ -57,32 +64,6 @@ spec:
                 - SETGID
                 - SETUID
             readOnlyRootFilesystem: false
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: TZ
-              value: Europe/Paris
-            - name: POSTGRES_ENABLED
-              value: "true"
-            - name: POSTGRES_HOST
-              value: bazarr-postgres
-            - name: POSTGRES_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: username
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: password
-            - name: POSTGRES_DATABASE
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: database
       securityContext:
         fsGroup: 1000
       volumes:
