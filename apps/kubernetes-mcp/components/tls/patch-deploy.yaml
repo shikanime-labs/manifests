@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubernetes-mcp
+spec:
+  template:
+    spec:
+      containers:
+        - name: kubernetes-mcp
+          args:
+            - --config-dir=/etc/kubernetes-mcp-server
+          ports:
+            - name: https
+              containerPort: 8080
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/ssl/private
+              readOnly: true
+      volumes:
+        - name: tls
+          secret:
+            secretName: kubernetes-mcp-tls

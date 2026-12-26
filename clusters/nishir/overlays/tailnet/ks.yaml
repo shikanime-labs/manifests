@@ -100,6 +100,32 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-grafana-mcp
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: config-grafana-operator
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: grafana-mcp
+      namespace: monitoring-system
+  interval: 10m
+  path: ./apps/grafana-mcp/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-grafana-postgres
   namespace: flux-system
 spec:
@@ -578,6 +604,31 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/servarr/lidarr/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-kubernetes-mcp
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: kubernetes-mcp
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/kubernetes-mcp/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system

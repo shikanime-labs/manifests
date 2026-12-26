@@ -1,0 +1,15 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: kubernetes-mcp
+spec:
+  groups:
+    - name: kubernetes-mcp
+      rules:
+        - alert: KubernetesMCPDown
+          expr: up{job="kubernetes-mcp"} == 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: The Kubernetes MCP server has been down for 10 minutes

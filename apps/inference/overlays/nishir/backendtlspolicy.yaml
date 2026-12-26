@@ -1,0 +1,34 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: grafana-mcp
+  namespace: shikanime
+spec:
+  targetRefs:
+    - name: grafana
+      group: gateway.envoyproxy.io
+      kind: Backend
+  validation:
+    hostname: grafana-mcp.monitoring-system.svc.cluster.local
+    caCertificateRefs:
+      - name: nishir-cluster-ca
+        group: ""
+        kind: ConfigMap
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: kubernetes-mcp
+  namespace: shikanime
+spec:
+  targetRefs:
+    - name: kubernetes
+      group: gateway.envoyproxy.io
+      kind: Backend
+  validation:
+    hostname: kubernetes-mcp.shikanime.svc.cluster.local
+    caCertificateRefs:
+      - name: nishir-cluster-ca
+        group: ""
+        kind: ConfigMap
