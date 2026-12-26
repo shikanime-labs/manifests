@@ -40,12 +40,12 @@ image user's default paths.
 - `base/` — StatefulSet (2 replicas, one pod per Strix Halo node via
   `podAntiAffinity` on `kubernetes.io/hostname`), Service + headless Service,
   VPA.
-- `components/inference/` — Envoy `Backend`, `AIServiceBackend` and
-  `BackendTrafficPolicy`.
+- `components/inference/` — Envoy `Backend`, `AIServiceBackend`, and the
+  `HTTPRoute` and `BackendTrafficPolicy` of Gufo's own gateway.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
   vmagent netpol ingress. Its panels are on the Inference dashboard.
-- `overlays/nishir/` — both components, gateway netpol.
-- `overlays/nishir-tailnet/` — five-key label set.
+- `overlays/nishir/` — both components, `Gateway`, gateway netpol.
+- `overlays/nishir-tailnet/` — `EnvoyProxy`, `GatewayClass`, five-key label set.
 
 ## Routing
 
@@ -53,7 +53,10 @@ image user's default paths.
 openrouter, which serve the same model. `shikanime/flash-auto` and
 `shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash.
 
-Each replica holds its own prompt cache, so the gateway hash-rings the pod
-endpoints on `x-session-id` (`backendtrafficpolicy.yaml`): every turn carrying
-the header stays on one replica, requests without it balance normally. hermes
-ships the value per conversation (`session_affinity_header`).
+Each replica holds its own prompt cache, so Gufo has its own gateway, which
+hashes `x-session-id` over the replicas (`backendtrafficpolicy.yaml`): every
+turn carrying the header stays on one replica, requests without it balance
+normally. hermes ships the value per conversation (`session_affinity_header`).
+The inference gateway sees that gateway as one provider. Hashing there instead
+would stop its fallback, because Envoy's hash picks the provider again on every
+retry.

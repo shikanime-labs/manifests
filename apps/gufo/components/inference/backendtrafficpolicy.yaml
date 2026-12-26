@@ -1,30 +1,28 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: gufo-affinity
+  name: gufo
   namespace: shikanime
 spec:
   targetRefs:
-    - name: mistral
+    - name: gufo
       group: gateway.networking.k8s.io
       kind: HTTPRoute
   requestBuffer:
     limit: 50Mi
+  timeout:
+    http:
+      streamIdleTimeout: 3600s
   retry:
-    numRetries: 3
-    numAttemptsPerPriority: 1
+    numRetries: 1
     retryOn:
       triggers:
-        - reset
-        - reset-before-request
+        - gateway-error
         - connect-failure
         - retriable-status-codes
       httpStatusCodes:
-        - 402
         - 429
-        - 502
         - 503
-        - 504
   loadBalancer:
     type: ConsistentHash
     consistentHash:
