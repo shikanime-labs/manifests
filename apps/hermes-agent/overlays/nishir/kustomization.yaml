@@ -142,3 +142,6 @@ secretGenerator:
   - name: hermes-agent-himalaya
     files:
       - config.toml=hermes-agent/himalaya.toml.enc.json
+  - name: hermes-agent-managed
+    files:
+      - .env=hermes-agent-managed/.enc.env

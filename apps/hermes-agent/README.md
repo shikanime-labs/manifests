@@ -49,6 +49,10 @@ The image holds Hermes and its tools, so the pod has no init container. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
 `hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
 
+Hermes also hides the pod's environment from its profiles. They read the
+inference key from `/etc/hermes/.env`, so a new key goes in both
+`hermes-agent/.enc.env` and `hermes-agent-managed/.enc.env`.
+
 `HERMES_HOME` is `/var/hermes`. The commands Hermes runs get
 `/var/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
 mounted in its `.config`. Each profile's `home` is a link to that folder.

@@ -33,6 +33,9 @@ spec:
             - name: MATRIX_HOMESERVER
               value: https://synapse.shikanime.svc.cluster.local:8448
           volumeMounts:
+            - name: managed
+              mountPath: /etc/hermes
+              readOnly: true
             - name: config
               mountPath: /var/hermes/SOUL.md
               subPath: SOUL.md
@@ -46,3 +49,6 @@ spec:
         - name: config
           configMap:
             name: hermes-agent
+        - name: managed
+          secret:
+            secretName: hermes-agent-managed
