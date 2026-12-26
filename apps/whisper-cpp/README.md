@@ -7,8 +7,8 @@ Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
 ## Routing
 
 The inference gateway serves it as `openai/whisper-large-latest` on
-`/v1/audio/transcriptions`, then falls back to Whisper large-v3 on Albert, nous
-and openrouter.
+`/v1/audio/transcriptions`, then falls back to Whisper large-v3 on Albert and
+openrouter. nous has no transcription endpoint.
 
 The server handles one recording at a time and ignores the `model` field.
 `--convert` runs every upload through ffmpeg, so it takes any format ffmpeg
@@ -23,8 +23,12 @@ would be English.
 ## Scheduling
 
 The pod has no priority class, so it never evicts another app: without room on
-an UM880 node it stays Pending and the gateway uses Albert. GPU pages carry no
-memcg charge, so the memory request is what reserves them.
+an UM880 node it stays Pending and the gateway uses Albert.
+
+Measured on krensha on 2026-12-26: the model and its buffers sit in the 2 GiB
+of memory set aside for the GPU, outside what Kubernetes hands out. The pod used
+120 MiB of normal memory after four transcriptions. The 512Mi request leaves
+some room for long recordings.
 
 It must be privileged to open `/dev/dri`.
 

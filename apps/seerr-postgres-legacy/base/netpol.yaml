@@ -8,12 +8,6 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: seerr
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: seerr
       ports:
         - port: postgres
   podSelector:

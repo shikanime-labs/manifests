@@ -1,6 +1,9 @@
 resources:
   - ../../base
+  - cert.yaml
 namespace: shikanime
+components:
+  - ../../components/tls
 labels:
   - pairs:
       app.kubernetes.io/part-of: authelia

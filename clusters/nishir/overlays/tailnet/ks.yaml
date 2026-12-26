@@ -1199,7 +1199,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-bazarr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1226,7 +1225,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-forgejo-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1279,7 +1277,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-honcho-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1306,7 +1303,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-immich-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1359,7 +1355,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-discord-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1386,7 +1381,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-googlechat-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1413,7 +1407,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-linkedin-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1440,7 +1433,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-meta-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1467,7 +1459,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-signal-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1494,7 +1485,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-slack-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1521,7 +1511,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-twitter-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1548,7 +1537,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-mautrix-whatsapp-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1601,7 +1589,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-prowlarr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1628,7 +1615,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-radarr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1655,7 +1641,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-seerr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1682,7 +1667,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-sonarr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1709,7 +1693,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-synapse-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1762,7 +1745,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-whisparr-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -2343,7 +2325,7 @@ spec:
     - name: infrastructure-autoscaler
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: blocky-valkey
       namespace: shikanime
   interval: 10m
