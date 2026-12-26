@@ -1124,7 +1124,7 @@ spec:
     - name: apps-metatube-postgres
     - name: config-cnpg
     - name: config-longhorn
-    - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster

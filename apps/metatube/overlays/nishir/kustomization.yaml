@@ -2,6 +2,8 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
+components:
+  - ../../components/postgres
 namespace: shikanime
 patches:
   - path: patch-deploy.yaml

@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: metatube
+spec:
+  commonName: metatube-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - metatube-rw
+    - metatube-rw.shikanime-postgres
+    - metatube-rw.shikanime-postgres.svc
+    - metatube-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: metatube-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
