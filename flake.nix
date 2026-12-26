@@ -159,7 +159,6 @@
               imports = [
                 devlib.devenvModules.git
                 devlib.devenvModules.nix
-                devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
               ];
 

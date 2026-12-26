@@ -23,8 +23,6 @@ provides** from **how operators are installed**. Conventions:
   single app: storage classes, recurring jobs, issuers, trust bundles,
   gatekeeper mutations, cluster-api machine templates. Consumed by
   `infrastructure/` and `clusters/`.
-- `modules/` — Reusable Kustomize/Terraform modules shared across trees (e.g.
-  `modules/longhorn/`).
 - `alchemy.run.ts` — Cloud resources outside the clusters, such as
   backup buckets, managed with Alchemy. Deployed by hand with
   `pnpm alchemy deploy`, not by Flux.
