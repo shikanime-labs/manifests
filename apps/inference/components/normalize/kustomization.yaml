@@ -16,6 +16,18 @@ configMapGenerator:
     options:
       annotations:
         config.kubernetes.io/local-config: "true"
+patches:
+  # The scripts can't read a compressed error.
+  - patch: |-
+      - op: add
+        path: /spec/headerMutation
+        value:
+          remove:
+            - accept-encoding
+    target:
+      group: aigateway.envoyproxy.io
+      version: v1beta1
+      kind: AIServiceBackend
 replacements:
   - source:
       kind: ConfigMap
