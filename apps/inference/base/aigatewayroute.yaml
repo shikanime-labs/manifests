@@ -295,6 +295,23 @@ spec:
         - name: openai
           priority: 1
           modelNameOverride: whisper-1
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: openai/whisper-large-v3-turbo
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: whisper-cpp
+          priority: 0
+        - name: albert
+          priority: 1
+          modelNameOverride: whisper-large-v3
+        - name: openai
+          priority: 2
+          modelNameOverride: whisper-1
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute

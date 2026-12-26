@@ -1,0 +1,40 @@
+# whisper-cpp
+
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp) transcribing speech with
+Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
+780M of an UM880 node (tulvash, krensha or kirvesh), through Vulkan.
+
+## Routing
+
+The inference gateway serves it as `openai/whisper-large-v3-turbo` on
+`/v1/audio/transcriptions`, then falls back to Albert (`whisper-large-v3`) and
+OpenAI (`whisper-1`).
+
+The server handles one recording at a time and ignores the `model` field.
+`--convert` runs every upload through ffmpeg, so it takes any format ffmpeg
+reads. [Albert's guide][albert] lists only mp3 and wav, up to 20 MB.
+
+`--language auto` detects the language when a request names none; the default
+would be English.
+
+[albert]: https://guides.ia.numerique.gouv.fr/albert-api/guides/audio-transcription
+
+## Scheduling
+
+The pod has no priority class, so it never evicts another app: without room on
+an UM880 node it stays Pending and the gateway uses Albert. GPU pages carry no
+memcg charge, so the memory request is what reserves them.
+
+It must be privileged to open `/dev/dri`.
+
+## Layout
+
+- `base/` — StatefulSet with the model on a `local-path` claim, headless
+  Service, VPA. The init container downloads the model.
+- `components/gpu/` — `/dev/dri` and the privileged container.
+- `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
+- `overlays/nishir/` — UM880 node affinity, gateway netpol.
+- `overlays/nishir-tailnet/` — five-key label set.
+
+The server has no metrics endpoint, so it ships no scrape or alert of its own.
+It has no TLS either.
