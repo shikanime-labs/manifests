@@ -23,9 +23,11 @@ database:
   args:
     user: synapse
     database: synapse
-    host: synapse-postgres
+    host: synapse-rw.shikanime-postgres.svc.cluster.local
     cp_min: 5
     cp_max: 10
+    sslmode: verify-full
+    sslrootcert: /etc/ssl/certs/ca-certificates.crt
 encryption_enabled_by_default_for_room_type: all
 extra_well_known_client_content:
   m.integrations:
@@ -89,8 +91,8 @@ trusted_key_servers:
 sops:
   version: 3.13.3
   encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
-  lastmodified: "2026-12-25T02:17:25Z"
-  mac: ENC[AES256_GCM,data:+nXPP8njNItDrXb1tynVwabCB9C3FAdE3F2SikRGslSvYD027W4GSDSZJCKKydRqqFJ2kV7w55zU/M5cne2JK1MUyU3iNcapCXLeOJCxVTfXne3Tv6/1Rt9Egz9bK0u6yvQtjErmmmrb+tb0Nc9VimtQuhYXPOkVA4l2IDD7NDA=,iv:IWGYQeZ2Wg0teLc+wvshsJG7zkFSjAjf3+7Sj471YDI=,tag:PygixDmPbpsbb1ryRDfm1Q==,type:str]
+  lastmodified: "2026-12-26T16:53:26Z"
+  mac: ENC[AES256_GCM,data:b4vBYptdvLiS9g5K84aDtPkFau1xxphlCGHM89EeuebW6q4FvFmSR4vjTgWu4yBZR6tLV9xn3X/5TJoJCvqZRxt6Gg1KbfR2g3YGVbg6Lftngwlp8dtlTWKgkQzOAfpdafKljM+QTCnzPkl4p233OPeIoyIzSvf5BGutqk6uPlM=,iv:5HC6SsQdfH01fanFuT6bbBQJWLTRDn4kPOgj+za2Kak=,tag:3gcMCSgS+MNYulln02y4EQ==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

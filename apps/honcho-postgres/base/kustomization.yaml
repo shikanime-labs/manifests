@@ -1,13 +1,5 @@
 resources:
+  - cluster.yaml
+  - database.yaml
   - netpol.yaml
-  - sts.yaml
-  - svc.yaml
-  - vpa.yaml
-images:
-  - name: postgres
-    newName: pgvector/pgvector
-    newTag: pg15@sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a
-configMapGenerator:
-  - name: honcho-postgres
-    files:
-      - honcho-postgres/init.sql
+  - scheduledbackup.yaml

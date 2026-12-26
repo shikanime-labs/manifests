@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: seerr-postgres
+spec:
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: seerr
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-postgres
+          podSelector:
+            matchLabels:
+              cnpg.io/cluster: seerr
+      ports:
+        - port: postgres
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: seerr-postgres
+      app.kubernetes.io/name: postgres
+  policyTypes:
+    - Ingress

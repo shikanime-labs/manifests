@@ -99,8 +99,6 @@ bot_peers:
     url: https://telsha.taila659a.ts.net:8642
   tulvash:
     url: https://tulvash.taila659a.ts.net:8642
-context:
-  engine: lcm
 curator:
   consolidate: true
   prune_builtins: true
@@ -121,16 +119,34 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
-  - model: z-ai/glm-flash-latest
+  - model: z-ai/glm-latest
     provider: shikanime
-  - model: shikanime/auto
+  - model: mistralai/mistral-nano-latest
     provider: shikanime
 matrix:
   allowed_rooms:
-    - "#automata:matrix.taila659a.ts.net"
+    - "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
   allowed_users:
     - "@admin:matrix.taila659a.ts.net"
     - "@shikanime:matrix.taila659a.ts.net"
+mcp_servers:
+  flux:
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/flux
+  github:
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
+      X-GitHub-Authorization: Bearer ${env:GITHUB_TOKEN}
+    url: https://inference.i.shikanime.studio/mcp/github
+  grafana:
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/grafana
+  kubernetes:
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/kubernetes
 memory:
   provider: honcho
 moa:
@@ -166,7 +182,7 @@ moa:
           provider: shikanime
 model:
   base_url: https://inference.i.shikanime.studio/v1
-  default: z-ai/glm-latest
+  default: z-ai/glm-flash-latest
   provider: custom:shikanime
 platform_toolsets:
   api_server:
@@ -392,7 +408,6 @@ platforms:
 plugins:
   enabled:
     - disk-cleanup
-    - hermes-lcm
     - honcho
     - platforms/a2a-platform
     - platforms/discord
@@ -400,8 +415,6 @@ plugins:
     - platforms/matrix
     - security-guidance
   entries:
-    hermes-lcm:
-      allow_tool_override: true
     ponytail:
       allow_tool_override: true
 privacy:
@@ -410,7 +423,7 @@ providers:
   shikanime:
     api: https://inference.i.shikanime.studio/v1
     default_model: shikanime/auto
-    key_env: SKS_API_KEY
+    key_env: INFERENCE_API_KEY
     session_affinity_header: x-session-id
     transport: chat_completions
 sessions:

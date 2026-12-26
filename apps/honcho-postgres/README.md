@@ -1,13 +1,12 @@
 # honcho-postgres
 
-PostgreSQL 15 (pgvector image) backing store for honcho on :5432, with a 512Mi
-`honcho-postgres-data` PVC and an init.sql ConfigMap (pgvector extension +
-schema bootstrap) mounted into the entrypoint's initdb dir. Credentials come
-from a SOPS basic-auth secret; the netpol admits only honcho pods.
+CloudNativePG cluster for honcho, in the `shikanime-postgres` namespace: one
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
+the `cnpg-backups` bucket. The official image includes pgvector, and the
+`Database` resource manages the extensions.
 
-## Layout
-
-- `base/` — StatefulSet, Service (:5432), PVC, init.sql ConfigMap, VPA, netpol.
-- `overlays/nishir/` — namespace, PVC patch, basic-auth secret generator
-  (disableNameSuffixHash).
-- `overlays/nishir-tailnet/` — namespace + database labels.
+Clients connect to `honcho-rw` over TLS, with the certificate cert-manager
+issues into the `honcho-tls` Secret. Credentials come from the
+`honcho-postgres-env` basic-auth Secret. Losing the disk or deleting the
+`Cluster` loses the volume, so getting the data back then takes a restore from
+the bucket.

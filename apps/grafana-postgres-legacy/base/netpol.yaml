@@ -8,12 +8,6 @@ spec:
         - podSelector:
             matchLabels:
               app: grafana
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: grafana
       ports:
         - port: postgres
   podSelector:

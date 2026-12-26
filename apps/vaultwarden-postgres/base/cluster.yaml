@@ -10,12 +10,6 @@ spec:
   bootstrap:
     initdb:
       database: vaultwarden
-      import:
-        databases:
-          - vaultwarden
-        source:
-          externalCluster: vaultwarden-postgres
-        type: microservice
       localeCType: en_US.utf8
       localeCollate: en_US.utf8
       owner: vaultwarden
@@ -24,15 +18,6 @@ spec:
   certificates:
     serverCASecret: vaultwarden-tls
     serverTLSSecret: vaultwarden-tls
-  externalClusters:
-    - name: vaultwarden-postgres
-      connectionParameters:
-        dbname: vaultwarden
-        host: vaultwarden-postgres.shikanime.svc.cluster.local
-        user: vaultwarden
-      password:
-        name: vaultwarden-postgres-env
-        key: password
   imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
   instances: 2
   managed:

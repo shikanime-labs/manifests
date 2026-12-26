@@ -90,7 +90,7 @@ metadata:
   name: longhorn-scratch
 allowVolumeExpansion: true
 provisioner: driver.longhorn.io
-reclaimPolicy: Delete
+reclaimPolicy: Retain
 volumeBindingMode: WaitForFirstConsumer
 parameters:
   dataLocality: strict-local

@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: kubernetes-mcp-tls
+spec:
+  commonName: kubernetes-mcp
+  dnsNames:
+    - kubernetes-mcp
+    - kubernetes-mcp.shikanime
+    - kubernetes-mcp.shikanime.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: kubernetes-mcp-tls
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

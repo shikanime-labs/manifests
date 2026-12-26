@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana-mcp
+spec:
+  template:
+    spec:
+      containers:
+        - name: grafana-mcp
+          ports:
+            - name: https
+              containerPort: 8000
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/ssl/private
+              readOnly: true
+      volumes:
+        - name: tls
+          secret:
+            secretName: grafana-mcp-tls

@@ -85,7 +85,7 @@ database:
   max_conn_lifetime: null
   max_idle_conns: 1
   max_open_conns: 5
-  uri: postgres://mautrix-meta@mautrix-meta-postgres/mautrix-meta?sslmode=disable
+  uri: postgres://mautrix-meta@mautrix-meta-rw.shikanime-postgres.svc.cluster.local/mautrix-meta?sslmode=verify-full
 direct_media:
   allow_proxy: true
   enabled: false
@@ -181,8 +181,8 @@ public_media:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-12-24T15:00:01Z"
-  mac: ENC[AES256_GCM,data:gDE9+WZLkfJpdLB1ob0mhv2AbskbY2Gh4bFGaS9rrMWGDnb5e0RnenFV5IjDgO0+VTrIUUOgPu+UV/h65NRmLTgfim922ahtN21rKdOQKHSAgccl25MVLtsXPOvpTh8gkK3o16AELqDT5J7QxVMJabtSw1LPq783WREhHxa4Tuc=,iv:hJiil1t8jERdILgFd81rNw0U4elX/9YeYUEkSws2TJw=,tag:GyE+r22/WhkAjAQptYW3tQ==,type:str]
+  lastmodified: "2026-12-26T16:53:26Z"
+  mac: ENC[AES256_GCM,data:sWSaSqLfwjmVTO8VAt+HzQBSUWRZVyG6bvEJP9GojxHBhU/JTt9kgG9ra2BzUjSxYhL4ABO2vGXyzQjGQaK88Gx3L0ejd8tAh+n56tU7+X89S8wbld2R7onIJG+MrHJLgw1hP1dyeLHz932Vopxo3TTOS41AGY8T6H6efQDZ5qI=,iv:Zm1wbUUzQEZL5u68FvN8GEOYIgwub6wpgFcnsjqZkIk=,tag:3HHyYDhQyQ4hGuLHUkBHAg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

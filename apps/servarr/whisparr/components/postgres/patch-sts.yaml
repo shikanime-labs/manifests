@@ -9,7 +9,7 @@ spec:
         - name: whisparr
           env:
             - name: WHISPARR__POSTGRES__HOST
-              value: whisparr-postgres
+              value: whisparr-rw.shikanime-postgres.svc.cluster.local
             - name: WHISPARR__POSTGRES__LOGDB
               value: whisparr-log
             - name: WHISPARR__POSTGRES__MAINDB

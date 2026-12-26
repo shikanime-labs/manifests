@@ -11,6 +11,17 @@
         "url: https://raw\\.githubusercontent\\.com/(?\u003cregistry\u003e[^/]+/[^/]+)/(?\u003ccurrentValue\u003ev[^/]+)/"
       ],
       "versioningTemplate": "regex:^(?\u003ccompatibility\u003e\\d+)\\.(?\u003cmajor\u003e\\d+)\\.(?\u003cminor\u003e\\d+)?$"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "cloudnative-pg/grafana-dashboards",
+      "description": "The CloudNativePG dashboard is pinned to a chart release tag",
+      "extractVersionTemplate": "^cluster-v(?\u003cversion\u003e.+)$",
+      "managerFilePatterns": ["/(^|/)grafanadashboard\\.yaml$/"],
+      "matchStrings": [
+        "url: https://raw\\.githubusercontent\\.com/cloudnative-pg/grafana-dashboards/cluster-v(?\u003ccurrentValue\u003e[^/]+)/"
+      ]
     }
   ],
   "extends": ["config:best-practices", "security:openssf-scorecard"],

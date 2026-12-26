@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-slack
+spec:
+  commonName: mautrix-slack-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-slack-rw
+    - mautrix-slack-rw.shikanime-postgres
+    - mautrix-slack-rw.shikanime-postgres.svc
+    - mautrix-slack-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-slack-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

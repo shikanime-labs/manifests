@@ -1,18 +1,33 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: mautrix-discord-postgres
+  name: mautrix-discord
 spec:
   ingress:
     - from:
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime
+          podSelector:
             matchLabels:
               app.kubernetes.io/instance: mautrix-discord
       ports:
-        - port: postgres
+        - port: 5432
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cnpg-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudnative-pg
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: mautrix-discord
+      ports:
+        - port: 5432
+        - port: 8000
   podSelector:
     matchLabels:
-      app.kubernetes.io/instance: mautrix-discord-postgres
-      app.kubernetes.io/name: postgres
+      cnpg.io/cluster: mautrix-discord
   policyTypes:
     - Ingress

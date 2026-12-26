@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-twitter
+spec:
+  commonName: mautrix-twitter-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-twitter-rw
+    - mautrix-twitter-rw.shikanime-postgres
+    - mautrix-twitter-rw.shikanime-postgres.svc
+    - mautrix-twitter-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-twitter-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
