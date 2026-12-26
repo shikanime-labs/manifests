@@ -34,6 +34,9 @@ spec:
       max_slot_wal_keep_size: 128MB
       max_wal_size: 256MB
       wal_keep_size: 128MB
+    pg_hba:
+      - hostssl all mautrix-whatsapp all scram-sha-256 clientcert=verify-full
+      - host all all all reject
   resources:
     requests:
       cpu: 50m
