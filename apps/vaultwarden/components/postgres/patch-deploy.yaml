@@ -24,4 +24,4 @@ spec:
                   name: vaultwarden-postgres-env
                   key: database
             - name: DATABASE_URL
-              value: postgresql://$(DB_USER):$(DB_PASSWORD)@vaultwarden-postgres:5432/$(DB_NAME)
+              value: postgresql://$(DB_USER):$(DB_PASSWORD)@vaultwarden-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full

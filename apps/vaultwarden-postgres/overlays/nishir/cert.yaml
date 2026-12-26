@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vaultwarden
+spec:
+  commonName: vaultwarden-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - vaultwarden-rw
+    - vaultwarden-rw.shikanime-postgres
+    - vaultwarden-rw.shikanime-postgres.svc
+    - vaultwarden-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: vaultwarden-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
