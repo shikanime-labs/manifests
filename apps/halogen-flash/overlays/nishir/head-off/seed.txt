@@ -1,0 +1,34 @@
+# halogen serve head-off fraction per UTC hour, published from the retained
+# serve_api logs of the #4171 investigate unit. Method: per serve_api line,
+# head-off tok / mtp tok, missing head-off counts 0, mtp==0 lines skipped,
+# mean per UTC day, hour bucket, pooled across halogen-flash-0 and
+# halogen-flash-1 retained logs; day is the bucket's UTC day.
+# T00 of 2026-12-25 covers only retained log from 2026-12-25T00:39:12Z, so
+# the live bucket is partial and the published value stays authoritative.
+# The exporter keeps these rows authoritative until live log data covers a
+# full hour, then the live mean takes over.
+2026-12-25T00 0.68
+2026-12-25T01 0.43
+2026-12-25T02 0.21
+2026-12-25T03 0.25
+2026-12-25T04 0.15
+2026-12-25T05 0.28
+2026-12-25T06 0.24
+2026-12-25T07 0.27
+2026-12-25T08 0.35
+2026-12-25T09 0.26
+2026-12-25T10 0.20
+2026-12-25T11 0.25
+2026-12-25T12 0.29
+2026-12-25T13 0.43
+2026-12-25T14 0.35
+2026-12-25T15 0.55
+2026-12-25T16 0.40
+2026-12-25T17 0.40
+2026-12-25T18 0.57
+2026-12-25T19 0.52
+2026-12-25T20 0.20
+2026-12-25T21 0.11
+2026-12-25T22 0.54
+2026-12-25T23 0.52
+2026-12-26T00 0.32
