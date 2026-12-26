@@ -1,0 +1,20 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: kubernetes-mcp
+  labels:
+    app.kubernetes.io/name: kubernetes-mcp
+    app.kubernetes.io/part-of: kubernetes-mcp
+spec:
+  endpoints:
+    - interval: 60s
+      path: /metrics
+      port: metrics
+      scrapeTimeout: 30s
+  namespaceSelector:
+    matchNames:
+      - shikanime
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: kubernetes-mcp
+      app.kubernetes.io/name: kubernetes-mcp

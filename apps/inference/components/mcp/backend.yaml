@@ -2,6 +2,50 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
+  name: flux
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: flux-operator-mcp.flux-system.svc.cluster.local
+        port: 9090
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: github
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: github-mcp.shikanime.svc.cluster.local
+        port: 8082
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: grafana
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: grafana-mcp.monitoring-system.svc.cluster.local
+        port: 8000
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: kubernetes
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: kubernetes-mcp.shikanime.svc.cluster.local
+        port: 8080
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
   name: z-ai-web-reader
   namespace: shikanime
 spec:

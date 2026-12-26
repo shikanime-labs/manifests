@@ -1,0 +1,27 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-operator-mcp
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      version: 0.65.0
+      chart: flux-operator-mcp
+      interval: 1h
+      sourceRef:
+        name: controlplaneio-fluxcd
+        kind: HelmRepository
+        namespace: flux-system
+  interval: 10m
+  releaseName: flux-operator-mcp
+  targetNamespace: flux-system
+  values:
+    networkPolicy:
+      ingress:
+        namespaces:
+          - envoy-gateway-system
+    rbac:
+      # The chart would grant cluster-admin.
+      create: false
+    readonly: true

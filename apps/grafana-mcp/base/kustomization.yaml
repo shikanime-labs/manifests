@@ -1,0 +1,10 @@
+resources:
+  - deploy.yaml
+  - grafanaserviceaccount.yaml
+  - netpol.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: mcp-grafana
+    newName: docker.io/grafana/mcp-grafana
+    newTag: 2.10.0@sha256:9386f8f1779b6bdbe25e50b54754348bbea39f1e37894f4e1601c18e2cef983d

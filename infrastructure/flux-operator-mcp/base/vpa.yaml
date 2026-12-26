@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: flux-operator-mcp
+  namespace: flux-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: flux-operator-mcp
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: manager
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 512Mi

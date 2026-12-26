@@ -1,0 +1,29 @@
+resources:
+  - ../../base
+namespace: shikanime
+components:
+  - ../../components/monitoring
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: envoy-gateway-system
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: envoy
+          ports:
+            - port: http
+    target:
+      name: kubernetes-mcp
+      kind: NetworkPolicy
+labels:
+  - pairs:
+      app.kubernetes.io/component: mcp
+      app.kubernetes.io/instance: kubernetes-mcp
+      app.kubernetes.io/name: kubernetes-mcp
+      app.kubernetes.io/part-of: nishir-inference
+      app.kubernetes.io/version: v0.2.0
