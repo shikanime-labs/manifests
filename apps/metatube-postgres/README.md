@@ -1,7 +1,7 @@
 # metatube-postgres
 
 CloudNativePG cluster for metatube, in the `shikanime-postgres` namespace: two
-instances on different nodes, each on its own `local-path` volume. Metatube
+instances on different nodes, each on its own `longhorn-local` volume. Metatube
 connects to `metatube-rw` over TLS and checks its certificate, which
 cert-manager issues into the `metatube-tls` Secret. Credentials come from the
 `metatube-postgres-env` basic-auth Secret. Deleting the `Cluster` deletes its
