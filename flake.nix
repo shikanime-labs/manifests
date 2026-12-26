@@ -158,15 +158,13 @@
             shells.default = {
               imports = [
                 devlib.devenvModules.git
+                devlib.devenvModules.javascript
                 devlib.devenvModules.nix
                 devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
               ];
 
-              gitignore = {
-                content = [ ".alchemy/" ];
-                templates = [ "gh:Node" ];
-              };
+              gitignore.content = [ ".alchemy/" ];
 
               languages.lua.enable = true;
 
@@ -185,8 +183,6 @@
                 pkgs.kubevirt
                 pkgs.kubernetes-helm
                 pkgs.kustomize
-                pkgs.nodejs
-                pkgs.pnpm
                 pkgs.prometheus-alertmanager
                 pkgs.ssh-to-age
                 pkgs.skaffold
