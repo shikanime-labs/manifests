@@ -1,0 +1,31 @@
+[accounts.operator6o]
+default = true
+
+[accounts.operator6o.imap]
+server = "imaps://imap.gmail.com:993"
+starttls = false
+
+[accounts.operator6o.imap.sasl.plain]
+username = "operator6o.automata@gmail.com"
+
+[accounts.operator6o.imap.sasl.plain.password]
+command = "cat /etc/hermes-agent/email-password"
+
+[accounts.operator6o.mailbox.alias]
+drafts = "[Gmail]/Drafts"
+inbox = "INBOX"
+sent = "[Gmail]/Sent Mail"
+trash = "[Gmail]/Trash"
+
+[accounts.operator6o.message.send]
+save-copy = true
+
+[accounts.operator6o.smtp]
+server = "smtps://smtp.gmail.com:465"
+starttls = false
+
+[accounts.operator6o.smtp.sasl.plain]
+username = "operator6o.automata@gmail.com"
+
+[accounts.operator6o.smtp.sasl.plain.password]
+command = "cat /etc/hermes-agent/email-password"

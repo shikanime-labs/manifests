@@ -68,9 +68,7 @@ telemetry:
     enabled: false
     send: false
 terminal:
-  backend: ssh
-  ssh_host: catbox
-  ssh_key: /etc/ssh/id_ed25519
-  ssh_user: operator-6o
+  backend: local
+  home_mode: real
 web:
   backend: nous

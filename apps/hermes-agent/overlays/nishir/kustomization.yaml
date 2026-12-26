@@ -100,13 +100,10 @@ configMapGenerator:
       - hermes-agent/config.yaml
       - hermes-agent/designer-SOUL.md
       - hermes-agent/designer-config.yaml
+      - hermes-agent/himalaya.toml
       - hermes-agent/reviewer-SOUL.md
       - hermes-agent/reviewer-config.yaml
 secretGenerator:
   - name: hermes-agent
     envs:
       - hermes-agent/.enc.env
-  - name: hermes-agent-ssh
-    files:
-      - id_ed25519=hermes-agent-ssh/id_ed25519.enc
-      - ssh_known_hosts=hermes-agent-ssh/known_hosts

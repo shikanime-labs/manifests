@@ -2,8 +2,8 @@
 
 Hermes Agent gateway (`ghcr.io/shikanime-labs/machines/hermes-agent`) behind
 the automata identity: Discord, Matrix, email, GitHub webhooks, cron and A2A.
-The pod runs no commands itself. Its terminal backend is SSH to `catbox` as
-`operator-6o`, checked against a pinned host key.
+It runs its commands inside the pod, with the tools of the image. Work that
+needs a machine goes to one of the eight nishir hosts over A2A.
 
 The `hermes-agent` Gateway publishes `automata.i.shikanime.studio` (dashboard
 :9120, `/webhooks` :8644), `api.automata.i.shikanime.studio` (:8642) and
@@ -14,12 +14,22 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 ## Layout
 
 - `base/` — StatefulSet with the 64Gi `data` claim on `/var/hermes`, Service,
-  HTTPRoutes, NetworkPolicy, VPA. An init container links the image's plugins
-  into `~/.hermes/plugins`.
-- `overlays/nishir/` — certificate, Gateway, settings (`hermes-agent/`), the
-  account secrets (`hermes-agent/.enc.env`) and the SSH login
-  (`hermes-agent-ssh/`).
+  HTTPRoutes, NetworkPolicy, ServiceAccount, VPA. Init containers log
+  in to GitHub, link the image's plugins into `~/.hermes/plugins` and fetch the
+  Whisper model.
+- `overlays/nishir/` — certificate, Gateway, settings (`hermes-agent/`) and the
+  account secrets (`hermes-agent/.enc.env`).
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostnames.
+
+## Access
+
+- Cluster: the `hermes-agent` ServiceAccount holds the `automata` roles from
+  `configs/tailscale/overlays/nishir/rbac.yaml`.
+- GPU: the pod runs on the UM880 nodes and is privileged, which opening
+  `/dev/dri` needs here. Voice messages are transcribed by whisper.cpp through
+  Vulkan. Piper speaks on the CPU: it only accelerates on NVIDIA.
+- A2A: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml` reach
+  port 9900 on the eight hosts, as the tailnet policy allows.
 
 ## State
 

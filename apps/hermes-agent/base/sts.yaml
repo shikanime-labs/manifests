@@ -17,6 +17,15 @@ spec:
         app.kubernetes.io/instance: hermes-agent
         app.kubernetes.io/name: hermes-agent
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
       containers:
         - name: hermes-agent
           image: hermes-agent
@@ -63,7 +72,10 @@ spec:
           resources:
             requests:
               cpu: 500m
-              memory: 2Gi
+              memory: 4Gi
+          securityContext:
+            allowPrivilegeEscalation: true
+            privileged: true
           startupProbe:
             failureThreshold: 180
             httpGet:
@@ -74,9 +86,37 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/hermes
+            - name: dev-dri
+              mountPath: /dev/dri
+            - name: dev-shm
+              mountPath: /dev/shm
             - name: tmp
               mountPath: /tmp
       initContainers:
+        - name: github
+          image: hermes-agent
+          command:
+            - sh
+            - -c
+          args:
+            - |
+              set -eu
+              umask 077
+              mkdir -p "$HOME"/.config/gh "$HOME"/.local/share/gh/extensions/gh-stack
+              ln -sfn /bin/gh-stack "$HOME"/.local/share/gh/extensions/gh-stack/gh-stack
+              printf 'github.com:\n    git_protocol: https\n    oauth_token: %s\n    user: yorha-operator\n' \
+                "$GITHUB_TOKEN" > "$HOME"/.config/gh/hosts.yml
+              unset GITHUB_TOKEN
+              gh auth setup-git
+          env:
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent
+                  key: GITHUB_TOKEN
+          volumeMounts:
+            - name: data
+              mountPath: /var/hermes
         - name: plugins
           image: hermes-agent
           command:
@@ -91,6 +131,18 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/hermes
+        - name: whisper
+          image: huggingface
+          command:
+            - hf
+            - download
+            - ggerganov/whisper.cpp
+            - ggml-medium.bin
+            - --local-dir
+            - /var/hermes/whisper
+          volumeMounts:
+            - name: data
+              mountPath: /var/hermes
       priorityClassName: shikanime-critical
       securityContext:
         fsGroup: 65532
@@ -98,7 +150,16 @@ spec:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
+      serviceAccountName: hermes-agent
       volumes:
+        - name: dev-dri
+          hostPath:
+            path: /dev/dri
+            type: Directory
+        - name: dev-shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
         - name: tmp
           emptyDir: {}
   volumeClaimTemplates:

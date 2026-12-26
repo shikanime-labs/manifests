@@ -8,22 +8,6 @@ a2a_agents:
       - build-x86
       - k8s-follower
     url: https://ashira.taila659a.ts.net:9900
-  catbox:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - command
-    url: https://catbox.taila659a.ts.net:9900
-  fushi:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build
-      - build-arm
-      - k8s-node
-    url: https://fushi.taila659a.ts.net:9900
   kirvesh:
     auth:
       token: ${env:A2A_OWN_TOKEN}
@@ -57,15 +41,6 @@ a2a_agents:
       - build-x86
       - k8s-leader
     url: https://manash.taila659a.ts.net:9900
-  minish:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build
-      - build-arm
-      - k8s-node
-    url: https://minish.taila659a.ts.net:9900
   nalsha:
     auth:
       token: ${env:A2A_OWN_TOKEN}
@@ -75,15 +50,6 @@ a2a_agents:
       - build-x86
       - k8s-follower
     url: https://nalsha.taila659a.ts.net:9900
-  nemishi:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build
-      - build-arm
-      - k8s-node
-    url: https://nemishi.taila659a.ts.net:9900
   sashina:
     auth:
       token: ${env:A2A_OWN_TOKEN}
@@ -107,8 +73,6 @@ bot_desktop:
 bot_peers:
   ashira:
     url: https://ashira.taila659a.ts.net:8642
-  catbox:
-    url: https://catbox.taila659a.ts.net:8642
   fushi:
     url: https://fushi.taila659a.ts.net:8642
   ishtar:
@@ -459,17 +423,21 @@ skills:
   external_dirs:
     - /var/hermes/skills/skills
 stt:
-  local:
-    model: medium
+  provider: whisper
+  providers:
+    whisper:
+      type: command
+      command: >-
+        ffmpeg -nostdin -loglevel error -i {input_path} -ar 16000 -ac 1 -f wav - |
+        whisper-cli -m /var/hermes/whisper/ggml-medium.bin -l {language} -np -nt -f -
+      language: auto
 telemetry:
   shared_metrics:
     enabled: false
     send: false
 terminal:
-  backend: ssh
-  ssh_host: catbox
-  ssh_key: /etc/ssh/id_ed25519
-  ssh_user: operator-6o
+  backend: local
+  home_mode: real
 tts:
   provider: piper
 vault:

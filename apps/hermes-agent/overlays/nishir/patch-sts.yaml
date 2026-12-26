@@ -18,6 +18,8 @@ spec:
               value: imap.gmail.com
             - name: EMAIL_SMTP_HOST
               value: smtp.gmail.com
+            - name: HIMALAYA_CONFIG
+              value: /etc/hermes-agent/himalaya.toml
             - name: MATRIX_DEVICE_ID
               value: AUTOMATA6O
             - name: MATRIX_E2EE_MODE
@@ -54,13 +56,23 @@ spec:
             - name: config
               mountPath: /var/hermes/.hermes/profiles/reviewer/config.yaml
               subPath: reviewer-config.yaml
-            - name: ssh
-              mountPath: /etc/ssh
+            - name: himalaya
+              mountPath: /etc/hermes-agent
               readOnly: true
       volumes:
         - name: config
           configMap:
             name: hermes-agent
-        - name: ssh
-          secret:
-            secretName: hermes-agent-ssh
+        - name: himalaya
+          projected:
+            sources:
+              - configMap:
+                  name: hermes-agent
+                  items:
+                    - key: himalaya.toml
+                      path: himalaya.toml
+              - secret:
+                  name: hermes-agent
+                  items:
+                    - key: EMAIL_PASSWORD
+                      path: email-password

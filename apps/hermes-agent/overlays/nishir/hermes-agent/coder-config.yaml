@@ -65,12 +65,10 @@ telemetry:
     enabled: false
     send: false
 terminal:
-  backend: ssh
+  backend: local
+  home_mode: real
   lifetime_seconds: 300
   modal_mode: managed
-  ssh_host: catbox
-  ssh_key: /etc/ssh/id_ed25519
-  ssh_user: operator-6o
 tools:
   tool_search:
     max_search_limit: 20
