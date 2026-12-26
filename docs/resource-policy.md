@@ -22,7 +22,7 @@ per-workload judgement calls.
   consecutive audits = land a re-alignment PR. Under 0.8× = raise before the
   next node-pressure event.
 - A request above the VPA target is legitimate only when written down as a
-  floor class (GPU, page cache) or a VPA cap (forgejo's 4Gi cap against a
+  floor class (GPU, page cache) or a VPA cap (forgejo's 3Gi cap against a
   29.4Gi uncapped target, about 98% of it reclaimable page cache).
 - **floors from history**: a container whose 30-day peak RSS passes its request
   or cap gets a VPA `minAllowed` near that peak and a cap above it.
