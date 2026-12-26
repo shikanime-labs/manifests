@@ -8,6 +8,7 @@ resources:
   - gateway.yaml
 components:
   - ../../components/monitoring
+  - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-deploy.yaml

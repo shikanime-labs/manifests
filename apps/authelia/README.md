@@ -6,7 +6,7 @@ nishir platform, replacing dex. A three-replica Deployment running
 (via the `tls` component) plus a Prometheus exporter on :9959. Configuration
 is the SOPS-encrypted `configuration.enc.yaml`, emitted as
 `configuration.yaml`, mounted read-only at
-`/config`; state lives in Postgres (`authelia-postgres`) and sessions in
+`/config`; state lives in Postgres (`apps/authelia-postgres`) and sessions in
 Valkey (`authelia-valkey`).
 
 OIDC clients are migrated 1:1 from dex (forgejo, gitea-mirror, synapse,
@@ -24,6 +24,8 @@ re-encrypting, the `encrypted_regex` collaterally matches `server.tls.key`
 - `base/` — sts.yaml (config Secret volume + sqlite PVC), svc.yaml (http,
   metrics), netpol.yaml, vpa.yaml.
 - `components/monitoring/` — vmservicescrape for the metrics port.
+- `components/postgres/` — points the Deployment at the CloudNativePG database
+  over TLS, over the address in the configuration file.
 - `components/tls/` — patches the Deployment (serving certs) and adds an https
   Service port.
 - `overlays/nishir/` — cluster CA cert, tls component.
