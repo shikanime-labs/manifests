@@ -7,10 +7,18 @@ spec:
     spec:
       containers:
         - name: jellyfin
-          resources:
-            limits:
-              gpu.intel.com/i915: 1
           securityContext:
-            capabilities:
-              add:
-                - DAC_OVERRIDE
+            allowPrivilegeEscalation: true
+            privileged: true
+          volumeMounts:
+            - name: dev-dri
+              mountPath: /dev/dri
+      securityContext:
+        supplementalGroups:
+          - 26 # render device
+          - 303 # media storage
+      volumes:
+        - name: dev-dri
+          hostPath:
+            type: Directory
+            path: /dev/dri
