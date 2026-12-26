@@ -1,0 +1,8 @@
+# authelia-postgres
+
+CloudNativePG cluster for authelia, in the `shikanime-postgres` namespace: two
+instances on different nodes, each on its own `longhorn-local` volume. Authelia
+connects to `authelia-rw` over TLS and checks its certificate, which
+cert-manager issues into the `authelia-tls` Secret. Credentials come from the
+`authelia-postgres-env` basic-auth Secret. Deleting the `Cluster` deletes its
+volume claims, so getting the data back then takes a restore from the bucket.
