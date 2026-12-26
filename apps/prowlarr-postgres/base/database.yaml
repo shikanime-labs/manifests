@@ -1,0 +1,9 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prowlarr-log
+spec:
+  name: prowlarr-log
+  cluster:
+    name: prowlarr
+  owner: prowlarr

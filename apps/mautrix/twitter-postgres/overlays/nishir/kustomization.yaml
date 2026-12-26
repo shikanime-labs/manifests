@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: mautrix-twitter-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-twitter-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-office

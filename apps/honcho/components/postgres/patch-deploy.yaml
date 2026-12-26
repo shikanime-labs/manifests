@@ -24,7 +24,7 @@ spec:
                   name: honcho-postgres-env
                   key: database
             - name: DB_CONNECTION_URI
-              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-postgres.shikanime.svc.cluster.local:5432/$(DB_NAME)
+              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
       initContainers:
         - name: embedding-indexes
           image: honcho
@@ -83,7 +83,7 @@ spec:
                   name: honcho-postgres-env
                   key: database
             - name: DB_CONNECTION_URI
-              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-postgres.shikanime.svc.cluster.local:5432/$(DB_NAME)
+              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
         - name: alembic-upgrade
           image: honcho
           command:
@@ -110,4 +110,4 @@ spec:
                   name: honcho-postgres-env
                   key: database
             - name: DB_CONNECTION_URI
-              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-postgres.shikanime.svc.cluster.local:5432/$(DB_NAME)
+              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt

@@ -25,6 +25,7 @@ spec:
       allowCollectingLonghornUsageMetrics: false
       concurrentAutomaticEngineUpgradePerNodeLimit: 1
       concurrentReplicaRebuildPerNodeLimit: 3
+      csiStorageCapacityTracking: true
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
       replicaAutoBalance: best-effort

@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-linkedin
+spec:
+  commonName: mautrix-linkedin-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-linkedin-rw
+    - mautrix-linkedin-rw.shikanime-postgres
+    - mautrix-linkedin-rw.shikanime-postgres.svc
+    - mautrix-linkedin-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-linkedin-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

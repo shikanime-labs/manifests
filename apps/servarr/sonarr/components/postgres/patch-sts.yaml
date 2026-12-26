@@ -9,7 +9,7 @@ spec:
         - name: sonarr
           env:
             - name: SONARR__POSTGRES__HOST
-              value: sonarr-postgres
+              value: sonarr-rw.shikanime-postgres.svc.cluster.local
             - name: SONARR__POSTGRES__LOGDB
               value: sonarr-log
             - name: SONARR__POSTGRES__MAINDB
