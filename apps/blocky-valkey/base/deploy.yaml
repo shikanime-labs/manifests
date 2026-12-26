@@ -36,9 +36,6 @@ spec:
             tcpSocket:
               port: valkey
             timeoutSeconds: 5
-          volumeMounts:
-            - name: data
-              mountPath: /data
           resources:
             requests:
               cpu: 25m
@@ -51,8 +48,3 @@ spec:
                 - SETUID
                 - SETGID
                 - DAC_OVERRIDE
-      securityContext:
-        fsGroup: 999
-      volumes:
-        - name: data
-          emptyDir: {}
