@@ -4,9 +4,10 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
-  - ../../components/oidc
-  - ../../components/tls
   - ../../components/config-sync
+  - ../../components/oidc
+  - ../../components/postgres
+  - ../../components/tls
 patches:
   - patch: |-
       - op: add

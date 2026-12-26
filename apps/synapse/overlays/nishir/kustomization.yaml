@@ -6,9 +6,10 @@ resources:
   - httproutefilter.yaml
 namespace: shikanime
 components:
+  - ../../components/mautrix
+  - ../../components/monitoring
   - ../../components/postgres
   - ../../components/tls
-  - ../../components/monitoring
 patches:
   - patch: |-
       - op: add
@@ -20,6 +21,12 @@ patches:
         value:
         - name: synapse
           sectionName: https
+      - op: add
+        path: /spec/rules/1/filters
+        value:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: matrix.taila659a.ts.net
     target:
       name: matrix
       kind: HTTPRoute
@@ -33,6 +40,12 @@ patches:
         value:
         - name: synapse
           sectionName: https
+      - op: add
+        path: /spec/rules/1/filters
+        value:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: matrix.taila659a.ts.net
     target:
       name: matrix-discord-media
       kind: HTTPRoute

@@ -5,6 +5,7 @@ resources:
 namespace: shikanime
 components:
   - ../../components/oidc
+  - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-sts.yaml

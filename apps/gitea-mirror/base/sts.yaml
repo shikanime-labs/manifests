@@ -26,14 +26,6 @@ spec:
               value: "true"
             - name: CLEANUP_ENABLED
               value: "true"
-            - name: GITEA_LFS
-              value: "true"
-            - name: GITEA_ORGANIZATION
-              value: infinity-blackmirror
-            - name: GITEA_PRESERVE_VISIBILITY
-              value: "true"
-            - name: GITEA_URL
-              value: https://forgejo.shikanime.svc.cluster.local
             - name: INCLUDE_ARCHIVED
               value: "true"
             - name: MIRROR_ISSUES
