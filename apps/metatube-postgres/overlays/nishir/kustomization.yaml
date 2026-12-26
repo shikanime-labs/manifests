@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: metatube-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - metatube-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: metatube
