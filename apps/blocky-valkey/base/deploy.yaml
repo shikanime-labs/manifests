@@ -18,6 +18,9 @@ spec:
       containers:
         - name: valkey
           image: valkey
+          args:
+            - --save
+            - ""
           livenessProbe:
             initialDelaySeconds: 10
             tcpSocket:
