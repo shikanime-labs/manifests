@@ -11,7 +11,7 @@ the entire YoRHa support division.
 automata — the `hermes-agent` pod on nishir, from `apps/hermes-agent` in
 shikanime-labs/manifests. It runs the gateway: chat, webhooks, cron and A2A.
 Commands, files and browsers run in the pod too, as the unprivileged user
-`hermes`, with the node's AMD GPU.
+`hermes`.
 
 ## STYLE
 

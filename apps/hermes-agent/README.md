@@ -23,9 +23,8 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 - Cluster: the `hermes-agent` ServiceAccount holds the `automata` roles from
   `configs/tailscale/overlays/nishir/rbac.yaml`.
-- GPU: the pod runs on the UM880 nodes and is privileged, which opening
-  `/dev/dri` needs here. Voice messages are transcribed by whisper.cpp through
-  Vulkan. Piper speaks on the CPU: it only accelerates on NVIDIA.
+- Voice: Whisper and Piper run on the CPU. The first voice message downloads the
+  Whisper model to the claim.
 - Machines: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml`
   reach the eight hosts on 9900 (A2A) and 8642 (API server, used by Hermes
   peers), as the tailnet policy allows.
@@ -40,8 +39,7 @@ Shared skills are a checkout of `shikanime-labs/skills` in
 come from there too: the agent installs and updates them with `sks-selfupdate`.
 Only the list of enabled plugins is in `config.yaml`.
 
-The image holds Hermes, its tools and the Whisper model, so the pod has no init
-container. Hermes hides `GITHUB_TOKEN` from the commands it runs, so `gh` and
+The image holds Hermes and its tools, so the pod has no init container. Hermes hides `GITHUB_TOKEN` from the commands it runs, so `gh` and
 git log in with `hosts.yml`, which `GH_CONFIG_DIR` points to. A new token goes
 in both `hosts.enc.yaml` and `.enc.env`.
 

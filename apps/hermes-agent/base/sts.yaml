@@ -17,15 +17,6 @@ spec:
         app.kubernetes.io/instance: hermes-agent
         app.kubernetes.io/name: hermes-agent
     spec:
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_1002.present
-                    operator: In
-                    values:
-                      - "true"
       containers:
         - name: hermes-agent
           image: hermes-agent
@@ -74,8 +65,7 @@ spec:
               cpu: 500m
               memory: 4Gi
           securityContext:
-            allowPrivilegeEscalation: true
-            privileged: true
+            allowPrivilegeEscalation: false
           startupProbe:
             failureThreshold: 180
             httpGet:
@@ -86,8 +76,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/hermes
-            - name: dev-dri
-              mountPath: /dev/dri
             - name: dev-shm
               mountPath: /dev/shm
             - name: tmp
@@ -101,10 +89,6 @@ spec:
         runAsUser: 65532
       serviceAccountName: hermes-agent
       volumes:
-        - name: dev-dri
-          hostPath:
-            path: /dev/dri
-            type: Directory
         - name: dev-shm
           emptyDir:
             medium: Memory
