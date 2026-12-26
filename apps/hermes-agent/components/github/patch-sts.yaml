@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: hermes-agent
+          env:
+            - name: GH_CONFIG_DIR
+              value: /etc/gh
+          volumeMounts:
+            - name: gh
+              mountPath: /etc/gh
+              readOnly: true
+      volumes:
+        - name: gh
+          secret:
+            secretName: hermes-agent-gh

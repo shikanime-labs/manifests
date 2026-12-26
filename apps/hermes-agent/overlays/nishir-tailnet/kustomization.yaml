@@ -14,9 +14,23 @@ patches:
   - patch: |-
       - op: add
         path: /spec/hostnames/-
+        value: a2a.automata.taila659a.ts.net
+    target:
+      name: hermes-agent-a2a-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
         value: api.automata.taila659a.ts.net
     target:
       name: hermes-agent-api
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: api.automata.taila659a.ts.net
+    target:
+      name: hermes-agent-api-redirect
       kind: HTTPRoute
   - patch: |-
       - op: add
@@ -29,14 +43,8 @@ patches:
       - op: add
         path: /spec/hostnames/-
         value: automata.taila659a.ts.net
-      - op: add
-        path: /spec/hostnames/-
-        value: a2a.automata.taila659a.ts.net
-      - op: add
-        path: /spec/hostnames/-
-        value: api.automata.taila659a.ts.net
     target:
-      name: hermes-agent-redirect
+      name: hermes-agent-webapp-redirect
       kind: HTTPRoute
   - patch: |-
       - op: add

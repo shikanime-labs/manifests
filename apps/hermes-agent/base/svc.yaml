@@ -3,23 +3,7 @@ kind: Service
 metadata:
   name: hermes-agent
 spec:
-  ports:
-    - name: a2a
-      appProtocol: http
-      port: 9900
-      targetPort: a2a
-    - name: api
-      appProtocol: http
-      port: 8642
-      targetPort: api
-    - name: webapp
-      appProtocol: http
-      port: 9120
-      targetPort: webapp
-    - name: webhook
-      appProtocol: http
-      port: 8644
-      targetPort: webhook
+  ports: []
   selector:
     app.kubernetes.io/instance: hermes-agent
     app.kubernetes.io/name: hermes-agent

@@ -21,63 +21,17 @@ spec:
         - name: hermes-agent
           image: hermes-agent
           env:
-            - name: A2A_AGENT_NAME
-              value: automata
-            - name: A2A_HOST
-              value: 0.0.0.0
-            - name: A2A_PORT
-              value: "9900"
-            - name: API_SERVER_ENABLED
-              value: "true"
-            - name: API_SERVER_HOST
-              value: 0.0.0.0
             - name: HERMES_MANAGED
               value: "true"
-            - name: WEBHOOK_ENABLED
-              value: "true"
-            - name: WEBHOOK_PORT
-              value: "8644"
-          livenessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /health
-              port: api
-            periodSeconds: 30
-            timeoutSeconds: 5
-          ports:
-            - name: a2a
-              containerPort: 9900
-            - name: api
-              containerPort: 8642
-            - name: webapp
-              containerPort: 9120
-            - name: webhook
-              containerPort: 8644
-          readinessProbe:
-            failureThreshold: 3
-            httpGet:
-              path: /health
-              port: api
-            periodSeconds: 10
-            timeoutSeconds: 5
           resources:
             requests:
               cpu: 500m
               memory: 4Gi
           securityContext:
             allowPrivilegeEscalation: false
-          startupProbe:
-            failureThreshold: 180
-            httpGet:
-              path: /health
-              port: api
-            periodSeconds: 5
-            timeoutSeconds: 5
           volumeMounts:
             - name: data
               mountPath: /var/hermes
-            - name: dev-shm
-              mountPath: /dev/shm
             - name: tmp
               mountPath: /tmp
       priorityClassName: shikanime-critical
@@ -89,10 +43,6 @@ spec:
         runAsUser: 65532
       serviceAccountName: hermes-agent
       volumes:
-        - name: dev-shm
-          emptyDir:
-            medium: Memory
-            sizeLimit: 1Gi
         - name: tmp
           emptyDir: {}
   volumeClaimTemplates:

@@ -14,9 +14,15 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 ## Layout
 
 - `base/` — StatefulSet with the 64Gi `data` claim on `/var/hermes`, Service,
-  HTTPRoutes, NetworkPolicy, ServiceAccount, VPA.
-- `overlays/nishir/` — certificate, Gateway, settings (`hermes-agent/`) and the
-  account secrets (`hermes-agent/.enc.env`).
+  NetworkPolicy, ServiceAccount, VPA.
+- `components/` — what the agent can run without:
+  - `a2a/`, `api-server/`, `webapp/`, `webhook/` — port, Service entry and
+    HTTPRoutes of each server. `api-server/` also holds the health probes.
+  - `browser/` — shared memory for Brave.
+  - `email/`, `github/` — accounts, from secrets the overlay generates.
+  - `matrix/` — encrypted rooms on `synapse`.
+- `overlays/nishir/` — certificate, Gateway, hostnames, settings
+  (`hermes-agent/`) and the account secrets.
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostnames.
 
 ## Access

@@ -3,6 +3,15 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/a2a
+  - ../../components/api-server
+  - ../../components/browser
+  - ../../components/email
+  - ../../components/github
+  - ../../components/matrix
+  - ../../components/webapp
+  - ../../components/webhook
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -22,6 +31,19 @@ patches:
       - op: add
         path: /spec/hostnames
         value:
+          - a2a.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-a2a-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
           - api.automata.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
@@ -30,6 +52,19 @@ patches:
             sectionName: https
     target:
       name: hermes-agent-api
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - api.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-api-redirect
       kind: HTTPRoute
   - patch: |-
       - op: add
@@ -49,15 +84,13 @@ patches:
         path: /spec/hostnames
         value:
           - automata.i.shikanime.studio
-          - a2a.automata.i.shikanime.studio
-          - api.automata.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
           - name: hermes-agent
             sectionName: http
     target:
-      name: hermes-agent-redirect
+      name: hermes-agent-webapp-redirect
       kind: HTTPRoute
   - patch: |-
       - op: add
