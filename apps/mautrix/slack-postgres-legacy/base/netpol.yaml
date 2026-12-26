@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mautrix-slack-postgres
+spec:
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: mautrix-slack
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-postgres
+          podSelector:
+            matchLabels:
+              cnpg.io/cluster: mautrix-slack
+      ports:
+        - port: postgres
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: mautrix-slack-postgres
+      app.kubernetes.io/name: postgres
+  policyTypes:
+    - Ingress

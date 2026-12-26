@@ -45,7 +45,7 @@ spec:
       name: bazarr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/bazarr-postgres/overlays/nishir
+  path: ./apps/bazarr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -281,7 +281,7 @@ spec:
       name: forgejo-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/forgejo-postgres/overlays/nishir
+  path: ./apps/forgejo-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -333,7 +333,7 @@ spec:
       name: honcho-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/honcho-postgres/overlays/nishir-tailnet
+  path: ./apps/honcho-postgres-legacy/overlays/nishir-tailnet
   prune: true
   sourceRef:
     name: flux-system
@@ -360,7 +360,7 @@ spec:
       name: immich-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/immich-postgres/overlays/nishir-tailnet
+  path: ./apps/immich-postgres-legacy/overlays/nishir-tailnet
   prune: true
   sourceRef:
     name: flux-system
@@ -682,7 +682,7 @@ spec:
       name: mautrix-discord-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/discord-postgres/overlays/nishir
+  path: ./apps/mautrix/discord-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -735,7 +735,7 @@ spec:
       name: mautrix-googlechat-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/googlechat-postgres/overlays/nishir
+  path: ./apps/mautrix/googlechat-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -788,7 +788,7 @@ spec:
       name: mautrix-linkedin-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/linkedin-postgres/overlays/nishir
+  path: ./apps/mautrix/linkedin-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -841,7 +841,7 @@ spec:
       name: mautrix-meta-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/meta-postgres/overlays/nishir
+  path: ./apps/mautrix/meta-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -894,7 +894,7 @@ spec:
       name: mautrix-signal-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/signal-postgres/overlays/nishir
+  path: ./apps/mautrix/signal-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -947,7 +947,7 @@ spec:
       name: mautrix-slack-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/slack-postgres/overlays/nishir
+  path: ./apps/mautrix/slack-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1000,7 +1000,7 @@ spec:
       name: mautrix-twitter-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/twitter-postgres/overlays/nishir
+  path: ./apps/mautrix/twitter-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1053,7 +1053,7 @@ spec:
       name: mautrix-whatsapp-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/mautrix/whatsapp-postgres/overlays/nishir
+  path: ./apps/mautrix/whatsapp-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1287,7 +1287,7 @@ spec:
       name: prowlarr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/prowlarr-postgres/overlays/nishir
+  path: ./apps/prowlarr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1389,7 +1389,7 @@ spec:
       name: radarr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/servarr/radarr-postgres/overlays/nishir
+  path: ./apps/servarr/radarr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1467,7 +1467,7 @@ spec:
       name: seerr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/seerr-postgres/overlays/nishir
+  path: ./apps/seerr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1519,7 +1519,7 @@ spec:
       name: sonarr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/servarr/sonarr-postgres/overlays/nishir
+  path: ./apps/servarr/sonarr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1573,7 +1573,7 @@ spec:
       name: synapse-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/synapse-postgres/overlays/nishir
+  path: ./apps/synapse-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1702,7 +1702,7 @@ spec:
       name: whisparr-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/servarr/whisparr-postgres/overlays/nishir
+  path: ./apps/servarr/whisparr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
