@@ -111,14 +111,11 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: zai-glm-5-3-flash
-        - name: nvidia
-          priority: 2
-          modelNameOverride: z-ai/glm-5.3-flash
         - name: nous
-          priority: 3
+          priority: 2
           modelNameOverride: ~z-ai/glm-flash-latest
         - name: openrouter
-          priority: 4
+          priority: 3
           modelNameOverride: ~z-ai/glm-flash-latest
     - matches:
         - headers:
