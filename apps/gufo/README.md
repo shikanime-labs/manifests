@@ -50,8 +50,8 @@ image user's default paths.
 ## Routing
 
 `mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
-openrouter, which serve the same model. `shikanime/auto` falls back here after
-z-ai, Mistral and Albert.
+openrouter, which serve the same model. `shikanime/flash-auto` falls back here
+after Muse Ember.
 
 Each replica holds its own prompt cache, so the gateway hash-rings the pod
 endpoints on `x-session-id` (`backendtrafficpolicy.yaml`): every turn carrying

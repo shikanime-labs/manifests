@@ -421,6 +421,49 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
+              value: shikanime/flash-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 3600s
+      backendRefs:
+        - name: meta
+          priority: 0
+          modelNameOverride: muse-ember-1.1
+        - name: gufo
+          priority: 1
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: nous
+          priority: 2
+          modelNameOverride: meta/muse-ember-1.1
+        - name: openrouter
+          priority: 3
+          modelNameOverride: meta/muse-ember-1.1
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/pro-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: openai
+          priority: 0
+          modelNameOverride: gpt-6.2-sol
+        - name: google
+          priority: 1
+          modelNameOverride: gemini-helium
+        - name: nous
+          priority: 2
+          modelNameOverride: ~openai/gpt-sol-latest
+        - name: openrouter
+          priority: 3
+          modelNameOverride: ~openai/gpt-sol-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
               value: shikanime/auto
       modelsOwnedBy: Shikanime Labs
       timeouts:
