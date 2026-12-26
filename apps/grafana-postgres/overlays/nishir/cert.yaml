@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: grafana
+spec:
+  commonName: grafana-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - grafana-rw
+    - grafana-rw.shikanime-postgres
+    - grafana-rw.shikanime-postgres.svc
+    - grafana-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: grafana-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

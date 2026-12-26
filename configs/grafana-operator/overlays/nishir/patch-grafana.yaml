@@ -51,17 +51,27 @@ spec:
                     secretKeyRef:
                       name: grafana-secret-key
                       key: secret-key
+              volumeMounts:
+                - name: cluster-ca
+                  mountPath: /etc/ssl/nishir
+                  readOnly: true
           securityContext:
             fsGroup: 10001
+          volumes:
+            - name: cluster-ca
+              configMap:
+                name: nishir-cluster-ca
   config:
     auth:
       disable_login_form: "true"
     database:
       type: postgres
-      host: grafana-postgres.monitoring-system.svc.cluster.local:5432
+      host: grafana-rw.shikanime-postgres.svc.cluster.local:5432
       name: grafana
       user: grafana
       password: ${GRAFANA_DATABASE_PASSWORD}
+      ca_cert_path: /etc/ssl/nishir/ca.crt
+      ssl_mode: verify-full
     security:
       secret_key: ${GRAFANA_SECRET_KEY}
     server:
