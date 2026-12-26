@@ -24,9 +24,8 @@ metadata:
   name: studio-shikanime-i-authelia
   namespace: shikanime
 spec:
-  commonName: authelia.i.shikanime.studio
+  commonName: accounts.i.shikanime.studio
   dnsNames:
-    - authelia.i.shikanime.studio
     - accounts.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
