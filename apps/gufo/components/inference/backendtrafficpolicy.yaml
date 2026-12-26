@@ -8,9 +8,6 @@ spec:
     - name: mistral
       group: gateway.networking.k8s.io
       kind: HTTPRoute
-    - name: shikanime
-      group: gateway.networking.k8s.io
-      kind: HTTPRoute
   requestBuffer:
     limit: 50Mi
   retry:

@@ -421,6 +421,62 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
+              value: shikanime/flash-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 3600s
+      backendRefs:
+        - name: z-ai
+          priority: 0
+          modelNameOverride: glm-5.3-flash
+        - name: mistral
+          priority: 1
+          modelNameOverride: mistral-5-flash
+        - name: gufo
+          priority: 2
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: deepseek
+          priority: 3
+          modelNameOverride: deepseek-flash
+        - name: nous
+          priority: 4
+          modelNameOverride: ~z-ai/glm-flash-latest
+        - name: openrouter
+          priority: 5
+          modelNameOverride: ~z-ai/glm-flash-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/pro-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      streamIdleTimeout: 3600s
+      backendRefs:
+        - name: z-ai
+          priority: 0
+          modelNameOverride: glm-5.4
+        - name: mistral
+          priority: 1
+          modelNameOverride: mistral-5-flash
+        - name: gufo
+          priority: 2
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: deepseek
+          priority: 3
+          modelNameOverride: deepseek-flash
+        - name: nous
+          priority: 4
+          modelNameOverride: ~z-ai/glm-latest
+        - name: openrouter
+          priority: 5
+          modelNameOverride: ~z-ai/glm-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
               value: shikanime/auto
       modelsOwnedBy: Shikanime Labs
       timeouts:
