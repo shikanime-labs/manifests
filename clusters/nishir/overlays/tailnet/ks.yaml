@@ -1069,7 +1069,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-metatube-postgres
+    - name: apps-postgres-metatube
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-victoria-metrics
@@ -1105,6 +1105,33 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/metatube-postgres/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps-postgres-metatube
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: apps-metatube-postgres
+    - name: config-cnpg
+    - name: config-longhorn
+    - name: infrastructure-autoscaler
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: metatube
+      namespace: shikanime-postgres
+  interval: 10m
+  path: ./apps/postgres/metatube/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system

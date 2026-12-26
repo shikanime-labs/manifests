@@ -97,3 +97,19 @@ parameters:
   diskSelector: standard
   fsType: xfs
   numberOfReplicas: "1"
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-local
+allowVolumeExpansion: true
+provisioner: driver.longhorn.io
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+mountOptions:
+  - wsync
+parameters:
+  dataLocality: strict-local
+  diskSelector: standard
+  fsType: xfs
+  numberOfReplicas: "1"

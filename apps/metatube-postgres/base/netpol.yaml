@@ -8,6 +8,12 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: metatube
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-postgres
+          podSelector:
+            matchLabels:
+              cnpg.io/cluster: metatube
       ports:
         - port: postgres
   podSelector:

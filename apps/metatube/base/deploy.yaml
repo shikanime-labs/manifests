@@ -34,7 +34,7 @@ spec:
                   name: metatube-postgres-env
                   key: database
             - name: DSN
-              value: postgres://$(DB_USER):$(DB_PASSWORD)@metatube-postgres:5432/$(DB_NAME)?sslmode=disable
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@metatube-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=disable
             - name: DB_AUTO_MIGRATE
               value: "true"
             - name: MT_MOVIE_PROVIDER_JAVBUS__PRIORITY
