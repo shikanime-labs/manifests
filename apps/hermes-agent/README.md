@@ -34,14 +34,15 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 `HERMES_MANAGED` makes Hermes refuse settings changes: edit
 `overlays/nishir/hermes-agent/` instead. Everything else lives on the claim,
 including sessions, memory, the vault, Matrix keys, cron jobs and skills.
-Shared skills are a checkout of `shikanime-labs/skills` in
-`/var/hermes/skills`. The coder, designer and reviewer profiles and the plugins
-come from there too: the agent installs and updates them with `sks-selfupdate`.
+Skills, plugins and the coder, designer and reviewer profiles come from
+`shikanime-labs/skills`: the agent installs and updates them with
+`sks-selfupdate`. The webhooks need `sks-triage` and the other skills they name.
 Only the list of enabled plugins is in `config.yaml`.
 
-The image holds Hermes and its tools, so the pod has no init container. Hermes hides `GITHUB_TOKEN` from the commands it runs, so `gh` and
-git log in with `hosts.yml`, which `GH_CONFIG_DIR` points to. A new token goes
-in both `hosts.enc.yaml` and `.enc.env`.
+The image holds Hermes and its tools, so the pod has no init container. Hermes
+hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
+`hosts.yml`, which `GH_CONFIG_DIR` points to. A new token goes in both
+`hosts.enc.yaml` and `.enc.env`.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.
