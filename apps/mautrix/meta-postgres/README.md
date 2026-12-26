@@ -1,7 +1,7 @@
 # mautrix-meta-postgres
 
 CloudNativePG cluster for mautrix-meta, in the `shikanime-postgres` namespace:
-one instance on a single-copy `longhorn-local` volume, with continuous backups
+one instance on a node-local `longhorn-scratch` volume, with continuous backups
 to the `cnpg-backups` bucket.
 
 Clients connect to `mautrix-meta-rw` over TLS, with the certificate cert-manager

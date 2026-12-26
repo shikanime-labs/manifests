@@ -1,7 +1,7 @@
 # sonarr-postgres
 
 CloudNativePG cluster for sonarr, in the `shikanime-postgres` namespace: one
-instance on a single-copy `longhorn-local` volume, with continuous backups to
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
 the `cnpg-backups` bucket. A `Database` resource adds `sonarr-log` for the event
 log.
 

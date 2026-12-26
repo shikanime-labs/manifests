@@ -1,7 +1,7 @@
 # forgejo-postgres
 
 CloudNativePG cluster for forgejo, in the `shikanime-postgres` namespace: one
-instance on a single-copy `longhorn-local` volume, with continuous backups to
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
 the `cnpg-backups` bucket.
 
 Clients connect to `forgejo-rw` over TLS, with the certificate cert-manager

@@ -1,7 +1,7 @@
 # prowlarr-postgres
 
 CloudNativePG cluster for prowlarr, in the `shikanime-postgres` namespace: one
-instance on a single-copy `longhorn-local` volume, with continuous backups to
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
 the `cnpg-backups` bucket. A `Database` resource adds `prowlarr-log` for the
 event log.
 

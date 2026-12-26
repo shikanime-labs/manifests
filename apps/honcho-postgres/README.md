@@ -1,7 +1,7 @@
 # honcho-postgres
 
 CloudNativePG cluster for honcho, in the `shikanime-postgres` namespace: one
-instance on a single-copy `longhorn-local` volume, with continuous backups to
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
 the `cnpg-backups` bucket. The official image includes pgvector, and the
 `Database` resource manages the extensions.
 

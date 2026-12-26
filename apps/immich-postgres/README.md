@@ -1,7 +1,7 @@
 # immich-postgres
 
 CloudNativePG cluster for immich, in the `shikanime-postgres` namespace: one
-instance on a single-copy `longhorn-local` volume, with continuous backups to
+instance on a node-local `longhorn-scratch` volume, with continuous backups to
 the `cnpg-backups` bucket. It runs the official minimal image and mounts two
 extension images: pgvector from CloudNativePG and VectorChord from TensorChord.
 The `Database` resource manages the extensions. The `immich` role is a superuser
