@@ -1,4 +1,4 @@
-# forgejo-postgres
+# Forgejo Postgres
 
 PostgreSQL backing forgejo (postgres:19.0, port :5432) so forgejo can move off
 SQLite. Credentials come from the `forgejo-postgres-env` basic-auth Secret

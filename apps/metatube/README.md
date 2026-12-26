@@ -1,4 +1,4 @@
-# metatube
+# Metatube
 
 Metatube server (ghcr.io/metatube-community/metatube-server 1.4.1): the metadata
 backend consumed by jellyfin — the NetworkPolicy admits only the jellyfin pod on

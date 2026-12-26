@@ -1,4 +1,4 @@
-# honcho-postgres
+# Honcho Postgres
 
 PostgreSQL 15 (pgvector image) backing store for honcho on :5432, with a 16Gi
 `data` volumeClaimTemplate on `longhorn-standard` and an init.sql ConfigMap

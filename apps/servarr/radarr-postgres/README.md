@@ -1,4 +1,4 @@
-# radarr-postgres
+# Radarr Postgres
 
 PostgreSQL backing radarr (postgres:19.0, port :5432); the radarr manifests
 are already wired to it via `RADARR__POSTGRES__HOST`. Credentials come from

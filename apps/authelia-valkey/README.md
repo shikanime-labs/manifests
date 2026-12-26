@@ -1,4 +1,4 @@
-# authelia-valkey
+# Authelia Valkey
 
 Valkey 9 (valkey/valkey 9-alpine) on :6379 as authelia's session store
 (session.redis), enabling multi-replica authelia later. Persistent: AOF

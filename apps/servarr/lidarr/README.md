@@ -1,4 +1,4 @@
-# lidarr
+# Lidarr
 
 Lidarr (lscr.io/linuxserver/lidarr 8.1.2135) manages the music library: it
 queries prowlarr for releases and hands them to qbittorrent. Web UI on :8686

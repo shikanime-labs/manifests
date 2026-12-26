@@ -1,4 +1,4 @@
-# mautrix-signal-postgres
+# Mautrix Signal Postgres
 
 PostgreSQL backing mautrix-signal (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

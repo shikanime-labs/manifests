@@ -1,4 +1,4 @@
-# lldap
+# Lldap
 
 LDAP identity store for the platform: a two-replica Deployment serving LDAP on
 :3890 with env from the SOPS-encrypted `lldap-env` Secret

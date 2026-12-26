@@ -1,4 +1,4 @@
-# linkedin
+# Linkedin
 
 Mautrix bridge linking Matrix to LinkedIn, running dock.mau.dev/mautrix/linkedin
 as a single-replica StatefulSet. Serves the appservice API on :29341 with

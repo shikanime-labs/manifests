@@ -1,4 +1,4 @@
-# vaultwarden-postgres
+# Vaultwarden Postgres
 
 PostgreSQL backing vaultwarden (postgres:19.0, port :5432) so vaultwarden can
 move off SQLite. Credentials come from the `vaultwarden-postgres-env`

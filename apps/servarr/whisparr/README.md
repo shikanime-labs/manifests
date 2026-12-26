@@ -1,4 +1,4 @@
-# whisparr
+# Whisparr
 
 Whisparr (ghcr.io/hotio/whisparr v3-3.1.0.2040) manages the adult library: it
 queries prowlarr for releases and hands them to qbittorrent. Web UI on :6969

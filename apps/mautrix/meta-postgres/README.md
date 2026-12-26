@@ -1,4 +1,4 @@
-# mautrix-meta-postgres
+# Mautrix Meta Postgres
 
 PostgreSQL backing mautrix-meta (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

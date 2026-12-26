@@ -1,4 +1,4 @@
-# synapse
+# Synapse
 
 Matrix homeserver (matrixdotorg/synapse) for the shikanime office Matrix
 deployment. Single-replica StatefulSet serving the client-server API on :8008

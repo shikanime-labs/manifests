@@ -1,4 +1,4 @@
-# whatsapp
+# Whatsapp
 
 Mautrix bridge linking Matrix to WhatsApp, running dock.mau.dev/mautrix/whatsapp
 as a single-replica StatefulSet. Serves the appservice API on :29318 with

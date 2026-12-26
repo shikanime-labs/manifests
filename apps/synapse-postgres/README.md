@@ -1,4 +1,4 @@
-# synapse-postgres
+# Synapse Postgres
 
 PostgreSQL backing synapse (postgres:19.0, port :5432) so synapse can move
 off SQLite. It is created with UTF-8 and the C locale, which synapse requires.

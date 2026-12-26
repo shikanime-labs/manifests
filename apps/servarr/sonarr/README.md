@@ -1,4 +1,4 @@
-# sonarr
+# Sonarr
 
 Sonarr (lscr.io/linuxserver/sonarr 4.0.20) manages the TV show library: it
 queries prowlarr for releases and hands them to qbittorrent. Web UI on :8989

@@ -1,4 +1,4 @@
-# mautrix
+# Mautrix
 
 Matrix bridge suite (dock.mau.dev/mautrix/*) for the shikanime office Matrix
 deployment. Each bridge is its own base/overlays app: a single-replica

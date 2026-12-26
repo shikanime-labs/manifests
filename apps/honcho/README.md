@@ -1,4 +1,4 @@
-# honcho
+# Honcho
 
 Honcho conversational memory server (ghcr.io/plastic-labs/honcho) on :8000,
 static `replicas: 2`; the only autoscaler is the VPA. DB_* credentials come

@@ -1,4 +1,4 @@
-# mautrix-discord-postgres
+# Mautrix Discord Postgres
 
 PostgreSQL backing mautrix-discord (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

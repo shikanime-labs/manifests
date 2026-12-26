@@ -1,4 +1,4 @@
-# halogen-flash
+# Halogen Flash
 
 [peonist-ai halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
 serving `qwen/qwen4-35b-a3b` (Qwen4-35B-A3B, checkpoint

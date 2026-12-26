@@ -1,4 +1,4 @@
-# signal
+# Signal
 
 Mautrix bridge linking Matrix to Signal, running dock.mau.dev/mautrix/signal as
 a single-replica StatefulSet. Serves the appservice API on :29328 with

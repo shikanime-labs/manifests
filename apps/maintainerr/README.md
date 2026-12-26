@@ -1,4 +1,4 @@
-# maintainerr
+# Maintainerr
 
 Maintainerr (ghcr.io/maintainerr/maintainerr v3.34.0) is the collections
 manager for the media stack: it watches radarr/sonarr libraries and

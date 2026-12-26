@@ -1,4 +1,4 @@
-# immich-ml
+# Immich ML
 
 Immich machine-learning service (ghcr.io/immich-app/immich-machine-learning
 v3.4.3-openvino): CLIP/face/object recognition for the immich server, on

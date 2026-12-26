@@ -1,4 +1,4 @@
-# twitter
+# Twitter
 
 Mautrix bridge linking Matrix to Twitter/X, running dock.mau.dev/mautrix/twitter
 as a single-replica StatefulSet. Serves the appservice API on :29327 with

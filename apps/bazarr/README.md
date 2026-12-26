@@ -1,4 +1,4 @@
-# bazarr
+# Bazarr
 
 Bazarr (lscr.io/linuxserver/bazarr 1.6.3) manages subtitles for the media stack:
 it downloads subs for the movies and shows libraries and is reachable from

@@ -1,4 +1,4 @@
-# mautrix-slack-postgres
+# Mautrix Slack Postgres
 
 PostgreSQL backing mautrix-slack (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

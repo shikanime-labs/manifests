@@ -1,4 +1,4 @@
-# grafana-postgres
+# Grafana Postgres
 
 PostgreSQL backing grafana (postgres:19.0, port :5432) so grafana can move off
 SQLite and run HA. Credentials come from the `grafana-postgres-env` basic-auth

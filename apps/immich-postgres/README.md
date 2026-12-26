@@ -1,4 +1,4 @@
-# immich-postgres
+# Immich Postgres
 
 PostgreSQL backing the immich stack (ghcr.io/immich-app/postgres
 16-vectorchord0.4.3-pgvectors0.2.0, port :5432) with the vectorchord and

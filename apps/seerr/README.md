@@ -1,4 +1,4 @@
-# seerr
+# Seerr
 
 Seerr (ghcr.io/seerr-team/seerr v3.5.2) is the request front-end for the media
 stack: users request movies and shows that radarr and sonarr then fulfill, and

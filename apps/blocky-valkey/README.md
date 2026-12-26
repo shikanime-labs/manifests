@@ -1,4 +1,4 @@
-# blocky-valkey
+# Blocky Valkey
 
 Valkey 9 (valkey/valkey 9-alpine) on :6379 as blocky's redis cache
 (redis.address blocky-valkey.shikanime.svc.cluster.local:6379, required).

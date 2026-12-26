@@ -1,4 +1,4 @@
-# googlechat
+# Googlechat
 
 Mautrix bridge linking Matrix to Google Chat, running
 dock.mau.dev/mautrix/googlechat as a single-replica StatefulSet. Serves the

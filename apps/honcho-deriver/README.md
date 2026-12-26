@@ -1,4 +1,4 @@
-# honcho-deriver
+# Honcho Deriver
 
 Standalone Honcho deriver worker: drains the deriver queue and derives
 per-peer observations, summaries, and working representations. Runs

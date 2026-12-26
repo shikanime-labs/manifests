@@ -1,4 +1,4 @@
-# forgejo
+# Forgejo
 
 Git forge (GitHub-Actions-compatible) running the rootless Forgejo image with
 `USER_UID`/`USER_GID` set to 1000 and `TZ=Europe/Paris`. Serves HTTP on :80

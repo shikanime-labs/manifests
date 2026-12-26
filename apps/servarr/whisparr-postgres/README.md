@@ -1,4 +1,4 @@
-# whisparr-postgres
+# Whisparr Postgres
 
 PostgreSQL backing whisparr (postgres:19.0, port :5432); the whisparr
 manifests are already wired to it via `WHISPARR__POSTGRES__HOST`. Credentials

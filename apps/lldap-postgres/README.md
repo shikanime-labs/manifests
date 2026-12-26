@@ -1,4 +1,4 @@
-# lldap-postgres
+# Lldap Postgres
 
 PostgreSQL backing lldap (postgres:19.0, port :5432) so lldap can move off
 SQLite and run HA. Credentials come from the `lldap-postgres-env` basic-auth

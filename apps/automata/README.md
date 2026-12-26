@@ -1,4 +1,4 @@
-# automata
+# Automata
 
 KubeVirt VM running the hermes-agent natively via the upstream NixOS module
 (see shikanime-labs/machines, hosts/automata), published as

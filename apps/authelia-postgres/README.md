@@ -1,4 +1,4 @@
-# authelia-postgres
+# Authelia Postgres
 
 PostgreSQL backing authelia (postgres:19.0, port :5432) so authelia can move
 off SQLite and later run HA. Credentials come from the `authelia-postgres-env`

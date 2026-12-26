@@ -1,4 +1,4 @@
-# radarr
+# Radarr
 
 Radarr (lscr.io/linuxserver/radarr 7.0.3) manages the movie library: it queries
 prowlarr for releases and hands them to qbittorrent. Web UI on :7878 (svc

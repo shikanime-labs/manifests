@@ -1,4 +1,4 @@
-# llama-cpp
+# Llama Cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
 a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880

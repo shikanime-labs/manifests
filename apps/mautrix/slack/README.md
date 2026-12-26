@@ -1,4 +1,4 @@
-# slack
+# Slack
 
 Mautrix bridge linking Matrix to Slack, running dock.mau.dev/mautrix/slack as a
 single-replica StatefulSet. Serves the appservice API on :29335 with live/ready

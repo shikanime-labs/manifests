@@ -1,4 +1,4 @@
-# immich
+# Immich
 
 Immich server (ghcr.io/immich-app/immich-server v3.4.3): self-hosted photo
 manager on HTTP :2283, plus a :8081 metrics port scraped by vmagent. Uploads

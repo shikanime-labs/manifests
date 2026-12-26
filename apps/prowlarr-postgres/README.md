@@ -1,4 +1,4 @@
-# prowlarr-postgres
+# Prowlarr Postgres
 
 PostgreSQL backing prowlarr (postgres:19.0, port :5432); the prowlarr manifests
 are already wired to it via `PROWLARR__POSTGRES__HOST`. Credentials come from

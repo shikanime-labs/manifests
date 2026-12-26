@@ -1,4 +1,4 @@
-# mautrix-linkedin-postgres
+# Mautrix Linkedin Postgres
 
 PostgreSQL backing mautrix-linkedin (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

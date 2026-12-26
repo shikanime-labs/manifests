@@ -1,4 +1,4 @@
-# copyparty
+# Copyparty
 
 Multi-protocol file server: a single-replica StatefulSet serving HTTP on :3923,
 with FTP/FTPS/SFTP layered on via components. Config comes from a ConfigMap

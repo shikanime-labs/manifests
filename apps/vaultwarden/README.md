@@ -1,4 +1,4 @@
-# vaultwarden
+# Vaultwarden
 
 Bitwarden-compatible password manager: a two-replica Deployment serving HTTPS
 with env from the SOPS-encrypted `vaultwarden-env` Secret. The database is

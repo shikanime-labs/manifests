@@ -1,4 +1,4 @@
-# bazarr-postgres
+# Bazarr Postgres
 
 PostgreSQL backing bazarr (postgres:19.0, port :5432) so bazarr can move off
 SQLite. Credentials come from the `bazarr-postgres-env` basic-auth Secret with

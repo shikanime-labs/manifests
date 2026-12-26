@@ -1,4 +1,4 @@
-# metatube-postgres
+# Metatube Postgres
 
 PostgreSQL shared by the metatube replicas (postgres:19.0, port :5432).
 Credentials come from the `metatube-postgres-env` basic-auth Secret with keys

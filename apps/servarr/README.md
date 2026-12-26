@@ -1,4 +1,4 @@
-# servarr
+# Servarr
 
 The -arr media management stack: one app per medium, all built the same way
 (base + components/tls + overlays). Each -arr member is a single-replica

@@ -1,4 +1,4 @@
-# discord
+# Discord
 
 Mautrix bridge linking Matrix to Discord, running dock.mau.dev/mautrix/discord
 as a single-replica StatefulSet. Serves the appservice API on :29334 with

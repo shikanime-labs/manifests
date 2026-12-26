@@ -1,4 +1,4 @@
-# prowlarr
+# Prowlarr
 
 Prowlarr (lscr.io/linuxserver/prowlarr 3.2.1) is the indexer aggregator for the
 media stack: lidarr, radarr, sonarr and whisparr query it for releases. Serves

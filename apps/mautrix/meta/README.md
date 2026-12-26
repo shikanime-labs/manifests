@@ -1,4 +1,4 @@
-# meta
+# Meta
 
 Mautrix bridge linking Matrix to Meta Messenger (WhatsApp and Instagram),
 running dock.mau.dev/mautrix/meta as a single-replica StatefulSet. Serves the

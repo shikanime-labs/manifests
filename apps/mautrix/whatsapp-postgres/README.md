@@ -1,4 +1,4 @@
-# mautrix-whatsapp-postgres
+# Mautrix Whatsapp Postgres
 
 PostgreSQL backing mautrix-whatsapp (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the

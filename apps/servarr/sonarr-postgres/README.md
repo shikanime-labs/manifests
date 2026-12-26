@@ -1,4 +1,4 @@
-# sonarr-postgres
+# Sonarr Postgres
 
 PostgreSQL backing sonarr (postgres:19.0, port :5432); the sonarr manifests
 are already wired to it via `SONARR__POSTGRES__HOST`. Credentials come from

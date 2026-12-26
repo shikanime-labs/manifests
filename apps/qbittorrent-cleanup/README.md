@@ -1,4 +1,4 @@
-# qbittorrent-cleanup
+# Qbittorrent Cleanup
 
 A CronJob running ghcr.io/shikanime-labs/xqbit/qbittorrent-cleanup every two
 minutes against qbittorrent (<https://qbittorrent.shikanime.svc.cluster.local>,

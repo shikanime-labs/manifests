@@ -1,4 +1,4 @@
-# qbittorrent
+# Qbittorrent
 
 qbittorrent-nox (5.3.1-1) is the torrent downloader for the media stack: the
 -arr apps hand it downloads, stored per-app under `/downloads` (with

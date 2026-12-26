@@ -1,4 +1,4 @@
-# immich-valkey
+# Immich Valkey
 
 Valkey 9 (valkey/valkey 9-alpine) on :6379 as the immich stack's cache
 (REDIS_HOSTNAME immich-valkey). Persistent: AOF enabled (--appendonly yes)

@@ -1,4 +1,4 @@
-# authelia
+# Authelia
 
 Authentication/authorization server and OIDC 1.0 identity provider for the
 nishir platform, replacing dex. A three-replica Deployment running

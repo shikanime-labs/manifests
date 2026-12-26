@@ -1,4 +1,4 @@
-# gitea-mirror
+# Gitea Mirror
 
 Auto-mirror of GitHub orgs/repos into Forgejo: a single-replica StatefulSet
 polling `GITEA_URL` (forgejo.shikanime.svc.cluster.local) into the

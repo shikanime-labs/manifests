@@ -1,4 +1,4 @@
-# syncthing
+# Syncthing
 
 Syncthing file sync (syncthing/syncthing 2.2.0) as a single StatefulSet: web UI
 :8384, sync :22000 TCP+UDP, discovery :21027/UDP. The Gateway API

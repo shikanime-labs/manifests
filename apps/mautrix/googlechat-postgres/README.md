@@ -1,4 +1,4 @@
-# mautrix-googlechat-postgres
+# Mautrix Googlechat Postgres
 
 PostgreSQL backing mautrix-googlechat (postgres:19.0, port :5432); the bridge
 manifests are already wired to it. Credentials come from the
