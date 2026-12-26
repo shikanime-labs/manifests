@@ -1131,7 +1131,7 @@ spec:
       name: metatube
       namespace: shikanime-postgres
   interval: 10m
-  path: ./apps/postgres/metatube/overlays/nishir
+  path: ./apps/metatube-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
