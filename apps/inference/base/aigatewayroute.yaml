@@ -294,11 +294,8 @@ spec:
         - name: albert
           priority: 1
           modelNameOverride: whisper-large-v3
-        - name: nous
-          priority: 2
-          modelNameOverride: openai/whisper-large-v3
         - name: openrouter
-          priority: 3
+          priority: 2
           modelNameOverride: openai/whisper-large-v3
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1

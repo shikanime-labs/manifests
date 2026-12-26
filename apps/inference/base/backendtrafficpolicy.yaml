@@ -9,6 +9,11 @@ spec:
       kind: Gateway
   requestBuffer:
     limit: 50Mi
+  timeout:
+    http:
+      # Envoy's default, set so that every cluster gets the protocol options that
+      # inference-normalize patches.
+      connectionIdleTimeout: 1h
   retry:
     numRetries: 6
     numAttemptsPerPriority: 1
@@ -19,8 +24,6 @@ spec:
         - retriable-status-codes
       httpStatusCodes:
         - 402
-        - 403
-        - 404
         - 429
         - 502
         - 503

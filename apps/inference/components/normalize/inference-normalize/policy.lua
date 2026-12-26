@@ -1,7 +1,26 @@
-local CREDIT_SIGNATURES = {
-  "exhausted credit", "insufficient balance", "prepayment credits are depleted",
-  "resource package", "requires available credits"
+-- Providers report a lack of credit with various statuses, codes and wordings.
+local PAYMENT_CODES = {
+  ["1113"] = true, -- Z.ai: no balance
+  ["1309"] = true, -- Z.ai: plan expired
+  ["1314"] = true, -- Z.ai: enterprise plan expired
+  api_key_spend_limit_exceeded = true,
+  credit_balance_exhausted = true,
+  insufficient_credits_for_paid_model = true,
+  insufficient_quota = true,
+  organization_spend_limit_exceeded = true,
+  organization_usage_limit_exceeded = true,
+  project_spend_limit_exceeded = true
 }
+
+local PAYMENT_MESSAGES = {
+  "budget limit exceeded", "exhausted credit", "insufficient balance",
+  "prepayment credits are depleted", "requires available credits"
+}
+
+-- Z.ai's plan limits reset by themselves, even when they mention the balance.
+local RATE_LIMIT_CODES = { ["1316"] = true, ["1317"] = true }
+
+local RAW = {}
 
 local decode
 
@@ -21,7 +40,7 @@ local function decode_string(s, i)
 end
 
 local function decode_container(s, i, close)
-  local out, n = {}, 0
+  local out, n, start = {}, 0, i
   i = skip_ws(s, i + 1)
   while string.sub(s, i, i) ~= close do
     local key
@@ -39,6 +58,7 @@ local function decode_container(s, i, close)
       i = skip_ws(s, i + 1)
     end
   end
+  out[RAW] = string.sub(s, start, i)
   return out, i + 1
 end
 
@@ -55,6 +75,10 @@ decode = function(s, i)
   end
   local token = string.match(s, "^[%w.+-]+", i) or error("invalid value")
   return token, i + #token
+end
+
+local function unquote(value)
+  return type(value) == "string" and string.gsub(value, '"', "") or ""
 end
 
 local function text(value)
@@ -75,7 +99,9 @@ local function parse_error(body)
       message = text(err.message),
       type = text(err.type) or text(err.status),
       param = text(err.param),
-      code = err.code
+      code = err.code,
+      details = err.details,
+      metadata = err.metadata
     }, not wrapped
   end
   local detail = body.detail
@@ -95,14 +121,31 @@ local function parse_error(body)
   }, false
 end
 
-local function credit_exhausted(message)
-  local lower = string.lower(message)
-  for _, signature in ipairs(CREDIT_SIGNATURES) do
-    if string.find(lower, signature, 1, true) then
+local function payment_required(err, status)
+  local code, kind = unquote(err.code), unquote(err.type)
+  if RATE_LIMIT_CODES[code] then
+    return false
+  elseif status == "402" or PAYMENT_CODES[code] or PAYMENT_CODES[kind]
+    or string.find(kind, "billing_", 1, true) == 1 then
+    return true
+  end
+  local message = string.lower(err.message)
+  for _, signature in ipairs(PAYMENT_MESSAGES) do
+    if string.find(message, signature, 1, true) then
       return true
     end
   end
   return false
+end
+
+-- Google gives the delay in the body only.
+local function retry_delay(details)
+  for _, detail in ipairs(type(details) == "table" and details or {}) do
+    local delay = type(detail) == "table" and tonumber(string.match(unquote(detail.retryDelay), "^([%d.]+)s$"))
+    if delay then
+      return tostring(math.ceil(delay))
+    end
+  end
 end
 
 local function encode_error(err, status)
@@ -113,7 +156,8 @@ local function encode_error(err, status)
   return '{"error":{"message":' .. err.message
     .. ',"type":' .. (err.type or '"upstream_error"')
     .. ',"param":' .. (err.param or "null")
-    .. ',"code":' .. (text(code) or '"' .. code .. '"') .. "}}"
+    .. ',"code":' .. (text(code) or '"' .. code .. '"')
+    .. (type(err.metadata) == "table" and ',"metadata":' .. err.metadata[RAW] or "") .. "}}"
 end
 
 function envoy_on_response(handle)
@@ -126,7 +170,7 @@ function envoy_on_response(handle)
     return
   end
   local ok, decoded = pcall(decode, body:getBytes(0, body:length()), 1)
-  if not ok or type(decoded) ~= "table" then
+  if not ok or type(decoded) ~= "table" or decoded.jsonrpc then
     return
   end
   local err, standard = parse_error(decoded)
@@ -135,9 +179,17 @@ function envoy_on_response(handle)
   end
   -- Reading the body yields, which invalidates any headers object fetched before.
   local headers = handle:headers()
-  if credit_exhausted(err.message) then
-    status = "402"
+  if payment_required(err, status) then
+    status, standard = "402", false
+    err.type, err.code = '"insufficient_quota"', '"insufficient_quota"'
     headers:replace(":status", status)
+  elseif status == "429" then
+    standard = false
+    err.type, err.code = '"rate_limit_error"', '"rate_limit_exceeded"'
+    local delay = retry_delay(err.details)
+    if delay and not headers:get("retry-after") then
+      headers:replace("retry-after", delay)
+    end
   end
   if not standard then
     local out = encode_error(err, status)

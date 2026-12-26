@@ -1,11 +1,23 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
 resources:
-  - envoyextensionpolicy.yaml
-configurations:
-  - namereference.yaml
+  - envoypatchpolicy.yaml
 configMapGenerator:
   - name: inference-normalize-lua
     namespace: shikanime
     files:
       - lua=inference-normalize/policy.lua
+    options:
+      annotations:
+        config.kubernetes.io/local-config: "true"
+replacements:
+  - source:
+      kind: ConfigMap
+      name: inference-normalize-lua
+      fieldPath: data.lua
+    targets:
+      - select:
+          kind: EnvoyPatchPolicy
+          name: inference-normalize
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.0.typed_config.default_source_code.inline_string

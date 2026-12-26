@@ -7,8 +7,8 @@ Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
 ## Routing
 
 The inference gateway serves it as `openai/whisper-large-latest` on
-`/v1/audio/transcriptions`, then falls back to Whisper large-v3 on Albert, nous
-and openrouter.
+`/v1/audio/transcriptions`, then falls back to Whisper large-v3 on Albert and
+openrouter. nous has no transcription endpoint.
 
 The server handles one recording at a time and ignores the `model` field.
 `--convert` runs every upload through ffmpeg, so it takes any format ffmpeg

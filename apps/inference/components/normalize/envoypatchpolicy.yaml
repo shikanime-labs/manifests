@@ -1,0 +1,88 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyPatchPolicy
+metadata:
+  name: inference-normalize
+  namespace: shikanime
+spec:
+  targetRef:
+    name: inference
+    group: gateway.networking.k8s.io
+    kind: Gateway
+  type: JSONPatch
+  # Envoy decides on a retry before the Gateway's own filters see the response,
+  # so the filter goes in each cluster: one patch per AIGatewayRoute rule.
+  jsonPatches:
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/deepseek/rule/0
+      operation: &normalize
+        op: add
+        path: /typed_extension_protocol_options/envoy.extensions.upstreams.http.v3.HttpProtocolOptions/http_filters
+        value:
+          - name: envoy.filters.http.lua
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+              default_source_code:
+                inline_string: ""
+          - name: envoy.filters.http.upstream_codec
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/deepseek/rule/1
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/default/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/google/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/google/rule/1
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/google/rule/2
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/meta/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/meta/rule/1
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/meta/rule/2
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/mistral/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/mistral/rule/1
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/moonshot/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/openai/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/openai/rule/1
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/openai/rule/2
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/openai/rule/3
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/openai/rule/4
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/qwen/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/shikanime/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/z-ai/rule/0
+      operation: *normalize
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: httproute/shikanime/z-ai/rule/1
+      operation: *normalize
