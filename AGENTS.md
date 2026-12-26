@@ -25,7 +25,7 @@ provides** from **how operators are installed**. Conventions:
   `infrastructure/` and `clusters/`.
 - `modules/` — Reusable Kustomize/Terraform modules shared across trees (e.g.
   `modules/longhorn/`).
-- `alchemy.run.ts` and `infra/` — Cloud resources outside the clusters, such as
+- `alchemy.run.ts` — Cloud resources outside the clusters, such as
   backup buckets, managed with Alchemy. Deployed by hand with
   `pnpm alchemy deploy`, not by Flux.
 - `clusters/` — Cluster entrypoints that compose cluster base + components +
