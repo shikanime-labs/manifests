@@ -2325,7 +2325,7 @@ spec:
     - name: infrastructure-autoscaler
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: blocky-valkey
       namespace: shikanime
   interval: 10m

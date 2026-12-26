@@ -529,37 +529,6 @@ spec:
         - name: openrouter
           priority: 5
           modelNameOverride: ~z-ai/glm-latest
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: shikanime/auto
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      streamIdleTimeout: 3600s
-      backendRefs:
-        - name: z-ai
-          priority: 0
-          modelNameOverride: glm-5.4
-        - name: z-ai
-          priority: 1
-          modelNameOverride: glm-5.3-flash
-        - name: mistral
-          priority: 2
-          modelNameOverride: mistral-5-flash
-        - name: albert
-          priority: 3
-          modelNameOverride: deepseek-v4-flash-0731
-        - name: gufo
-          priority: 4
-          modelNameOverride: nemochonk-nano-95b-a7b
-        - name: nous
-          priority: 5
-          modelNameOverride: ~deepseek/deepseek-flash-latest
-        - name: openrouter
-          priority: 6
-          modelNameOverride: ~deepseek/deepseek-flash-latest
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
