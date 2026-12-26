@@ -1,0 +1,11 @@
+nameReference:
+  - kind: ConfigMap
+    fieldSpecs:
+      - kind: StatefulSet
+        path: spec/template/spec/volumes/configMap/name
+  - kind: Secret
+    fieldSpecs:
+      - kind: StatefulSet
+        path: spec/template/spec/volumes/secret/secretName
+      - kind: StatefulSet
+        path: spec/template/spec/volumes/projected/sources/secret/name
