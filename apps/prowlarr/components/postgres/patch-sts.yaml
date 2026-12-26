@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: prowlarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: prowlarr
+          env:
+            - name: PROWLARR__POSTGRES__HOST
+              value: prowlarr-postgres
+            - name: PROWLARR__POSTGRES__LOGDB
+              value: prowlarr-log
+            - name: PROWLARR__POSTGRES__MAINDB
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: database
+            - name: PROWLARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: password
+            - name: PROWLARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: username

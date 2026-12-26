@@ -68,25 +68,6 @@ spec:
               value: info
             - name: SONARR__LOG__ANALYTICSENABLED
               value: "False"
-            - name: SONARR__POSTGRES__HOST
-              value: sonarr-postgres
-            - name: SONARR__POSTGRES__LOGDB
-              value: sonarr-log
-            - name: SONARR__POSTGRES__MAINDB
-              valueFrom:
-                secretKeyRef:
-                  name: sonarr-postgres-env
-                  key: database
-            - name: SONARR__POSTGRES__PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: sonarr-postgres-env
-                  key: password
-            - name: SONARR__POSTGRES__USER
-              valueFrom:
-                secretKeyRef:
-                  name: sonarr-postgres-env
-                  key: username
             - name: SONARR__SERVER__BINDADDRESS
               value: "*"
             - name: SONARR__SERVER__PORT

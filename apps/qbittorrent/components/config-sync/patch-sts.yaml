@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: qbittorrent
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: config-sync
+          image: rclone
+          args:
+            - copyto
+            - --copy-links
+            - /mnt/startup-config/qBittorrent.conf
+            - /mnt/config/qBittorrent/config/qBittorrent.conf
+          command:
+            - rclone
+          volumeMounts:
+            - name: startup-config
+              mountPath: /mnt/startup-config
+              readOnly: true
+            - name: config
+              mountPath: /mnt/config
+            - name: rclone-config
+              mountPath: /config/rclone/rclone.conf
+              readOnly: true
+              subPath: rclone.conf
+          securityContext:
+            capabilities:
+              add:
+                - FOWNER
+      volumes:
+        - name: startup-config
+          secret:
+            secretName: qbittorrent
+        - name: rclone-config
+          configMap:
+            name: qbittorrent-rclone

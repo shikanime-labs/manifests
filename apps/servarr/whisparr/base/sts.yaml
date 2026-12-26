@@ -68,25 +68,6 @@ spec:
               value: info
             - name: WHISPARR__LOG__ANALYTICSENABLED
               value: "False"
-            - name: WHISPARR__POSTGRES__HOST
-              value: whisparr-postgres
-            - name: WHISPARR__POSTGRES__LOGDB
-              value: whisparr-log
-            - name: WHISPARR__POSTGRES__MAINDB
-              valueFrom:
-                secretKeyRef:
-                  name: whisparr-postgres-env
-                  key: database
-            - name: WHISPARR__POSTGRES__PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: whisparr-postgres-env
-                  key: password
-            - name: WHISPARR__POSTGRES__USER
-              valueFrom:
-                secretKeyRef:
-                  name: whisparr-postgres-env
-                  key: username
             - name: WHISPARR__SERVER__BINDADDRESS
               value: "*"
             - name: WHISPARR__SERVER__PORT

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: sonarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: sonarr
+          env:
+            - name: SONARR__POSTGRES__HOST
+              value: sonarr-postgres
+            - name: SONARR__POSTGRES__LOGDB
+              value: sonarr-log
+            - name: SONARR__POSTGRES__MAINDB
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-postgres-env
+                  key: database
+            - name: SONARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-postgres-env
+                  key: password
+            - name: SONARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-postgres-env
+                  key: username

@@ -68,25 +68,6 @@ spec:
               value: info
             - name: RADARR__LOG__ANALYTICSENABLED
               value: "False"
-            - name: RADARR__POSTGRES__HOST
-              value: radarr-postgres
-            - name: RADARR__POSTGRES__LOGDB
-              value: radarr-log
-            - name: RADARR__POSTGRES__MAINDB
-              valueFrom:
-                secretKeyRef:
-                  name: radarr-postgres-env
-                  key: database
-            - name: RADARR__POSTGRES__PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: radarr-postgres-env
-                  key: password
-            - name: RADARR__POSTGRES__USER
-              valueFrom:
-                secretKeyRef:
-                  name: radarr-postgres-env
-                  key: username
             - name: RADARR__SERVER__BINDADDRESS
               value: "*"
             - name: RADARR__SERVER__PORT

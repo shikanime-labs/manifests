@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - httproute.yaml
+patches:
+  - path: patch-sts.yaml
+  - patch: |-
+      - op: add
+        path: /spec/rules/0
+        value:
+          matches:
+            - path:
+                type: Exact
+                value: /.well-known/matrix/mautrix
+          filters:
+            - type: ExtensionRef
+              extensionRef:
+                name: matrix-mautrix-wellknown
+                group: gateway.envoyproxy.io
+                kind: HTTPRouteFilter
+            - type: ResponseHeaderModifier
+              responseHeaderModifier:
+                add:
+                  - name: Access-Control-Allow-Origin
+                    value: "*"
+                  - name: Access-Control-Allow-Methods
+                    value: GET, OPTIONS
+                  - name: Access-Control-Allow-Headers
+                    value: Origin, Content-Type, Accept
+                  - name: Access-Control-Max-Age
+                    value: "86400"
+    target:
+      name: matrix
+      kind: HTTPRoute

@@ -5,6 +5,7 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
+  - ../../components/config-sync
   - ../../components/oidc
   - ../../components/tls
 patches:

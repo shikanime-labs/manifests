@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: synapse
+spec:
+  template:
+    spec:
+      containers:
+        - name: synapse
+          volumeMounts:
+            - name: appservices
+              mountPath: /data/appservices
+              readOnly: true
+      volumes:
+        - name: appservices
+          projected:
+            sources:
+              - secret:
+                  name: mautrix-discord
+                  items:
+                    - key: registration.yaml
+                      path: matrix-discord.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-discord-doublepuppet.yaml
+              - secret:
+                  name: mautrix-googlechat
+                  items:
+                    - key: registration.yaml
+                      path: matrix-googlechat.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-googlechat-doublepuppet.yaml
+              - secret:
+                  name: mautrix-linkedin
+                  items:
+                    - key: registration.yaml
+                      path: matrix-linkedin.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-linkedin-doublepuppet.yaml
+              - secret:
+                  name: mautrix-meta
+                  items:
+                    - key: registration.yaml
+                      path: matrix-meta.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-meta-doublepuppet.yaml
+              - secret:
+                  name: mautrix-signal
+                  items:
+                    - key: registration.yaml
+                      path: matrix-signal.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-signal-doublepuppet.yaml
+              - secret:
+                  name: mautrix-slack
+                  items:
+                    - key: registration.yaml
+                      path: matrix-slack.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-slack-doublepuppet.yaml
+              - secret:
+                  name: mautrix-twitter
+                  items:
+                    - key: registration.yaml
+                      path: matrix-twitter.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-twitter-doublepuppet.yaml
+              - secret:
+                  name: mautrix-whatsapp
+                  items:
+                    - key: registration.yaml
+                      path: matrix-whatsapp.yaml
+                    - key: doublepuppet.yaml
+                      path: matrix-whatsapp-doublepuppet.yaml
