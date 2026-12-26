@@ -108,4 +108,4 @@ secretGenerator:
       - hosts.yml=hermes-agent/hosts.enc.yaml
   - name: hermes-agent-himalaya
     files:
-      - himalaya.toml=hermes-agent/himalaya.toml.enc
+      - himalaya.toml=hermes-agent/himalaya.toml.enc.json
