@@ -284,17 +284,22 @@ spec:
         - headers:
             - name: x-ai-eg-model
               type: Exact
-              value: openai/whisper-large-v3
+              value: openai/whisper-large-latest
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
       backendRefs:
-        - name: albert
+        - name: whisper-cpp
           priority: 0
-          modelNameOverride: whisper-large-v3
-        - name: openai
+        - name: albert
           priority: 1
-          modelNameOverride: whisper-1
+          modelNameOverride: whisper-large-v3
+        - name: nous
+          priority: 2
+          modelNameOverride: openai/whisper-large-v3
+        - name: openrouter
+          priority: 3
+          modelNameOverride: openai/whisper-large-v3
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute

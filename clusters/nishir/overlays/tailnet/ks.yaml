@@ -2318,6 +2318,24 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-whisper-cpp
+  namespace: flux-system
+spec:
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: whisper-cpp
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/whisper-cpp/overlays/nishir-tailnet
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-blocky-valkey
   namespace: flux-system
 spec:

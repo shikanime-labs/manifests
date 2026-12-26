@@ -1,0 +1,11 @@
+resources:
+  - sts.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: huggingface
+    newName: ghcr.io/shikanime-labs/machines/huggingface
+    digest: sha256:af09c7291492ac6fb3bbe92778a135b016d717af2f67e1eec87454f329cfa823
+  - name: whisper-cpp
+    newName: ghcr.io/ggml-org/whisper.cpp
+    newTag: main-vulkan-96ec4d9823e9d0211944172da35f9f29134af990@sha256:f87a7e61473b9a2e08fe9b0db176d88e00968a6eac6dd3a7ca643c9859e29194
