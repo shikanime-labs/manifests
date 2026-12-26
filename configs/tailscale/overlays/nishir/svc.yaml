@@ -740,6 +740,9 @@ spec:
     - name: a2a
       port: 9900
       protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
 ---
 apiVersion: v1
 kind: Service
@@ -757,6 +760,9 @@ spec:
   ports:
     - name: a2a
       port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
       protocol: TCP
 ---
 apiVersion: v1
@@ -776,6 +782,9 @@ spec:
     - name: a2a
       port: 9900
       protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
 ---
 apiVersion: v1
 kind: Service
@@ -793,6 +802,9 @@ spec:
   ports:
     - name: a2a
       port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
       protocol: TCP
 ---
 apiVersion: v1
@@ -812,6 +824,9 @@ spec:
     - name: a2a
       port: 9900
       protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
 ---
 apiVersion: v1
 kind: Service
@@ -829,6 +844,9 @@ spec:
   ports:
     - name: a2a
       port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
       protocol: TCP
 ---
 apiVersion: v1
@@ -848,6 +866,9 @@ spec:
     - name: a2a
       port: 9900
       protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
 ---
 apiVersion: v1
 kind: Service
@@ -865,4 +886,7 @@ spec:
   ports:
     - name: a2a
       port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
       protocol: TCP

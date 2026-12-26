@@ -23,7 +23,7 @@ patches:
         path: /spec/hostnames/-
         value: automata.taila659a.ts.net
     target:
-      name: hermes-agent-dashboard
+      name: hermes-agent-webapp
       kind: HTTPRoute
   - patch: |-
       - op: add
@@ -54,4 +54,4 @@ labels:
       app.kubernetes.io/instance: hermes-agent
       app.kubernetes.io/name: hermes-agent
       app.kubernetes.io/part-of: nishir-automata
-      app.kubernetes.io/version: v1.0.4-224-ga9aebff9
+      app.kubernetes.io/version: v1.0.4-226-g6bdda60f

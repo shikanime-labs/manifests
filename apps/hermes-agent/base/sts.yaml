@@ -58,7 +58,7 @@ spec:
               containerPort: 9900
             - name: api
               containerPort: 8642
-            - name: dashboard
+            - name: webapp
               containerPort: 9120
             - name: webhook
               containerPort: 8644
@@ -140,9 +140,14 @@ spec:
             - ggml-medium.bin
             - --local-dir
             - /var/hermes/whisper
+          env:
+            - name: HF_HOME
+              value: /tmp/huggingface
           volumeMounts:
             - name: data
               mountPath: /var/hermes
+            - name: tmp
+              mountPath: /tmp
       priorityClassName: shikanime-critical
       securityContext:
         fsGroup: 65532

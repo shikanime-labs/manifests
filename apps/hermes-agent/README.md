@@ -5,7 +5,7 @@ the automata identity: Discord, Matrix, email, GitHub webhooks, cron and A2A.
 It runs its commands inside the pod, with the tools of the image. Work that
 needs a machine goes to one of the eight nishir hosts over A2A.
 
-The `hermes-agent` Gateway publishes `automata.i.shikanime.studio` (dashboard
+The `hermes-agent` Gateway publishes `automata.i.shikanime.studio` (webapp
 :9120, `/webhooks` :8644), `api.automata.i.shikanime.studio` (:8642) and
 `a2a.automata.i.shikanime.studio` (:9900) on the `automata-gateway` tailnet
 device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
@@ -28,8 +28,9 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 - GPU: the pod runs on the UM880 nodes and is privileged, which opening
   `/dev/dri` needs here. Voice messages are transcribed by whisper.cpp through
   Vulkan. Piper speaks on the CPU: it only accelerates on NVIDIA.
-- A2A: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml` reach
-  port 9900 on the eight hosts, as the tailnet policy allows.
+- Machines: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml`
+  reach the eight hosts on 9900 (A2A) and 8642 (API server, used by Hermes
+  peers), as the tailnet policy allows.
 
 ## State
 

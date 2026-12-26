@@ -12,10 +12,10 @@ spec:
       appProtocol: http
       port: 8642
       targetPort: api
-    - name: dashboard
+    - name: webapp
       appProtocol: http
       port: 9120
-      targetPort: dashboard
+      targetPort: webapp
     - name: webhook
       appProtocol: http
       port: 8644

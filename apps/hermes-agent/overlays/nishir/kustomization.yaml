@@ -42,7 +42,7 @@ patches:
           - name: hermes-agent
             sectionName: https
     target:
-      name: hermes-agent-dashboard
+      name: hermes-agent-webapp
       kind: HTTPRoute
   - patch: |-
       - op: add
@@ -86,7 +86,7 @@ patches:
           ports:
             - port: a2a
             - port: api
-            - port: dashboard
+            - port: webapp
             - port: webhook
     target:
       name: hermes-agent
