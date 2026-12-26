@@ -26,6 +26,9 @@ spec:
     - name: github
       kind: Backend
       group: gateway.envoyproxy.io
+      path: /mcp/readonly
+      # The gateway checks Authorization for its own key, so clients send their
+      # GitHub token in another header.
       forwardHeaders:
         - name: X-GitHub-Authorization
           backendHeader: Authorization

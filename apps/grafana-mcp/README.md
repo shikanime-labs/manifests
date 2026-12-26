@@ -5,4 +5,4 @@ Grafana's MCP server, read-only. The inference gateway serves it at
 
 The Grafana operator creates its Viewer service account and writes the token to
 the `grafana-mcp-token` Secret. The server has no login of its own, so the
-NetworkPolicy lets in only Envoy.
+NetworkPolicy lets in only Envoy, and vmagent on the metrics port.

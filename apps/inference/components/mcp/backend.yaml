@@ -18,8 +18,11 @@ metadata:
 spec:
   endpoints:
     - fqdn:
-        hostname: github-mcp.shikanime.svc.cluster.local
-        port: 8082
+        hostname: api.githubcopilot.com
+        port: 443
+  tls:
+    wellKnownCACertificates: System
+    sni: api.githubcopilot.com
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
