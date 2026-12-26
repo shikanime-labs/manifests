@@ -9,9 +9,11 @@ spec:
         - name: immich
           env:
             - name: DB_HOSTNAME
-              value: immich-postgres
+              value: immich-rw.shikanime-postgres.svc.cluster.local
             - name: DB_PORT
               value: "5432"
+            - name: DB_SSL_MODE
+              value: verify-full
             - name: DB_USERNAME_FILE
               value: /run/secrets/immich-postgres/username
             - name: DB_PASSWORD_FILE

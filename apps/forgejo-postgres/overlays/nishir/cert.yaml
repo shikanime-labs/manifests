@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: forgejo
+spec:
+  commonName: forgejo-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - forgejo-rw
+    - forgejo-rw.shikanime-postgres
+    - forgejo-rw.shikanime-postgres.svc
+    - forgejo-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: forgejo-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

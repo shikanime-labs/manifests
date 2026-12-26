@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: seerr
+spec:
+  commonName: seerr-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - seerr-rw
+    - seerr-rw.shikanime-postgres
+    - seerr-rw.shikanime-postgres.svc
+    - seerr-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: seerr-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

@@ -1,0 +1,57 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: prowlarr
+spec:
+  bootstrap:
+    initdb:
+      database: prowlarr
+      import:
+        databases:
+          - prowlarr
+        source:
+          externalCluster: prowlarr-postgres
+        type: microservice
+      localeCType: en_US.utf8
+      localeCollate: en_US.utf8
+      owner: prowlarr
+      secret:
+        name: prowlarr-postgres-env
+  certificates:
+    serverCASecret: prowlarr-tls
+    serverTLSSecret: prowlarr-tls
+  enablePDB: false
+  externalClusters:
+    - name: prowlarr-postgres
+      connectionParameters:
+        dbname: prowlarr
+        host: prowlarr-postgres.shikanime.svc.cluster.local
+        user: prowlarr
+      password:
+        name: prowlarr-postgres-env
+        key: password
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
+  instances: 1
+  managed:
+    services:
+      disabledDefaultServices:
+        - r
+        - ro
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cnpg-backups
+  postgresql:
+    parameters:
+      max_slot_wal_keep_size: 128MB
+      max_wal_size: 256MB
+      wal_keep_size: 128MB
+  resources:
+    requests:
+      cpu: 50m
+      memory: 160Mi
+  resourcesUpdateStrategy: inPlace
+  storage:
+    size: 2Gi
+    storageClass: longhorn-standard

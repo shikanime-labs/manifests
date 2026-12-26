@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-whatsapp
+spec:
+  commonName: mautrix-whatsapp-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-whatsapp-rw
+    - mautrix-whatsapp-rw.shikanime-postgres
+    - mautrix-whatsapp-rw.shikanime-postgres.svc
+    - mautrix-whatsapp-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-whatsapp-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

@@ -17,7 +17,7 @@ appservice:
     max_conn_lifetime: null
     max_idle_conns: 2
     max_open_conns: 20
-    uri: postgres://mautrix-discord@mautrix-discord-postgres/mautrix-discord?sslmode=disable
+    uri: postgres://mautrix-discord@mautrix-discord-rw.shikanime-postgres.svc.cluster.local/mautrix-discord?sslmode=verify-full
 bridge:
   animated_sticker:
     args:
@@ -138,8 +138,8 @@ logging:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-12-24T15:00:00Z"
-  mac: ENC[AES256_GCM,data:wNOcR56WLGKIxu834wga4DDFSRRos5Y6yVSmfBUa0N7nsrfVgx7gu0r4BFWxnZWo97zkFcY3aje5J8o1/RGdZN0BjEIcybOveVw0dubLVsSoM+Dvv7aaCckdC01LXxbJZt//kO4dfofMyAtZmnk/SVQmym3+9Hal3mEr4RHEn9I=,iv:xGlupGo/l96X3/KQqe6qBvuFLdYXoDZzxMsZitWJedw=,tag:SzZOZbHamPmxNAqWDpqh5Q==,type:str]
+  lastmodified: "2026-12-26T16:53:26Z"
+  mac: ENC[AES256_GCM,data:ttUDATDapdCtCb/3Aj1PexANwiKYBgcYJSwyW8AeoWnRLe2EaW2oi3exkAEOdVLcxJ7eighMDmxMYAQ11hVOQhvagDNOz4yA61e7SfSoJ61cse/LVCHxG0bV6URq5eseWx2uJ5fs1eHeBAVE3OaG6+bomDFu+qv018sEij5+CYQ=,iv:8mPTBaHH6/Zv3+h7HbspRmETGPuz/N95gsOkY5MR3/M=,tag:lwqYW4ieKtepdzv9pPVF+A==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

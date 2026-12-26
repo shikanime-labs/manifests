@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-meta
+spec:
+  commonName: mautrix-meta-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-meta-rw
+    - mautrix-meta-rw.shikanime-postgres
+    - mautrix-meta-rw.shikanime-postgres.svc
+    - mautrix-meta-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-meta-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

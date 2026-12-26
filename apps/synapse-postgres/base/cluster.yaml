@@ -1,0 +1,55 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: synapse
+spec:
+  bootstrap:
+    initdb:
+      database: synapse
+      import:
+        databases:
+          - synapse
+        source:
+          externalCluster: synapse-postgres
+        type: microservice
+      localeCType: C
+      localeCollate: C
+      owner: synapse
+      secret:
+        name: synapse-postgres-env
+  certificates:
+    serverCASecret: synapse-tls
+    serverTLSSecret: synapse-tls
+  enablePDB: false
+  externalClusters:
+    - name: synapse-postgres
+      connectionParameters:
+        dbname: synapse
+        host: synapse-postgres.shikanime.svc.cluster.local
+        user: synapse
+      password:
+        name: synapse-postgres-env
+        key: password
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
+  instances: 1
+  managed:
+    services:
+      disabledDefaultServices:
+        - r
+        - ro
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cnpg-backups
+  postgresql:
+    parameters:
+      maintenance_work_mem: 1GB
+  resources:
+    requests:
+      cpu: 50m
+      memory: 160Mi
+  resourcesUpdateStrategy: inPlace
+  storage:
+    size: 32Gi
+    storageClass: longhorn-standard

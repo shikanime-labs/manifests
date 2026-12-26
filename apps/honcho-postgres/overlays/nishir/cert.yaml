@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: honcho
+spec:
+  commonName: honcho-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - honcho-rw
+    - honcho-rw.shikanime-postgres
+    - honcho-rw.shikanime-postgres.svc
+    - honcho-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: honcho-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
