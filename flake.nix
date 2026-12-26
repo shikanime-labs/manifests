@@ -161,6 +161,8 @@
 
               gitignore.content = [ ".alchemy/" ];
 
+              languages.lua.enable = true;
+
               packages = [
                 pkgs.age
                 pkgs.caddy
