@@ -36,8 +36,6 @@ spec:
               mountPath: /tmp
       priorityClassName: shikanime-critical
       securityContext:
-        fsGroup: 65532
-        fsGroupChangePolicy: OnRootMismatch
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
