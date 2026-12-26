@@ -106,6 +106,11 @@
                             key_groups = keyGroup;
                           }
                           {
+                            path_regex = "apps/hermes-agent/overlays/${env.name}(.*)?/hermes-agent/hosts\\.enc\\.yaml";
+                            encrypted_regex = "^(oauth_token)$";
+                            key_groups = keyGroup;
+                          }
+                          {
                             path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
                             encrypted_regex = "^(clientSecret|password)$";
                             key_groups = keyGroup;
