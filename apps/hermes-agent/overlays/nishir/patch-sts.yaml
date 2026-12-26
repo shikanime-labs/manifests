@@ -31,7 +31,7 @@ spec:
             - name: MATRIX_HOME_ROOM
               value: "#automata:matrix.taila659a.ts.net"
             - name: MATRIX_HOMESERVER
-              value: https://matrix.taila659a.ts.net/
+              value: https://synapse.shikanime.svc.cluster.local:8448
           volumeMounts:
             - name: config
               mountPath: /var/hermes/SOUL.md
