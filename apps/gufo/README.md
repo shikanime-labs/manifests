@@ -1,0 +1,56 @@
+# gufo
+
+[Gufo](https://github.com/gufo-org/gufo) serving Mistral 5 Nano
+(`nemochonk-nano-95b-a7b-q4`, Unsloth's `UD-Q4_K_XL` GGUF of
+NemoChonk-Nano-95B-A7B-Preview, served as `nemochonk-nano-95b-a7b`) on the two
+Strix Halo nodes. It replaces halogen-flash.
+
+The model comes with its MTP layer for speculative decoding and its vision
+projector. The weights are under the
+[Mistral 5 Ecosystem Open Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md).
+
+## Memory
+
+Estimates from Gufo 0.45.0's documentation and source, not yet measured here:
+
+| Part                                         | Size    |
+| -------------------------------------------- | ------- |
+| Weights, MTP layer and vision projector      | ~58 GiB |
+| 8 full sessions, 11,520 bytes a token        | ~23 GiB |
+| Prompt cache in RAM (`--cache-ram-bytes`)    | 16 GiB  |
+| Scratch for long prompts, released when idle | ~10 GiB |
+
+GPU pages carry no memcg charge, so the 112Gi request is the only thing that
+reserves this memory. Session memory is mapped as it is written. Above
+`--context`, a prompt is refused with a 400.
+
+## Storage
+
+The first start downloads about 60 GB into the `models` claim, at the revision
+that Gufo pins, and checks every file. The `cache` claim holds the prompt cache
+(64 GiB at most), so a conversation survives a restart. Both are mounted at the
+image user's default paths.
+
+## Layout
+
+- `base/` — StatefulSet (2 replicas, one pod per Strix Halo node via
+  `podAntiAffinity` on `kubernetes.io/hostname`), Service + headless Service,
+  VPA.
+- `components/inference/` — Envoy `Backend`, `AIServiceBackend` and
+  `BackendTrafficPolicy`.
+- `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule, Grafana
+  dashboard from the dashboards repository (`gufo.json`),
+  vmagent netpol ingress.
+- `overlays/nishir/` — both components, gateway netpol.
+- `overlays/nishir-tailnet/` — five-key label set.
+
+## Routing
+
+`mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
+openrouter, which serve the same model. `shikanime/auto` falls back here after
+z-ai, Mistral and Albert.
+
+Each replica holds its own prompt cache, so the gateway hash-rings the pod
+endpoints on `x-session-id` (`backendtrafficpolicy.yaml`): every turn carrying
+the header stays on one replica, requests without it balance normally. hermes
+ships the value per conversation (`session_affinity_header`).

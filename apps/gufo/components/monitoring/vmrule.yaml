@@ -1,0 +1,39 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: gufo
+spec:
+  groups:
+    - name: gufo
+      rules:
+        - alert: GufoDown
+          expr: up{job="gufo"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: gufo has been down for 5 minutes
+        - alert: GufoDeviceLost
+          expr: increase(gufo_device_lost_total[30m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.instance }} lost its GPU in the last 30m. Gufo exits and restarts, and every request in flight failed.
+        - alert: GufoQueueSaturated
+          expr: histogram_quantile(0.99, sum by (pod, le) (rate(gufo_request_queue_seconds_bucket[15m]))) > 300
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.pod }} keeps requests queued past 300s for 15m. Demand exceeds its sessions; check llamacpp:requests_deferred.
+        - alert: GufoMemoryPressure
+          expr: increase(gufo_shared_state_preemptions_total[15m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.pod }} stopped {{ $value | humanize }} requests in 15m to free session memory. Lower --sessions or --context, or free memory on the node.

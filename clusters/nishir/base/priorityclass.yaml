@@ -6,7 +6,7 @@ metadata:
 value: 1000000000
 preemptionPolicy: PreemptLowerPriority
 globalDefault: false
-description: Inference serving (halogen-flash, llama-cpp embeddings), ranked above general services so a GPU replica can take its node back from them.
+description: Inference serving (gufo, llama-cpp embeddings), ranked above general services so a GPU replica can take its node back from them.
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass

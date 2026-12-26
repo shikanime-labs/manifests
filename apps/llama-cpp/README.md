@@ -5,11 +5,11 @@ a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
 nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
 `feature.node.kubernetes.io/pci-0300_1002.present` affinity, one pod per node
 (required `podAntiAffinity` on `kubernetes.io/hostname`). The Strix Halo
-nodes are left to `apps/halogen-flash/`. Serves
+nodes are left to `apps/gufo/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
 peer and no macvlan lane are needed. Flash inference is served by
-`apps/halogen-flash/` and remote providers, not by llama.cpp.
+`apps/gufo/` and remote providers, not by llama.cpp.
 
 ## Layout
 
@@ -120,9 +120,10 @@ Body: { "model": "<provider/model>", "messages": [...] }
 ```
 
 Served locally: `qwen/qwen3-embedding-4b`. The
-remaining routes go to remote providers only: `qwen/qwen4-35b-a3b` to
-`apps/halogen-flash` with the `shikanime/auto` alias falling back there
-after z-ai, Mistral and Albert, with the nous and openrouter deepseek
+remaining routes go to remote providers, except
+`mistralai/mistral-nano-latest`, which goes to `apps/gufo` first, with the
+`shikanime/auto` alias falling back there after z-ai, Mistral and
+Albert, with the nous and openrouter deepseek
 tiers as the last resort, `z-ai/glm-5.4` and
 `z-ai/glm-5.3-flash` to the Z.ai coding-plan endpoint, `mistralai/*` to
 Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
