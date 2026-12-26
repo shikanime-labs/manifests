@@ -4,15 +4,29 @@ local function is_unpaid(body)
   return kind == "tier_not_allowed" or string.find(kind, "billing_", 1, true) == 1
 end
 
+-- Mistral answers 422 to reasoning_content, which the other providers accept.
+local function is_reasoning_refused(body)
+  return string.find(body, '"extra_forbidden"', 1, true)
+    and string.find(body, '"reasoning_content"%s*%]')
+end
+
 function envoy_on_response(handle)
   local metadata = handle:streamInfo():dynamicMetadata():get("io.envoy.ai_gateway")
   local backend = metadata and metadata["backend_name"] or ""
+  local status = handle:headers():get(":status")
   if not string.find(backend, "/mistral/", 1, true)
-    or handle:headers():get(":status") ~= "403" then
+    or (status ~= "403" and status ~= "422") then
     return
   end
   local body = handle:body()
-  if body and is_unpaid(body:getBytes(0, body:length())) then
+  if not body then
+    return
+  end
+  local text = body:getBytes(0, body:length())
+  if status == "403" and is_unpaid(text) then
     handle:headers():replace(":status", "402")
+  elseif status == "422" and is_reasoning_refused(text) then
+    -- 503 is retried, so the request moves on to the next provider.
+    handle:headers():replace(":status", "503")
   end
 end
