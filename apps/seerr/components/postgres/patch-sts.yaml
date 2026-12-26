@@ -11,7 +11,9 @@ spec:
             - name: DB_TYPE
               value: postgres
             - name: DB_HOST
-              value: seerr-postgres
+              value: seerr-rw.shikanime-postgres.svc.cluster.local
+            - name: DB_USE_SSL
+              value: "true"
             - name: DB_USER
               valueFrom:
                 secretKeyRef:

@@ -8,22 +8,26 @@ spec:
       containers:
         - name: radarr
           env:
-            - name: RADARR__POSTGRES__HOST
-              value: radarr-postgres
-            - name: RADARR__POSTGRES__LOGDB
-              value: radarr-log
-            - name: RADARR__POSTGRES__MAINDB
+            - name: DB_NAME
               valueFrom:
                 secretKeyRef:
                   name: radarr-postgres-env
                   key: database
-            - name: RADARR__POSTGRES__PASSWORD
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: radarr-postgres-env
                   key: password
-            - name: RADARR__POSTGRES__USER
+            - name: DB_USER
               valueFrom:
                 secretKeyRef:
                   name: radarr-postgres-env
                   key: username
+            - name: RADARR__POSTGRES__LOGDBCONNECTIONSTRING
+              value:
+                Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=radarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
+                Mode=VerifyFull
+            - name: RADARR__POSTGRES__MAINDBCONNECTIONSTRING
+              value:
+                Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
+                Mode=VerifyFull

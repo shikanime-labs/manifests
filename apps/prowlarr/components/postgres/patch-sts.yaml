@@ -8,22 +8,26 @@ spec:
       containers:
         - name: prowlarr
           env:
-            - name: PROWLARR__POSTGRES__HOST
-              value: prowlarr-postgres
-            - name: PROWLARR__POSTGRES__LOGDB
-              value: prowlarr-log
-            - name: PROWLARR__POSTGRES__MAINDB
+            - name: DB_NAME
               valueFrom:
                 secretKeyRef:
                   name: prowlarr-postgres-env
                   key: database
-            - name: PROWLARR__POSTGRES__PASSWORD
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: prowlarr-postgres-env
                   key: password
-            - name: PROWLARR__POSTGRES__USER
+            - name: DB_USER
               valueFrom:
                 secretKeyRef:
                   name: prowlarr-postgres-env
                   key: username
+            - name: PROWLARR__POSTGRES__LOGDBCONNECTIONSTRING
+              value:
+                Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=prowlarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
+                Mode=VerifyFull
+            - name: PROWLARR__POSTGRES__MAINDBCONNECTIONSTRING
+              value:
+                Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
+                Mode=VerifyFull

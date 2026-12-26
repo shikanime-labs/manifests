@@ -42,9 +42,8 @@ image user's default paths.
   VPA.
 - `components/inference/` — Envoy `Backend`, `AIServiceBackend` and
   `BackendTrafficPolicy`.
-- `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule, Grafana
-  dashboard from the dashboards repository (`gufo.json`),
-  vmagent netpol ingress.
+- `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
+  vmagent netpol ingress. Its panels are on the Inference dashboard.
 - `overlays/nishir/` — both components, gateway netpol.
 - `overlays/nishir-tailnet/` — five-key label set.
 

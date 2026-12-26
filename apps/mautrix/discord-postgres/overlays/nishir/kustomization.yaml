@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: mautrix-discord-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-discord-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-office

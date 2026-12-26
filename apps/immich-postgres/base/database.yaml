@@ -1,0 +1,17 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: immich
+spec:
+  name: immich
+  cluster:
+    name: immich
+  extensions:
+    - name: cube
+    - name: earthdistance
+    - name: pg_trgm
+    - name: unaccent
+    - name: uuid-ossp
+    - name: vector
+    - name: vchord
+  owner: immich

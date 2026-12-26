@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: whisparr-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - whisparr-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: whisparr
