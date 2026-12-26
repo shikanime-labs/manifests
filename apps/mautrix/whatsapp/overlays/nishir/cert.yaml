@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-whatsapp
   namespace: shikanime
 spec:
-  commonName: mautrix-whatsapp.i.shikanime.studio
+  commonName: whatsapp.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-whatsapp.i.shikanime.studio
+    - whatsapp.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer

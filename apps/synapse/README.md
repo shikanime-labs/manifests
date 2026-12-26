@@ -12,7 +12,7 @@ hermes-agent, and the Envoy data plane (envoy-gateway-system).
 An Envoy Gateway fronts the homeserver, published as `matrix` over Tailscale
 (funnel). Routes `matrix.i.shikanime.studio` to synapse's https :8448
 (`Host matrix.taila659a.ts.net`), plus the mautrix bridge-discovery well-known
-listing the eight matrix-*.i.shikanime.studio bridge endpoints. The
+listing the eight *.matrix.i.shikanime.studio bridge endpoints. The
 `matrix-discord-media` hostname is routed straight to the discord bridge for
 direct media downloads. TLS terminates on :443 from the
 `studio-shikanime-i-matrix` Certificate.
