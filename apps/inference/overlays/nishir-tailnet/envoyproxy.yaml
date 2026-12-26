@@ -8,6 +8,14 @@ spec:
   backendTLS:
     alpnProtocols:
       - http/1.1
+  # Keep the buffer filter after the lua filter so the ai-gateway extension
+  # server inserts its router-phase ext_proc after the buffer (its
+  # buffer-filter exception), which puts the inference-normalize strip ahead
+  # of the ext_proc body snapshot. Without this the strip never reaches an
+  # upstream.
+  filterOrder:
+    - name: envoy.filters.http.buffer
+      after: envoy.filters.http.lua
   provider:
     type: Kubernetes
     kubernetes:
