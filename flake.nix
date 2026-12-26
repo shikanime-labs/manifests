@@ -180,6 +180,8 @@
                 pkgs.kubevirt
                 pkgs.kubernetes-helm
                 pkgs.kustomize
+                pkgs.nodejs
+                pkgs.pnpm
                 pkgs.prometheus-alertmanager
                 pkgs.ssh-to-age
                 pkgs.skaffold
@@ -203,6 +205,7 @@
               treefmt.config.settings.global.excludes = [
                 "*.excalidraw"
                 "*.enc.xml"
+                "pnpm-lock.yaml"
               ];
             };
           };
