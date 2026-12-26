@@ -6,13 +6,14 @@ Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
 
 ## Routing
 
-The inference gateway serves it as `openai/whisper-large-v3-turbo` on
-`/v1/audio/transcriptions`, then falls back to Albert (`whisper-large-v3`) and
-OpenAI (`whisper-1`).
+The inference gateway serves it as `openai/whisper-large-latest` on
+`/v1/audio/transcriptions`, then falls back to Whisper large-v3 on Albert, nous
+and openrouter.
 
 The server handles one recording at a time and ignores the `model` field.
 `--convert` runs every upload through ffmpeg, so it takes any format ffmpeg
-reads. [Albert's guide][albert] lists only mp3 and wav, up to 20 MB.
+reads. [Albert's guide][albert] lists only mp3 and wav, up to 20 MB, but it also
+accepted ogg/opus and m4a on 2026-12-26.
 
 `--language auto` detects the language when a request names none; the default
 would be English.
