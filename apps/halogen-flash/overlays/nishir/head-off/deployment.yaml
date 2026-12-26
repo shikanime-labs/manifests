@@ -17,7 +17,7 @@ spec:
       serviceAccountName: halogen-head-off
       containers:
         - name: exporter
-          image: ghcr.io/gufo-org/toolboxes/gufo-runtime:0.45.0@sha256:1a01863b63d4342e5c0f2ca0fc2be33e152421cee1f3f1ffc2b1a37603d25946
+          image: python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
           imagePullPolicy: IfNotPresent
           command: ["/usr/local/bin/python3", "/opt/head-off/exporter.py"]
           ports:
