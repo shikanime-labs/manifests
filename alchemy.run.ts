@@ -111,10 +111,19 @@ export default Alchemy.Stack(
       location: "nbg1",
     }).pipe(adopt(), RemovalPolicy.retain());
 
+    const longhornBackups = yield* HetznerBucket("nishir-longhorn-backups", {
+      name: "shikanime-studio-nishir-longhorn-backups-e9750005",
+      location: "fsn1",
+    }).pipe(adopt(), RemovalPolicy.retain());
+
     return {
       cnpgBackups: {
         bucket: cnpgBackups.name,
         endpoint: cnpgBackups.endpoint,
+      },
+      longhornBackups: {
+        bucket: longhornBackups.name,
+        endpoint: longhornBackups.endpoint,
       },
     };
   }),
