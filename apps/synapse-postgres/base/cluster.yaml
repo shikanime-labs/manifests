@@ -29,10 +29,6 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: cnpg-backups
-  postgresql:
-    pg_hba:
-      - hostssl all synapse all scram-sha-256 clientcert=verify-full
-      - host all all all reject
   resources:
     requests:
       cpu: 50m
