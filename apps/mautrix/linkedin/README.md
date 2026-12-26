@@ -1,4 +1,4 @@
-# linkedin
+# Linkedin
 
 Mautrix bridge linking Matrix to LinkedIn, running dock.mau.dev/mautrix/linkedin
 as a single-replica StatefulSet. Serves the appservice API on :29341 with
@@ -10,7 +10,10 @@ appservice.
 ## Layout
 
 - `base/` — sts.yaml, svc.yaml (http :29341), netpol.yaml (synapse only),
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-linkedin`, netpol for tailscale-system.
+  httproute.yaml, vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml mounting the
+  `mautrix-linkedin` config secret, HTTPRoute hostname patches.
+- `overlays/nishir-tailnet/` — `mautrix-linkedin` secretGenerator for
+  config/doublepuppet/registration, envoyproxy.yaml and gatewayclass.yaml
+  exposing the Gateway through a tailscale-class Envoy LB at
+  `mautrix-linkedin-gateway.taila659a.ts.net`.

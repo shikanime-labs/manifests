@@ -1,4 +1,4 @@
-# whatsapp
+# Whatsapp
 
 Mautrix bridge linking Matrix to WhatsApp, running dock.mau.dev/mautrix/whatsapp
 as a single-replica StatefulSet. Serves the appservice API on :29318 with
@@ -10,7 +10,10 @@ appservice.
 ## Layout
 
 - `base/` — sts.yaml, svc.yaml (http :29318), netpol.yaml (synapse only),
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-whatsapp`, netpol for tailscale-system.
+  httproute.yaml, vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml mounting the
+  `mautrix-whatsapp` config secret, HTTPRoute hostname patches.
+- `overlays/nishir-tailnet/` — `mautrix-whatsapp` secretGenerator for
+  config/doublepuppet/registration, envoyproxy.yaml and gatewayclass.yaml
+  exposing the Gateway through a tailscale-class Envoy LB at
+  `mautrix-whatsapp-gateway.taila659a.ts.net`.

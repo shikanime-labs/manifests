@@ -1,4 +1,4 @@
-# llama-cpp
+# Llama Cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
 a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
@@ -80,62 +80,18 @@ The image carries no gfx1103 (Radeon 780M) kernels, so
 
 ## Envoy AI Gateway
 
-`base/` carries the Envoy AI Gateway objects. `Backend llama-cpp` points
-at the router Service (`llama-cpp.shikanime.svc.cluster.local:9931`).
-`AIGatewayRoute default` maps each route key to that backend at
-`priority: 0` and fails over to `nous` / `openrouter`; route timeouts are
-`0s` on the AIGatewayRoute and `600s` on the HTTPRoutes (long
-generations).
-
-The `inference` Gateway (overlay `nishir/`) terminates TLS for
-`inference.i.shikanime.studio` and stacks two auth layers: mTLS client
-certificates (`ClientTrafficPolicy inference`) and API keys
-(`SecurityPolicy inference-apikey`, Secret `inference-key`, headers
-sanitized before upstream). The same ClientTrafficPolicy raises the
-response buffer to 50Mi so embedding vectors clear the ext-proc 32KiB
-default.
-
-Remote providers: `nous` and `openrouter` are OpenAI-schema
-`AIServiceBackend`; OpenRouter needs `prefix: api/v1`. `z-ai` targets
-the CODING-PLAN endpoint with `prefix: api/coding/paas/v4`, `openai`
-targets the native OpenAI API, and `google` is OpenAI-schema against
-the AI Studio endpoint with `prefix: v1beta/openai`. Provider keys
-come from `BackendSecurityPolicy` objects bound to the generated
-`*-key` Secrets.
-
-### GLM (Z.ai)
-
-GLM rides the OpenAI-compatible endpoint only; see the request shape
-below with `x-ai-eg-model: z-ai/glm-5.4`. The `z-ai` `AIServiceBackend`
-reaches Z.ai on the coding-plan path. The Anthropic path
-`/anthropic/v1/messages` is not routed to Z.ai and falls through to
-the catch-all route.
-
-### OpenAI-compatible models
-
-```text
-POST https://inference.i.shikanime.studio/v1/chat/completions
-Headers: x-ai-eg-model: <provider/model>
-Body: { "model": "<provider/model>", "messages": [...] }
-```
-
-Served locally: `qwen/qwen3-embedding-4b`. The
-remaining routes go to remote providers only: `qwen/qwen4-35b-a3b` to
-`apps/halogen-flash` with the `shikanime/auto` alias falling back there
-after z-ai, Mistral and Albert, with the nous and openrouter deepseek
-tiers as the last resort, `z-ai/glm-5.4` and
-`z-ai/glm-5.3-flash` to the Z.ai coding-plan endpoint, `mistralai/*` to
-Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
-AI Studio endpoint, and the catch-all to nous/openrouter.
+`base/` carries the Envoy AI Gateway objects; `Backend llama-cpp` points at
+the router headless Service fqdn
+`llama-cpp-headless.shikanime.svc.cluster.local:9931`.
 
 ## Web UI
 
 The llama.cpp built-in chat UI (same `:9931` port) is exposed through the
-dedicated BYOD `llama-cpp` Gateway (`GatewayClass` + `EnvoyProxy` +
-`Gateway` in `overlays/nishir-tailnet/`, tailscale loadBalancerClass) at
+dedicated BYOD `llama-cpp` Gateway (`overlays/nishir/gateway.yaml`) at
 `llama-cpp.i.shikanime.studio` / `llama-cpp-gateway.taila659a.ts.net`, behind
 authelia OIDC (`SecurityPolicy llama-cpp-oidc-client`) with TLS from the
-`studio-shikanime-i-llama-cpp` Certificate. Browser
+`studio-shikanime-i-llama-cpp` Certificate; the tailscale `GatewayClass` +
+`EnvoyProxy` live in `apps/inference/overlays/nishir-tailnet/`. Browser
 `/v1` calls are split onto the `llama-cpp-api` HTTPRoute (with the overlay
 setting `LLAMA_ARG_CORS_ORIGINS=https://inference.i.shikanime.studio`) so
 they get 401 JSON with CORS headers instead of an OIDC redirect.
@@ -145,9 +101,4 @@ they get 401 JSON with CORS headers instead of an OIDC redirect.
 - `components/monitoring/` exposes the router `:9931/metrics` to vmagent
   (`VMServiceScrape llama-cpp`).
 - `vpa.yaml` targets the StatefulSet (`updateMode: InPlace`).
-- The router container requests 32Gi, sized from the removed 27B path's
-  resident set: 20.5 GiB of UD-Q6_K weights, the 1.9 GiB DFlash2
-  Q8_0 drafter, and the 8.5 GiB q8_0 KV of the 262144-token context (16
-  of the 65 layers carry KV, `full_attention_interval = 4`). One model
-  is resident at a time (`LLAMA_ARG_MODELS_MAX=1`); the 8.8 GiB
-  embedding path fits well under it.
+- The router container requests 10Gi memory and 63m cpu.

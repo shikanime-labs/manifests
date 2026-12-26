@@ -1,16 +1,18 @@
-# gitea-mirror
+# Gitea Mirror
 
 Auto-mirror of GitHub orgs/repos into Forgejo: a single-replica StatefulSet
 polling `GITEA_URL` (forgejo.shikanime.svc.cluster.local) into the
 `infinity-blackmirror` organization, with `AUTO_MIRROR_REPOS`,
 `MIRROR_ISSUES`/`LABELS`/`MILESTONES`/`PULL_REQUESTS`/`RELEASES`/`WIKI` and
 friends enabled. Serves a small web UI on :80 (pod port 4321) and stores state
-on a 2Gi PVC; the NetworkPolicy admits HTTP only from `tailscale-system`.
+on the 16Gi `data` volumeClaimTemplate.
 
 ## Layout
 
-- `base/` — sts.yaml (mirror env, :4321), svc.yaml (http :80), pvc.yaml (2Gi),
-  netpol.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch only.
-- `overlays/nishir-tailnet/` — Tailscale Ingress, netpol/sts patches (Tailscale
-  header auth, `BETTER_AUTH_*`), secretGenerator from `gitea-mirror/.enc.env`.
+- `base/` — httproute.yaml, sts.yaml (mirror env, :4321), svc.yaml (http :80),
+  vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml with
+  NODE_EXTRA_CA_CERTS + envFrom `gitea-mirror-env`, HTTPRoute patches.
+- `overlays/nishir-tailnet/` — tailscale EnvoyProxy + GatewayClass, labels,
+  HTTPRoute hostname appends for `gitea-mirror-gateway.taila659a.ts.net`,
+  secretGenerator from `gitea-mirror-env/.enc.env`.

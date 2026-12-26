@@ -1,4 +1,4 @@
-# signal
+# Signal
 
 Mautrix bridge linking Matrix to Signal, running dock.mau.dev/mautrix/signal as
 a single-replica StatefulSet. Serves the appservice API on :29328 with
@@ -10,7 +10,10 @@ appservice.
 ## Layout
 
 - `base/` — sts.yaml, svc.yaml (http :29328), netpol.yaml (synapse only),
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-signal`, netpol for tailscale-system.
+  httproute.yaml, vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml mounting the
+  `mautrix-signal` config secret, HTTPRoute hostname patches.
+- `overlays/nishir-tailnet/` — `mautrix-signal` secretGenerator for
+  config/doublepuppet/registration, envoyproxy.yaml and gatewayclass.yaml
+  exposing the Gateway through a tailscale-class Envoy LB at
+  `mautrix-signal-gateway.taila659a.ts.net`.
