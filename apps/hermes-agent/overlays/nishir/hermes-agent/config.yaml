@@ -121,11 +121,11 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
+  - model: mistralai/mistral-nano-latest
+    provider: shikanime
   - model: z-ai/glm-flash-latest
     provider: shikanime
   - model: shikanime/auto
-    provider: shikanime
-  - model: mistralai/mistral-nano-latest
     provider: shikanime
 matrix:
   allowed_rooms:
