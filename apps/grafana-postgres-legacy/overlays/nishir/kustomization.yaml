@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+namespace: monitoring-system
+secretGenerator:
+  - name: grafana-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - grafana-postgres-env/.enc.env
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: monitoring

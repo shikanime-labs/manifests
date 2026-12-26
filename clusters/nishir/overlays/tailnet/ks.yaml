@@ -118,7 +118,7 @@ spec:
       name: grafana-postgres
       namespace: monitoring-system
   interval: 10m
-  path: ./apps/grafana-postgres/overlays/nishir
+  path: ./apps/grafana-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -228,7 +228,7 @@ spec:
       name: authelia-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/authelia-postgres/overlays/nishir
+  path: ./apps/authelia-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -628,7 +628,7 @@ spec:
       name: lldap-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/lldap-postgres/overlays/nishir
+  path: ./apps/lldap-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1546,7 +1546,7 @@ spec:
       name: vaultwarden-postgres
       namespace: shikanime
   interval: 10m
-  path: ./apps/vaultwarden-postgres/overlays/nishir
+  path: ./apps/vaultwarden-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
