@@ -8,25 +8,31 @@ spec:
       containers:
         - name: immich
           env:
-            - name: DB_HOSTNAME
-              value: immich-rw.shikanime-postgres.svc.cluster.local
-            - name: DB_PORT
-              value: "5432"
-            - name: DB_SSL_MODE
-              value: verify-full
-            - name: DB_USERNAME_FILE
-              value: /run/secrets/immich-postgres/username
-            - name: DB_PASSWORD_FILE
-              value: /run/secrets/immich-postgres/password
-            - name: DB_DATABASE_NAME_FILE
-              value: /run/secrets/immich-postgres/database
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: immich-postgres-env
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: immich-postgres-env
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: immich-postgres-env
+                  key: database
+            - name: DB_URL
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@immich-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt&sslcert=/etc/ssl/postgres/tls.crt&sslkey=/etc/ssl/postgres/tls.key
             - name: DB_VECTOR_EXTENSION
               value: vectorchord
           volumeMounts:
-            - name: secrets
-              mountPath: /run/secrets/immich-postgres
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
               readOnly: true
       volumes:
-        - name: secrets
+        - name: postgres-tls
           secret:
-            secretName: immich-postgres-env
+            secretName: immich-postgres-tls
+            defaultMode: 0440

@@ -12,6 +12,8 @@ spec:
       secret:
         name: radarr-postgres-env
   certificates:
+    clientCASecret: radarr-tls
+    replicationTLSSecret: radarr-replication-tls
     serverCASecret: radarr-tls
     serverTLSSecret: radarr-tls
   enablePDB: false

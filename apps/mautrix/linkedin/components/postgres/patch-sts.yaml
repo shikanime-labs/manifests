@@ -8,8 +8,21 @@ spec:
       containers:
         - name: mautrix
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mautrix-linkedin-postgres-env
                   key: password
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: mautrix-linkedin-postgres-tls
+            defaultMode: 0440

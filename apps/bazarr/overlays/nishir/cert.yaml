@@ -15,3 +15,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bazarr-postgres
+  namespace: shikanime
+spec:
+  commonName: bazarr
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: bazarr-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

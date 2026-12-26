@@ -12,6 +12,8 @@ spec:
       secret:
         name: prowlarr-postgres-env
   certificates:
+    clientCASecret: prowlarr-tls
+    replicationTLSSecret: prowlarr-replication-tls
     serverCASecret: prowlarr-tls
     serverTLSSecret: prowlarr-tls
   enablePDB: false

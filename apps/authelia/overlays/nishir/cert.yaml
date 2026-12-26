@@ -39,6 +39,22 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
+  name: authelia-postgres
+  namespace: shikanime
+spec:
+  commonName: authelia
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: authelia-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
   name: authelia-valkey-client
   namespace: shikanime
 spec:

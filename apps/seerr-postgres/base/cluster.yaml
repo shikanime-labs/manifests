@@ -12,6 +12,8 @@ spec:
       secret:
         name: seerr-postgres-env
   certificates:
+    clientCASecret: seerr-tls
+    replicationTLSSecret: seerr-replication-tls
     serverCASecret: seerr-tls
     serverTLSSecret: seerr-tls
   enablePDB: false

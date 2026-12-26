@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-slack-postgres-env
   certificates:
+    clientCASecret: mautrix-slack-tls
+    replicationTLSSecret: mautrix-slack-replication-tls
     serverCASecret: mautrix-slack-tls
     serverTLSSecret: mautrix-slack-tls
   enablePDB: false

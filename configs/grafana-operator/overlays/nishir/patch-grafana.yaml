@@ -55,12 +55,19 @@ spec:
                 - name: cluster-ca
                   mountPath: /etc/ssl/nishir
                   readOnly: true
+                - name: postgres-tls
+                  mountPath: /etc/ssl/postgres
+                  readOnly: true
           securityContext:
             fsGroup: 10001
           volumes:
             - name: cluster-ca
               configMap:
                 name: nishir-cluster-ca
+            - name: postgres-tls
+              secret:
+                secretName: grafana-postgres-tls
+                defaultMode: 0440
   config:
     auth:
       disable_login_form: "true"
@@ -71,6 +78,8 @@ spec:
       user: grafana
       password: ${GRAFANA_DATABASE_PASSWORD}
       ca_cert_path: /etc/ssl/nishir/ca.crt
+      client_cert_path: /etc/ssl/postgres/tls.crt
+      client_key_path: /etc/ssl/postgres/tls.key
       ssl_mode: verify-full
     security:
       secret_key: ${GRAFANA_SECRET_KEY}

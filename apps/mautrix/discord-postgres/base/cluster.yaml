@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-discord-postgres-env
   certificates:
+    clientCASecret: mautrix-discord-tls
+    replicationTLSSecret: mautrix-discord-replication-tls
     serverCASecret: mautrix-discord-tls
     serverTLSSecret: mautrix-discord-tls
   enablePDB: false

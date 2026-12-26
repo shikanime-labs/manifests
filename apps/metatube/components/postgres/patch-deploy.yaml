@@ -8,6 +8,10 @@ spec:
       containers:
         - name: metatube
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -25,3 +29,12 @@ spec:
                   key: database
             - name: DSN
               value: postgres://$(DB_USER):$(DB_PASSWORD)@metatube-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: metatube-postgres-tls
+            defaultMode: 0440

@@ -12,6 +12,8 @@ spec:
       secret:
         name: honcho-postgres-env
   certificates:
+    clientCASecret: honcho-tls
+    replicationTLSSecret: honcho-replication-tls
     serverCASecret: honcho-tls
     serverTLSSecret: honcho-tls
   enablePDB: false

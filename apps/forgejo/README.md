@@ -12,7 +12,7 @@ gitea-mirror pods and the monitoring vmagent.
   svc.yaml (forgejo http + git ssh), pvc.yaml (128Gi), netpol.yaml, vpa.yaml.
 - `components/monitoring/` — vmservicescrape for metrics.
 - `components/tls/` — serving certs plus https Service port.
-- `overlays/nishir/` — cluster CA cert, monitoring/tls components, PVC and sts
-  patches (2.5GbE node affinity).
+- `overlays/nishir/` — cluster CA cert, monitoring/tls components, sts patch
+  that pins the pod to nalsha, where the only replica of its volume lives.
 - `overlays/nishir-tailnet/` — Tailscale Ingress, git Service on Tailscale
   (`tag:git`), app.ini from `forgejo/app.enc.ini`.

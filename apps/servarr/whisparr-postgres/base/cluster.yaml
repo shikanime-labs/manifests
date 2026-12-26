@@ -12,6 +12,8 @@ spec:
       secret:
         name: whisparr-postgres-env
   certificates:
+    clientCASecret: whisparr-tls
+    replicationTLSSecret: whisparr-replication-tls
     serverCASecret: whisparr-tls
     serverTLSSecret: whisparr-tls
   enablePDB: false

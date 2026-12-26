@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-whatsapp-postgres-env
   certificates:
+    clientCASecret: mautrix-whatsapp-tls
+    replicationTLSSecret: mautrix-whatsapp-replication-tls
     serverCASecret: mautrix-whatsapp-tls
     serverTLSSecret: mautrix-whatsapp-tls
   enablePDB: false

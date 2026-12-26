@@ -10,5 +10,18 @@ spec:
           env:
             - name: AUTHELIA_STORAGE_POSTGRES_ADDRESS
               value: tcp://authelia-rw.shikanime-postgres.svc.cluster.local:5432
+            - name: AUTHELIA_STORAGE_POSTGRES_TLS_CERTIFICATE_CHAIN_FILE
+              value: /etc/ssl/postgres/tls.crt
+            - name: AUTHELIA_STORAGE_POSTGRES_TLS_PRIVATE_KEY_FILE
+              value: /etc/ssl/postgres/tls.key
             - name: AUTHELIA_STORAGE_POSTGRES_TLS_SERVER_NAME
               value: authelia-rw.shikanime-postgres.svc.cluster.local
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: authelia-postgres-tls
+            defaultMode: 0440
