@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: whisper-cpp-headless
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/instance: whisper-cpp
+    app.kubernetes.io/name: whisper-cpp
+  ports:
+    - name: http
+      appProtocol: http
+      port: 8080
+      targetPort: http
