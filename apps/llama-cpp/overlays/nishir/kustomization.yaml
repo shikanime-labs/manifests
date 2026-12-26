@@ -1,14 +1,14 @@
 resources:
   - ../../base
-  - ../../components/monitoring
   - cert.yaml
   - gateway.yaml
   - gatewayconfig.yaml
-  - securitypolicy.yaml
   - netpol.yaml
 namespace: shikanime
-configurations:
-  - namereference.yaml
+components:
+  - ../../components/inference
+  - ../../components/monitoring
+  - ../../components/oidc
 secretGenerator:
   - name: llama-cpp-oidc-client
     envs:
@@ -81,13 +81,12 @@ patches:
       kind: HTTPRoute
   - patch: |-
       - op: add
-        path: /spec/parentRefs
+        path: /spec/oidc/provider
         value:
-          - name: inference
-            kind: Gateway
-            group: gateway.networking.k8s.io
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://llama-cpp.i.shikanime.studio/oauth2/callback
     target:
-      name: default
-      version: v1beta1
-      group: aigateway.envoyproxy.io
-      kind: AIGatewayRoute
+      name: llama-cpp-oidc-client
+      kind: SecurityPolicy

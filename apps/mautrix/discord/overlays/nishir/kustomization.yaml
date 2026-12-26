@@ -4,6 +4,7 @@ resources:
   - gateway.yaml
 components:
   - ../../../components/monitoring
+  - ../../components/postgres
 patches:
   - path: patch-sts.yaml
   - patch: |-

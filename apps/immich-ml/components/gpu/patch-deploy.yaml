@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: immich-ml
+spec:
+  template:
+    spec:
+      containers:
+        - name: immich-ml
+          securityContext:
+            allowPrivilegeEscalation: true
+            privileged: true
+          env:
+            - name: IMMICH_MACHINE_LEARNING_GPU_ACCELERATION
+              value: "true"
+          volumeMounts:
+            - name: dev-dri
+              mountPath: /dev/dri
+      volumes:
+        - name: dev-dri
+          hostPath:
+            type: Directory
+            path: /dev/dri

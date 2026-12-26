@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: sonarr-oidc-client
+spec:
+  targetRefs:
+    - name: sonarr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: sonarr
+    clientSecret:
+      name: sonarr-oidc-client

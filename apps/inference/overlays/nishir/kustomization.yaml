@@ -1,20 +1,13 @@
 resources:
   - ../../base
-  - ../../components/monitoring
-  - backendtrafficpolicy.yaml
   - cert.yaml
-  - envoyextensionpolicy.yaml
   - gateway.yaml
-  - gatewayconfig.yaml
-  - securitypolicy.yaml
 namespace: shikanime
-configurations:
-  - namereference.yaml
-configMapGenerator:
-  - name: inference-normalize-lua
-    namespace: shikanime
-    files:
-      - lua=inference-normalize/policy.lua
+components:
+  - ../../components/api-key
+  - ../../components/mcp
+  - ../../components/monitoring
+  - ../../components/normalize
 secretGenerator:
   - name: z-ai-key
     namespace: shikanime
@@ -80,3 +73,18 @@ patches:
       version: v1beta1
       group: aigateway.envoyproxy.io
       kind: AIGatewayRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - inference.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: inference
+            kind: Gateway
+            group: gateway.networking.k8s.io
+    target:
+      version: v1beta1
+      group: aigateway.envoyproxy.io
+      kind: MCPRoute

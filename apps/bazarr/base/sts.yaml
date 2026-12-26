@@ -21,32 +21,6 @@ spec:
       containers:
         - name: bazarr
           image: bazarr
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: TZ
-              value: Europe/Paris
-            - name: POSTGRES_ENABLED
-              value: "true"
-            - name: POSTGRES_HOST
-              value: bazarr-postgres
-            - name: POSTGRES_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: username
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: password
-            - name: POSTGRES_DATABASE
-              valueFrom:
-                secretKeyRef:
-                  name: bazarr-postgres-env
-                  key: database
           livenessProbe:
             initialDelaySeconds: 60
             tcpSocket:
@@ -83,33 +57,35 @@ spec:
                 - SETGID
                 - SETUID
             readOnlyRootFilesystem: false
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/config.yaml
-            - /mnt/config/config.yaml
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-            - name: rclone-config
-              mountPath: /config/rclone/rclone.conf
-              readOnly: true
-              subPath: rclone.conf
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: Europe/Paris
+            - name: POSTGRES_ENABLED
+              value: "true"
+            - name: POSTGRES_HOST
+              value: bazarr-postgres
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: password
+            - name: POSTGRES_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-env
+                  key: database
       securityContext:
         fsGroup: 1000
       volumes:
-        - name: rclone-config
-          configMap:
-            name: bazarr-rclone
         - name: run
           emptyDir:
             medium: Memory

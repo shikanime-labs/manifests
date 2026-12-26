@@ -21,12 +21,6 @@ spec:
       containers:
         - name: synapse
           image: synapse
-          env:
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: synapse-postgres-env
-                  key: password
           volumeMounts:
             - name: data
               mountPath: /data

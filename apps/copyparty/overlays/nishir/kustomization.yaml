@@ -2,16 +2,14 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
 components:
   - ../../components/ftp
   - ../../components/ftps
+  - ../../components/oidc
   - ../../components/sftp
   - ../../components/tls
   - ../../components/zeroconf
-configurations:
-  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -624,6 +622,30 @@ patches:
     target:
       name: copyparty-ftp-data-12058
       kind: TCPRoute
+  # Scope the OIDC session cookie to the parent domain: host-scoped cookies were
+  # not persisted by the browser across the redirect round-trip, so every
+  # post-login request came back with oauth.missing_credentials.
+  - patch: |-
+      - op: add
+        path: /spec/oidc/cookieDomain
+        value: i.shikanime.studio
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://copyparty.i.shikanime.studio/oauth2/callback
+      - op: add
+        path: /spec/jwt/providers/0/issuer
+        value: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/jwt/providers/0/remoteJWKS
+        value:
+          uri: https://accounts.i.shikanime.studio/jwks.json
+    target:
+      name: copyparty-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: copyparty-oidc-client
     envs:

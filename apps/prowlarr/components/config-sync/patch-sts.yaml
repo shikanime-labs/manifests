@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: prowlarr
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: config-sync
+          image: rclone
+          args:
+            - copyto
+            - --copy-links
+            - /mnt/startup-config/config.xml
+            - /mnt/config/config.xml
+          command:
+            - rclone
+          volumeMounts:
+            - name: startup-config
+              mountPath: /mnt/startup-config
+              readOnly: true
+            - name: config
+              mountPath: /mnt/config
+          securityContext:
+            capabilities:
+              add:
+                - FOWNER
+      volumes:
+        - name: startup-config
+          secret:
+            secretName: prowlarr

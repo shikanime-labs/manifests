@@ -1,10 +1,12 @@
 resources:
   - ../../base
+  - backendtlspolicy.yaml
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
+  - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-sts.yaml

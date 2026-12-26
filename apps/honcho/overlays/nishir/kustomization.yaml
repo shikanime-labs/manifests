@@ -5,6 +5,7 @@ resources:
 namespace: shikanime
 components:
   - ../../components/monitoring
+  - ../../components/postgres
 patches:
   - path: patch-deploy.yaml
   - patch: |-

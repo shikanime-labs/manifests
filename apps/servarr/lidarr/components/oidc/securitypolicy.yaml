@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: lidarr-oidc-client
+spec:
+  targetRefs:
+    - name: lidarr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: lidarr
+    clientSecret:
+      name: lidarr-oidc-client

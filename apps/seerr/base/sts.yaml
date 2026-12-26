@@ -18,46 +18,9 @@ spec:
         app.kubernetes.io/instance: seerr
         app.kubernetes.io/name: seerr
     spec:
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/settings.json
-            - /mnt/config/settings.json
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
       containers:
         - name: seerr
           image: seerr
-          env:
-            - name: DB_TYPE
-              value: postgres
-            - name: DB_HOST
-              value: seerr-postgres
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: seerr-postgres-env
-                  key: username
-            - name: DB_PASS
-              valueFrom:
-                secretKeyRef:
-                  name: seerr-postgres-env
-                  key: password
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: seerr-postgres-env
-                  key: database
           resources:
             requests:
               cpu: 25m
