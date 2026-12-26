@@ -15,9 +15,9 @@ spec:
           annotations:
             summary: "{{ $labels.pod }} has failed to archive transaction logs for 15 minutes"
         - alert: PostgresWALGrowing
-          expr: cnpg_collector_pg_wal{value="size"} > 2 * 1024 * 1024 * 1024
+          expr: cnpg_collector_pg_wal{value="count"} > ignoring(value) 1.5 * cnpg_collector_pg_wal{value="max"}
           for: 15m
           labels:
             severity: warning
           annotations:
-            summary: "{{ $labels.pod }} has kept more than 2 GiB of transaction logs for 15 minutes"
+            summary: "{{ $labels.pod }} has kept over 1.5 times its max_wal_size of transaction logs for 15 minutes"
