@@ -50,5 +50,15 @@ spec:
           configMap:
             name: hermes-agent
         - name: managed
-          secret:
-            secretName: hermes-agent-managed
+          projected:
+            sources:
+              - configMap:
+                  name: hermes-agent
+                  items:
+                    - key: managed.yaml
+                      path: config.yaml
+              - secret:
+                  name: hermes-agent
+                  items:
+                    - key: INFERENCE_API_KEY
+                      path: INFERENCE_API_KEY

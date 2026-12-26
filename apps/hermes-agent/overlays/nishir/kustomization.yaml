@@ -129,6 +129,7 @@ configMapGenerator:
     files:
       - hermes-agent/SOUL.md
       - hermes-agent/config.yaml
+      - hermes-agent/managed.yaml
 secretGenerator:
   - name: hermes-agent
     envs:
@@ -142,6 +143,3 @@ secretGenerator:
   - name: hermes-agent-himalaya
     files:
       - config.toml=hermes-agent/himalaya.toml.enc.json
-  - name: hermes-agent-managed
-    files:
-      - .env=hermes-agent-managed/.enc.env
