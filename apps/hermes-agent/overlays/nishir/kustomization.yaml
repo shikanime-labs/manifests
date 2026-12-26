@@ -101,3 +101,6 @@ secretGenerator:
   - name: hermes-agent
     envs:
       - hermes-agent/.enc.env
+  - name: hermes-agent-gh
+    files:
+      - hosts.yml=hermes-agent/hosts.enc.yaml

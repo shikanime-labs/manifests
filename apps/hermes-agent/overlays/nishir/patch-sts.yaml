@@ -18,6 +18,8 @@ spec:
               value: imap.gmail.com
             - name: EMAIL_SMTP_HOST
               value: smtp.gmail.com
+            - name: GH_CONFIG_DIR
+              value: /etc/hermes-agent/gh
             - name: GIT_AUTHOR_EMAIL
               value: 243783539+yorha-operator@users.noreply.github.com
             - name: GIT_AUTHOR_NAME
@@ -66,5 +68,8 @@ spec:
                   items:
                     - key: EMAIL_PASSWORD
                       path: email-password
-                    - key: GITHUB_TOKEN
-                      path: github-token
+              - secret:
+                  name: hermes-agent-gh
+                  items:
+                    - key: hosts.yml
+                      path: gh/hosts.yml
