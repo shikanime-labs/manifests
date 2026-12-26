@@ -51,10 +51,12 @@ hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
 
 `HERMES_HOME` is `/var/hermes`. The commands Hermes runs get
 `/var/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
-mounted in its `.config`. A new claim needs `cron`, `logs`, `memories`,
-`sessions` and `home/.config`, owned by 65532, before the first start:
-`HERMES_MANAGED` stops Hermes from creating the first four, and Kubernetes
-would create the last one as root.
+mounted in its `.config`. Each profile's `home` is a link to that folder.
+
+A new claim needs `cron`, `logs`, `memories`, `sessions` and `home/.config`
+before the first start: `HERMES_MANAGED` stops Hermes from creating the first
+four, and Kubernetes would create the last one as root. They and the claim's
+own folder must belong to 65532, or Hermes refuses its control socket.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.
