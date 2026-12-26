@@ -6,12 +6,6 @@ spec:
   bootstrap:
     initdb:
       database: immich
-      import:
-        databases:
-          - immich
-        source:
-          externalCluster: immich-postgres
-        type: microservice
       icuLocale: en-US
       localeCType: C.UTF-8
       localeCollate: C.UTF-8
@@ -23,15 +17,6 @@ spec:
     serverCASecret: immich-tls
     serverTLSSecret: immich-tls
   enablePDB: false
-  externalClusters:
-    - name: immich-postgres
-      connectionParameters:
-        dbname: immich
-        host: immich-postgres.shikanime.svc.cluster.local
-        user: immich
-      password:
-        name: immich-postgres-env
-        key: password
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
   instances: 1
   managed:

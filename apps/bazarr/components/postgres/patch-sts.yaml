@@ -8,6 +8,8 @@ spec:
       containers:
         - name: bazarr
           env:
+            - name: PGSSLCERT
+              value: /tmp/no-client-cert.crt
             - name: PGSSLMODE
               value: verify-full
             - name: PGSSLROOTCERT
