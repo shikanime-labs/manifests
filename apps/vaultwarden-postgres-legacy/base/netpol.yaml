@@ -8,12 +8,6 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: vaultwarden
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: vaultwarden
       ports:
         - port: postgres
   podSelector:
