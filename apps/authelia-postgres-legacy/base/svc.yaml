@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: authelia-postgres
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  ports:
+    - name: postgres
+      appProtocol: postgresql
+      port: 5432
+      targetPort: postgres
+  selector:
+    app.kubernetes.io/instance: authelia-postgres
+    app.kubernetes.io/name: postgres
