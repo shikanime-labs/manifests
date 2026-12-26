@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: lldap
+spec:
+  commonName: lldap-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - lldap-rw
+    - lldap-rw.shikanime-postgres
+    - lldap-rw.shikanime-postgres.svc
+    - lldap-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: lldap-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

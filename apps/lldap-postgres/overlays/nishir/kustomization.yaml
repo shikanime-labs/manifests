@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: lldap-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - lldap-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: lldap
