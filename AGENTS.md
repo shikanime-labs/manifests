@@ -185,8 +185,13 @@ files.
 - SOPS uses per-app `encrypted_regex` rules (defined in `flake.nix`); only
   matched keys are ciphertext, the rest of the file stays plaintext.
 - Encrypted files use the `*.enc.*` naming pattern (e.g. `.enc.env`,
-  `config.enc.yaml`, `LDAP-Auth.enc.xml`), including leading-dot files such as
+  `config.enc.yaml`), including leading-dot files such as
   `apps/lldap/overlays/nishir/lldap/.enc.env`.
+- Files in a format SOPS does not support (XML, TOML, PEM, ...) are encrypted
+  whole and named `<name>.<ext>.enc.json` (e.g. `LDAP-Auth.xml.enc.json`). Map
+  them to the original name in `secretGenerator`
+  (`LDAP-Auth.xml=jellyfin-ldap/LDAP-Auth.xml.enc.json`): Flux picks the format
+  from that key.
 - Flux decrypts `.enc.*` transparently via its SOPS integration at reconcile
   time; no manual filename stripping is performed or committed.
 - Secret files live in a **subfolder named after the secret** (e.g.

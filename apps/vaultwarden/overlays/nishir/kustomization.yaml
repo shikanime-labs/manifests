@@ -40,4 +40,4 @@ secretGenerator:
       - vaultwarden-env/.enc.env
   - name: vaultwarden-rsa-key
     files:
-      - rsa_key.pem=vaultwarden-rsa-key/rsa_key.enc.pem
+      - rsa_key.pem=vaultwarden-rsa-key/rsa_key.pem.enc.json
