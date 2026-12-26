@@ -54,8 +54,7 @@ spec:
             - llm
             - --model=nemochonk-nano-95b-a7b-q4
             - --served-model-name=nemochonk-nano-95b-a7b
-            - --context=262144
-            - --sessions=8
+            - --sessions=4
             - --max-tokens=16384
             - --cache-ram-bytes=17179869184
             - --cache-disk=/home/gufo/.cache/prompt

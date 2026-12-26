@@ -16,17 +16,22 @@ Estimates from Gufo 0.45.0's documentation and source:
 | Part                                         | Size    |
 | -------------------------------------------- | ------- |
 | Weights, MTP layer and vision projector      | ~58 GiB |
-| 8 full sessions, 11,520 bytes a token        | ~23 GiB |
+| 4 full sessions, 11,520 bytes a token        | ~45 GiB |
 | Prompt cache in RAM (`--cache-ram-bytes`)    | 16 GiB  |
 | Scratch for long prompts, released when idle | ~10 GiB |
 
 Measured on 2026-12-26 with idle sessions: 69.7 GiB of GPU memory on each node,
-with 47 GiB (kushira) and 45 GiB (sashina) still available. Eight full sessions
-have not been measured.
+with 47 GiB (kushira) and 45 GiB (sashina) still available. Full sessions have
+not been measured.
+
+`--context` is not set, so Gufo takes the model's own context, 1,048,576 tokens
+for this one, and follows a model change. Longer prompts are refused with a 400.
+Four full sessions may not fit beside the rest: Gufo then shares the memory
+between them, and requests that don't fit wait. Session memory is mapped as it
+is written, so shorter conversations take less.
 
 GPU pages carry no memcg charge, so the 112Gi request is the only thing that
-reserves this memory. Session memory is mapped as it is written. Above
-`--context`, a prompt is refused with a 400.
+reserves this memory.
 
 ## Storage
 
