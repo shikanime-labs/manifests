@@ -427,18 +427,24 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: meta
+        - name: z-ai
           priority: 0
-          modelNameOverride: muse-ember-1.1
-        - name: gufo
+          modelNameOverride: glm-5.3-flash
+        - name: mistral
           priority: 1
-          modelNameOverride: nemochonk-nano-95b-a7b
-        - name: nous
+          modelNameOverride: mistral-5-flash
+        - name: gufo
           priority: 2
-          modelNameOverride: meta/muse-ember-1.1
-        - name: openrouter
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: deepseek
           priority: 3
-          modelNameOverride: meta/muse-ember-1.1
+          modelNameOverride: deepseek-flash
+        - name: nous
+          priority: 4
+          modelNameOverride: ~z-ai/glm-flash-latest
+        - name: openrouter
+          priority: 5
+          modelNameOverride: ~z-ai/glm-flash-latest
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -447,21 +453,25 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
+      streamIdleTimeout: 3600s
       backendRefs:
         - name: z-ai
           priority: 0
           modelNameOverride: glm-5.4
         - name: mistral
           priority: 1
-          modelNameOverride: mistral-large-4
-        - name: deepseek
+          modelNameOverride: mistral-5-flash
+        - name: gufo
           priority: 2
-          modelNameOverride: deepseek-v4-pro
-        - name: nous
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: deepseek
           priority: 3
+          modelNameOverride: deepseek-flash
+        - name: nous
+          priority: 4
           modelNameOverride: ~z-ai/glm-latest
         - name: openrouter
-          priority: 4
+          priority: 5
           modelNameOverride: ~z-ai/glm-latest
     - matches:
         - headers:
