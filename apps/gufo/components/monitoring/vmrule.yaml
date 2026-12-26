@@ -1,0 +1,51 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: gufo
+spec:
+  groups:
+    - name: gufo
+      rules:
+        - alert: GufoDown
+          expr: up{job="gufo"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: gufo has been down for 5 minutes
+        - alert: GufoGpuQueuesEvicted
+          expr: increase(gufo_device_lost_total[30m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.instance }} hit a confirmed GPU context loss in 30m: the runtime lost its device context and aborted every in-flight request. This is the #3079 stall class as an event, not a crash; the node's memory budget line is what moved, and #3084/#3086 own the memory.
+        - alert: GufoQueueSaturated
+          expr: >-
+            histogram_quantile(0.99, sum by (le) (rate(gufo_request_queue_seconds_bucket[15m]))) > 300
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.instance }} has queued requests past 300s for 15m. Demand exceeds the admitted slots; check gufo_request_preemptions_total for requests the runtime already stopped.
+        - alert: GufoDrops
+          expr: |
+            sum by (pod) (rate(gufo_request_preemptions_total[10m])
+              / clamp_min(rate(gufo_request_success_total[10m])
+                + rate(gufo_request_preemptions_total[10m]), 0.01)) > 0.05
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.pod }} is dropping {{ $value | humanizePercentage }} of admitted requests — the runtime stopped them to free shared session state. Capacity, not faults: check GufoQueueSaturated and gufo_shared_state_waits_total for which bound.
+        - alert: GufoPoolWaiting
+          expr: increase(gufo_shared_state_waits_total[15m]) > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.pod }} held requests waiting for shared session state for 15m — the shared state is the binding constraint and preemptions follow. This signature preceded the #3143 pool raise.

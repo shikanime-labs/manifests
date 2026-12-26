@@ -135,4 +135,4 @@ spec:
             severity: critical
           annotations:
             summary: >-
-              {{ $labels.instance }} has {{ $value | printf "%.1f" }} percent memory available. halogen-flash's GTT pages carry no memcg charge, so the kubelet reads tens of GiB free while the kernel thrashes; at this floor Longhorn engines and StatefulSets on the node die (manifests#4069). Restart statefulset/halogen-flash to reset the GTT working set; the structural fix is to dedicate the node to halogen.
+              {{ $labels.instance }} has {{ $value | printf "%.1f" }} percent memory available. gufo's GTT pages carry no memcg charge, so the kubelet reads tens of GiB free while the kernel thrashes; at this floor Longhorn engines and StatefulSets on the node die (manifests#4069). Restart statefulset/gufo to reset the GTT working set; the structural fix is to dedicate the node to halogen.

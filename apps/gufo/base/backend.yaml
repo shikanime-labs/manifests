@@ -1,9 +1,9 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
-  name: halogen-flash
+  name: gufo
 spec:
   endpoints:
     - fqdn:
-        hostname: halogen-flash-headless.shikanime.svc.cluster.local
+        hostname: gufo-headless.shikanime.svc.cluster.local
         port: 8731

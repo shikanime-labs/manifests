@@ -1,0 +1,11 @@
+resources:
+  - aiservicebackend.yaml
+  - backend.yaml
+  - backendtrafficpolicy.yaml
+  - sts.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: gufo
+    newName: ghcr.io/gufo-org/toolboxes/gufo-runtime
+    newTag: 0.45.0@sha256:1a01863b63d4342e5c0f2ca0fc2be33e152421cee1f3f1ffc2b1a37603d25946
