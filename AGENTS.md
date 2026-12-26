@@ -112,7 +112,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   issuer, policy wiring, and listener/service patches; the cluster overlay
   composes the component
 - Resources in a base are one kind per file, named
-  `<short-kube-resource-name>.yaml`, listed sorted
+  `<short-kube-resource-name>.yaml`, listed sorted. Several resources of one
+  kind are separate documents in that file
 - Monitoring: `components/monitoring/` carries the app's
   `vmservicescrape.yaml`, `netpol.yaml`, and `vmrule.yaml`; the overlay
   composes it via `components:` and owns the namespace. Every app that
