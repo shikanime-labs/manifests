@@ -71,7 +71,7 @@ patches:
 secretGenerator:
   - name: qbittorrent
     files:
-      - qBittorrent.conf=qbittorrent/qBittorrent.enc.conf
+      - qBittorrent.conf=qbittorrent/qBittorrent.conf.enc.json
   - name: qbittorrent-oidc-client
     envs:
       - qbittorrent-oidc-client/.enc.env

@@ -116,11 +116,6 @@
                             key_groups = keyGroup;
                           }
                           {
-                            path_regex = "apps/qbittorrent/overlays/${env.name}(.*)?/qbittorrent/qBittorrent\\.enc\\.conf";
-                            encrypted_regex = "^(WebUI\\\\Password_PBKDF2|MailNotification\\\\password|WebUI\\\\ServerDomains)$";
-                            key_groups = keyGroup;
-                          }
-                          {
                             path_regex = "apps/hermes-agent/gateway/overlays/${env.name}(.*)?/hermes-agent-ssh/id_ed25519\\.enc\\.yaml";
                             key_groups = keyGroup;
                           }
@@ -204,10 +199,7 @@
 
               treefmt.config.settings = {
                 formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
-                global.excludes = [
-                  "*.excalidraw"
-                  "*.enc.xml"
-                ];
+                global.excludes = [ "*.excalidraw" ];
               };
             };
           };
