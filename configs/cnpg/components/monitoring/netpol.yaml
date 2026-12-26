@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cnpg-metrics
+  namespace: shikanime-postgres
+spec:
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vmagent
+      ports:
+        - port: metrics
+  podSelector:
+    matchExpressions:
+      - key: cnpg.io/podRole
+        operator: In
+        values:
+          - instance
+  policyTypes:
+    - Ingress

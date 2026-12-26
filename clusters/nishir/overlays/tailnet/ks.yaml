@@ -1123,8 +1123,8 @@ spec:
   dependsOn:
     - name: apps-metatube-postgres
     - name: config-cnpg
-    - name: config-longhorn
     - name: infrastructure-cert-manager
+    - name: infrastructure-local-path-provisioner
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster

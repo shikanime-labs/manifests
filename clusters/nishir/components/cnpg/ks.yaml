@@ -40,6 +40,7 @@ spec:
   deletionPolicy: Orphan
   dependsOn:
     - name: infrastructure-cnpg
+    - name: infrastructure-victoria-metrics
   interval: 10m
   path: ./configs/cnpg/overlays/nishir
   prune: true
