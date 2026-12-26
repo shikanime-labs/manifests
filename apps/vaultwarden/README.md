@@ -2,7 +2,7 @@
 
 Bitwarden-compatible password manager: a two-replica Deployment serving HTTPS
 with env from the SOPS-encrypted `vaultwarden-env` Secret. The database is
-`vaultwarden-postgres`. Both replicas sign tokens with the key in the
+`apps/vaultwarden-postgres`. Both replicas sign tokens with the key in the
 `vaultwarden-rsa-key` Secret, and share attachments and Sends on the
 `vaultwarden-uploads` PVC (512Mi, ReadWriteMany).
 

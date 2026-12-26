@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: vaultwarden-postgres-env
+    type: kubernetes.io/basic-auth
+    envs:
+      - vaultwarden-postgres-env/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: vaultwarden

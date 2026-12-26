@@ -11,13 +11,21 @@ spec:
             - secretRef:
                 name: vaultwarden-env
           env:
+            - name: PGSSLROOTCERT
+              value: /etc/ssl/nishir/ca.crt
             - name: RSA_KEY_FILENAME
               value: /etc/vaultwarden/rsa_key
           volumeMounts:
+            - name: cluster-ca
+              mountPath: /etc/ssl/nishir
+              readOnly: true
             - name: rsa-key
               mountPath: /etc/vaultwarden
               readOnly: true
       volumes:
+        - name: cluster-ca
+          configMap:
+            name: nishir-cluster-ca
         - name: rsa-key
           secret:
             secretName: vaultwarden-rsa-key
