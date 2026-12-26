@@ -11,7 +11,7 @@ projector. The weights are under the
 
 ## Memory
 
-Estimates from Gufo 0.45.0's documentation and source, not yet measured here:
+Estimates from Gufo 0.45.0's documentation and source:
 
 | Part                                         | Size    |
 | -------------------------------------------- | ------- |
@@ -19,6 +19,10 @@ Estimates from Gufo 0.45.0's documentation and source, not yet measured here:
 | 8 full sessions, 11,520 bytes a token        | ~23 GiB |
 | Prompt cache in RAM (`--cache-ram-bytes`)    | 16 GiB  |
 | Scratch for long prompts, released when idle | ~10 GiB |
+
+Measured on 2026-12-26 with idle sessions: 69.7 GiB of GPU memory on each node,
+with 47 GiB (kushira) and 45 GiB (sashina) still available. Eight full sessions
+have not been measured.
 
 GPU pages carry no memcg charge, so the 112Gi request is the only thing that
 reserves this memory. Session memory is mapped as it is written. Above
