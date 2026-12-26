@@ -1,0 +1,16 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: cnpg
+  namespace: shikanime-postgres
+  labels:
+    app.kubernetes.io/part-of: dashboards
+spec:
+  url: https://raw.githubusercontent.com/cloudnative-pg/grafana-dashboards/cluster-v0.0.6/charts/cluster/grafana-dashboard.json
+  allowCrossNamespaceImport: true
+  datasources:
+    - datasourceName: VictoriaMetrics
+      inputName: DS_PROMETHEUS
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana

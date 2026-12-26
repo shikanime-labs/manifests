@@ -1,3 +1,4 @@
+---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMPodScrape
 metadata:
@@ -12,3 +13,21 @@ spec:
   selector:
     matchLabels:
       cnpg.io/podRole: instance
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: cnpg-operator
+  namespace: shikanime-postgres
+spec:
+  namespaceSelector:
+    matchNames:
+      - cnpg-system
+  podMetricsEndpoints:
+    - interval: 60s
+      path: /metrics
+      port: metrics
+      scrapeTimeout: 30s
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cloudnative-pg
