@@ -9,6 +9,6 @@ ephemeral emptyDirs (cache-huggingface, cache-matplotlib, config-matplotlib).
 
 - `base/` — Deployment, Service, NetworkPolicy, VPA.
 - `overlays/nishir/` — OpenVINO (`*-openvino` image) ML hardware acceleration:
-  /dev/dri hostPath + privileged container, QSV node affinity,
+  one `gpu.intel.com/i915`, QSV node affinity,
   `IMMICH_MACHINE_LEARNING_GPU_ACCELERATION=true`.
 - `overlays/nishir-tailnet/` — `nishir-media` labels.
