@@ -32,9 +32,9 @@ spec:
               {{ $labels.instance }} has queued requests past 300s for 15m. Demand exceeds the admitted slots; check gufo_request_preemptions_total for requests the runtime already stopped.
         - alert: HalogenFlashDrops
           expr: |
-            sum by (pod) (1 - (rate(gufo_request_success_total[10m])
+            sum by (pod) (rate(gufo_request_preemptions_total[10m])
               / clamp_min(rate(gufo_request_success_total[10m])
-                + rate(gufo_request_preemptions_total[10m]), 0.01))) > 0.05
+                + rate(gufo_request_preemptions_total[10m]), 0.01)) > 0.05
           for: 10m
           labels:
             severity: warning
