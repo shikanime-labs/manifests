@@ -13,8 +13,8 @@ spec:
       scrapeTimeout: 30s
       relabelConfigs:
         - sourceLabels: [__meta_kubernetes_service_name]
-          regex: gufo-headless
-          action: drop
+          regex: gufo
+          action: keep
   namespaceSelector:
     matchNames:
       - shikanime

@@ -7,3 +7,23 @@ spec:
     - fqdn:
         hostname: gufo-headless.shikanime.svc.cluster.local
         port: 8731
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: gufo-0
+spec:
+  endpoints:
+    - fqdn:
+        hostname: gufo-0.shikanime.svc.cluster.local
+        port: 8731
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: gufo-1
+spec:
+  endpoints:
+    - fqdn:
+        hostname: gufo-1.shikanime.svc.cluster.local
+        port: 8731

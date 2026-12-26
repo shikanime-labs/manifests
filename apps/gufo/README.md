@@ -40,8 +40,8 @@ image user's default paths.
 - `base/` — StatefulSet (2 replicas, one pod per Strix Halo node via
   `podAntiAffinity` on `kubernetes.io/hostname`), Service + headless Service,
   VPA.
-- `components/inference/` — Envoy `Backend`, `AIServiceBackend` and
-  `BackendTrafficPolicy`.
+- `components/inference/` — Envoy `Backend`, `AIServiceBackend` and a Service
+  per replica.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
   vmagent netpol ingress. Its panels are on the Inference dashboard.
 - `overlays/nishir/` — both components, gateway netpol.
@@ -53,7 +53,9 @@ image user's default paths.
 openrouter, which serve the same model. `shikanime/flash-auto` and
 `shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash.
 
-Each replica holds its own prompt cache, so the gateway hash-rings the pod
-endpoints on `x-session-id` (`backendtrafficpolicy.yaml`): every turn carrying
-the header stays on one replica, requests without it balance normally. hermes
-ships the value per conversation (`session_affinity_header`).
+Each replica holds its own prompt cache, so `mistralai/mistral-nano-latest` has
+three rules: the last character of `x-session-id` picks the replica, the other
+one is the first fallback, and requests without the header balance over both.
+Consistent hashing would pick a replica too, but Envoy then never retries on
+another provider. hermes ships the value per conversation
+(`session_affinity_header`).
