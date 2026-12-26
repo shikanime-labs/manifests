@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: honcho
+spec:
+  name: honcho
+  cluster:
+    name: honcho
+  extensions:
+    - name: btree_gin
+    - name: pg_trgm
+    - name: vector
+  owner: honcho

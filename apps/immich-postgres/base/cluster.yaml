@@ -12,8 +12,10 @@ spec:
         source:
           externalCluster: immich-postgres
         type: microservice
-      localeCType: en_US.utf8
-      localeCollate: en_US.utf8
+      icuLocale: en-US
+      localeCType: C.UTF-8
+      localeCollate: C.UTF-8
+      localeProvider: icu
       owner: immich
       secret:
         name: immich-postgres-env
@@ -30,7 +32,7 @@ spec:
       password:
         name: immich-postgres-env
         key: password
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.15-1.1.1@sha256:f5a17fa05faf25e81304ee95e9f920d8ae077ac4a4ef0a1251e09c7197cbb236
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
   instances: 1
   managed:
     roles:
@@ -48,6 +50,17 @@ spec:
       parameters:
         barmanObjectName: cnpg-backups
   postgresql:
+    extensions:
+      - name: pgvector
+        image:
+          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie@sha256:15b5b18ae018529f6b68045affa6cbeb36bbda63079451a215e51b3ae85b64a7
+      - name: vchord
+        image:
+          reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1@sha256:bdea43bed2a414e21bbf71767bf6f0739747ac480b267b51772dc214ac28dcb3
+        dynamic_library_path:
+          - usr/lib/postgresql/18/lib
+        extension_control_path:
+          - usr/share/postgresql/18
     parameters:
       autovacuum_analyze_scale_factor: "0.05"
       autovacuum_vacuum_cost_limit: "1000"
@@ -62,7 +75,7 @@ spec:
       wal_keep_size: 128MB
       work_mem: 16MB
     shared_preload_libraries:
-      - vchord.so
+      - vchord
   resources:
     requests:
       cpu: 50m
