@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: generic-device-plugin
+  namespace: generic-device-plugin-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: generic-device-plugin
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: generic-device-plugin
+        minAllowed:
+          memory: 32Mi
+        maxAllowed:
+          memory: 128Mi
