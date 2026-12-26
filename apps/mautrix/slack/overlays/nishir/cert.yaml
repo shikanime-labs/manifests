@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-slack
   namespace: shikanime
 spec:
-  commonName: mautrix-slack.i.shikanime.studio
+  commonName: slack.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-slack.i.shikanime.studio
+    - slack.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer

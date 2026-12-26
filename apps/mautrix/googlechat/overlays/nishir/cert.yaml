@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-googlechat
   namespace: shikanime
 spec:
-  commonName: mautrix-googlechat.i.shikanime.studio
+  commonName: googlechat.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-googlechat.i.shikanime.studio
+    - googlechat.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
