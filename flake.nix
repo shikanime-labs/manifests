@@ -164,11 +164,7 @@
               ];
 
               gitignore = {
-                content = [
-                  ".alchemy/"
-                  "# graft's local graph cache — regenerable, not committed (run `graft build`)."
-                  "/graft/"
-                ];
+                content = [ ".alchemy/" ];
                 templates = [ "gh:Node" ];
               };
 
