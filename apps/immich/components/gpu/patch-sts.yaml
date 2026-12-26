@@ -7,14 +7,6 @@ spec:
     spec:
       containers:
         - name: immich
-          securityContext:
-            allowPrivilegeEscalation: true
-            privileged: true
-          volumeMounts:
-            - name: dev-dri
-              mountPath: /dev/dri
-      volumes:
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
+          resources:
+            limits:
+              gpu.intel.com/i915: 1
