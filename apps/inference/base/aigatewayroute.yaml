@@ -53,15 +53,19 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
+      streamIdleTimeout: 3600s
       backendRefs:
-        - name: mistral
+        - name: gufo
           priority: 0
+          modelNameOverride: nemochonk-nano-95b-a7b
+        - name: mistral
+          priority: 1
           modelNameOverride: mistral-5-nano
         - name: nous
-          priority: 1
+          priority: 2
           modelNameOverride: mistralai/mistral-5-nano
         - name: openrouter
-          priority: 2
+          priority: 3
           modelNameOverride: mistralai/mistral-5-nano
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
@@ -81,14 +85,11 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: halogen-flash
-          priority: 0
-          modelNameOverride: halogen-qwen4-35b-a3b
         - name: nous
-          priority: 1
+          priority: 0
           modelNameOverride: qwen/qwen4-35b-a3b
         - name: openrouter
-          priority: 2
+          priority: 1
           modelNameOverride: qwen/qwen4-35b-a3b
     - matches:
         - headers:
@@ -455,9 +456,9 @@ spec:
         - name: albert
           priority: 3
           modelNameOverride: deepseek-v4-flash-0731
-        - name: halogen-flash
+        - name: gufo
           priority: 4
-          modelNameOverride: halogen-qwen4-35b-a3b
+          modelNameOverride: nemochonk-nano-95b-a7b
         - name: nous
           priority: 5
           modelNameOverride: ~deepseek/deepseek-flash-latest

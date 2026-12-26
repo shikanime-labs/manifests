@@ -1,9 +1,9 @@
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMServiceScrape
 metadata:
-  name: halogen-flash
+  name: gufo
   labels:
-    app.kubernetes.io/name: halogen-flash
+    app.kubernetes.io/name: gufo
     app.kubernetes.io/part-of: nishir-inference
 spec:
   endpoints:
@@ -13,12 +13,12 @@ spec:
       scrapeTimeout: 30s
       relabelConfigs:
         - sourceLabels: [__meta_kubernetes_service_name]
-          regex: halogen-flash-headless
+          regex: gufo-headless
           action: drop
   namespaceSelector:
     matchNames:
       - shikanime
   selector:
     matchLabels:
-      app.kubernetes.io/instance: halogen-flash
-      app.kubernetes.io/name: halogen-flash
+      app.kubernetes.io/instance: gufo
+      app.kubernetes.io/name: gufo

@@ -116,7 +116,7 @@ spec:
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
-            - halogen-flash
+            - gufo
     namespaces:
       - shikanime
     scope: Namespaced

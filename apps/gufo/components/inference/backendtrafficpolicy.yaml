@@ -1,11 +1,11 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: halogen-flash-affinity
+  name: gufo-affinity
   namespace: shikanime
 spec:
   targetRefs:
-    - name: qwen
+    - name: mistral
       group: gateway.networking.k8s.io
       kind: HTTPRoute
     - name: shikanime
@@ -14,7 +14,7 @@ spec:
   requestBuffer:
     limit: 50Mi
   retry:
-    numRetries: 2
+    numRetries: 3
     numAttemptsPerPriority: 1
     retryOn:
       triggers:
@@ -24,6 +24,7 @@ spec:
         - retriable-status-codes
       httpStatusCodes:
         - 402
+        - 403
         - 404
         - 429
         - 502
