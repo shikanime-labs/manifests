@@ -433,7 +433,11 @@ stt:
   language: ""
   local:
     model: medium
-  provider: local
+  openai:
+    api_key: ${env:INFERENCE_API_KEY}
+    base_url: https://inference.envoy-gateway-system.svc.cluster.local/v1
+    model: openai/whisper-large-latest
+  provider: openai
 tts:
   provider: piper
 webapp:

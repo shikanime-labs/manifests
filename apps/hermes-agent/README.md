@@ -29,8 +29,9 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 - Cluster: the `hermes-agent` ServiceAccount holds the `automata` roles from
   `configs/tailscale/overlays/nishir/rbac.yaml`.
-- Voice: Whisper and Piper run on the CPU. The first voice message downloads the
-  Whisper model to the claim.
+- Voice: the inference gateway transcribes (`openai/whisper-large-latest`, see
+  `apps/whisper-cpp`). If it fails, Whisper runs in the pod on the CPU, as does
+  Piper.
 - Machines: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml`
   reach the eight hosts on 9900 (A2A) and 8642 (API server, used by Hermes
   peers), as the tailnet policy allows.
