@@ -129,6 +129,24 @@ matrix:
   allowed_users:
     - "@admin:matrix.taila659a.ts.net"
     - "@shikanime:matrix.taila659a.ts.net"
+mcp_servers:
+  flux:
+    headers:
+      Authorization: Bearer ${env:SKS_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/flux
+  github:
+    headers:
+      Authorization: Bearer ${env:SKS_API_KEY}
+      X-GitHub-Authorization: Bearer ${env:GITHUB_TOKEN}
+    url: https://inference.i.shikanime.studio/mcp/github
+  grafana:
+    headers:
+      Authorization: Bearer ${env:SKS_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/grafana
+  kubernetes:
+    headers:
+      Authorization: Bearer ${env:SKS_API_KEY}
+    url: https://inference.i.shikanime.studio/mcp/kubernetes
 memory:
   provider: honcho
 moa:
