@@ -30,7 +30,7 @@ spec:
             summary: >-
               {{ $labels.pod }} keeps requests queued past 300s for 15m. Demand exceeds its sessions; check llamacpp:requests_deferred.
         - alert: GufoMemoryPressure
-          expr: increase(gufo_shared_state_preemptions_total[15m]) > 0
+          expr: increase(gufo_request_preemptions_total[15m]) > 0
           for: 0m
           labels:
             severity: warning
