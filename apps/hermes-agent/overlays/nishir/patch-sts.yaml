@@ -10,8 +10,6 @@ spec:
           env:
             - name: A2A_PUBLIC_URL
               value: https://a2a.automata.i.shikanime.studio
-            - name: EMAIL_ADDRESS
-              value: operator6o.automata@gmail.com
             - name: EMAIL_AUTHSERV_ID
               value: mx.google.com
             - name: EMAIL_IMAP_HOST
@@ -38,9 +36,6 @@ spec:
               value: "#automata:matrix.taila659a.ts.net"
             - name: MATRIX_HOMESERVER
               value: https://matrix.taila659a.ts.net/
-          envFrom:
-            - secretRef:
-                name: hermes-agent
           volumeMounts:
             - name: config
               mountPath: /var/hermes/.hermes/SOUL.md
@@ -51,6 +46,11 @@ spec:
             - name: accounts
               mountPath: /etc/hermes-agent
               readOnly: true
+          envFrom:
+            - secretRef:
+                name: hermes-agent
+            - secretRef:
+                name: hermes-agent-email
       volumes:
         - name: config
           configMap:
@@ -58,11 +58,6 @@ spec:
         - name: accounts
           projected:
             sources:
-              - configMap:
-                  name: hermes-agent
-                  items:
-                    - key: himalaya.toml
-                      path: himalaya.toml
               - secret:
                   name: hermes-agent
                   items:
@@ -73,3 +68,8 @@ spec:
                   items:
                     - key: hosts.yml
                       path: gh/hosts.yml
+              - secret:
+                  name: hermes-agent-himalaya
+                  items:
+                    - key: himalaya.toml
+                      path: himalaya.toml

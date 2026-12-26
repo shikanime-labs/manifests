@@ -96,11 +96,16 @@ configMapGenerator:
     files:
       - hermes-agent/SOUL.md
       - hermes-agent/config.yaml
-      - hermes-agent/himalaya.toml
 secretGenerator:
   - name: hermes-agent
     envs:
       - hermes-agent/.enc.env
+  - name: hermes-agent-email
+    envs:
+      - hermes-agent-email/.enc.env
   - name: hermes-agent-gh
     files:
       - hosts.yml=hermes-agent/hosts.enc.yaml
+  - name: hermes-agent-himalaya
+    files:
+      - himalaya.toml=hermes-agent/himalaya.toml.enc
