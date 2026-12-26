@@ -8,6 +8,10 @@ spec:
       containers:
         - name: whisparr
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: WHISPARR__POSTGRES__HOST
               value: whisparr-rw.shikanime-postgres.svc.cluster.local
             - name: WHISPARR__POSTGRES__LOGDB
@@ -27,3 +31,12 @@ spec:
                 secretKeyRef:
                   name: whisparr-postgres-env
                   key: username
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: whisparr-postgres-tls
+            defaultMode: 0440

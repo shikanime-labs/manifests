@@ -12,6 +12,8 @@ spec:
       secret:
         name: bazarr-postgres-env
   certificates:
+    clientCASecret: bazarr-tls
+    replicationTLSSecret: bazarr-replication-tls
     serverCASecret: bazarr-tls
     serverTLSSecret: bazarr-tls
   enablePDB: false

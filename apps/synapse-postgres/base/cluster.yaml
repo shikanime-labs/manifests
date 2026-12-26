@@ -12,6 +12,8 @@ spec:
       secret:
         name: synapse-postgres-env
   certificates:
+    clientCASecret: synapse-tls
+    replicationTLSSecret: synapse-replication-tls
     serverCASecret: synapse-tls
     serverTLSSecret: synapse-tls
   enablePDB: false

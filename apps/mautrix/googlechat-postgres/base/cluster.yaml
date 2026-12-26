@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-googlechat-postgres-env
   certificates:
+    clientCASecret: mautrix-googlechat-tls
+    replicationTLSSecret: mautrix-googlechat-replication-tls
     serverCASecret: mautrix-googlechat-tls
     serverTLSSecret: mautrix-googlechat-tls
   enablePDB: false

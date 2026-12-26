@@ -12,6 +12,8 @@ spec:
       secret:
         name: sonarr-postgres-env
   certificates:
+    clientCASecret: sonarr-tls
+    replicationTLSSecret: sonarr-replication-tls
     serverCASecret: sonarr-tls
     serverTLSSecret: sonarr-tls
   enablePDB: false

@@ -14,6 +14,8 @@ spec:
       secret:
         name: immich-postgres-env
   certificates:
+    clientCASecret: immich-tls
+    replicationTLSSecret: immich-replication-tls
     serverCASecret: immich-tls
     serverTLSSecret: immich-tls
   enablePDB: false

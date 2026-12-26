@@ -12,6 +12,8 @@ spec:
       secret:
         name: forgejo-postgres-env
   certificates:
+    clientCASecret: forgejo-tls
+    replicationTLSSecret: forgejo-replication-tls
     serverCASecret: forgejo-tls
     serverTLSSecret: forgejo-tls
   enablePDB: false

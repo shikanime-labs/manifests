@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-linkedin-postgres-env
   certificates:
+    clientCASecret: mautrix-linkedin-tls
+    replicationTLSSecret: mautrix-linkedin-replication-tls
     serverCASecret: mautrix-linkedin-tls
     serverTLSSecret: mautrix-linkedin-tls
   enablePDB: false

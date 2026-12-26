@@ -8,6 +8,10 @@ spec:
       containers:
         - name: sonarr
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: SONARR__POSTGRES__HOST
               value: sonarr-rw.shikanime-postgres.svc.cluster.local
             - name: SONARR__POSTGRES__LOGDB
@@ -27,3 +31,12 @@ spec:
                 secretKeyRef:
                   name: sonarr-postgres-env
                   key: username
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: sonarr-postgres-tls
+            defaultMode: 0440

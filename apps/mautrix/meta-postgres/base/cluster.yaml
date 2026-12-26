@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-meta-postgres-env
   certificates:
+    clientCASecret: mautrix-meta-tls
+    replicationTLSSecret: mautrix-meta-replication-tls
     serverCASecret: mautrix-meta-tls
     serverTLSSecret: mautrix-meta-tls
   enablePDB: false

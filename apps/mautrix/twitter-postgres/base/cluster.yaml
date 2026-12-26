@@ -12,6 +12,8 @@ spec:
       secret:
         name: mautrix-twitter-postgres-env
   certificates:
+    clientCASecret: mautrix-twitter-tls
+    replicationTLSSecret: mautrix-twitter-replication-tls
     serverCASecret: mautrix-twitter-tls
     serverTLSSecret: mautrix-twitter-tls
   enablePDB: false
