@@ -1,0 +1,30 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: cnpg-backups
+spec:
+  configuration:
+    data:
+      compression: gzip
+    destinationPath: s3://shikanime-studio-nishir-cnpg-backups-4f91a83d/
+    endpointURL: https://nbg1.your-objectstorage.com
+    s3Credentials:
+      accessKeyId:
+        name: cnpg-backups
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: cnpg-backups
+        key: AWS_SECRET_ACCESS_KEY
+    wal:
+      compression: gzip
+  instanceSidecarConfiguration:
+    env:
+      - name: AWS_REQUEST_CHECKSUM_CALCULATION
+        value: when_required
+      - name: AWS_RESPONSE_CHECKSUM_VALIDATION
+        value: when_required
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+  retentionPolicy: 30d

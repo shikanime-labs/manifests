@@ -1,0 +1,9 @@
+resources:
+  - ../../base
+configurations:
+  - namereference.yaml
+namespace: shikanime-postgres
+secretGenerator:
+  - name: cnpg-backups
+    envs:
+      - cnpg-backups/.enc.env

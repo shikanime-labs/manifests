@@ -158,10 +158,13 @@
             shells.default = {
               imports = [
                 devlib.devenvModules.git
+                devlib.devenvModules.javascript
                 devlib.devenvModules.nix
                 devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
               ];
+
+              gitignore.content = [ ".alchemy/" ];
 
               languages.lua.enable = true;
 
@@ -203,6 +206,7 @@
               treefmt.config.settings.global.excludes = [
                 "*.excalidraw"
                 "*.enc.xml"
+                "pnpm-lock.yaml"
               ];
             };
           };
