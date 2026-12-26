@@ -448,18 +448,21 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: openai
+        - name: z-ai
           priority: 0
-          modelNameOverride: gpt-6.2-sol
-        - name: google
+          modelNameOverride: glm-5.4
+        - name: mistral
           priority: 1
-          modelNameOverride: gemini-helium
-        - name: nous
+          modelNameOverride: mistral-large-4
+        - name: deepseek
           priority: 2
-          modelNameOverride: ~openai/gpt-sol-latest
-        - name: openrouter
+          modelNameOverride: deepseek-v4-pro
+        - name: nous
           priority: 3
-          modelNameOverride: ~openai/gpt-sol-latest
+          modelNameOverride: ~z-ai/glm-latest
+        - name: openrouter
+          priority: 4
+          modelNameOverride: ~z-ai/glm-latest
     - matches:
         - headers:
             - name: x-ai-eg-model

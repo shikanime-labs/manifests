@@ -123,7 +123,7 @@ Served locally: `qwen/qwen3-embedding-4b`. The
 remaining routes go to remote providers, except
 `mistralai/mistral-nano-latest`, which goes to `apps/gufo` first, with the
 `shikanime/flash-auto` alias falling back there after Meta's Muse Ember,
-`shikanime/pro-auto` to OpenAI, then Google, `z-ai/glm-5.4` and
+`shikanime/pro-auto` to Z.ai, Mistral, then DeepSeek, `z-ai/glm-5.4` and
 `z-ai/glm-5.3-flash` to the Z.ai coding-plan endpoint, `mistralai/*` to
 Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
 AI Studio endpoint, and the catch-all to nous/openrouter.
