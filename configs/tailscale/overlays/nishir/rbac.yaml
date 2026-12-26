@@ -153,9 +153,6 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
 subjects:
-  - name: automata
-    apiGroup: rbac.authorization.k8s.io
-    kind: Group
   - name: hermes-agent
     namespace: shikanime
     kind: ServiceAccount
@@ -170,9 +167,6 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
 subjects:
-  - name: automata
-    apiGroup: rbac.authorization.k8s.io
-    kind: Group
   - name: hermes-agent
     namespace: shikanime
     kind: ServiceAccount
