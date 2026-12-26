@@ -28,11 +28,6 @@ spec:
         - 502
         - 503
         - 504
-  timeout:
-    http:
-      # Envoy's default, set so that these clusters get the protocol options that
-      # inference-normalize patches.
-      connectionIdleTimeout: 1h
   loadBalancer:
     type: ConsistentHash
     consistentHash:

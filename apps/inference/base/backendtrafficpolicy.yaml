@@ -9,11 +9,6 @@ spec:
       kind: Gateway
   requestBuffer:
     limit: 50Mi
-  timeout:
-    http:
-      # Envoy's default, set so that every cluster gets the protocol options that
-      # inference-normalize patches.
-      connectionIdleTimeout: 1h
   retry:
     numRetries: 6
     numAttemptsPerPriority: 1
