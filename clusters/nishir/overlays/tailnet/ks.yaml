@@ -1122,7 +1122,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-authelia-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1149,7 +1148,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-grafana-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1176,7 +1174,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-lldap-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1203,7 +1200,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-metatube-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
@@ -1230,7 +1226,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-vaultwarden-postgres
     - name: config-cnpg
     - name: config-longhorn
     - name: infrastructure-cert-manager
