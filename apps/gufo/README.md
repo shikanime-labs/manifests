@@ -3,7 +3,7 @@
 [Gufo](https://github.com/gufo-org/gufo) serving Mistral 5 Nano
 (`nemochonk-nano-95b-a7b-q4`, Unsloth's `UD-Q4_K_XL` GGUF of
 NemoChonk-Nano-95B-A7B-Preview, served as `nemochonk-nano-95b-a7b`) on the two
-Strix Halo nodes. It replaces halogen-flash and its Qwen4-35B-A3B.
+Strix Halo nodes. It replaces halogen-flash.
 
 The model comes with its MTP layer for speculative decoding and its vision
 projector. The weights are under the
