@@ -1,0 +1,9 @@
+resources:
+  - ../../base
+namespace: shikanime-postgres
+secretGenerator:
+  - name: cnpg-backups
+    envs:
+      - cnpg-backups/.enc.env
+    options:
+      disableNameSuffixHash: true
