@@ -49,4 +49,4 @@ spec:
             severity: warning
           annotations:
             summary: >-
-              Gateway {{ $labels.gateway }} is returning 5xx for {{ $value | humanizePercentage }} of requests over 5m at non-trivial volume. Check the route's backends: on the inference gateway this is usually halogen-flash pool-room drops (see HalogenFlashDrops) or a rolling replica.
+              Gateway {{ $labels.gateway }} is returning 5xx for {{ $value | humanizePercentage }} of requests over 5m at non-trivial volume. Check the route's backends: on the inference gateway this is usually gufo pool-room drops (see GufoDrops) or a rolling replica.

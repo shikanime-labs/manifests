@@ -81,7 +81,7 @@ spec:
         request: 0s
       streamIdleTimeout: 3600s
       backendRefs:
-        - name: halogen-flash
+        - name: gufo
           priority: 0
           modelNameOverride: halogen-qwen4-35b-a3b
         - name: nous
@@ -455,7 +455,7 @@ spec:
         - name: albert
           priority: 3
           modelNameOverride: deepseek-v4-flash-0731
-        - name: halogen-flash
+        - name: gufo
           priority: 4
           modelNameOverride: halogen-qwen4-35b-a3b
         - name: nous

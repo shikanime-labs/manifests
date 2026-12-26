@@ -1,7 +1,7 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: halogen-flash-affinity
+  name: gufo-affinity
   namespace: shikanime
 spec:
   targetRefs:

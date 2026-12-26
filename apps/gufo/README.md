@@ -1,4 +1,4 @@
-# halogen-flash
+# gufo
 
 The [Gufo runtime](https://github.com/gufo-org/toolboxes) serving
 `qwen4-35b-a3b` (Gufo model id `qwen4-35b-a3b-q4`, served model id

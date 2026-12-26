@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: halogen-flash
+  name: gufo
 spec:
-  serviceName: halogen-flash
+  serviceName: gufo
   replicas: 2
   persistentVolumeClaimRetentionPolicy:
     whenDeleted: Retain
     whenScaled: Retain
   selector:
     matchLabels:
-      app.kubernetes.io/instance: halogen-flash
-      app.kubernetes.io/name: halogen-flash
+      app.kubernetes.io/instance: gufo
+      app.kubernetes.io/name: gufo
   template:
     metadata:
       labels:
-        app.kubernetes.io/instance: halogen-flash
-        app.kubernetes.io/name: halogen-flash
+        app.kubernetes.io/instance: gufo
+        app.kubernetes.io/name: gufo
     spec:
       priorityClassName: inference-critical
       securityContext:
@@ -37,8 +37,8 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  app.kubernetes.io/instance: halogen-flash
-                  app.kubernetes.io/name: halogen-flash
+                  app.kubernetes.io/instance: gufo
+                  app.kubernetes.io/name: gufo
               topologyKey: kubernetes.io/hostname
       tolerations:
         - key: shikanime.studio/inference
@@ -46,8 +46,8 @@ spec:
           value: "true"
           effect: NoSchedule
       containers:
-        - name: halogen-flash
-          image: halogen-flash
+        - name: gufo
+          image: gufo
           command: ["/bin/bash"]
           args:
             - -lc

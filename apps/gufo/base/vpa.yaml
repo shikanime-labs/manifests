@@ -1,15 +1,15 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: halogen-flash
+  name: gufo
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: StatefulSet
-    name: halogen-flash
+    name: gufo
   updatePolicy:
     updateMode: InPlace
   resourcePolicy:
     containerPolicies:
-      - containerName: halogen-flash
+      - containerName: gufo
         controlledResources: ["cpu"]
