@@ -17,24 +17,6 @@ spec:
       containers:
         - name: vaultwarden
           image: vaultwarden
-          env:
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: vaultwarden-postgres-env
-                  key: username
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: vaultwarden-postgres-env
-                  key: password
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: vaultwarden-postgres-env
-                  key: database
-            - name: DATABASE_URL
-              value: postgresql://$(DB_USER):$(DB_PASSWORD)@vaultwarden-postgres:5432/$(DB_NAME)
           livenessProbe:
             httpGet:
               path: /alive

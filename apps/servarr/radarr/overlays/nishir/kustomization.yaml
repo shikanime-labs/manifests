@@ -2,12 +2,10 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
 components:
+  - ../../components/oidc
   - ../../components/tls
-configurations:
-  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -62,6 +60,17 @@ patches:
     target:
       name: radarr-redirect
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://radarr.i.shikanime.studio/oauth2/callback
+    target:
+      name: radarr-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: radarr-env
     envs:

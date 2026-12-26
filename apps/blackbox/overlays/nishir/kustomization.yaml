@@ -1,5 +1,6 @@
 resources:
   - ../../base
+  - vmprobe.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
@@ -10,3 +11,7 @@ labels:
       app.kubernetes.io/name: blackbox
       app.kubernetes.io/part-of: monitoring
       app.kubernetes.io/version: v0.26.0
+configMapGenerator:
+  - name: blackbox-config
+    files:
+      - config.yml=blackbox-config/config.yml

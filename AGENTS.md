@@ -34,11 +34,15 @@ provides** from **how operators are installed**. Conventions:
 
 ### `apps/` (application workloads)
 
-- `apps/<app>/base/` — Common resources (`Deployment`/`StatefulSet`, `Service`,
-  `Ingress`, `vpa.yaml`, `pvc.yaml` as needed)
-- `apps/<app>/components/` — Optional Kustomize components (e.g. `tls/`, `ftp/`,
-  `v4l/`)
-- `apps/<app>/overlays/<cluster>/` — Cluster-specific patches/config
+- `apps/<app>/base/` — What every deployment of the app shares
+  (`Deployment`/`StatefulSet`, `Service`, `HTTPRoute`, `vpa.yaml`, `pvc.yaml` as
+  needed). It names no database, sign-on or other app it depends on
+- `apps/<app>/components/<feature>/` — Anything the app can run without, or that
+  depends on something else or on another app in `apps/` (e.g. `postgres/`,
+  `oidc/`, `tls/`, `gpu/`, `monitoring/`). A component owns all of its feature:
+  env, ports, mounts, routes, policies and `namereference.yaml`
+- `apps/<app>/overlays/<cluster>/` — What is specific to the environment:
+  secrets, hostnames, issuers, certificates, node affinity and shared volumes
 - `apps/<app>/overlays/<cluster>-tailnet/` — Tailnet flavor overlays
 
 Nested examples:
@@ -139,6 +143,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - **Tailnet hostnames append:** JSON6902 `op: add` on `path: /spec/hostnames/-`
   with a scalar `value:`. Never a list value (appends a nested list) and never
   `op: replace` on `/spec/hostnames` in tailnet overlays.
+- **Component order:** components apply in the order listed, before the
+  overlay's own patches, and a patch puts its list entries ahead of the ones
+  already there. Reordering components can reorder a pod's env or volumes and
+  restart it: compare the rendered output.
 - **Patch placement:** every patch to a core kube resource (StatefulSet,
   Deployment, Service, ...) is a strategic-merge file `patch-<resource>.yaml`
   listed under `patches:`. JSON6902 inline entries (`patch: |-` + `target:`)

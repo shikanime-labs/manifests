@@ -3,4 +3,7 @@ resources:
   - aiservicebackend.yaml
   - backend.yaml
   - backendsecuritypolicy.yaml
-  - mcproute.yaml
+  - backendtrafficpolicy.yaml
+  - gatewayconfig.yaml
+configurations:
+  - namereference.yaml

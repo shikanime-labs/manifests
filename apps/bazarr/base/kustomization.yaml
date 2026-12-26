@@ -8,11 +8,3 @@ images:
   - name: bazarr
     newName: lscr.io/linuxserver/bazarr
     newTag: 1.6.3@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
-  - name: rclone
-    newName: rclone/rclone
-    newTag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
-configMapGenerator:
-  - name: bazarr-rclone
-    namespace: shikanime
-    files:
-      - bazarr-rclone/rclone.conf

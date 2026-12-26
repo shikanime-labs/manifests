@@ -3,6 +3,8 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/config-sync
 patches:
   - path: patch-sts.yaml
   - patch: |-

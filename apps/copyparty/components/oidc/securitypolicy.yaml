@@ -1,0 +1,36 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: copyparty-oidc-client
+spec:
+  targetRefs:
+    - name: copyparty-sso
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: copyparty
+    clientSecret:
+      name: copyparty-oidc-client
+    logoutPath: /oauth2/logout
+    scopes:
+      - openid
+      - profile
+    # Re-emit the validated ID token on a dedicated header: this is the only
+    # token the jwt provider below can see on browser requests (they carry the
+    # Envoy session cookie, not an Authorization header).
+    forwardIDToken:
+      header: X-Id-Token
+  jwt:
+    providers:
+      - name: authelia
+        # Extract from the forwarded ID token — default extraction (Bearer in
+        # Authorization) is empty on browser requests, which made jwt_authn
+        # reject every browser session with "Jwt is missing".
+        extractFrom:
+          headers:
+            - name: X-Id-Token
+        audiences:
+          - copyparty
+        claimToHeaders:
+          - claim: preferred_username
+            header: X-WEBAUTH-USER

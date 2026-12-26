@@ -8,8 +8,6 @@ components:
   - ../../components/tls
   - ../../components/ldap
   - ../../components/gpu
-configurations:
-  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -37,6 +35,19 @@ patches:
           sectionName: http
     target:
       name: jellyfin-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - jellyfin.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: jellyfin
+          sectionName: https
+    target:
+      name: jellyfin-https
       kind: HTTPRoute
 secretGenerator:
   - name: jellyfin-pkcs12-password
