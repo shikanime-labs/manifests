@@ -26,7 +26,6 @@ spec:
     - name: github
       kind: Backend
       group: gateway.envoyproxy.io
-      # Each client brings its own GitHub token.
       forwardHeaders:
         - name: X-GitHub-Authorization
           backendHeader: Authorization
