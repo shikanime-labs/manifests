@@ -22,6 +22,14 @@ spec:
       securityContext:
         fsGroup: 65532
       affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
@@ -47,6 +55,9 @@ spec:
           image: llama-cpp
           command:
             - llama-server
+          securityContext:
+            privileged: true
+            allowPrivilegeEscalation: true
           resources:
             requests:
               memory: 10Gi
@@ -85,7 +96,13 @@ spec:
             - name: models-preset
               mountPath: /etc/llama-cpp/preset
               readOnly: true
+            - name: dev-kfd
+              mountPath: /dev/kfd
+            - name: dev-dri
+              mountPath: /dev/dri
           env:
+            - name: HSA_OVERRIDE_GFX_VERSION
+              value: 11.0.2
             - name: LLAMA_ARG_HOST
               value: 0.0.0.0
             - name: LLAMA_ARG_PORT
@@ -112,6 +129,14 @@ spec:
           configMap:
             name: llama-cpp-prefetch
             defaultMode: 0755
+        - name: dev-kfd
+          hostPath:
+            type: CharDevice
+            path: /dev/kfd
+        - name: dev-dri
+          hostPath:
+            type: Directory
+            path: /dev/dri
   volumeClaimTemplates:
     - metadata:
         name: cache-huggingface

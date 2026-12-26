@@ -61,6 +61,24 @@ spec:
               value: "2283"
             - name: IMMICH_MEDIA_LOCATION
               value: /usr/src/app/upload
+            - name: DB_HOSTNAME
+              value: immich-postgres
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USERNAME_FILE
+              value: /run/secrets/immich-postgres/username
+            - name: DB_PASSWORD_FILE
+              value: /run/secrets/immich-postgres/password
+            - name: DB_DATABASE_NAME_FILE
+              value: /run/secrets/immich-postgres/database
+            - name: DB_VECTOR_EXTENSION
+              value: vectorchord
+            - name: REDIS_HOSTNAME
+              value: immich-valkey
+            - name: REDIS_PORT
+              value: "6379"
+            - name: IMMICH_MACHINE_LEARNING_URL
+              value: http://immich-ml:3003
             - name: IMMICH_CONFIG_FILE
               value: /etc/immich/config.yaml
             - name: IMMICH_TELEMETRY_INCLUDE
