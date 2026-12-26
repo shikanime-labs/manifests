@@ -1,8 +1,10 @@
 resources:
   - ../../base
+  - cert.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
+  - ../../components/tls
 patches:
   - patch: |-
       - op: add
@@ -16,7 +18,7 @@ patches:
                 matchLabels:
                   app.kubernetes.io/name: envoy
           ports:
-            - port: http
+            - port: https
     target:
       name: kubernetes-mcp
       kind: NetworkPolicy

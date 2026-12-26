@@ -110,6 +110,7 @@ spec:
   dependsOn:
     - name: config-grafana-operator
     - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
@@ -620,6 +621,7 @@ spec:
       name: sops-age
   dependsOn:
     - name: infrastructure-autoscaler
+    - name: infrastructure-cert-manager
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
