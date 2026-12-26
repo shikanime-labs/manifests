@@ -20,8 +20,6 @@ spec:
     spec:
       priorityClassName: inference-critical
       securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
         runAsNonRoot: true
         fsGroup: 1000
       affinity:
@@ -53,13 +51,6 @@ spec:
             - -lc
             - >-
               exec gufo serve --host 0.0.0.0 --port 8731 llm --model qwen4-35b-a3b-q4 --served-model-name halogen-qwen4-35b-a3b --context 262144 --sessions 16 --max-tokens 16384
-          env:
-            - name: GUFO_MODELS_DIR
-              value: /models
-            - name: XDG_CACHE_HOME
-              value: /models/gufo-cache
-            - name: HF_HOME
-              value: /models/gufo-cache/hf
           resources:
             requests:
               memory: 60Gi
@@ -90,7 +81,11 @@ spec:
             timeoutSeconds: 5
           volumeMounts:
             - name: models
-              mountPath: /models
+              mountPath: /home/gufo/.local/share/gufo/models
+            - name: cache-prompt
+              mountPath: /home/gufo/.cache
+            - name: cache-huggingface
+              mountPath: /home/gufo/.cache/huggingface
             - name: dev-kfd
               mountPath: /dev/kfd
             - name: dev-dri

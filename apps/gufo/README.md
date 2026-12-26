@@ -22,13 +22,13 @@ weights with GTT pages that carry no memcg charge, so the request is the
 only thing that reserves this memory. Node `MemAvailable` sits at 75-76
 GiB while serving.
 
-Weights are preloaded into the `models` local-path PVC at
-`/models/qwen4-35b-a3b-q4` (36.2 GB split GGUF + mmproj-BF16 vision +
-DFlash2-Q4_K_M drafter) by the cutover job; the server boots without a
-network download (`GUFO_MODELS_DIR=/models`, no `subPath`). Gufo keeps
-its cache under `/models/gufo-cache`; the `cache-huggingface` and
-`cache-prompt` claims stay in `volumeClaimTemplates` (immutable on a live
-StatefulSet) but are no longer mounted.
+Weights are preloaded into the `models` local-path PVC by the cutover job
+(36.2 GB split GGUF + mmproj-BF16 vision + DFlash2-Q4_K_M drafter); it is
+mounted at gufo's default data path `/home/gufo/.local/share/gufo/models`,
+and the container runs as the image's `gufo` user, so no `GUFO_MODELS_DIR`
+is needed and the server boots without a network download. The
+`cache-prompt` and `cache-huggingface` claims mount at gufo's default cache
+paths `/home/gufo/.cache` and `/home/gufo/.cache/huggingface`.
 
 ## Layout
 
@@ -50,7 +50,7 @@ restarts from scratch. The gateway hash-rings the pod endpoints on
 header stays on one replica, requests without it balance normally. hermes
 ships the value per conversation (`session_affinity_header`).
 
-Prefill state lives on the models volume (`/models/gufo-cache`), so a
+Prefill state lives on the cache volume (`/home/gufo/.cache`), so a
 conversation survives a pod roll instead of re-prefilling from scratch.
 
 The engine serves Prometheus `gufo_*` series (`gufo_request_*`,
