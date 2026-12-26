@@ -1,0 +1,9 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-log
+spec:
+  name: sonarr-log
+  cluster:
+    name: sonarr
+  owner: sonarr

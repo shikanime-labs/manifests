@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-discord
+spec:
+  commonName: mautrix-discord-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - mautrix-discord-rw
+    - mautrix-discord-rw.shikanime-postgres
+    - mautrix-discord-rw.shikanime-postgres.svc
+    - mautrix-discord-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-discord-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

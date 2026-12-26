@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sonarr
+spec:
+  commonName: sonarr-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - sonarr-rw
+    - sonarr-rw.shikanime-postgres
+    - sonarr-rw.shikanime-postgres.svc
+    - sonarr-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: sonarr-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

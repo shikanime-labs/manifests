@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: radarr
+spec:
+  commonName: radarr-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - radarr-rw
+    - radarr-rw.shikanime-postgres
+    - radarr-rw.shikanime-postgres.svc
+    - radarr-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: radarr-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

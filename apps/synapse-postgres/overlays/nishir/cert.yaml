@@ -1,0 +1,22 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: synapse
+spec:
+  commonName: synapse-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - synapse-rw
+    - synapse-rw.shikanime-postgres
+    - synapse-rw.shikanime-postgres.svc
+    - synapse-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: synapse-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

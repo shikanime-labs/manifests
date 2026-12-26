@@ -1,0 +1,73 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich
+spec:
+  bootstrap:
+    initdb:
+      database: immich
+      import:
+        databases:
+          - immich
+        source:
+          externalCluster: immich-postgres
+        type: microservice
+      localeCType: en_US.utf8
+      localeCollate: en_US.utf8
+      owner: immich
+      secret:
+        name: immich-postgres-env
+  certificates:
+    serverCASecret: immich-tls
+    serverTLSSecret: immich-tls
+  enablePDB: false
+  externalClusters:
+    - name: immich-postgres
+      connectionParameters:
+        dbname: immich
+        host: immich-postgres.shikanime.svc.cluster.local
+        user: immich
+      password:
+        name: immich-postgres-env
+        key: password
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.15-1.1.1@sha256:f5a17fa05faf25e81304ee95e9f920d8ae077ac4a4ef0a1251e09c7197cbb236
+  instances: 1
+  managed:
+    roles:
+      - name: immich
+        ensure: present
+        login: true
+        superuser: true
+    services:
+      disabledDefaultServices:
+        - r
+        - ro
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cnpg-backups
+  postgresql:
+    parameters:
+      autovacuum_analyze_scale_factor: "0.05"
+      autovacuum_vacuum_cost_limit: "1000"
+      autovacuum_vacuum_scale_factor: "0.1"
+      effective_io_concurrency: "200"
+      max_slot_wal_keep_size: 128MB
+      max_wal_size: 256MB
+      random_page_cost: "1.2"
+      shared_buffers: 512MB
+      vchordrq.probes: "1"
+      wal_compression: "on"
+      wal_keep_size: 128MB
+      work_mem: 16MB
+    shared_preload_libraries:
+      - vchord.so
+  resources:
+    requests:
+      cpu: 50m
+      memory: 768Mi
+  resourcesUpdateStrategy: inPlace
+  storage:
+    size: 4Gi
+    storageClass: longhorn-standard
