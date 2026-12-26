@@ -7,11 +7,6 @@ spec:
     spec:
       containers:
         - name: hermes-agent
-          env:
-            - name: WEBHOOK_ENABLED
-              value: "true"
-            - name: WEBHOOK_PORT
-              value: "8644"
           ports:
             - name: webhook
               containerPort: 8644

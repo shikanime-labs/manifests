@@ -34,10 +34,10 @@ spec:
               value: https://matrix.taila659a.ts.net/
           volumeMounts:
             - name: config
-              mountPath: /var/hermes/.hermes/SOUL.md
+              mountPath: /var/hermes/SOUL.md
               subPath: SOUL.md
             - name: config
-              mountPath: /var/hermes/.hermes/config.yaml
+              mountPath: /var/hermes/config.yaml
               subPath: config.yaml
           envFrom:
             - secretRef:

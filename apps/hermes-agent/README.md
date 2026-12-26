@@ -47,8 +47,14 @@ Only the list of enabled plugins is in `config.yaml`.
 
 The image holds Hermes and its tools, so the pod has no init container. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
-`hosts.yml`, which `GH_CONFIG_DIR` points to. A new token goes in both
-`hosts.enc.yaml` and `.enc.env`.
+`hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
+
+`HERMES_HOME` is `/var/hermes`. The commands Hermes runs get
+`/var/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
+mounted in its `.config`. A new claim needs `cron`, `logs`, `memories`,
+`sessions` and `home/.config`, owned by 65532, before the first start:
+`HERMES_MANAGED` stops Hermes from creating the first four, and Kubernetes
+would create the last one as root.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.

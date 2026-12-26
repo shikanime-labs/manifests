@@ -10,8 +10,6 @@ spec:
           env:
             - name: A2A_HOST
               value: 0.0.0.0
-            - name: A2A_PORT
-              value: "9900"
           ports:
             - name: a2a
               containerPort: 9900

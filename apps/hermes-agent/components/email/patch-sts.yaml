@@ -13,23 +13,18 @@ spec:
                 secretKeyRef:
                   name: hermes-agent-email
                   key: EMAIL_ADDRESS
-            - name: HIMALAYA_CONFIG
-              value: /etc/hermes-agent/himalaya.toml
           volumeMounts:
-            - name: email
-              mountPath: /etc/hermes-agent
+            - name: himalaya
+              mountPath: /var/hermes/home/.config/himalaya
               readOnly: true
       volumes:
-        - name: email
+        - name: himalaya
           projected:
             sources:
               - secret:
                   name: hermes-agent
                   items:
                     - key: EMAIL_PASSWORD
-                      path: email-password
+                      path: password
               - secret:
                   name: hermes-agent-himalaya
-                  items:
-                    - key: himalaya.toml
-                      path: himalaya.toml

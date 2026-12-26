@@ -7,12 +7,9 @@ spec:
     spec:
       containers:
         - name: hermes-agent
-          env:
-            - name: GH_CONFIG_DIR
-              value: /etc/gh
           volumeMounts:
             - name: gh
-              mountPath: /etc/gh
+              mountPath: /var/hermes/home/.config/gh
               readOnly: true
       volumes:
         - name: gh
