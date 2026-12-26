@@ -2,7 +2,7 @@
 
 LDAP identity store for the platform: a two-replica Deployment serving LDAP on
 :3890 with env from the SOPS-encrypted `lldap` Secret (`lldap/.enc.env`).
-Headless Service (no ClusterIP), data in Postgres (`lldap-postgres`), and a
+Headless Service (no ClusterIP), data in Postgres (`apps/lldap-postgres`), and a
 NetworkPolicy that admits only the ldap and http ports.
 
 The web UI (port 17170, named `http`) is exposed over the tailnet at

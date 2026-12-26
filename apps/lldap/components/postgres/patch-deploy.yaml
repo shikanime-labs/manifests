@@ -24,4 +24,4 @@ spec:
                   name: lldap-postgres-env
                   key: database
             - name: LLDAP_DATABASE_URL
-              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-postgres:5432/$(DB_NAME)
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full
