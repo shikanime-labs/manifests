@@ -1,12 +1,11 @@
 # servarr
 
 The -arr media management stack: one app per medium, all built the same way
-(base + components/tls + overlays). Each member is a single-replica StatefulSet
-with a Longhorn config PVC, an rclone init container seeding config.xml from a
-SOPS Secret, a TLS component flipping the listener to HTTPS, and a tailscale
-Ingress on `nishir-tailnet`. NetworkPolicies wire the members to prowlarr
-(indexers), qbittorrent (downloads), bazarr (subtitles) and jellyfin/seerr
-(playback/requests).
+(base + components/tls + overlays). Each -arr member is a single-replica
+StatefulSet with a Longhorn config PVC, a TLS component flipping the listener
+to HTTPS, and a tailscale EnvoyProxy LB on `nishir-tailnet`. NetworkPolicies
+wire the members to prowlarr (indexers), bazarr (subtitles), maintainerr and
+jellyfin/seerr (playback/requests).
 
 ## Members
 
@@ -17,3 +16,9 @@ Ingress on `nishir-tailnet`. NetworkPolicies wire the members to prowlarr
   seerr and jellyfin; media on `shows-data`.
 - `whisparr/` — adult content (svc :6969). Queries prowlarr only; media on
   `sukebe-videos-data` and `sukebe-scenes-data`.
+- `radarr-postgres/` — PostgreSQL backing radarr, svc :5432; 2Gi `data`
+  volumeClaimTemplate.
+- `sonarr-postgres/` — PostgreSQL backing sonarr, svc :5432; 2Gi `data`
+  volumeClaimTemplate.
+- `whisparr-postgres/` — PostgreSQL backing whisparr, svc :5432; 2Gi `data`
+  volumeClaimTemplate.

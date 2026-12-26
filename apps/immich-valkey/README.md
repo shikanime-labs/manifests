@@ -1,6 +1,6 @@
 # immich-valkey
 
-Valkey 7 (valkey/valkey 7-alpine) on :6379 as the immich stack's cache
+Valkey 9 (valkey/valkey 9-alpine) on :6379 as the immich stack's cache
 (REDIS_HOSTNAME immich-valkey). Persistent: AOF enabled (--appendonly yes)
 on a 512Mi local-path volume. Only the immich pod may connect
 (NetworkPolicy).

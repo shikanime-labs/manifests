@@ -10,7 +10,10 @@ startup-config so the bridge registers as an appservice.
 ## Layout
 
 - `base/` — sts.yaml, svc.yaml (http :29319), netpol.yaml (synapse only),
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-meta`, netpol for tailscale-system.
+  httproute.yaml, vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml mounting the
+  `mautrix-meta` config secret, HTTPRoute hostname patches.
+- `overlays/nishir-tailnet/` — `mautrix-meta` secretGenerator for
+  config/doublepuppet/registration, envoyproxy.yaml and gatewayclass.yaml
+  exposing the Gateway through a tailscale-class Envoy LB at
+  `mautrix-meta-gateway.taila659a.ts.net`.

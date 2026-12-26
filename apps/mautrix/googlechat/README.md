@@ -11,8 +11,11 @@ appservice.
 ## Layout
 
 - `base/` — sts.yaml, svc.yaml (http :29320, metrics :9100), netpol.yaml,
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-googlechat`, netpol for tailscale-system,
-  VMServiceScrape on the metrics port.
+  httproute.yaml, vpa.yaml.
+- `overlays/nishir/` — cert.yaml, gateway.yaml, patch-sts.yaml mounting the
+  `mautrix-googlechat` config secret, HTTPRoute hostname patches.
+- `overlays/nishir-tailnet/` — `mautrix-googlechat` secretGenerator for
+  config/doublepuppet/registration, envoyproxy.yaml and gatewayclass.yaml
+  exposing the Gateway through a tailscale-class Envoy LB at
+  `mautrix-googlechat-gateway.taila659a.ts.net`, netpol for vmagent on the
+  metrics port, VMServiceScrape on the metrics port.

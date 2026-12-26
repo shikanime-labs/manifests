@@ -9,7 +9,9 @@ by the honcho Service (the endpoint black-hole incident in #2200).
 
 ## Layout
 
-- `base/` — Deployment (no ports), VPA, deny-ingress netpol.
-- `overlays/nishir/` — namespace, LLM key secret generator (stable name;
-  DB credentials come from the stable `honcho-postgres` secret).
+- `base/` — Deployment with metrics port 9090, VPA, deny-ingress netpol.
+- `components/monitoring/` — VMPodScrape on the metrics port, vmagent netpol.
+- `overlays/nishir/` — namespace, monitoring component, LLM key secret
+  generator (stable name; DB credentials come from the stable
+  `honcho-postgres-env` secret).
 - `overlays/nishir-tailnet/` — namespace + workload labels + config.toml.

@@ -17,11 +17,10 @@ gateway advertises for qwen4-35b-a3b and z-ai/glm-5.4; the checkpoint supports
 per pod plus smaller requests. This size stalled kushira on 2026-12-22 while
 llama-cpp shared the node (#4069). llama-cpp now runs on the UM880 nodes, and
 the 112Gi request keeps other large pods off.
-Cutover complete: the route sends `qwen/qwen4-35b-a3b` here and the gateway's
-`shikanime/auto` alias falls back to this server after z-ai, Mistral and
-Albert, with the nous and openrouter deepseek tiers as the last resort, and
-the llama.cpp RPC pair (`apps/llama-cpp-rpc-head/`,
-`apps/llama-cpp-rpc-worker/`) is removed.
+Cutover complete: the route sends `qwen/qwen-35b-a3b-latest` here and the
+gateway's `shikanime/auto` alias falls back to this server after z-ai,
+Mistral and Albert, with the nous and openrouter deepseek tiers as the last
+resort.
 
 The 112Gi memory request covers the ~86 GiB footprint under load plus ~26 GiB
 of page cache, enough for the whole 19.1 GiB lookup table, which the engine
@@ -48,7 +47,7 @@ future swap or revert is a subPath + checkpoint change with no re-download.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), a
   `HalogenFlashDown` VMRule, vmagent netpol ingress.
 - `overlays/nishir/` — monitoring component, gateway netpol.
-- `overlays/nishir-tailnet/` — hostname appends + five-key label set.
+- `overlays/nishir-tailnet/` — five-key label set.
 
 ## Routing
 
