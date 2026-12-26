@@ -7,6 +7,8 @@ secretGenerator:
     envs:
       - metatube-postgres-env/.enc.env
     options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/prune: disabled
       disableNameSuffixHash: true
 labels:
   - pairs:

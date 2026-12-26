@@ -160,7 +160,6 @@
                 devlib.devenvModules.git
                 devlib.devenvModules.javascript
                 devlib.devenvModules.nix
-                devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
               ];
 
@@ -203,11 +202,13 @@
                 };
               };
 
-              treefmt.config.settings.global.excludes = [
-                "*.excalidraw"
-                "*.enc.xml"
-                "pnpm-lock.yaml"
-              ];
+              treefmt.config.settings = {
+                formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
+                global.excludes = [
+                  "*.excalidraw"
+                  "*.enc.xml"
+                ];
+              };
             };
           };
         };
