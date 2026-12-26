@@ -47,3 +47,28 @@ spec:
   sourceRef:
     name: flux-system
     kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infrastructure-flux-operator-mcp
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  deletionPolicy: Orphan
+  dependsOn:
+    - name: infrastructure-autoscaler
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: flux-operator-mcp
+      namespace: flux-system
+  interval: 10m
+  path: ./infrastructure/flux-operator-mcp/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository

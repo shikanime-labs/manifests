@@ -1,0 +1,9 @@
+resources:
+  - deploy.yaml
+  - netpol.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: github-mcp-server
+    newName: ghcr.io/github/github-mcp-server
+    newTag: v2.4.2@sha256:ee8e77d5aef64020a222d95900fc91064259dfd683b71db315c79a618d8eec97

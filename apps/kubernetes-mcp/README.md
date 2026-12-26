@@ -1,0 +1,8 @@
+# kubernetes-mcp
+
+Kubernetes MCP server, read-only. The inference gateway serves it at
+`https://inference.i.shikanime.studio/mcp/kubernetes`.
+
+Its ServiceAccount has the built-in `view` role, plus nodes, volumes, storage
+classes, custom resource definitions and usage metrics. It can't read Secrets.
+The server has no login of its own, so the NetworkPolicy lets in only Envoy.

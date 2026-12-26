@@ -1,3 +1,60 @@
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: flux
+  namespace: shikanime
+spec:
+  path: /mcp/flux
+  backendRefs:
+    - name: flux
+      kind: Backend
+      group: gateway.envoyproxy.io
+      toolSelector:
+        # Needs permission to patch what it compares.
+        exclude:
+          - diff_kubernetes_manifest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: github
+  namespace: shikanime
+spec:
+  path: /mcp/github
+  backendRefs:
+    - name: github
+      kind: Backend
+      group: gateway.envoyproxy.io
+      # Each client brings its own GitHub token.
+      forwardHeaders:
+        - name: X-GitHub-Authorization
+          backendHeader: Authorization
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: grafana
+  namespace: shikanime
+spec:
+  path: /mcp/grafana
+  backendRefs:
+    - name: grafana
+      kind: Backend
+      group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: kubernetes
+  namespace: shikanime
+spec:
+  path: /mcp/kubernetes
+  backendRefs:
+    - name: kubernetes
+      kind: Backend
+      group: gateway.envoyproxy.io
+---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
