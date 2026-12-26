@@ -35,9 +35,6 @@ Exact layouts observed in the repo:
   forgejo): one of `httproute.yaml` or `httproutes.yaml`, optional
   `netpol.yaml`, workload (`sts.yaml` or `deploy.yaml`), `svc.yaml`,
   `vpa.yaml`, optionally `tcproute.yaml` / `udproute.yaml` / `pvc.yaml`.
-- automata base: `httproutes.yaml`, `pvc.yaml`, `svc.yaml`, `vm.yaml`
-  (KubeVirt VirtualMachine, no VPA — VMs are sized at the VM spec, not
-  by VPA).
 - qbittorrent base: `httproute.yaml`, `netpol.yaml`, `pvc.yaml`,
   `svc.yaml`, `vpa.yaml`.
 - blackbox base: `blackbox-config` dir, `deploy.yaml`, `netpol.yaml`,
