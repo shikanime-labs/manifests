@@ -163,6 +163,15 @@
                 devlib.devenvModules.shell
               ];
 
+              gitignore = {
+                content = [
+                  ".alchemy/"
+                  "# graft's local graph cache — regenerable, not committed (run `graft build`)."
+                  "/graft/"
+                ];
+                templates = [ "gh:Node" ];
+              };
+
               languages.lua.enable = true;
 
               packages = [
