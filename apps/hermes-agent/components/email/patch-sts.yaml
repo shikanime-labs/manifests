@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: hermes-agent
+          env:
+            - name: EMAIL_ADDRESS
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent-email
+                  key: EMAIL_ADDRESS
+          volumeMounts:
+            - name: himalaya
+              mountPath: /var/hermes/home/.config/himalaya
+              readOnly: true
+      volumes:
+        - name: himalaya
+          projected:
+            sources:
+              - secret:
+                  name: hermes-agent
+                  items:
+                    - key: EMAIL_PASSWORD
+                      path: password
+              - secret:
+                  name: hermes-agent-himalaya

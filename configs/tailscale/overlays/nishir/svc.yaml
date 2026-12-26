@@ -722,3 +722,171 @@ spec:
     - name: https
       port: 443
       protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ashira-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: ashira.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: ashira.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kirvesh-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: kirvesh.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: kirvesh.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: krensha-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: krensha.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: krensha.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kushira-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: kushira.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: kushira.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: manash-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: manash.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: manash.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nalsha-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: nalsha.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: nalsha.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sashina-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: sashina.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: sashina.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tulvash-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: tulvash.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: tulvash.taila659a.ts.net
+  ports:
+    - name: a2a
+      port: 9900
+      protocol: TCP
+    - name: api
+      port: 8642
+      protocol: TCP

@@ -1,0 +1,144 @@
+resources:
+  - ../../base
+  - cert.yaml
+  - gateway.yaml
+namespace: shikanime
+components:
+  - ../../components/a2a
+  - ../../components/api-server
+  - ../../components/browser
+  - ../../components/email
+  - ../../components/github
+  - ../../components/matrix
+  - ../../components/webapp
+  - ../../components/webhook
+patches:
+  - path: patch-sts.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - a2a.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-a2a
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - a2a.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-a2a-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - api.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-api
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - api.automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-api-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-webapp
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: http
+    target:
+      name: hermes-agent-webapp-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - automata.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: hermes-agent
+            sectionName: https
+    target:
+      name: hermes-agent-webhook
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/ingress/-
+        value:
+          from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: envoy-gateway-system
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: envoy
+          ports:
+            - port: a2a
+            - port: api
+            - port: webapp
+            - port: webhook
+    target:
+      name: hermes-agent
+      kind: NetworkPolicy
+configMapGenerator:
+  - name: hermes-agent
+    files:
+      - hermes-agent/SOUL.md
+      - hermes-agent/config.yaml
+secretGenerator:
+  - name: hermes-agent
+    envs:
+      - hermes-agent/.enc.env
+  - name: hermes-agent-email
+    envs:
+      - hermes-agent-email/.enc.env
+  - name: hermes-agent-gh
+    files:
+      - hosts.yml=hermes-agent/hosts.enc.yaml
+  - name: hermes-agent-himalaya
+    files:
+      - config.toml=hermes-agent/himalaya.toml.enc.json

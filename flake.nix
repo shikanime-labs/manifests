@@ -106,6 +106,11 @@
                             key_groups = keyGroup;
                           }
                           {
+                            path_regex = "apps/hermes-agent/overlays/${env.name}(.*)?/hermes-agent/hosts\\.enc\\.yaml";
+                            encrypted_regex = "^(oauth_token)$";
+                            key_groups = keyGroup;
+                          }
+                          {
                             path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
                             encrypted_regex = "^(clientSecret|password)$";
                             key_groups = keyGroup;
@@ -113,10 +118,6 @@
                           {
                             path_regex = "apps/forgejo/overlays/${env.name}(.*)?/forgejo/app\\.enc\\.ini";
                             encrypted_regex = "^(PASSWD|SECRET_KEY|INTERNAL_TOKEN|LFS_JWT_SECRET|JWT_SECRET|PASSWORD)$";
-                            key_groups = keyGroup;
-                          }
-                          {
-                            path_regex = "apps/hermes-agent/gateway/overlays/${env.name}(.*)?/hermes-agent-ssh/id_ed25519\\.enc\\.yaml";
                             key_groups = keyGroup;
                           }
                           {

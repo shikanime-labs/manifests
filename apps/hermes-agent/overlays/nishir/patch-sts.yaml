@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: hermes-agent
+          env:
+            - name: A2A_AGENT_NAME
+              value: automata
+            - name: A2A_PUBLIC_URL
+              value: https://a2a.automata.i.shikanime.studio
+            - name: EMAIL_AUTHSERV_ID
+              value: mx.google.com
+            - name: EMAIL_IMAP_HOST
+              value: imap.gmail.com
+            - name: EMAIL_SMTP_HOST
+              value: smtp.gmail.com
+            - name: GIT_AUTHOR_EMAIL
+              value: 243783539+yorha-operator@users.noreply.github.com
+            - name: GIT_AUTHOR_NAME
+              value: YoRHa Operator
+            - name: GIT_COMMITTER_EMAIL
+              value: 243783539+yorha-operator@users.noreply.github.com
+            - name: GIT_COMMITTER_NAME
+              value: YoRHa Operator
+            - name: MATRIX_DEVICE_ID
+              value: AUTOMATA6O
+            - name: MATRIX_HOME_ROOM
+              value: "#automata:matrix.taila659a.ts.net"
+            - name: MATRIX_HOMESERVER
+              value: https://matrix.taila659a.ts.net/
+          volumeMounts:
+            - name: config
+              mountPath: /var/hermes/SOUL.md
+              subPath: SOUL.md
+            - name: config
+              mountPath: /var/hermes/config.yaml
+              subPath: config.yaml
+          envFrom:
+            - secretRef:
+                name: hermes-agent
+      volumes:
+        - name: config
+          configMap:
+            name: hermes-agent

@@ -1,0 +1,10 @@
+resources:
+  - netpol.yaml
+  - sa.yaml
+  - sts.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: hermes-agent
+    newName: ghcr.io/shikanime-labs/machines/hermes-agent
+    newTag: v1.0.4-228-g83f9fe46@sha256:326bd1fe97c63b9a6ec7d226a36d2288bdd43fd6c452bb568856f6992c0c0686
