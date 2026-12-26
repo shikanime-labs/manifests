@@ -1,0 +1,31 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: gufo
+  namespace: shikanime
+spec:
+  targetRefs:
+    - name: gufo
+      group: gateway.networking.k8s.io
+      kind: HTTPRoute
+  requestBuffer:
+    limit: 50Mi
+  timeout:
+    http:
+      streamIdleTimeout: 3600s
+  retry:
+    numRetries: 1
+    retryOn:
+      triggers:
+        - gateway-error
+        - connect-failure
+        - retriable-status-codes
+      httpStatusCodes:
+        - 429
+        - 503
+  loadBalancer:
+    type: ConsistentHash
+    consistentHash:
+      type: Headers
+      headers:
+        - name: x-session-id

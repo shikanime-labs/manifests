@@ -10,29 +10,3 @@ spec:
     name: gufo
     kind: Backend
     group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
-  name: gufo-0
-  namespace: shikanime
-spec:
-  schema:
-    name: OpenAI
-  backendRef:
-    name: gufo-0
-    kind: Backend
-    group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
-  name: gufo-1
-  namespace: shikanime
-spec:
-  schema:
-    name: OpenAI
-  backendRef:
-    name: gufo-1
-    kind: Backend
-    group: gateway.envoyproxy.io
