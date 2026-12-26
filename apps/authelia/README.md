@@ -28,6 +28,8 @@ re-encrypting, the `encrypted_regex` collaterally matches `server.tls.key`
   over TLS, over the address in the configuration file.
 - `components/tls/` — patches the Deployment (serving certs) and adds an https
   Service port.
+- `components/valkey/` — connects to Valkey over TLS with a client certificate,
+  over the port in the configuration file.
 - `overlays/nishir/` — cluster CA cert, tls component.
 - `overlays/nishir-tailnet/` — BYOD tailnet gateway on
   `accounts.taila659a.ts.net` plus monitoring component, and the
