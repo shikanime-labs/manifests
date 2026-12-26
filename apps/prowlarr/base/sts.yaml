@@ -18,23 +18,6 @@ spec:
         app.kubernetes.io/instance: prowlarr
         app.kubernetes.io/name: prowlarr
     spec:
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/config.xml
-            - /mnt/config/config.xml
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
       containers:
         - name: prowlarr
           image: prowlarr
@@ -42,36 +25,6 @@ spec:
             requests:
               cpu: 25m
               memory: 250Mi
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: S6_READ_ONLY_ROOT
-              value: "1"
-            - name: TZ
-              value: Europe/Paris
-            - name: PROWLARR__AUTH__METHOD
-              value: External
-            - name: PROWLARR__POSTGRES__HOST
-              value: prowlarr-postgres
-            - name: PROWLARR__POSTGRES__LOGDB
-              value: prowlarr-log
-            - name: PROWLARR__POSTGRES__MAINDB
-              valueFrom:
-                secretKeyRef:
-                  name: prowlarr-postgres-env
-                  key: database
-            - name: PROWLARR__POSTGRES__PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: prowlarr-postgres-env
-                  key: password
-            - name: PROWLARR__POSTGRES__USER
-              valueFrom:
-                secretKeyRef:
-                  name: prowlarr-postgres-env
-                  key: username
           livenessProbe:
             httpGet:
               path: /ping
@@ -106,6 +59,36 @@ spec:
                 - SETGID
                 - SETUID
             readOnlyRootFilesystem: false
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: S6_READ_ONLY_ROOT
+              value: "1"
+            - name: TZ
+              value: Europe/Paris
+            - name: PROWLARR__AUTH__METHOD
+              value: External
+            - name: PROWLARR__POSTGRES__HOST
+              value: prowlarr-postgres
+            - name: PROWLARR__POSTGRES__LOGDB
+              value: prowlarr-log
+            - name: PROWLARR__POSTGRES__MAINDB
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: database
+            - name: PROWLARR__POSTGRES__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: password
+            - name: PROWLARR__POSTGRES__USER
+              valueFrom:
+                secretKeyRef:
+                  name: prowlarr-postgres-env
+                  key: username
       securityContext:
         fsGroup: 1000
       volumes:

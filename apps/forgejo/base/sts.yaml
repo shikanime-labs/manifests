@@ -23,11 +23,6 @@ spec:
         - name: forgejo
           image: forgejo
           env:
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: forgejo-postgres-env
-                  key: password
             - name: USER_UID
               value: "1000"
             - name: USER_GID

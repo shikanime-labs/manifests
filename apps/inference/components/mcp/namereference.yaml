@@ -1,0 +1,6 @@
+nameReference:
+  - kind: Secret
+    fieldSpecs:
+      - kind: MCPRoute
+        group: aigateway.envoyproxy.io
+        path: spec/backendRefs/securityPolicy/apiKey/secretRef/name

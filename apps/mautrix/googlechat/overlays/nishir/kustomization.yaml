@@ -3,6 +3,9 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/monitoring
+  - ../../components/postgres
 patches:
   - path: patch-sts.yaml
   - patch: |-

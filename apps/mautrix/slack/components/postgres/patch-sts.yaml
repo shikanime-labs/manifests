@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mautrix-slack
+spec:
+  template:
+    spec:
+      containers:
+        - name: mautrix
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mautrix-slack-postgres-env
+                  key: password

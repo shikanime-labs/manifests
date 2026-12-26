@@ -2,10 +2,9 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
-configurations:
-  - namereference.yaml
+components:
+  - ../../components/oidc
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -60,6 +59,17 @@ patches:
     target:
       name: maintainerr-redirect
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://maintainerr.i.shikanime.studio/oauth2/callback
+    target:
+      name: maintainerr-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: maintainerr-oidc-client
     envs:

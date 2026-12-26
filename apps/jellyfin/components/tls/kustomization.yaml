@@ -3,6 +3,8 @@ kind: Component
 resources:
   - httproute.yaml
   - netpol.yaml
+configurations:
+  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - path: patch-svc.yaml

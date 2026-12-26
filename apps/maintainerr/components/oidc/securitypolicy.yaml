@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: maintainerr-oidc-client
+spec:
+  targetRefs:
+    - name: maintainerr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: maintainerr
+    clientSecret:
+      name: maintainerr-oidc-client

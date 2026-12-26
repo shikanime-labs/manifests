@@ -3,12 +3,10 @@ resources:
   - backendtlspolicy.yaml
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
 components:
+  - ../../components/oidc
   - ../../components/tls
-configurations:
-  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -68,10 +66,21 @@ patches:
     target:
       name: qbittorrent
       kind: UDPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://qbittorrent.i.shikanime.studio/oauth2/callback
+    target:
+      name: qbittorrent-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: qbittorrent
     files:
-      - qBittorrent.conf=qbittorrent/qBittorrent.enc.conf
+      - qBittorrent.conf=qbittorrent/qBittorrent.conf.enc.json
   - name: qbittorrent-oidc-client
     envs:
       - qbittorrent-oidc-client/.enc.env

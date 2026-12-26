@@ -5,6 +5,7 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
+  - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-deploy.yaml
@@ -40,4 +41,4 @@ secretGenerator:
       - vaultwarden-env/.enc.env
   - name: vaultwarden-rsa-key
     files:
-      - rsa_key.pem=vaultwarden-rsa-key/rsa_key.enc.pem
+      - rsa_key.pem=vaultwarden-rsa-key/rsa_key.pem.enc.json

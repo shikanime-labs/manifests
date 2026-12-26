@@ -6,6 +6,7 @@ resources:
   - httproutefilter.yaml
 namespace: shikanime
 components:
+  - ../../components/postgres
   - ../../components/tls
   - ../../components/monitoring
 patches:

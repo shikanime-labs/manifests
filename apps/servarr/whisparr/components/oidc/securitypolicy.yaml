@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: whisparr-oidc-client
+spec:
+  targetRefs:
+    - name: whisparr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: whisparr
+    clientSecret:
+      name: whisparr-oidc-client
