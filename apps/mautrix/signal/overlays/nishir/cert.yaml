@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-signal
   namespace: shikanime
 spec:
-  commonName: mautrix-signal.i.shikanime.studio
+  commonName: signal.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-signal.i.shikanime.studio
+    - signal.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
