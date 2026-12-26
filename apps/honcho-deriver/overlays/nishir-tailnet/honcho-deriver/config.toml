@@ -42,7 +42,7 @@ model = "qwen/qwen3-embedding-4b"
 
 [embedding.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Deriver settings
 [deriver]
@@ -70,7 +70,7 @@ model = "shikanime/auto"
 
 [deriver.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Peer card settings
 [peer_card]
@@ -94,7 +94,7 @@ model = "shikanime/auto"
 
 [dialectic.levels.minimal.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.low]
 MAX_TOOL_ITERATIONS = 5
@@ -106,7 +106,7 @@ model = "shikanime/auto"
 
 [dialectic.levels.low.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.medium]
 MAX_TOOL_ITERATIONS = 2
@@ -117,7 +117,7 @@ model = "shikanime/auto"
 
 [dialectic.levels.medium.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.high]
 MAX_TOOL_ITERATIONS = 4
@@ -128,7 +128,7 @@ model = "shikanime/auto"
 
 [dialectic.levels.high.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.max]
 MAX_TOOL_ITERATIONS = 10
@@ -139,7 +139,7 @@ model = "shikanime/auto"
 
 [dialectic.levels.max.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Summary settings
 [summary]
@@ -155,7 +155,7 @@ model = "shikanime/auto"
 
 [summary.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Dream settings
 [dream]
@@ -173,7 +173,7 @@ model = "shikanime/auto"
 
 [dream.deduction_model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dream.induction_model_config]
 transport = "openai"
@@ -181,7 +181,7 @@ model = "shikanime/auto"
 
 [dream.induction_model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
-api_key_env = "LLM_SKS_API_KEY"
+api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Surprisal-based sampling subsystem
 [dream.surprisal]
