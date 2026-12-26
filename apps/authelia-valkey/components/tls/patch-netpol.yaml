@@ -9,5 +9,4 @@ spec:
             matchLabels:
               app.kubernetes.io/instance: authelia
       ports:
-        - port: valkey
         - port: valkey-tls

@@ -4,6 +4,8 @@ metadata:
   name: authelia-valkey
 spec:
   ports:
+    - port: 6379
+      $patch: delete
     - name: valkey-tls
       appProtocol: tls
       port: 6380

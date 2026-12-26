@@ -10,6 +10,8 @@ spec:
           args:
             - --appendonly
             - "yes"
+            - --port
+            - "0"
             - --tls-port
             - "6380"
             - --tls-cert-file
@@ -20,9 +22,40 @@ spec:
             - /etc/ssl/private/ca.crt
             - --tls-auto-reload-interval
             - "3600"
+            - --unixsocket
+            - /data/valkey.sock
+          livenessProbe:
+            exec:
+              command:
+                - valkey-cli
+                - -e
+                - -s
+                - /data/valkey.sock
+                - ping
+            tcpSocket: null
           ports:
+            - containerPort: 6379
+              $patch: delete
             - name: valkey-tls
               containerPort: 6380
+          readinessProbe:
+            exec:
+              command:
+                - valkey-cli
+                - -e
+                - -s
+                - /data/valkey.sock
+                - ping
+            tcpSocket: null
+          startupProbe:
+            exec:
+              command:
+                - valkey-cli
+                - -e
+                - -s
+                - /data/valkey.sock
+                - ping
+            tcpSocket: null
           volumeMounts:
             - name: tls
               mountPath: /etc/ssl/private
