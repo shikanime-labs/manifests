@@ -10,10 +10,10 @@ spec:
           volumeMounts:
             - name: movies-data
               mountPath: /data/movies
-              subPath: Movies
+              subPath: movies
             - name: shows-data
               mountPath: /data/shows
-              subPath: Shows
+              subPath: shows
       volumes:
         - name: movies-data
           persistentVolumeClaim:

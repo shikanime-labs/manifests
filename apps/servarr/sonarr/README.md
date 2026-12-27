@@ -14,8 +14,8 @@ prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
   `sonarr-tls`.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
   pkcs12-password SOPS Secrets, mounts all of
-  `shows-data` once, at `/media/sonarr`, because hardlinks fail across mounts.
-  A remote path mapping turns qBittorrent's `/downloads/sonarr/` into
-  `/media/sonarr/Downloads/Complete/`.
+  `shows-data` once, at `/data`, because hardlinks fail across mounts. A
+  remote path mapping turns qBittorrent's `/downloads/sonarr/` into
+  `/data/Downloads/Complete/`.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `sonarr`), netpol for
   `tailscale-system`, `nishir-media` labels.

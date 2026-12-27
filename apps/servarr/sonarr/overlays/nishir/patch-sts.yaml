@@ -9,7 +9,7 @@ spec:
         - name: sonarr
           volumeMounts:
             - name: shows-data
-              mountPath: /media/sonarr
+              mountPath: /data
           envFrom:
             - secretRef:
                 name: sonarr-env
