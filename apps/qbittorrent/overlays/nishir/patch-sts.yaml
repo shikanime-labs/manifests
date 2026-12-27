@@ -10,12 +10,8 @@ spec:
           volumeMounts:
             - name: downloads-data
               mountPath: /downloads
-            - name: downloads-radarr-data
-              mountPath: /downloads/radarr
-              subPath: radarr
-            - name: downloads-radarr-data
-              mountPath: /downloads/incomplete/radarr
-              subPath: incomplete/radarr
+            - name: movies-data
+              mountPath: /media/radarr
             - name: downloads-sonarr-data
               mountPath: /downloads/sonarr
               subPath: sonarr
@@ -38,9 +34,9 @@ spec:
         - name: downloads-data
           persistentVolumeClaim:
             claimName: downloads-data
-        - name: downloads-radarr-data
+        - name: movies-data
           persistentVolumeClaim:
-            claimName: downloads-radarr-data
+            claimName: movies-data
         - name: downloads-sonarr-data
           persistentVolumeClaim:
             claimName: downloads-sonarr-data
