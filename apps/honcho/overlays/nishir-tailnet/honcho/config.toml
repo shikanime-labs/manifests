@@ -67,8 +67,6 @@ FLUSH_ENABLED = false
 [deriver.model_config]
 transport = "openai"
 model = "shikanime/flash-auto"
-# Thinking counts towards the limit. By default Gufo's model spent all of it
-# on thinking and returned no answer.
 thinking_effort = "low"
 max_output_tokens = 8192
 
