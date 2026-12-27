@@ -1,6 +1,12 @@
 resources:
   - ../../base
+configurations:
+  - namereference.yaml
 namespace: shikanime-valkey
+secretGenerator:
+  - name: immich-valkey
+    envs:
+      - immich-valkey/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-media
