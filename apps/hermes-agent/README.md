@@ -54,9 +54,10 @@ hands work to the `orchestrator` profile with a card on the Hermes board, which
 runs the coder, designer and reviewer profiles and reports one result.
 `SOUL.md` tells it how to install and update the profiles and the clone of
 `shikanime-labs/skills` they read. Each profile needs its own
-`INFERENCE_API_KEY` in its `.env`, set by hand. A GitHub
-webhook starts the default profile, which hands it over the same way. Only the
-list of enabled plugins is in `config.yaml`.
+`INFERENCE_API_KEY` in its `.env`, set by hand. A GitHub webhook starts the
+default profile, which decides whether the event needs work and writes the
+request for the orchestrator. Only the list of enabled plugins is in
+`config.yaml`.
 
 The image holds Hermes and its tools, so the pod has no init container. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with

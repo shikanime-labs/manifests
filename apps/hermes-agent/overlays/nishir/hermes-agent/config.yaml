@@ -242,8 +242,14 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Hand to the orchestrator: triage GitHub issue #{issue.number} in
-            {repository.full_name}.
+            Issue {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {issue.html_url}
+            - Title: {issue.title}
+            - Author: {issue.user.login}
+            - Text: {issue.body}
+
+            Usual request: triage it with `sks-triage`, without implementing it.
           toolsets:
             - kanban
         github-mention:
@@ -266,7 +272,13 @@ platforms:
               in:
                 - shikanime
           prompt: |
-            Hand to the orchestrator: answer the mention in {comment.html_url}.
+            Comment {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {comment.html_url}
+            - Text: {comment.body}
+
+            Usual request: do what the comment asks with `sks-triage`, and reply
+            to it.
           toolsets:
             - kanban
         github-pr:
@@ -299,8 +311,16 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Hand to the orchestrator: review pull request #{number} in
-            {repository.full_name}.
+            Pull request {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {pull_request.html_url}
+            - Title: {pull_request.title}
+            - Author: {pull_request.user.login}
+            - Head: {pull_request.head.sha}
+            - Text: {pull_request.body}
+
+            Usual request: review this head with `sks-review`, without pushing or
+            merging.
           toolsets:
             - kanban
         github-pr-land:
@@ -330,9 +350,16 @@ platforms:
                 - MEMBER
                 - OWNER
           prompt: |
-            Hand to the orchestrator: land pull request #{pull_request.number} in
-            {repository.full_name} after review by {sender.login}
-            ({review.state}).
+            Review {review.state} by {sender.login} in {repository.full_name}.
+
+            - Pull request: {pull_request.html_url}
+            - Title: {pull_request.title}
+            - Head: {pull_request.head.sha}
+            - Review: {review.html_url}
+            - Text: {review.body}
+
+            Usual request: settle the review and land the pull request with
+            `sks-land`.
           toolsets:
             - kanban
         github-project:
@@ -358,16 +385,16 @@ platforms:
               in:
                 - shikanime
           prompt: |
-            Hand this to the orchestrator, every line of it.
+            Project item moved to In Progress by {sender.login}.
 
-            Dispatch issue for project item {projects_v2_item.id}: resolve its
-            number and repository with the GraphQL node API
-            (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
-            number, repository{name, owner{login}}) and implement it.
+            - Item: {projects_v2_item.id}
+            - Issue node: {projects_v2_item.content_node_id}
 
-            Follow the dev loop. Cap the run: implement the issue, land the
-            PR if it is small and fastlane-eligible; anything bigger stays
-            a reviewed PR. Never write to the project board.
+            Usual request: implement the issue with `sks-dev`. Its number and
+            repository come from the GraphQL node API (fragment on Issue: number,
+            repository{name, owner{login}}). Land the PR if it is small and
+            fastlane-eligible; anything bigger stays a reviewed PR. Never write to
+            the project board.
           toolsets:
             - kanban
         github-refine:
@@ -390,11 +417,16 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Hand this to the orchestrator, every line of it.
+            Issue assigned to {assignee.login} by {sender.login} in
+            {repository.full_name}.
 
-            Refine GitHub issue #{issue.number} in {repository.full_name}:
-            converge the solution with all assignees before any development.
-            Implementation needs an explicit go-ahead.
+            - Link: {issue.html_url}
+            - Title: {issue.title}
+            - Text: {issue.body}
+
+            Usual request: converge the solution with all assignees with
+            `sks-issue-refine`, before any development. Implementation needs an
+            explicit go-ahead.
           toolsets:
             - kanban
 plugins:
