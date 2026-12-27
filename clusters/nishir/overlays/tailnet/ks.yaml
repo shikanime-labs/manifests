@@ -11,6 +11,7 @@ spec:
       name: sops-age
   dependsOn:
     - name: apps-postgres-bazarr
+    - name: apps-whisper-cpp
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale

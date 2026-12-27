@@ -15,3 +15,25 @@ Ingress; database in `bazarr-postgres`, config on PVC `bazarr-config` (512Mi).
   (`config.enc.yaml`).
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `bazarr`), netpol opened
   to `tailscale-system`, `nishir-media` labels.
+
+## Whisper
+
+Films and episodes without a subtitle that scores high enough can get one from
+Whisper. Bazarr only speaks the API of whisper-asr-webservice, so the
+`bazarr-whisper` container next to it (`components/whisper/`, a short Python
+script on `127.0.0.1:9000`) passes the audio to the `whisper-cpp` app:
+
+- It calls whisper.cpp directly. The inference gateway stops at 50 MiB, a
+  two-hour film is about 230 MB, and its fallbacks would send film audio to
+  outside providers.
+- It sends about five minutes at a time, so Hermes's voice messages wait for one
+  piece at most, not for a whole film.
+- It refuses translations: large-v3-turbo can't translate, so a subtitle is
+  always in the language that is spoken.
+
+`whisperai.response` is 60 seconds instead of 5, because Bazarr applies it to
+sending the whole soundtrack, not only to connecting.
+
+Whisper's subtitles score about 67% for episodes and 75% for films. With
+`minimum_score` at 90 and `minimum_score_movie` at 70, films get them on their
+own and episodes only through a manual search.

@@ -5,6 +5,9 @@ metadata:
 spec:
   ingress:
     - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: bazarr
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: envoy-gateway-system

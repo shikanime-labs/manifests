@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bazarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: bazarr-whisper
+          image: python
+          command:
+            - python
+            - /app/bridge.py
+          env:
+            - name: WHISPER_URL
+              value: http://whisper-cpp-headless.shikanime.svc.cluster.local:8080/v1/audio/transcriptions
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          volumeMounts:
+            - name: whisper-bridge
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: whisper-bridge
+          configMap:
+            name: bazarr-whisper

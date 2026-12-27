@@ -6,6 +6,7 @@ namespace: shikanime
 components:
   - ../../components/config-sync
   - ../../components/postgres
+  - ../../components/whisper
 patches:
   - path: patch-sts.yaml
   - patch: |-
