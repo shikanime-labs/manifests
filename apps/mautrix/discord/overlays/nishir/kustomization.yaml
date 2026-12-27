@@ -6,7 +6,7 @@ components:
   - ../../../components/monitoring
   - ../../components/postgres
 patches:
-  - path: patch-sts.yaml
+  - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames

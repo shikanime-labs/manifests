@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mautrix-signal
+spec:
+  template:
+    spec:
+      containers:
+        - name: mautrix
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mautrix-signal-postgres-app
+                  key: password
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: mautrix-signal-postgres-tls
+            defaultMode: 0440

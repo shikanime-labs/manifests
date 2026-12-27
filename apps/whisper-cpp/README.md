@@ -32,8 +32,8 @@ some room for long recordings.
 
 ## Layout
 
-- `base/` — StatefulSet with the model on a `local-path` claim, headless
-  Service, VPA. The init container downloads the model.
+- `base/` — Deployment, headless Service, VPA. The init container downloads the
+  model into an `emptyDir` each time the pod is created.
 - `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
 - `overlays/nishir/` — UM880 node affinity, gateway netpol.

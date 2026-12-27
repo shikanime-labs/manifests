@@ -8,8 +8,8 @@ the 32Gi `jellyfin-config` PVC, and the NetworkPolicy admits the servarr family
 ## Layout
 
 - `base/` — StatefulSet, Service, PVC, NetworkPolicy, VPA.
-- `components/gpu/` — a claim on a whole Radeon 780M through AMD's DRA driver,
-  and `DAC_OVERRIDE` to write to media folders that belong to uid 1000.
+- `components/gpu/` — a claim on a whole Intel GPU through Intel's DRA
+  driver, and `DAC_OVERRIDE` to write to media folders that belong to uid 1000.
 - `components/ldap/` — LDAP-Auth plugin config from the `jellyfin-ldap` Secret.
 - `components/tls/` — PKCS12 keystore from the nishir CA, HTTPS :8920, probes
   switch to https.

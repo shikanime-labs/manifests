@@ -14,9 +14,23 @@ spec:
         kind: HelmRepository
         namespace: flux-system
   interval: 10m
-  releaseName: amd-gpu-dra-driver
+  releaseName: k8s-gpu-dra-driver
   targetNamespace: amd-system
+  uninstall:
+    deletionPropagation: foreground
   values:
     kubeletPlugin:
-      nodeSelector:
-        feature.node.kubernetes.io/pci-0300_1002.present: "true"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0380_1002.present
+                    operator: In
+                    values:
+                      - "true"

@@ -45,11 +45,13 @@ image user's default paths.
 - `base/` — StatefulSet (2 replicas, one pod per Strix Halo node via
   `podAntiAffinity` on `kubernetes.io/hostname`), Service + headless Service,
   VPA.
+- `components/gpu/` — ResourceClaim for one whole AMD GPU per pod, through AMD's
+  DRA driver.
 - `components/inference/` — Envoy `Backend`, `AIServiceBackend`, and the
   `HTTPRoute` and `BackendTrafficPolicy` of Gufo's own gateway.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
   vmagent netpol ingress. Its panels are on the Inference dashboard.
-- `overlays/nishir/` — both components, `Gateway`, gateway netpol.
+- `overlays/nishir/` — all components, `Gateway`, gateway netpol.
 - `overlays/nishir-tailnet/` — `EnvoyProxy`, `GatewayClass`, five-key label set.
 
 ## Routing
@@ -65,3 +67,7 @@ normally. hermes ships the value per conversation (`session_affinity_header`).
 The inference gateway sees that gateway as one provider. Hashing there instead
 would stop its fallback, because Envoy's hash picks the provider again on every
 retry.
+
+`--max-pending=0` turns Gufo's own queue off: a replica whose 4 sessions are all
+busy answers 429 at once. Gufo's gateway then tries the other replica, and when
+both are full the inference gateway goes on to the next provider.

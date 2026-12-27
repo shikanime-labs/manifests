@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: intel-gpu-resource-driver-kubelet-plugin
+  namespace: intel-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: intel-gpu-resource-driver-kubelet-plugin
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: kubelet-plugin
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 256Mi

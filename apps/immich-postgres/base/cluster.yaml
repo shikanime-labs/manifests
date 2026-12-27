@@ -61,6 +61,9 @@ spec:
       wal_compression: "on"
       wal_keep_size: 128MB
       work_mem: 16MB
+    pg_hba:
+      - hostssl all immich all scram-sha-256 clientcert=verify-full
+      - host all all all reject
     shared_preload_libraries:
       - vchord
   resources:
