@@ -3,7 +3,6 @@ kind: Valkey
 metadata:
   name: authelia
 spec:
-  anonymousAuth: true
   exporterResources:
     requests:
       cpu: 10m
@@ -35,6 +34,9 @@ spec:
     requests:
       cpu: 25m
       memory: 64Mi
+  servicePassword:
+    key: password
+    name: authelia-valkey
   standalone: true
   storage:
     spec:
