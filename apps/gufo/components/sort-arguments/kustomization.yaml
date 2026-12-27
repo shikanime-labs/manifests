@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - envoypatchpolicy.yaml
+configMapGenerator:
+  - name: gufo-sort-arguments-lua
+    namespace: shikanime
+    files:
+      - sort=gufo-sort-arguments/sort.lua
+    options:
+      annotations:
+        config.kubernetes.io/local-config: "true"
+replacements:
+  - source:
+      name: gufo-sort-arguments-lua
+      kind: ConfigMap
+      fieldPath: data.sort
+    targets:
+      - select:
+          name: gufo-sort-arguments
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.0.operation.value.typed_config.default_source_code.inline_string
