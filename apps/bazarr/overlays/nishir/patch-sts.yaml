@@ -8,14 +8,15 @@ spec:
       containers:
         - name: bazarr
           volumeMounts:
-            - name: movies-data
-              mountPath: /data/movies
+            - name: downloads-radarr-data
+              mountPath: /media/radarr/Movies
+              subPath: Movies
             - name: shows-data
               mountPath: /data/shows
       volumes:
-        - name: movies-data
+        - name: downloads-radarr-data
           persistentVolumeClaim:
-            claimName: movies-data
+            claimName: downloads-radarr-data
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data

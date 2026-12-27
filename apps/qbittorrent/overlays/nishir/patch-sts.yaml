@@ -11,11 +11,7 @@ spec:
             - name: downloads-data
               mountPath: /downloads
             - name: downloads-radarr-data
-              mountPath: /downloads/radarr
-              subPath: radarr
-            - name: downloads-radarr-data
-              mountPath: /downloads/incomplete/radarr
-              subPath: incomplete/radarr
+              mountPath: /media/radarr
             - name: downloads-sonarr-data
               mountPath: /downloads/sonarr
               subPath: sonarr

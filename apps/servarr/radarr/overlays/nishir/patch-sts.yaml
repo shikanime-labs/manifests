@@ -8,18 +8,12 @@ spec:
       containers:
         - name: radarr
           volumeMounts:
-            - name: movies-data
-              mountPath: /data/movies
             - name: downloads-radarr-data
-              mountPath: /downloads/radarr
-              subPath: radarr
+              mountPath: /media/radarr
           envFrom:
             - secretRef:
                 name: radarr-env
       volumes:
-        - name: movies-data
-          persistentVolumeClaim:
-            claimName: movies-data
         - name: downloads-radarr-data
           persistentVolumeClaim:
             claimName: downloads-radarr-data

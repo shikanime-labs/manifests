@@ -8,8 +8,9 @@ spec:
       containers:
         - name: jellyfin
           volumeMounts:
-            - name: movies-data
+            - name: downloads-radarr-data
               mountPath: /data/movies
+              subPath: Movies
             - name: music-data
               mountPath: /data/music
             - name: shows-data
@@ -25,9 +26,9 @@ spec:
             - name: timeline-data
               mountPath: /data/timeline
       volumes:
-        - name: movies-data
+        - name: downloads-radarr-data
           persistentVolumeClaim:
-            claimName: movies-data
+            claimName: downloads-radarr-data
         - name: music-data
           persistentVolumeClaim:
             claimName: music-data

@@ -11,7 +11,7 @@ Ingress; database in `bazarr-postgres`, config on PVC `bazarr-config` (512Mi).
   `bazarr-config`, NetworkPolicy (ingress from prowlarr only), VPA; an rclone
   init container seeds `config.yaml` from the `bazarr` Secret.
 - `overlays/nishir/` — PVC pinned to `longhorn-standard`, mounts
-  `movies-data` and
+  `Movies` of `downloads-radarr-data` and
   `shows-data`, Secret `bazarr` (`config.enc.yaml`).
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `bazarr`), netpol opened
   to `tailscale-system`, `nishir-media` labels.

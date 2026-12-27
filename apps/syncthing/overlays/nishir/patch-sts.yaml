@@ -14,8 +14,9 @@ spec:
               mountPath: /var/syncthing/Downloads
             - name: games-data
               mountPath: /var/syncthing/Games
-            - name: movies-data
+            - name: downloads-radarr-data
               mountPath: /var/syncthing/Movies
+              subPath: Movies
             - name: music-data
               mountPath: /var/syncthing/Music
             - name: shows-data
@@ -50,9 +51,9 @@ spec:
         - name: games-data
           persistentVolumeClaim:
             claimName: games-data
-        - name: movies-data
+        - name: downloads-radarr-data
           persistentVolumeClaim:
-            claimName: movies-data
+            claimName: downloads-radarr-data
         - name: music-data
           persistentVolumeClaim:
             claimName: music-data
