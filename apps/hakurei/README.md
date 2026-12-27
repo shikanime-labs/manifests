@@ -1,7 +1,8 @@
 # hakurei
 
 Game server of [Hakurei](https://github.com/shikanime-studio/hakurei), a gRPC
-service on :50051, in its own `hakurei` namespace. Its database is
+service on :50051. It runs in the `hakurei` namespace of its own virtual cluster,
+[hakurei-vcluster](../hakurei-vcluster), next to its database,
 [hakurei-postgres](../hakurei-postgres).
 
 ## Continuous deployment
@@ -29,9 +30,10 @@ client is public and uses PKCE. Its redirect URI is
 
 ## Layout
 
-- `base/` — Deployment, Service, HTTPRoute, NetworkPolicy, VPA.
+- `base/` — Deployment, Service.
 - `components/oidc/` — requires sign-in.
 - `components/postgres/` — connects to the database.
-- `overlays/nishir/` — `hakurei.i.shikanime.studio`, its certificate and
-  gateway, the Authelia address and the default scenario.
-- `overlays/nishir-tailnet/` — exposes the gateway on the tailnet only.
+- `overlays/nishir/` — the Authelia address and the default scenario.
+
+The hostname, certificate, gateway and network policies live outside the virtual
+cluster, in [hakurei-vcluster](../hakurei-vcluster).

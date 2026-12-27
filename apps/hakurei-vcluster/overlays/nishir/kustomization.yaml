@@ -1,0 +1,19 @@
+resources:
+  - ../../base
+  - cert.yaml
+  - gateway.yaml
+  - netpol.yaml
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: hakurei
+          sectionName: https
+    target:
+      name: hakurei
+      kind: HTTPRoute

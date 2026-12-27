@@ -2,6 +2,8 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: hakurei
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   resources:
     requests:

@@ -11,18 +11,12 @@ spec:
       kind: Kustomization
       metadata:
         name: apps-hakurei
-        namespace: flux-system
+        namespace: hakurei
       spec:
-        decryption:
-          provider: sops
-          secretRef:
-            name: sops-age
         dependsOn:
           - name: apps-authelia
+            namespace: flux-system
           - name: apps-postgres-hakurei
-          - name: infrastructure-autoscaler
-          - name: infrastructure-cert-manager
-          - name: infrastructure-tailscale
         healthChecks:
           - apiVersion: apps/v1
             kind: Deployment
@@ -32,11 +26,16 @@ spec:
           - name: ghcr.io/shikanime-studio/hakurei/hakurei-server
             digest: << inputs.digest | quote >>
         interval: 10m
-        path: ./apps/hakurei/overlays/nishir-tailnet
+        kubeConfig:
+          secretRef:
+            name: hakurei-kubeconfig
+            key: config
+        path: ./apps/hakurei/overlays/nishir
         prune: true
         sourceRef:
           name: flux-system
           kind: GitRepository
+          namespace: flux-system
   inputsFrom:
     - name: hakurei
       kind: ResourceSetInputProvider

@@ -1,0 +1,91 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: hakurei-vcluster
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      version: 0.38.0
+      chart: vcluster
+      interval: 1h
+      sourceRef:
+        name: vcluster
+        kind: HelmRepository
+        namespace: flux-system
+  interval: 10m
+  releaseName: hakurei
+  targetNamespace: hakurei
+  values:
+    controlPlane:
+      statefulSet:
+        resources:
+          requests:
+            memory: 640Mi
+        # The default image is vCluster Pro, which needs a license.
+        image:
+          repository: loft-sh/vcluster-oss
+        persistence:
+          volumeClaim:
+            size: 2Gi
+            storageClass: longhorn-standard
+        security:
+          podSecurityContext:
+            fsGroup: 12345
+            runAsGroup: 12345
+            runAsNonRoot: true
+            runAsUser: 12345
+          containerSecurityContext:
+            runAsGroup: 12345
+            runAsNonRoot: true
+            runAsUser: 12345
+    exportKubeConfig:
+      # Only in this release's own namespace: for any other, vCluster needs the
+      # right to read every Secret there.
+      additionalSecrets:
+        - name: hakurei-kubeconfig
+          server: https://hakurei.hakurei:443
+    networking:
+      advanced:
+        # Names outside the virtual cluster resolve as for nishir's other pods.
+        fallbackHostCluster: true
+    telemetry:
+      enabled: false
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cloudnative-pg
+  namespace: hakurei
+spec:
+  chart:
+    spec:
+      version: 0.30.0
+      chart: cloudnative-pg
+      interval: 1h
+      sourceRef:
+        name: cnpg
+        kind: HelmRepository
+        namespace: flux-system
+  dependsOn:
+    - name: hakurei-vcluster
+      namespace: flux-system
+  install:
+    crds: CreateReplace
+    createNamespace: true
+  interval: 10m
+  kubeConfig:
+    secretRef:
+      name: hakurei-kubeconfig
+      key: config
+  releaseName: cloudnative-pg
+  storageNamespace: cnpg-system
+  targetNamespace: cnpg-system
+  upgrade:
+    crds: CreateReplace
+  values:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 128Mi

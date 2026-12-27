@@ -1,0 +1,14 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hakurei
+  namespace: hakurei
+spec:
+  rules:
+    - backendRefs:
+        # The virtual cluster's hakurei Service in its hakurei namespace, under
+        # the name that vCluster gives it here.
+        - name: hakurei-x-hakurei-x-hakurei
+          port: 50051
+      timeouts:
+        request: 0s

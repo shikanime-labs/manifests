@@ -2,6 +2,23 @@ resources:
   - ../../base
   - cert.yaml
   - clusterrolebinding.yaml
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/eventSources/-
+        value:
+          name: "*"
+          kind: HelmRelease
+          namespace: hakurei
+      - op: add
+        path: /spec/eventSources/-
+        value:
+          name: "*"
+          kind: Kustomization
+          namespace: hakurei
+    target:
+      name: discord
+      kind: Alert
 secretGenerator:
   - name: discord-webhook
     namespace: flux-system

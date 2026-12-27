@@ -41,7 +41,16 @@ spec:
             periodSeconds: 2
             tcpSocket:
               port: grpc
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
+        # Nishir's admission policies don't reach into the virtual cluster, so
+        # what the restricted Pod Security level asks for is set here.
+        seccompProfile:
+          type: RuntimeDefault

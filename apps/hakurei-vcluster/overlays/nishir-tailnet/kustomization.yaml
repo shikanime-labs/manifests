@@ -1,0 +1,11 @@
+resources:
+  - ../nishir
+  - envoyproxy.yaml
+  - gatewayclass.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/component: virtual-cluster
+      app.kubernetes.io/instance: hakurei-vcluster
+      app.kubernetes.io/name: vcluster
+      app.kubernetes.io/part-of: hakurei
+      app.kubernetes.io/version: 0.38.0
