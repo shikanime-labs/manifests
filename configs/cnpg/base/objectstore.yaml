@@ -17,14 +17,14 @@ spec:
         key: AWS_SECRET_ACCESS_KEY
     wal:
       compression: gzip
+  retentionPolicy: 30d
   instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
     env:
       - name: AWS_REQUEST_CHECKSUM_CALCULATION
         value: when_required
       - name: AWS_RESPONSE_CHECKSUM_VALIDATION
         value: when_required
-    resources:
-      requests:
-        cpu: 10m
-        memory: 64Mi
-  retentionPolicy: 30d

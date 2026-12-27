@@ -1,10 +1,10 @@
 resources:
   - ../../base
+namespace: shikanime-postgres
 components:
   - ../../components/monitoring
 configurations:
   - namereference.yaml
-namespace: shikanime-postgres
 secretGenerator:
   - name: cnpg-backups
     envs:

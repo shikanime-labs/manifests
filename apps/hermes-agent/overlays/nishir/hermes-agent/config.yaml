@@ -1,71 +1,71 @@
 a2a_agents:
   ashira:
+    url: https://ashira.taila659a.ts.net:9900
     auth:
-      token: ${env:A2A_OWN_TOKEN}
       type: bearer
+      token: ${env:A2A_OWN_TOKEN}
     capabilities:
       - build
       - build-x86
       - k8s-follower
-    url: https://ashira.taila659a.ts.net:9900
   kirvesh:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build-x86
-      - k8s-node
     url: https://kirvesh.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
   krensha:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build-x86
-      - k8s-node
     url: https://krensha.taila659a.ts.net:9900
-  kushira:
     auth:
-      token: ${env:A2A_OWN_TOKEN}
       type: bearer
+      token: ${env:A2A_OWN_TOKEN}
     capabilities:
       - build-x86
       - k8s-node
+  kushira:
     url: https://kushira.taila659a.ts.net:9900
-  manash:
     auth:
-      token: ${env:A2A_OWN_TOKEN}
       type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
+  manash:
+    url: https://manash.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
     capabilities:
       - build
       - build-x86
       - k8s-leader
-    url: https://manash.taila659a.ts.net:9900
   nalsha:
+    url: https://nalsha.taila659a.ts.net:9900
     auth:
-      token: ${env:A2A_OWN_TOKEN}
       type: bearer
+      token: ${env:A2A_OWN_TOKEN}
     capabilities:
       - build
       - build-x86
       - k8s-follower
-    url: https://nalsha.taila659a.ts.net:9900
   sashina:
-    auth:
-      token: ${env:A2A_OWN_TOKEN}
-      type: bearer
-    capabilities:
-      - build-x86
-      - k8s-node
     url: https://sashina.taila659a.ts.net:9900
-  tulvash:
     auth:
-      token: ${env:A2A_OWN_TOKEN}
       type: bearer
+      token: ${env:A2A_OWN_TOKEN}
     capabilities:
       - build-x86
       - k8s-node
+  tulvash:
     url: https://tulvash.taila659a.ts.net:9900
+    auth:
+      type: bearer
+      token: ${env:A2A_OWN_TOKEN}
+    capabilities:
+      - build-x86
+      - k8s-node
 agent:
   reasoning_effort: max
 auxiliary:
@@ -139,22 +139,22 @@ matrix:
     - "@shikanime:matrix.taila659a.ts.net"
 mcp_servers:
   flux:
+    url: https://inference.i.shikanime.studio/mcp/flux
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
-    url: https://inference.i.shikanime.studio/mcp/flux
   github:
+    url: https://inference.i.shikanime.studio/mcp/github
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
       X-GitHub-Authorization: Bearer ${env:GITHUB_TOKEN}
-    url: https://inference.i.shikanime.studio/mcp/github
   grafana:
-    headers:
-      Authorization: Bearer ${env:INFERENCE_API_KEY}
     url: https://inference.i.shikanime.studio/mcp/grafana
-  kubernetes:
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
+  kubernetes:
     url: https://inference.i.shikanime.studio/mcp/kubernetes
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
 memory:
   provider: honcho
 moa:

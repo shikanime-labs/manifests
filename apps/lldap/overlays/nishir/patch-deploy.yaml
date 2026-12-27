@@ -10,13 +10,13 @@ spec:
           env:
             - name: PGSSLROOTCERT
               value: /etc/ssl/nishir/ca.crt
-          envFrom:
-            - secretRef:
-                name: lldap-env
           volumeMounts:
             - name: cluster-ca
               mountPath: /etc/ssl/nishir
               readOnly: true
+          envFrom:
+            - secretRef:
+                name: lldap-env
       volumes:
         - name: cluster-ca
           configMap:

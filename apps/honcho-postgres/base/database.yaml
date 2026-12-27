@@ -4,10 +4,10 @@ metadata:
   name: honcho
 spec:
   name: honcho
-  cluster:
-    name: honcho
   extensions:
     - name: btree_gin
     - name: pg_trgm
     - name: vector
   owner: honcho
+  cluster:
+    name: honcho

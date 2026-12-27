@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: authelia
+          volumeMounts:
+            - name: valkey-tls
+              mountPath: /etc/ssl/valkey
+              readOnly: true
           env:
             - name: AUTHELIA_SESSION_REDIS_HOST
               value: authelia.shikanime-valkey.svc.cluster.local
@@ -25,10 +29,6 @@ spec:
               value: authelia.shikanime-valkey.svc.cluster.local
             - name: AUTHELIA_SESSION_REDIS_USERNAME
               value: default
-          volumeMounts:
-            - name: valkey-tls
-              mountPath: /etc/ssl/valkey
-              readOnly: true
       volumes:
         - name: valkey-tls
           secret:

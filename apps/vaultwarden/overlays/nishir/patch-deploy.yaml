@@ -7,9 +7,6 @@ spec:
     spec:
       containers:
         - name: vaultwarden
-          envFrom:
-            - secretRef:
-                name: vaultwarden-env
           env:
             - name: PGSSLROOTCERT
               value: /etc/ssl/nishir/ca.crt
@@ -22,6 +19,9 @@ spec:
             - name: rsa-key
               mountPath: /etc/vaultwarden
               readOnly: true
+          envFrom:
+            - secretRef:
+                name: vaultwarden-env
       volumes:
         - name: cluster-ca
           configMap:
