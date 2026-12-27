@@ -3,6 +3,9 @@ kind: StatefulSet
 metadata:
   name: llama-cpp
 spec:
+  # The model volume on kirvesh is the one of ordinal 1.
+  ordinals:
+    start: 1
   template:
     spec:
       nodeSelector:

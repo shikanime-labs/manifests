@@ -2248,11 +2248,7 @@ spec:
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
-      name: llama-cpp-kirvesh
-      namespace: shikanime
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: llama-cpp-tulvash
+      name: llama-cpp
       namespace: shikanime
   interval: 10m
   path: ./apps/llama-cpp/overlays/nishir-tailnet

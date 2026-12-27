@@ -1,11 +1,10 @@
 # llama-cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-one `llama-server` router on each of `tulvash` and `kirvesh` (Radeon 780M).
-Each is its own StatefulSet, because a pod shares a GPU only by naming the
-same ResourceClaim, and a claim belongs to one node: `gpu-tulvash`, shared with
-Jellyfin, and `gpu-kirvesh`, shared with Immich. Both claims are in
-`clusters/nishir/base/`. The Strix Halo
+one `llama-server` router (StatefulSet `llama-cpp`) on `kirvesh` (Radeon 780M).
+It shares the GPU with Immich: both pods name the claim `gpu-kirvesh`, from
+`clusters/nishir/base/`. Its ordinal starts at 1, because the model volume on
+`kirvesh` is `cache-huggingface-llama-cpp-1`. The Strix Halo
 nodes are left to `apps/gufo/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
@@ -14,16 +13,12 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — StatefulSet (one replica, 64Gi `local-path` VCT
-  `cache-huggingface`), VPA, preset + prefetch ConfigMap generators. Each node's
-  overlay builds it once.
+- `base/` — StatefulSet (one replica, 64Gi `local-path`
+  VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
+  HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
 - `components/gpu/` — the GPU claim and the ROCm version override.
-- `components/inference/` — what the servers share: Services, HTTPRoutes and
-  Envoy `Backend`/`AIServiceBackend`.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
-- `overlays/nishir/kirvesh/`, `overlays/nishir/tulvash/` — `base/` once per
-  node, with that node's GPU claim.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
   pieces (Certificate per host, Gateway, GatewayConfig, SecurityPolicy
   OIDC), gateway netpol, OIDC/env secrets.
@@ -35,7 +30,7 @@ An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
 huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
 `hf download` per preset model, in parallel with per-PID error
 propagation, into flat `/models/<Model>-<Quant>/` directories on the
-per-replica 64Gi `local-path` VCT `cache-huggingface` (~2x the
+64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
 second time at the image's native HF cache path
@@ -150,7 +145,7 @@ they get 401 JSON with CORS headers instead of an OIDC redirect.
 
 - `components/monitoring/` exposes the router `:9931/metrics` to vmagent
   (`VMServiceScrape llama-cpp`).
-- `vpa.yaml` targets each StatefulSet (`updateMode: InPlace`).
+- `vpa.yaml` targets the StatefulSet (`updateMode: InPlace`).
 - The router container requests 32Gi, sized from the removed 27B path's
   resident set: 20.5 GiB of UD-Q6_K weights, the 1.9 GiB DFlash2
   Q8_0 drafter, and the 8.5 GiB q8_0 KV of the 262144-token context (16

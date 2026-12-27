@@ -1,5 +1,7 @@
 resources:
+  - httproute.yaml
   - sts.yaml
+  - svc.yaml
   - vpa.yaml
 images:
   - name: llama-cpp
@@ -15,5 +17,3 @@ configMapGenerator:
   - name: llama-cpp-prefetch
     files:
       - entrypoint.sh=llama-cpp-prefetch/entrypoint.sh
-configurations:
-  - namereference.yaml

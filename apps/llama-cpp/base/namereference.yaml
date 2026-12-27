@@ -1,7 +1,0 @@
-nameReference:
-  - kind: StatefulSet
-    group: apps
-    fieldSpecs:
-      - kind: VerticalPodAutoscaler
-        group: autoscaling.k8s.io
-        path: spec/targetRef/name

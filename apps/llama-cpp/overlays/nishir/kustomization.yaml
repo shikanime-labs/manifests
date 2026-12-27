@@ -1,12 +1,12 @@
 resources:
+  - ../../base
   - cert.yaml
   - gateway.yaml
   - gatewayconfig.yaml
-  - kirvesh
   - netpol.yaml
-  - tulvash
 namespace: shikanime
 components:
+  - ../../components/gpu
   - ../../components/inference
   - ../../components/monitoring
   - ../../components/oidc
@@ -18,6 +18,7 @@ secretGenerator:
     envs:
       - llama-cpp-env/.enc.env
 patches:
+  - path: patch-sts.yaml
   - patch: |-
       - op: add
         path: /spec/template/spec/containers/0/env/-
@@ -25,7 +26,7 @@ patches:
           name: LLAMA_ARG_CORS_ORIGINS
           value: https://inference.i.shikanime.studio
     target:
-      name: llama-cpp-.*
+      name: llama-cpp
       kind: StatefulSet
   - patch: |-
       - op: add

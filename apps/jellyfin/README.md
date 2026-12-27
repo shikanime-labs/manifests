@@ -14,7 +14,7 @@ the 32Gi `jellyfin-config` PVC, and the NetworkPolicy admits the servarr family
 - `components/tls/` — PKCS12 keystore from the nishir CA, HTTPS :8920, probes
   switch to https.
 - `overlays/nishir/` — TLS/ldap/gpu components, pinned to tulvash with its
-  `gpu-tulvash` claim, which llama.cpp shares, media PVCs (movies, music,
+  `gpu-tulvash` claim, media PVCs (movies, music,
   shows, sukebe-*, timeline), SOPS secrets.
 - `overlays/nishir-tailnet/` — Tailscale Ingress (defaultBackend https), netpol
   for tailscale-system/vmagent, published URL jellyfin-gateway.taila659a.ts.net.
