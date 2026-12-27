@@ -14,8 +14,7 @@ spec:
     numAttemptsPerPriority: 1
     retryOn:
       triggers:
-        - gateway-error
-        - connect-failure
+        - 5xx
         - retriable-status-codes
       httpStatusCodes:
         - 402
