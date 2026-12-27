@@ -3,6 +3,10 @@ kind: Cluster
 metadata:
   name: forgejo
 spec:
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
   bootstrap:
     initdb:
       database: forgejo
@@ -17,7 +21,7 @@ spec:
     serverCASecret: forgejo-tls
     serverTLSSecret: forgejo-tls
   imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
-  instances: 1
+  instances: 2
   managed:
     services:
       disabledDefaultServices:
@@ -36,10 +40,15 @@ spec:
     pg_hba:
       - hostssl all forgejo all scram-sha-256 clientcert=verify-full
       - host all all all reject
+    synchronous:
+      dataDurability: preferred
+      method: any
+      number: 1
+  primaryUpdateMethod: switchover
   resources:
     requests:
-      cpu: 50m
-      memory: 160Mi
+      cpu: 25m
+      memory: 256Mi
   resourcesUpdateStrategy: inPlace
   storage:
     size: 4Gi
