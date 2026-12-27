@@ -17,6 +17,7 @@ spec:
   releaseName: amd-gpu-dra-driver
   targetNamespace: amd-system
   values:
+    fullnameOverride: amd-gpu-dra-driver
     kubeletPlugin:
       nodeSelector:
         feature.node.kubernetes.io/pci-0300_1002.present: "true"

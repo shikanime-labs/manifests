@@ -1,13 +1,13 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: amd-gpu-dra-driver-k8s-gpu-dra-driver-kubeletplugin
+  name: amd-gpu-dra-driver-kubeletplugin
   namespace: amd-system
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: DaemonSet
-    name: amd-gpu-dra-driver-k8s-gpu-dra-driver-kubeletplugin
+    name: amd-gpu-dra-driver-kubeletplugin
   updatePolicy:
     updateMode: "Off"
   resourcePolicy:
