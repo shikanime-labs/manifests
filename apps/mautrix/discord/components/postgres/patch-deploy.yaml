@@ -1,7 +1,7 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
-  name: mautrix-linkedin
+  name: mautrix-discord
 spec:
   template:
     spec:
@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-linkedin-postgres-app
+                  name: mautrix-discord-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls
@@ -24,5 +24,5 @@ spec:
       volumes:
         - name: postgres-tls
           secret:
-            secretName: mautrix-linkedin-postgres-tls
+            secretName: mautrix-discord-postgres-tls
             defaultMode: 0440
