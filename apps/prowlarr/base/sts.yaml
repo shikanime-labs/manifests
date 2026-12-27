@@ -63,6 +63,8 @@ spec:
               value: Europe/Paris
             - name: PROWLARR__AUTH__METHOD
               value: External
+            - name: PROWLARR__LOG__ANALYTICSENABLED
+              value: "False"
           securityContext:
             capabilities:
               add:
