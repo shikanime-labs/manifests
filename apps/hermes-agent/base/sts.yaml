@@ -17,6 +17,7 @@ spec:
         app.kubernetes.io/instance: hermes-agent
         app.kubernetes.io/name: hermes-agent
     spec:
+      automountServiceAccountToken: true
       containers:
         - name: hermes-agent
           image: hermes-agent
@@ -27,22 +28,15 @@ spec:
             requests:
               cpu: 500m
               memory: 4Gi
-          securityContext:
-            allowPrivilegeEscalation: false
           volumeMounts:
             - name: data
               mountPath: /var/hermes
-            - name: tmp
-              mountPath: /tmp
       priorityClassName: shikanime-critical
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
       serviceAccountName: hermes-agent
-      volumes:
-        - name: tmp
-          emptyDir: {}
   volumeClaimTemplates:
     - metadata:
         name: data

@@ -50,22 +50,22 @@ spec:
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
 metadata:
-  name: set-pod-automount-serviceaccount-token-false
+  name: set-serviceaccount-automount-token-false
 spec:
   applyTo:
     - groups:
         - ""
       kinds:
-        - Pod
+        - ServiceAccount
       versions:
         - v1
-  location: spec.automountServiceAccountToken
+  location: automountServiceAccountToken
   match:
     kinds:
       - apiGroups:
           - ""
         kinds:
-          - Pod
+          - ServiceAccount
     namespaces:
       - shikanime
     scope: Namespaced
@@ -74,7 +74,7 @@ spec:
       value: false
     pathTests:
       - condition: MustNotExist
-        subPath: spec.automountServiceAccountToken
+        subPath: automountServiceAccountToken
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -102,84 +102,9 @@ spec:
     assign:
       value:
         - ALL
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-host-ipc-false
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.hostIPC
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value: false
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-host-network-false
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.hostNetwork
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value: false
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-host-pid-false
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.hostPID
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value: false
+    pathTests:
+      - condition: MustNotExist
+        subPath: spec.containers[name:*].securityContext.capabilities.drop
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -418,6 +343,11 @@ spec:
     assign:
       value:
         - ALL
+    pathTests:
+      - condition: MustExist
+        subPath: spec.initContainers
+      - condition: MustNotExist
+        subPath: spec.initContainers[name:*].securityContext.capabilities.drop
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -507,6 +437,11 @@ spec:
     assign:
       value:
         - ALL
+    pathTests:
+      - condition: MustExist
+        subPath: spec.ephemeralContainers
+      - condition: MustNotExist
+        subPath: spec.ephemeralContainers[name:*].securityContext.capabilities.drop
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -620,13 +555,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - whisparr
-            - lldap
     namespaces:
       - shikanime
     scope: Namespaced
@@ -691,13 +619,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - whisparr
-            - lldap
     namespaces:
       - shikanime
     scope: Namespaced
