@@ -258,8 +258,11 @@ platforms:
               in:
                 - created
                 - edited
-            - contains: "@yorha-operator"
-              field: comment.body
+            - any:
+                - contains: "@yorha-operator"
+                  field: comment.body
+                - field: comment.body
+                  regex: '@[\w-]+/core(?![\w-])'
             - field: sender.login
               in:
                 - shikanime
