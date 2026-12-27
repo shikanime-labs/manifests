@@ -1,3 +1,4 @@
+---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -18,6 +19,16 @@ kind: NetworkPolicy
 metadata:
   name: default
   namespace: shikanime-postgres
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default
+  namespace: hakurei
 spec:
   podSelector: {}
   policyTypes:

@@ -1,0 +1,36 @@
+resources:
+  - ../../base
+  - cert.yaml
+  - gateway.yaml
+namespace: hakurei
+components:
+  - ../../components/oidc
+  - ../../components/postgres
+patches:
+  - path: patch-deploy.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: hakurei
+          sectionName: https
+    target:
+      name: hakurei
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/ingress
+        value:
+        - from:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: envoy-gateway-system
+          ports:
+          - port: grpc
+    target:
+      name: hakurei
+      kind: NetworkPolicy

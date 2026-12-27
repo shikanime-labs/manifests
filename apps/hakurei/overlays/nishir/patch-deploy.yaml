@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hakurei
+spec:
+  template:
+    spec:
+      containers:
+        - name: hakurei
+          env:
+            - name: HAKUREI_SCENARIO
+              value: misty_lake
+            - name: SSO_ISSUER_URL
+              value: https://accounts.i.shikanime.studio
