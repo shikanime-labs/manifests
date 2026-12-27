@@ -58,7 +58,7 @@ spec:
             - --max-tokens=16384
             - --cache-ram-bytes=17179869184
             - --cache-disk=/home/gufo/.cache/prompt
-            - --cache-disk-bytes=68719476736
+            - --cache-disk-bytes=274877906944
           resources:
             requests:
               memory: 112Gi
