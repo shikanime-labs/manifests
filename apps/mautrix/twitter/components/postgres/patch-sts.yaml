@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-twitter-postgres-env
+                  name: mautrix-twitter-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls

@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: authelia-postgres-env
+  - name: authelia-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - authelia-postgres-env/.enc.env
+      - authelia-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: authelia

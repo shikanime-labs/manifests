@@ -82,3 +82,7 @@ secretGenerator:
   - name: radarr-oidc-client
     envs:
       - radarr-oidc-client/.enc.env
+  - name: radarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - radarr-postgres-app/.enc.env

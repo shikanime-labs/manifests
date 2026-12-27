@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: bazarr
       secret:
-        name: bazarr-postgres-env
+        name: bazarr-postgres-app
   certificates:
     clientCASecret: bazarr-tls
     replicationTLSSecret: bazarr-replication-tls

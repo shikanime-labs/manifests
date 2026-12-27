@@ -7,18 +7,13 @@ spec:
     spec:
       containers:
         - name: jellyfin
+          resources:
+            claims:
+              - name: gpu
           securityContext:
-            allowPrivilegeEscalation: true
-            privileged: true
-          volumeMounts:
-            - name: dev-dri
-              mountPath: /dev/dri
-      securityContext:
-        supplementalGroups:
-          - 26 # render device
-          - 303 # media storage
-      volumes:
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
+            capabilities:
+              add:
+                - DAC_OVERRIDE
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: jellyfin-gpu

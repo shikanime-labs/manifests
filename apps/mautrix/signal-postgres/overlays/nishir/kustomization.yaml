@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: mautrix-signal-postgres-env
+  - name: mautrix-signal-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - mautrix-signal-postgres-env/.enc.env
+      - mautrix-signal-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-office

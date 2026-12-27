@@ -14,7 +14,7 @@ spec:
       localeCollate: en_US.utf8
       owner: grafana
       secret:
-        name: grafana-postgres-env
+        name: grafana-postgres-app
   certificates:
     clientCASecret: grafana-tls
     replicationTLSSecret: grafana-replication-tls

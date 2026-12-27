@@ -39,6 +39,10 @@ secretGenerator:
   - name: vaultwarden-env
     envs:
       - vaultwarden-env/.enc.env
+  - name: vaultwarden-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - vaultwarden-postgres-app/.enc.env
   - name: vaultwarden-rsa-key
     files:
       - rsa_key.pem=vaultwarden-rsa-key/rsa_key.pem.enc.json

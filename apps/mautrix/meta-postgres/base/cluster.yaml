@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-meta
       secret:
-        name: mautrix-meta-postgres-env
+        name: mautrix-meta-postgres-app
   certificates:
     clientCASecret: mautrix-meta-tls
     replicationTLSSecret: mautrix-meta-replication-tls

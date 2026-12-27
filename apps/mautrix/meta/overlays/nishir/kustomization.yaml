@@ -32,3 +32,8 @@ patches:
     target:
       name: mautrix-meta-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-meta-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-meta-postgres-app/.enc.env

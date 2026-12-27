@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: synapse-postgres-env
+                  name: synapse-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls

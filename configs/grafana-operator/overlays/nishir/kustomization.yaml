@@ -2,6 +2,8 @@ resources:
   - ../../base
   - cert.yaml
   - grafanadashboard.yaml
+configurations:
+  - namereference.yaml
 patches:
   - path: patch-grafana.yaml
 secretGenerator:
@@ -11,6 +13,11 @@ secretGenerator:
       - grafana-oidc-client/.enc.env
     options:
       disableNameSuffixHash: true
+  - name: grafana-postgres-app
+    namespace: monitoring-system
+    type: kubernetes.io/basic-auth
+    envs:
+      - grafana-postgres-app/.enc.env
   - name: grafana-secret-key
     namespace: monitoring-system
     envs:

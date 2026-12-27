@@ -32,3 +32,8 @@ patches:
     target:
       name: linkedin-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-linkedin-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-linkedin-postgres-app/.enc.env

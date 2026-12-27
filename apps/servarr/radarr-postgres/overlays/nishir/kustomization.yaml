@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: radarr-postgres-env
+  - name: radarr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - radarr-postgres-env/.enc.env
+      - radarr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: radarr

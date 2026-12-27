@@ -30,13 +30,11 @@ of memory set aside for the GPU, outside what Kubernetes hands out. The pod used
 120 MiB of normal memory after four transcriptions. The 512Mi request leaves
 some room for long recordings.
 
-It must be privileged to open `/dev/dri`.
-
 ## Layout
 
 - `base/` — StatefulSet with the model on a `local-path` claim, headless
   Service, VPA. The init container downloads the model.
-- `components/gpu/` — `/dev/dri` and the privileged container.
+- `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
 - `overlays/nishir/` — UM880 node affinity, gateway netpol.
 - `overlays/nishir-tailnet/` — five-key label set.

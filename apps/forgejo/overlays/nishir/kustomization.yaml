@@ -45,3 +45,8 @@ patches:
     target:
       name: forgejo
       kind: TCPRoute
+secretGenerator:
+  - name: forgejo-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - forgejo-postgres-app/.enc.env

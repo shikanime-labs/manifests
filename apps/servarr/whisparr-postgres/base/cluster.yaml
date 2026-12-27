@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: whisparr
       secret:
-        name: whisparr-postgres-env
+        name: whisparr-postgres-app
   certificates:
     clientCASecret: whisparr-tls
     replicationTLSSecret: whisparr-replication-tls

@@ -14,7 +14,7 @@ spec:
       localeCollate: en_US.utf8
       owner: vaultwarden
       secret:
-        name: vaultwarden-postgres-env
+        name: vaultwarden-postgres-app
   certificates:
     clientCASecret: vaultwarden-tls
     replicationTLSSecret: vaultwarden-replication-tls

@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: forgejo-postgres-env
+  - name: forgejo-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - forgejo-postgres-env/.enc.env
+      - forgejo-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: forgejo

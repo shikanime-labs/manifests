@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: prowlarr-postgres-env
+  - name: prowlarr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - prowlarr-postgres-env/.enc.env
+      - prowlarr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: prowlarr

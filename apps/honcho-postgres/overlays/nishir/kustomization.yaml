@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: honcho-postgres-env
+  - name: honcho-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - honcho-postgres-env/.enc.env
+      - honcho-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-automata

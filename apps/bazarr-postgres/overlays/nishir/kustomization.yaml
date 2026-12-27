@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: bazarr-postgres-env
+  - name: bazarr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - bazarr-postgres-env/.enc.env
+      - bazarr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: bazarr

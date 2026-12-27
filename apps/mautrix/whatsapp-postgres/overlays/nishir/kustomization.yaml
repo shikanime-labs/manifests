@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: mautrix-whatsapp-postgres-env
+  - name: mautrix-whatsapp-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - mautrix-whatsapp-postgres-env/.enc.env
+      - mautrix-whatsapp-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-office

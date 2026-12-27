@@ -37,3 +37,7 @@ secretGenerator:
   - name: metatube-env
     envs:
       - metatube-env/.enc.env
+  - name: metatube-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - metatube-postgres-app/.enc.env

@@ -33,3 +33,8 @@ patches:
     target:
       name: discord-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-discord-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-discord-postgres-app/.enc.env

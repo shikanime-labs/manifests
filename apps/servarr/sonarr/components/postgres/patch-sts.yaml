@@ -19,17 +19,17 @@ spec:
             - name: SONARR__POSTGRES__MAINDB
               valueFrom:
                 secretKeyRef:
-                  name: sonarr-postgres-env
+                  name: sonarr-postgres-app
                   key: database
             - name: SONARR__POSTGRES__PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: sonarr-postgres-env
+                  name: sonarr-postgres-app
                   key: password
             - name: SONARR__POSTGRES__USER
               valueFrom:
                 secretKeyRef:
-                  name: sonarr-postgres-env
+                  name: sonarr-postgres-app
                   key: username
           volumeMounts:
             - name: postgres-tls
