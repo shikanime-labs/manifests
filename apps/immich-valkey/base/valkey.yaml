@@ -19,14 +19,7 @@ spec:
     requests:
       cpu: 10m
       memory: 32Mi
-  storage:
-    spec:
-      resources:
-        requests:
-          storage: 1Gi
-      storageClassName: longhorn-scratch
-      accessModes:
-        - ReadWriteOnce
+  emptyDir: {}
   networkPolicy:
     clients:
       - namespaceSelector:
