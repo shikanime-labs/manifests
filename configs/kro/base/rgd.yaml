@@ -8,11 +8,17 @@ spec:
     group: postgres.shikanime.studio
     kind: Database
     scope: Namespaced
+    types:
+      Extension:
+        name: string | required=true
+        version: string | description="Version to install or update to. Without it, an installed extension is never updated"
     spec:
-      extensions: '[]string | default=[]'
+      extensions: '[]Extension | default=[] description="Extensions to create. Removing one from the list leaves it installed"'
       instanceRef:
         name: string | required=true immutable=true
+      name: string | immutable=true description="Name of the database in Postgres. Defaults to metadata.name"
       owner: string | description="User that owns the database. Defaults to the main user of the instance"
+      reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the database when this object is deleted"
   resources:
     - id: postgresInstance
       externalRef:
@@ -32,11 +38,12 @@ spec:
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
-          name: ${schema.metadata.name}
+          name: ${schema.spec.?name.orValue(schema.metadata.name)}
           cluster:
             name: ${postgresInstance.metadata.name}
-          extensions: '${schema.spec.extensions.map(e, {"name": e})}'
-          owner: ${schema.spec.?owner.orValue(postgresInstance.metadata.name)}
+          databaseReclaimPolicy: '${schema.spec.reclaimPolicy == "Delete" ? "delete" : "retain"}'
+          extensions: '${schema.spec.extensions.map(e, {"name": e.name, ?"version": e.?version})}'
+          owner: ${schema.spec.?owner.orValue(postgresInstance.spec.?database.orValue(postgresInstance.metadata.name))}
 ---
 apiVersion: kro.run/v1alpha1
 kind: ResourceGraphDefinition
@@ -49,9 +56,16 @@ spec:
     kind: Instance
     scope: Namespaced
     types:
+      Backup:
+        serverName: string | description="Folder of the backups. Defaults to metadata.name. Needs a new one with each major version"
+      ClientCertificate:
+        secretName: string | required=true
       CredentialsReference:
         kind: string | required=true enum="Secret"
         name: string | required=true
+      ImageCatalogReference:
+        kind: string | default="ClusterImageCatalog" enum="ClusterImageCatalog"
+        name: string | default="postgres"
       IngressRule:
         from: '[]Peer | required=true minItems=1'
       IssuerReference:
@@ -62,6 +76,14 @@ spec:
         matchLabels: map[string]string | required=true
       Peer:
         podSelector: LabelSelector | required=true
+      Restore:
+        sourceRef: RestoreSourceReference | required=true
+        serverName: string | description="Folder of the backups, when the source has set backup.serverName"
+        targetTime: string | pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$" description="Moment to restore. Defaults to the latest one"
+      RestoreSourceReference:
+        group: string | required=true enum="postgres.shikanime.studio"
+        kind: string | required=true enum="Instance"
+        name: string | required=true description="Instance whose backups are read. It can be gone, but can't have the same name as this one"
       ServiceSelector:
         role: string | enum="primary,replica,any" default="primary" description="Instances behind the Service"
       ServiceTemplate:
@@ -73,21 +95,34 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
+      TLSClientAuth:
+        mode: string | required=true enum="Required,Optional" description="Whether clients must present a certificate"
       TLSConfig:
+        clientAuth: TLSClientAuth | required=true
         issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
-        mode: string | required=true enum="Mutual,Simple" description="Mutual requires a client certificate, Simple only encrypts"
     spec:
+      backup: Backup
+      clientCertificate: ClientCertificate | description="Issues a client certificate for the owner into this Secret, next to the instance"
       credentialsRef: CredentialsReference | required=true description="Login of the owner of the main database, in a Secret of type kubernetes.io/basic-auth"
+      database: string | immutable=true description="Name of the main database and of its owner. Defaults to metadata.name"
+      extensionImages: '[]string | default=[] description="Extensions to load from the image catalog. A Database then creates them"'
+      icuLocale: string | immutable=true description="Needs localeProvider icu"
+      imageCatalogRef: ImageCatalogReference | description="Images of each major version"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       locale: string | default="en_US.utf8" immutable=true
+      localeProvider: string | enum="builtin,icu,libc" immutable=true description="Defaults to libc"
       parameters: 'map[string]string | default={"max_slot_wal_keep_size":"128MB","max_wal_size":"256MB","wal_keep_size":"128MB"}'
+      reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the servers and their data when this object is deleted"
       replicas: integer | default=2 minimum=2
       resources:
         requests:
           cpu: string | default="25m"
           memory: string | default="128Mi"
+      restore: Restore | immutable=true description="Starts from the backups of another instance instead of empty. Needs the same version and database"
       serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-postgres reaches the primary"'
+      sharedPreloadLibraries: '[]string | default=[] description="Libraries to load when the servers start"'
       tls: TLSConfig | required=true
+      version: integer | default=19 minimum=18 maximum=19 description="Major version of Postgres. Raising it upgrades the servers and stops them meanwhile"
       volumeClaimTemplate:
         spec:
           resources:
@@ -118,6 +153,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}
           namespace: shikanime-postgres
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -155,6 +192,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}-replication
           namespace: shikanime-postgres
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -170,6 +209,26 @@ spec:
             - client auth
             - digital signature
             - key encipherment
+    - id: clientCertificate
+      includeWhen:
+        - ${has(schema.spec.clientCertificate)}
+      template:
+        apiVersion: cert-manager.io/v1
+        kind: Certificate
+        metadata:
+          name: ${schema.metadata.name}-postgres
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          commonName: ${schema.spec.?database.orValue(schema.metadata.name)}
+          issuerRef:
+            name: ${schema.spec.tls.issuerRef.name}
+            kind: ${schema.spec.tls.issuerRef.kind}
+          secretName: ${schema.spec.clientCertificate.secretName}
+          usages:
+            - client auth
+            - digital signature
+            - key encipherment
     - id: cluster
       readyWhen:
         - ${cluster.status.conditions.exists(c, c.type == "Ready" && c.status == "True")}
@@ -180,7 +239,7 @@ spec:
           name: ${schema.metadata.name}
           namespace: shikanime-postgres
           annotations:
-            kro.run/deletion-policy: Orphaned
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -189,19 +248,42 @@ spec:
             podAntiAffinityType: required
             topologyKey: kubernetes.io/hostname
           bootstrap:
-            initdb:
-              database: ${schema.metadata.name}
-              localeCType: ${schema.spec.locale}
-              localeCollate: ${schema.spec.locale}
-              owner: ${schema.metadata.name}
-              secret:
-                name: ${loginCopy.metadata.name}
+            initdb: >-
+              ${has(schema.spec.restore) ? omit() : {
+              "database": schema.spec.?database.orValue(schema.metadata.name),
+              ?"icuLocale": schema.spec.?icuLocale,
+              ?"localeProvider": schema.spec.?localeProvider,
+              "localeCType": schema.spec.locale,
+              "localeCollate": schema.spec.locale,
+              "owner": schema.spec.?database.orValue(schema.metadata.name),
+              "secret": {"name": loginCopy.metadata.name}
+              }}
+            recovery: >-
+              ${has(schema.spec.restore) ? {
+              "database": schema.spec.?database.orValue(schema.metadata.name),
+              "owner": schema.spec.?database.orValue(schema.metadata.name),
+              "secret": {"name": loginCopy.metadata.name},
+              "source": schema.spec.restore.sourceRef.name,
+              ?"recoveryTarget": has(schema.spec.restore.targetTime) ? optional.of({"targetTime": string(schema.spec.restore.targetTime)}) : optional.none()
+              } : omit()}
           certificates:
             clientCASecret: ${schema.metadata.name}-tls
             replicationTLSSecret: ${schema.metadata.name}-replication-tls
             serverCASecret: ${schema.metadata.name}-tls
             serverTLSSecret: ${schema.metadata.name}-tls
-          imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
+          externalClusters: >-
+            ${has(schema.spec.restore) ? [{
+            "name": schema.spec.restore.sourceRef.name,
+            "plugin": {
+            "name": "barman-cloud.cloudnative-pg.io",
+            "parameters": {"barmanObjectName": "cnpg-backups", "serverName": schema.spec.restore.?serverName.orValue(schema.spec.restore.sourceRef.name)}
+            }
+            }] : omit()}
+          imageCatalogRef:
+            apiGroup: postgresql.cnpg.io
+            kind: ClusterImageCatalog
+            name: ${schema.spec.imageCatalogRef.name}
+            major: ${schema.spec.version}
           instances: ${schema.spec.replicas}
           managed:
             services:
@@ -211,13 +293,14 @@ spec:
           plugins:
             - name: barman-cloud.cloudnative-pg.io
               isWALArchiver: true
-              parameters:
-                barmanObjectName: cnpg-backups
+              parameters: '${{"barmanObjectName": "cnpg-backups", ?"serverName": schema.spec.?backup.?serverName}}'
           postgresql:
+            extensions: '${size(schema.spec.extensionImages) == 0 ? omit() : schema.spec.extensionImages.map(e, {"name": e})}'
             parameters: ${schema.spec.parameters}
             pg_hba:
-              - '${"hostssl all all all scram-sha-256" + (schema.spec.tls.mode == "Mutual" ? " clientcert=verify-full" : "")}'
+              - '${"hostssl all all all scram-sha-256" + (schema.spec.tls.clientAuth.mode == "Required" ? " clientcert=verify-full" : "")}'
               - host all all all reject
+            shared_preload_libraries: '${size(schema.spec.sharedPreloadLibraries) == 0 ? omit() : schema.spec.sharedPreloadLibraries}'
             synchronous:
               dataDurability: preferred
               method: any
@@ -245,7 +328,7 @@ spec:
           name: ${schema.metadata.name}-postgres-app
           namespace: shikanime-postgres
           annotations:
-            kro.run/deletion-policy: Orphaned
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
             cnpg.io/reload: ""
@@ -258,6 +341,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}
           namespace: shikanime-postgres
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -290,6 +375,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}
           namespace: shikanime-postgres
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -339,13 +426,18 @@ spec:
     kind: User
     scope: Namespaced
     types:
+      ClientCertificate:
+        secretName: string | required=true
       CredentialsReference:
         kind: string | required=true enum="Secret"
         name: string | required=true
     spec:
+      clientCertificate: ClientCertificate | description="Issues a client certificate for the user into this Secret, next to the user"
       credentialsRef: CredentialsReference | required=true description="Login of the user, in a Secret of type kubernetes.io/basic-auth"
       instanceRef:
         name: string | required=true immutable=true
+      name: string | immutable=true description="Name of the user in Postgres. Defaults to metadata.name"
+      reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the user when this object is deleted"
   resources:
     - id: postgresInstance
       externalRef:
@@ -353,6 +445,26 @@ spec:
         kind: Instance
         metadata:
           name: ${schema.spec.instanceRef.name}
+    - id: clientCertificate
+      includeWhen:
+        - ${has(schema.spec.clientCertificate)}
+      template:
+        apiVersion: cert-manager.io/v1
+        kind: Certificate
+        metadata:
+          name: ${schema.metadata.name}-postgres-user
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          commonName: ${schema.spec.?name.orValue(schema.metadata.name)}
+          issuerRef:
+            name: ${postgresInstance.spec.tls.issuerRef.name}
+            kind: ${postgresInstance.spec.tls.issuerRef.kind}
+          secretName: ${schema.spec.clientCertificate.secretName}
+          usages:
+            - client auth
+            - digital signature
+            - key encipherment
     - id: login
       externalRef:
         apiVersion: v1
@@ -383,9 +495,10 @@ spec:
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
-          name: ${schema.metadata.name}
+          name: ${schema.spec.?name.orValue(schema.metadata.name)}
           cluster:
             name: ${postgresInstance.metadata.name}
+          databaseRoleReclaimPolicy: '${schema.spec.reclaimPolicy == "Delete" ? "delete" : "retain"}'
           login: true
           password:
             mode: secret
@@ -402,6 +515,8 @@ spec:
     kind: Instance
     scope: Namespaced
     types:
+      ClientCertificate:
+        secretName: string | required=true
       CredentialsReference:
         kind: string | required=true enum="Secret"
         name: string | required=true
@@ -426,12 +541,17 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
+      TLSClientAuth:
+        mode: string | required=true enum="Required,Optional" description="Whether clients must present a certificate"
       TLSConfig:
+        clientAuth: TLSClientAuth | required=true
         issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
-        mode: string | required=true enum="Mutual,Simple" description="Mutual requires a client certificate, Simple only encrypts"
     spec:
+      clientCertificate: ClientCertificate | description="Issues a client certificate into this Secret, next to the instance. Needs tls"
       credentialsRef: CredentialsReference | required=true description="Password of the default user, in the password key of a Secret"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
+      parameters: 'map[string]string | default={} description="Settings of valkey.conf, such as maxmemory and maxmemory-policy"'
+      reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the servers and their data when this object is deleted"
       replicas: integer | default=2 minimum=2
       resources:
         requests:
@@ -453,6 +573,26 @@ spec:
         type: date
         jsonPath: .metadata.creationTimestamp
   resources:
+    - id: clientCertificate
+      includeWhen:
+        - ${has(schema.spec.clientCertificate) && has(schema.spec.tls)}
+      template:
+        apiVersion: cert-manager.io/v1
+        kind: Certificate
+        metadata:
+          name: ${schema.metadata.name}-valkey-client
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          commonName: ${schema.metadata.name}
+          issuerRef:
+            name: ${schema.spec.tls.issuerRef.name}
+            kind: ${schema.spec.tls.issuerRef.kind}
+          secretName: ${schema.spec.clientCertificate.secretName}
+          usages:
+            - client auth
+            - digital signature
+            - key encipherment
     - id: login
       externalRef:
         apiVersion: v1
@@ -466,6 +606,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}-valkey
           namespace: shikanime-valkey
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         data: ${login.data}
@@ -479,6 +621,8 @@ spec:
         metadata:
           name: ${schema.metadata.name}
           namespace: shikanime-valkey
+          annotations:
+            kro.run/deletion-policy: '${schema.spec.reclaimPolicy == "Retain" ? "Orphaned" : "Delete"}'
           labels:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
@@ -487,6 +631,7 @@ spec:
             requests:
               cpu: 10m
               memory: 32Mi
+          extraConfig: '${size(schema.spec.parameters) == 0 ? omit() : schema.spec.parameters.map(k, k).sort().map(k, k + " " + schema.spec.parameters[k]).join("\n")}'
           issuerRef: '${has(schema.spec.tls) ? {"kind": schema.spec.tls.issuerRef.kind, "name": schema.spec.tls.issuerRef.name} : omit()}'
           networkPolicy:
             clients: '${schema.spec.ingress.map(r, r.from).flatten().map(p, dyn({"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": schema.metadata.namespace}}, "podSelector": p.podSelector}))}'
@@ -500,6 +645,7 @@ spec:
                     app.kubernetes.io/name: vmagent
           persistence:
             mode: '${has(schema.spec.volumeClaimTemplate) ? "aof" : "none"}'
+          persistentVolumeClaimRetentionPolicy: '${has(schema.spec.volumeClaimTemplate) && schema.spec.reclaimPolicy == "Delete" ? {"whenDeleted": "Delete"} : omit()}'
           prometheus: true
           replicas: ${schema.spec.replicas - 1}
           resources:
@@ -512,7 +658,7 @@ spec:
           standalone: true
           storage: '${has(schema.spec.volumeClaimTemplate) ? {"spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": schema.spec.volumeClaimTemplate.spec.resources.requests.storage}}, "storageClassName": schema.spec.volumeClaimTemplate.spec.?storageClassName.orValue("longhorn-scratch")}} : omit()}'
           tls: '${has(schema.spec.tls) ? true : omit()}'
-          tlsClientAuth: '${has(schema.spec.tls) && schema.spec.tls.mode == "Mutual" ? {"mode": "Required"} : omit()}'
+          tlsClientAuth: '${has(schema.spec.tls) ? {"mode": schema.spec.tls.clientAuth.mode} : omit()}'
     - id: defaultService
       includeWhen:
         - ${size(schema.spec.serviceTemplates) == 0}

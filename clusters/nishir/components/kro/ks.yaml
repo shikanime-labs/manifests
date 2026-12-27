@@ -27,6 +27,7 @@ metadata:
 spec:
   deletionPolicy: Orphan
   dependsOn:
+    - name: config-cnpg
     - name: infrastructure-cert-manager
     - name: infrastructure-cnpg
     - name: infrastructure-hyperspike
