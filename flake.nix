@@ -2,11 +2,6 @@
   description = "Kubernetes manifests for self-hosted applications";
 
   inputs = {
-    crds-catalog = {
-      flake = false;
-      url = "github:datreeio/CRDs-catalog";
-    };
-
     devenv = {
       inputs = {
         flake-parts.follows = "flake-parts";
@@ -62,7 +57,6 @@
 
   outputs =
     inputs@{
-      crds-catalog,
       devenv,
       devlib,
       flake-parts,
@@ -82,6 +76,13 @@
         {
           checks.kubeconform =
             let
+              crdSchemas = pkgs.fetchFromGitHub {
+                owner = "datreeio";
+                repo = "CRDs-catalog";
+                rev = "b2fda0af6c83ddb67f0f3190d0170c5daac622e6";
+                hash = "sha256-piYmmbYL7HSA3poZFeS2L8ZalOCYJ+ZbFltWAmcgm/4=";
+              };
+
               kubernetesSchemas = pkgs.fetchFromGitHub {
                 owner = "yannh";
                 repo = "kubernetes-json-schema";
@@ -103,7 +104,7 @@
                     kustomize build "$dir" | kubeconform \
                       -ignore-missing-schemas \
                       -schema-location '${kubernetesSchemas}/master-standalone-strict/{{.ResourceKind}}{{.KindSuffix}}.json' \
-                      -schema-location '${crds-catalog}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+                      -schema-location '${crdSchemas}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
                       -strict
                   )"; then
                     printf '%s:\n%s\n' "$dir" "$output"
