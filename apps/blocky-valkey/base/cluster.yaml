@@ -9,25 +9,11 @@ spec:
         password:
           type: Any
         permissions: "~* &* +@all -@admin -@dangerous"
-  containers:
-    - name: server
-      securityContext:
-        allowPrivilegeEscalation: false
-        capabilities:
-          drop:
-            - ALL
-        readOnlyRootFilesystem: true
   exporter:
     resources:
       requests:
         cpu: 10m
         memory: 32Mi
-    securityContext:
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop:
-          - ALL
-      readOnlyRootFilesystem: true
   image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
   podDisruptionBudget:
     mode: Disabled
@@ -36,8 +22,6 @@ spec:
     runAsGroup: 1000
     runAsNonRoot: true
     runAsUser: 999
-    seccompProfile:
-      type: RuntimeDefault
   replicasPerShard: 0
   resources:
     requests:

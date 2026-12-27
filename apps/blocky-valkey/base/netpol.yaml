@@ -18,7 +18,7 @@ spec:
             matchLabels:
               app.kubernetes.io/name: valkey-operator
       ports:
-        - port: 6379
+        - port: client
   podSelector:
     matchLabels:
       valkey.io/cluster: blocky
