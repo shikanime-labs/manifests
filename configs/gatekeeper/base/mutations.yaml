@@ -37,9 +37,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -96,9 +97,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -247,9 +249,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -277,9 +280,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -340,9 +344,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -373,9 +378,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -405,9 +411,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -437,9 +444,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -501,9 +509,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -533,9 +542,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -565,9 +575,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -598,8 +609,6 @@ spec:
         kinds:
           - Pod
     namespaces:
-      - cdi-system
-      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:
@@ -632,9 +641,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -662,9 +672,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -693,8 +704,6 @@ spec:
         kinds:
           - Pod
     namespaces:
-      - cdi-system
-      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:
@@ -726,8 +735,6 @@ spec:
         kinds:
           - Pod
     namespaces:
-      - cdi-system
-      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:
@@ -764,54 +771,3 @@ spec:
   parameters:
     assign:
       value: false
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: AssignMetadata
-metadata:
-  name: set-namespace-pod-security-audit-restricted
-spec:
-  location: metadata.labels."pod-security.kubernetes.io/audit"
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Namespace
-    scope: Cluster
-  parameters:
-    assign:
-      value: restricted
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: AssignMetadata
-metadata:
-  name: set-namespace-pod-security-enforce-restricted
-spec:
-  location: metadata.labels."pod-security.kubernetes.io/enforce"
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Namespace
-    scope: Cluster
-  parameters:
-    assign:
-      value: restricted
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: AssignMetadata
-metadata:
-  name: set-namespace-pod-security-warn-restricted
-spec:
-  location: metadata.labels."pod-security.kubernetes.io/warn"
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Namespace
-    scope: Cluster
-  parameters:
-    assign:
-      value: restricted

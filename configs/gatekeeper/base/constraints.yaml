@@ -11,9 +11,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -51,9 +52,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedCapabilities:
@@ -172,9 +174,6 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
     labelSelector:
       matchExpressions:
         - key: app.kubernetes.io/name
@@ -187,6 +186,10 @@ spec:
             - radarr
             - sonarr
             - whisparr
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -201,9 +204,10 @@ spec:
           - ""
         kinds:
           - Pod
-    namespaceSelector:
-      matchLabels:
-        pod-security.kubernetes.io/audit: restricted
+    namespaces:
+      - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedLocalhostFiles:
