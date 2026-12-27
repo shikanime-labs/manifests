@@ -61,7 +61,7 @@ spec:
             - --cache-disk-bytes=274877906944
           resources:
             requests:
-              memory: 112Gi
+              memory: 16Gi
               cpu: 1554m
           ports:
             - name: http

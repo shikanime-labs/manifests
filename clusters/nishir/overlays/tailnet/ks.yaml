@@ -1703,6 +1703,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+    - name: config-node-feature-discovery
     - name: infrastructure-amd-gpu-dra-driver
   healthChecks:
     - apiVersion: apps/v1
