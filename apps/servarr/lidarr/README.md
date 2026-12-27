@@ -13,6 +13,10 @@ NetworkPolicy admits from prowlarr.
 - `components/tls/` — HTTPS :6868 with a pkcs12 keystore from Secret
   `lidarr-tls`.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
-  pkcs12-password SOPS Secrets, mounts `music-data` and `downloads-lidarr-data`.
+  pkcs12-password SOPS Secrets, mounts all of
+  `music-data` once, at `/data`, because hardlinks fail across mounts. A
+  remote path mapping turns qBittorrent's `/downloads/lidarr/` into
+  `/data/downloads/`. The volume's folders are
+  capitalised, with lowercase links beside them, so `/data/music` is `Music/`.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `lidarr`), netpol for
   `tailscale-system`, `nishir-media` labels.

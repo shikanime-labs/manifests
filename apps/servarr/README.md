@@ -10,7 +10,8 @@ Ingress on `nishir-tailnet`. NetworkPolicies wire the members to prowlarr
 
 ## Members
 
-- `lidarr/` — music (svc :8686). Queries prowlarr; media on `music-data`.
+- `lidarr/` — music (svc :8686). Queries prowlarr; media and downloads on
+  `music-data`.
 - `radarr/` — movies (svc :7878). Queries prowlarr; reachable from bazarr, seerr
   and jellyfin; media and downloads on `movies-data`.
 - `sonarr/` — TV shows (svc :8989). Queries prowlarr; reachable from bazarr,

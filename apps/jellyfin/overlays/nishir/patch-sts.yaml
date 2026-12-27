@@ -10,12 +10,13 @@ spec:
           volumeMounts:
             - name: movies-data
               mountPath: /data/movies
-              subPath: movies
+              subPath: Movies
             - name: music-data
               mountPath: /data/music
+              subPath: Music
             - name: shows-data
               mountPath: /data/shows
-              subPath: shows
+              subPath: Shows
             - name: sukebe-doujins-data
               mountPath: /data/sukebe/Doujins
             - name: sukebe-videos-data

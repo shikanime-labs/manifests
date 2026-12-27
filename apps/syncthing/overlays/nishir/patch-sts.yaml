@@ -16,12 +16,13 @@ spec:
               mountPath: /var/syncthing/Games
             - name: movies-data
               mountPath: /var/syncthing/Movies
-              subPath: movies
+              subPath: Movies
             - name: music-data
               mountPath: /var/syncthing/Music
+              subPath: Music
             - name: shows-data
               mountPath: /var/syncthing/Shows
-              subPath: shows
+              subPath: Shows
             - name: staging-data
               mountPath: /var/syncthing/Staging
             - name: sukebe-doujins-data

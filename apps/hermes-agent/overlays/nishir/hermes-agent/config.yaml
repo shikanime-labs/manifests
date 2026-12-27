@@ -68,6 +68,10 @@ a2a_agents:
     url: https://tulvash.taila659a.ts.net:9900
 agent:
   reasoning_effort: max
+auxiliary:
+  vision:
+    model: shikanime/flash-auto
+    provider: shikanime
 bot_desktop:
   auto_start: true
 bot_peers:
@@ -288,8 +292,11 @@ platforms:
               not_equals: true
             - field: pull_request.mergeable
               not_equals: false
-            - field: pull_request.requested_reviewers
-              regex: '"login": "yorha-operator"'
+            - any:
+                - field: pull_request.requested_reviewers
+                  regex: '"login": "yorha-operator"'
+                - field: pull_request.requested_teams
+                  regex: '"slug": "core"'
             - field: sender.login
               in:
                 - shikanime
