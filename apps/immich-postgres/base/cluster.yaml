@@ -3,6 +3,10 @@ kind: Cluster
 metadata:
   name: immich
 spec:
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
   bootstrap:
     initdb:
       database: immich
@@ -18,9 +22,8 @@ spec:
     replicationTLSSecret: immich-replication-tls
     serverCASecret: immich-tls
     serverTLSSecret: immich-tls
-  enablePDB: false
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
-  instances: 1
+  instances: 2
   managed:
     roles:
       - name: immich
@@ -66,10 +69,15 @@ spec:
       - host all all all reject
     shared_preload_libraries:
       - vchord
+    synchronous:
+      dataDurability: preferred
+      method: any
+      number: 1
+  primaryUpdateMethod: switchover
   resources:
     requests:
-      cpu: 50m
-      memory: 768Mi
+      cpu: 25m
+      memory: 640Mi
   resourcesUpdateStrategy: inPlace
   storage:
     size: 4Gi
