@@ -75,6 +75,9 @@ spec:
                 nodeAffinityType:
                   - requiredDuringSchedulingIgnoredDuringExecution
             - name: RemovePodsViolatingNodeTaints
+              args:
+                excludedTaints:
+                  - shikanime.studio/inference
         - name: lifetime
           plugins:
             deschedule:
