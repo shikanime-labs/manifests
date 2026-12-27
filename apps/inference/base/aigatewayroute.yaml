@@ -431,18 +431,18 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: mistral-5-flash
-        - name: gufo
-          priority: 2
-          modelNameOverride: nemochonk-nano-95b-a7b
         - name: deepseek
-          priority: 3
+          priority: 2
           modelNameOverride: deepseek-flash
         - name: nous
-          priority: 4
+          priority: 3
           modelNameOverride: ~z-ai/glm-flash-latest
         - name: openrouter
-          priority: 5
+          priority: 4
           modelNameOverride: ~z-ai/glm-flash-latest
+        - name: gufo
+          priority: 5
+          modelNameOverride: nemochonk-nano-95b-a7b
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -458,18 +458,18 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: mistral-5-flash
-        - name: gufo
-          priority: 2
-          modelNameOverride: nemochonk-nano-95b-a7b
         - name: deepseek
-          priority: 3
+          priority: 2
           modelNameOverride: deepseek-flash
         - name: nous
-          priority: 4
+          priority: 3
           modelNameOverride: ~z-ai/glm-latest
         - name: openrouter
-          priority: 5
+          priority: 4
           modelNameOverride: ~z-ai/glm-latest
+        - name: gufo
+          priority: 5
+          modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
