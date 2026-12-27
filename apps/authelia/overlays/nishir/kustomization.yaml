@@ -12,9 +12,9 @@ components:
   - ../../components/tls
   - ../../components/valkey
 secretGenerator:
-  - name: authelia-valkey-app
+  - name: authelia-valkey
     envs:
-      - authelia-valkey-app/.enc.env
+      - authelia-valkey/.enc.env
 patches:
   - path: patch-deploy.yaml
   - patch: |-

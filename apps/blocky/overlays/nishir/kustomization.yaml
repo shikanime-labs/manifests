@@ -11,9 +11,9 @@ secretGenerator:
   - name: blocky-auth
     envs:
       - blocky-auth/.enc.env
-  - name: blocky-valkey-app
+  - name: blocky-valkey
     envs:
-      - blocky-valkey-app/.enc.env
+      - blocky-valkey/.enc.env
 patches:
   - patch: |-
       - op: add
