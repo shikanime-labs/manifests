@@ -32,7 +32,7 @@ some room for long recordings.
 
 ## Layout
 
-- `base/` — StatefulSet, headless Service, VPA. The init container downloads the
+- `base/` — Deployment, headless Service, VPA. The init container downloads the
   model into an `emptyDir` each time the pod is created.
 - `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.

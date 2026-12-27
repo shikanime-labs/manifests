@@ -1732,7 +1732,7 @@ spec:
     - name: infrastructure-amd-gpu-dra-driver
   healthChecks:
     - apiVersion: apps/v1
-      kind: StatefulSet
+      kind: Deployment
       name: whisper-cpp
       namespace: shikanime
   interval: 10m
