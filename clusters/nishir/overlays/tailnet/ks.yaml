@@ -1749,14 +1749,14 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-    - name: infrastructure-autoscaler
+    - name: config-valkey-operator
   healthChecks:
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: blocky-valkey
-      namespace: shikanime
+    - apiVersion: hyperspike.io/v1
+      kind: Valkey
+      name: blocky
+      namespace: shikanime-valkey
   interval: 10m
-  path: ./apps/blocky-valkey/overlays/nishir-tailnet
+  path: ./apps/blocky-valkey/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1773,7 +1773,6 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-blocky-valkey
     - name: infrastructure-tailscale
   healthChecks:
     - apiVersion: apps/v1

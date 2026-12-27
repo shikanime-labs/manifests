@@ -1,9 +1,2 @@
 resources:
-  - deploy.yaml
-  - netpol.yaml
-  - svc.yaml
-  - vpa.yaml
-images:
-  - name: valkey
-    newName: valkey/valkey
-    newTag: 9-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+  - valkey.yaml

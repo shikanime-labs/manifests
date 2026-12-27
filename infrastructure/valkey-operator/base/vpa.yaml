@@ -1,18 +1,19 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: blocky-valkey
+  name: valkey-operator
+  namespace: valkey-operator-system
 spec:
   targetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: blocky-valkey
+    name: valkey-operator-controller-manager
   updatePolicy:
     updateMode: InPlaceOrRecreate
   resourcePolicy:
     containerPolicies:
-      - containerName: valkey
+      - containerName: manager
         minAllowed:
           memory: 64Mi
         maxAllowed:
-          memory: 512Mi
+          memory: 256Mi

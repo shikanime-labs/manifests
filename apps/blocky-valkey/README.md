@@ -1,12 +1,8 @@
 # blocky-valkey
 
-Valkey 9 (valkey/valkey 9-alpine) on :6379 as blocky's redis cache
-(redis.address blocky-valkey.shikanime.svc.cluster.local:6379). Blocky
-starts and runs without it. It has no volume, so the pod can run on any node
-and starts empty. Only the blocky pod may connect (NetworkPolicy).
+Valkey for blocky, in the `shikanime-valkey` namespace, managed by Hyperspike's
+Valkey operator: a primary and a replica, without a volume. The operator
+promotes the replica when the primary is lost, and the `blocky` service follows
+the primary.
 
-## Layout
-
-- `base/` — Deployment, Service, NetworkPolicy, VPA.
-- `overlays/nishir/` — base as-is, no patches.
-- `overlays/nishir-tailnet/` — `nishir-platform` labels.
+Blocky starts and runs without it, so losing both pods only empties the cache.
