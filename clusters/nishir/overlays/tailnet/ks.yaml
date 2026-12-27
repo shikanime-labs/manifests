@@ -1751,8 +1751,8 @@ spec:
   dependsOn:
     - name: config-valkey-operator
   healthChecks:
-    - apiVersion: hyperspike.io/v1
-      kind: Valkey
+    - apiVersion: valkey.io/v1alpha1
+      kind: ValkeyCluster
       name: blocky
       namespace: shikanime-valkey
   interval: 10m

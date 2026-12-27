@@ -6,11 +6,11 @@ metadata:
 spec:
   chart:
     spec:
-      version: 0.7.0
+      version: 0.10.1
       chart: valkey-operator
       interval: 1h
       sourceRef:
-        name: hyperspike
+        name: valkey
         kind: HelmRepository
         namespace: flux-system
   install:
@@ -21,8 +21,9 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
-    controllerManager:
-      manager:
-        resources:
-          limits: null
-      replicas: 2
+    replicaCount: 2
+    resources:
+      limits: null
+      requests:
+        cpu: 10m
+        memory: 64Mi

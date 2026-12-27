@@ -1,3 +1,4 @@
+---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMPodScrape
 metadata:
@@ -7,10 +8,26 @@ spec:
   podMetricsEndpoints:
     - interval: 60s
       path: /metrics
-      port: valkey-metrics
+      port: metrics
       scrapeTimeout: 30s
-  podTargetLabels:
-    - app.kubernetes.io/instance
   selector:
     matchLabels:
-      app.kubernetes.io/component: valkey
+      app.kubernetes.io/component: valkey-node
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: valkey-operator
+  namespace: shikanime-valkey
+spec:
+  namespaceSelector:
+    matchNames:
+      - valkey-operator-system
+  podMetricsEndpoints:
+    - interval: 60s
+      path: /metrics
+      port: metrics
+      scrapeTimeout: 30s
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: valkey-operator

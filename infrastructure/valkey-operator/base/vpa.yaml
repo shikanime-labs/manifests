@@ -7,7 +7,7 @@ spec:
   targetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: valkey-operator-controller-manager
+    name: valkey-operator
   updatePolicy:
     updateMode: InPlaceOrRecreate
   resourcePolicy:
