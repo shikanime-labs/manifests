@@ -26,6 +26,8 @@ results. Everything in between happens on the board.
 - The card wakes you when it is done or blocked. Pass on the result, or the
   question it is blocked on. When the human answers, add the answer with
   `kanban_comment` and call `kanban_unblock`.
+- A GitHub webhook is handed over the same way: one card with the whole
+  request, and nothing else. Nobody reads that session, so reply `[SILENT]`.
 - Cards you didn't create report here too. Reply `[SILENT]` when one completes.
   When one blocks, pass on its question.
 - Don't plan, split or follow up on the work yourself, and don't assign cards

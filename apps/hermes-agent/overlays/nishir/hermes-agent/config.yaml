@@ -241,16 +241,11 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
-          profile: orchestrator
           prompt: |
-            Triage GitHub issue #{issue.number} in {repository.full_name}.
-          skills:
-            - sks-triage
+            Hand to the orchestrator: triage GitHub issue #{issue.number} in
+            {repository.full_name}.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-mention:
           coalesce:
             key: repository.full_name
@@ -270,16 +265,10 @@ platforms:
             - field: sender.login
               in:
                 - shikanime
-          profile: orchestrator
           prompt: |
-            Answer the mention in {comment.html_url}.
-          skills:
-            - sks-triage
+            Hand to the orchestrator: answer the mention in {comment.html_url}.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-pr:
           coalesce:
             key: pull_request.number
@@ -309,16 +298,11 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
-          profile: orchestrator
           prompt: |
-            Review pull request #{number} in {repository.full_name}.
-          skills:
-            - sks-review
+            Hand to the orchestrator: review pull request #{number} in
+            {repository.full_name}.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-pr-land:
           coalesce:
             key: pull_request.number
@@ -345,17 +329,12 @@ platforms:
                 - COLLABORATOR
                 - MEMBER
                 - OWNER
-          profile: orchestrator
           prompt: |
-            Land pull request #{pull_request.number} in {repository.full_name} after
-            review by {sender.login} ({review.state}).
-          skills:
-            - sks-land
+            Hand to the orchestrator: land pull request #{pull_request.number} in
+            {repository.full_name} after review by {sender.login}
+            ({review.state}).
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-project:
           coalesce:
             key: repository.full_name
@@ -378,8 +357,9 @@ platforms:
             - field: sender.login
               in:
                 - shikanime
-          profile: orchestrator
           prompt: |
+            Hand this to the orchestrator, every line of it.
+
             Dispatch issue for project item {projects_v2_item.id}: resolve its
             number and repository with the GraphQL node API
             (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
@@ -388,13 +368,8 @@ platforms:
             Follow the dev loop. Cap the run: implement the issue, land the
             PR if it is small and fastlane-eligible; anything bigger stays
             a reviewed PR. Never write to the project board.
-          skills:
-            - sks-dev
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-refine:
           coalesce:
             key: issue.number
@@ -414,18 +389,14 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
-          profile: orchestrator
           prompt: |
+            Hand this to the orchestrator, every line of it.
+
             Refine GitHub issue #{issue.number} in {repository.full_name}:
             converge the solution with all assignees before any development.
             Implementation needs an explicit go-ahead.
-          skills:
-            - sks-issue-refine
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
 plugins:
   enabled:
     - disk-cleanup

@@ -102,14 +102,6 @@ patches:
         value:
           - name: hermes-agent
             sectionName: https
-      - op: add
-        path: /spec/rules/0/filters
-        value:
-          - type: URLRewrite
-            urlRewrite:
-              path:
-                type: ReplacePrefixMatch
-                replacePrefixMatch: /p/orchestrator/webhooks
     target:
       name: hermes-agent-webhook
       kind: HTTPRoute
