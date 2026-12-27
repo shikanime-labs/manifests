@@ -160,6 +160,10 @@ metadata:
   name: apps-authelia-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: config-hyperspike
   healthChecks:
@@ -235,6 +239,10 @@ metadata:
   name: apps-immich-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: config-hyperspike
   healthChecks:
