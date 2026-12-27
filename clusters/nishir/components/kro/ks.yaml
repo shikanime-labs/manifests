@@ -29,6 +29,7 @@ spec:
   dependsOn:
     - name: infrastructure-cert-manager
     - name: infrastructure-cnpg
+    - name: infrastructure-hyperspike
     - name: infrastructure-kro
   healthChecks:
     - apiVersion: kro.run/v1alpha1
@@ -40,6 +41,9 @@ spec:
     - apiVersion: kro.run/v1alpha1
       kind: ResourceGraphDefinition
       name: postgres-user
+    - apiVersion: kro.run/v1alpha1
+      kind: ResourceGraphDefinition
+      name: valkey-instance
   interval: 10m
   path: ./configs/kro/overlays/nishir
   prune: true

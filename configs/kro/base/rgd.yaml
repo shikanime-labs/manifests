@@ -5,8 +5,8 @@ metadata:
 spec:
   schema:
     apiVersion: v1alpha1
-    group: shikanime.studio
-    kind: PostgresDatabase
+    group: postgres.shikanime.studio
+    kind: Database
     scope: Namespaced
     spec:
       extensions: '[]string | default=[]'
@@ -16,8 +16,8 @@ spec:
   resources:
     - id: postgresInstance
       externalRef:
-        apiVersion: shikanime.studio/v1alpha1
-        kind: PostgresInstance
+        apiVersion: postgres.shikanime.studio/v1alpha1
+        kind: Instance
         metadata:
           name: ${schema.spec.instanceRef.name}
     - id: database
@@ -45,8 +45,8 @@ metadata:
 spec:
   schema:
     apiVersion: v1alpha1
-    group: shikanime.studio
-    kind: PostgresInstance
+    group: postgres.shikanime.studio
+    kind: Instance
     scope: Namespaced
     types:
       IngressRule:
@@ -325,8 +325,8 @@ metadata:
 spec:
   schema:
     apiVersion: v1alpha1
-    group: shikanime.studio
-    kind: PostgresUser
+    group: postgres.shikanime.studio
+    kind: User
     scope: Namespaced
     spec:
       instanceRef:
@@ -336,8 +336,8 @@ spec:
   resources:
     - id: postgresInstance
       externalRef:
-        apiVersion: shikanime.studio/v1alpha1
-        kind: PostgresInstance
+        apiVersion: postgres.shikanime.studio/v1alpha1
+        kind: Instance
         metadata:
           name: ${schema.spec.instanceRef.name}
     - id: login
@@ -377,3 +377,143 @@ spec:
           password:
             mode: secret
             secret: ${loginCopy.metadata.name}
+---
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: valkey-instance
+spec:
+  schema:
+    apiVersion: v1alpha1
+    group: valkey.shikanime.studio
+    kind: Instance
+    scope: Namespaced
+    types:
+      IngressRule:
+        from: '[]Peer | required=true minItems=1'
+      LabelSelector:
+        matchLabels: map[string]string | required=true
+      Peer:
+        podSelector: LabelSelector | required=true
+      ServiceSelector:
+        role: string | enum="primary,replica" default="primary" description="Instances behind the Service"
+      ServiceTemplate:
+        metadata: ServiceTemplateMetadata | required=true
+        spec: ServiceTemplateSpec
+      ServiceTemplateMetadata:
+        annotations: 'map[string]string | default={}'
+        labels: 'map[string]string | default={}'
+        name: string | required=true
+      ServiceTemplateSpec:
+        selector: ServiceSelector
+    spec:
+      ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
+      replicas: integer | default=2 minimum=2
+      resources:
+        requests:
+          cpu: string | default="25m"
+          memory: string | default="64Mi"
+      secretRef:
+        name: string | required=true description="Secret whose password key holds the password"
+      serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-valkey reaches the primary"'
+      tls: boolean | default=false description="Encrypt connections and require a client certificate"
+      volumeClaimTemplate:
+        spec:
+          resources:
+            requests:
+              storage: string
+          storageClassName: string
+    additionalPrinterColumns:
+      - name: Ready
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Ready")].status
+      - name: Age
+        type: date
+        jsonPath: .metadata.creationTimestamp
+  resources:
+    - id: login
+      externalRef:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.spec.secretRef.name}
+    - id: loginCopy
+      template:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.metadata.name}-valkey
+          namespace: shikanime-valkey
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        data: ${login.data}
+        type: ${login.type}
+    - id: valkey
+      readyWhen:
+        - ${valkey.status.ready}
+      template:
+        apiVersion: hyperspike.io/v1
+        kind: Valkey
+        metadata:
+          name: ${schema.metadata.name}
+          namespace: shikanime-valkey
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          emptyDir: '${has(schema.spec.volumeClaimTemplate) ? omit() : {}}'
+          exporterResources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          issuerRef: '${schema.spec.tls ? {"kind": "ClusterIssuer", "name": "nishir"} : omit()}'
+          networkPolicy:
+            clients: '${schema.spec.ingress.map(r, r.from).flatten().map(p, dyn({"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": schema.metadata.namespace}}, "podSelector": p.podSelector}))}'
+            enabled: true
+            metrics:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: monitoring-system
+                podSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: vmagent
+          persistence:
+            mode: '${has(schema.spec.volumeClaimTemplate) ? "aof" : "none"}'
+          prometheus: true
+          replicas: ${schema.spec.replicas - 1}
+          resources:
+            requests:
+              cpu: ${schema.spec.resources.requests.cpu}
+              memory: ${schema.spec.resources.requests.memory}
+          servicePassword:
+            key: password
+            name: ${loginCopy.metadata.name}
+          standalone: true
+          storage: '${has(schema.spec.volumeClaimTemplate) ? {"spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": schema.spec.volumeClaimTemplate.spec.resources.requests.storage}}, "storageClassName": schema.spec.volumeClaimTemplate.spec.?storageClassName.orValue("longhorn-scratch")}} : omit()}'
+          tls: '${schema.spec.tls ? true : omit()}'
+          tlsClientAuth: '${schema.spec.tls ? {"mode": "Required"} : omit()}'
+    - id: defaultService
+      includeWhen:
+        - ${size(schema.spec.serviceTemplates) == 0}
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${schema.metadata.name}-valkey
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          externalName: ${schema.metadata.name}.shikanime-valkey.svc.cluster.local
+          type: ExternalName
+    - id: service
+      forEach:
+        - serviceTemplate: ${schema.spec.serviceTemplates}
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${serviceTemplate.metadata.name}
+          annotations: ${serviceTemplate.metadata.annotations}
+          labels: '${{"app.kubernetes.io/part-of": schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}.merge(serviceTemplate.metadata.labels)}'
+        spec:
+          externalName: '${schema.metadata.name + {"primary": "", "replica": "-replicas"}[serviceTemplate.spec.selector.role] + ".shikanime-valkey.svc.cluster.local"}'
+          type: ExternalName

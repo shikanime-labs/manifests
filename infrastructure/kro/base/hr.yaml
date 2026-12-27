@@ -23,6 +23,7 @@ spec:
   values:
     config:
       featureGates:
+        CELOmitFunction: true
         DeletionPolicy: true
     deployment:
       replicaCount: 2
