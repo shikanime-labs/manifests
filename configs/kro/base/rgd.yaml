@@ -11,23 +11,49 @@ spec:
     shortNames:
       - pg
     types:
-      Client:
-        labels: map[string]string | required=true
       Database:
         extensions: '[]string | default=[]'
         name: string | required=true
+      IngressRule:
+        from: '[]Peer | required=true minItems=1'
+      LabelSelector:
+        matchLabels: map[string]string | required=true
+      Peer:
+        podSelector: LabelSelector | required=true
     spec:
-      clients: '[]Client | required=true minItems=1 description="Pods of the app namespace allowed to connect"'
-      cpu: string | default="25m"
       databases: '[]Database | default=[] description="Databases beside the main one, or its extensions"'
+      ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       locale: string | default="en_US.utf8" immutable=true
-      memory: string | default="128Mi"
-      namespace: string | default="shikanime" description="Where the app calls the database, through the Service <name>-postgres"
       parameters: 'map[string]string | default={"max_slot_wal_keep_size":"128MB","max_wal_size":"256MB","wal_keep_size":"128MB"}'
-      secretName: string | required=true description="Login of the owner, of type kubernetes.io/basic-auth"
-      size: string | default="1Gi"
+      replicas: integer | default=2 minimum=2
+      resources:
+        requests:
+          cpu: string | default="25m"
+          memory: string | default="128Mi"
+      secretRef:
+        name: string | required=true description="Login of the owner, of type kubernetes.io/basic-auth"
+      volumeClaimTemplate:
+        spec:
+          resources:
+            requests:
+              storage: string | default="1Gi"
+          storageClassName: string | default="longhorn-scratch"
     status:
-      host: ${service.metadata.name}.${service.metadata.namespace}.svc.cluster.local
+      readyReplicas: ${cluster.status.readyInstances}
+      replicas: ${cluster.status.instances}
+    additionalPrinterColumns:
+      - name: Ready
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Ready")].status
+      - name: Replicas
+        type: integer
+        jsonPath: .status.replicas
+      - name: Available
+        type: integer
+        jsonPath: .status.readyReplicas
+      - name: Age
+        type: date
+        jsonPath: .metadata.creationTimestamp
   resources:
     - id: certificate
       template:
@@ -35,19 +61,20 @@ spec:
         kind: Certificate
         metadata:
           name: ${schema.metadata.name}
+          namespace: shikanime-postgres
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
-          commonName: ${schema.metadata.name}-rw.${schema.metadata.namespace}.svc.cluster.local
+          commonName: ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
           dnsNames:
             - ${schema.metadata.name}-postgres
-            - ${schema.metadata.name}-postgres.${schema.spec.namespace}
-            - ${schema.metadata.name}-postgres.${schema.spec.namespace}.svc
-            - ${schema.metadata.name}-postgres.${schema.spec.namespace}.svc.cluster.local
+            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}
+            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}.svc
+            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}.svc.cluster.local
             - ${schema.metadata.name}-rw
-            - ${schema.metadata.name}-rw.${schema.metadata.namespace}
-            - ${schema.metadata.name}-rw.${schema.metadata.namespace}.svc
-            - ${schema.metadata.name}-rw.${schema.metadata.namespace}.svc.cluster.local
+            - ${schema.metadata.name}-rw.shikanime-postgres
+            - ${schema.metadata.name}-rw.shikanime-postgres.svc
+            - ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
           issuerRef:
             name: nishir
             kind: ClusterIssuer
@@ -65,8 +92,9 @@ spec:
         kind: Certificate
         metadata:
           name: ${schema.metadata.name}-replication
+          namespace: shikanime-postgres
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           commonName: streaming_replica
           issuerRef:
@@ -88,10 +116,11 @@ spec:
         kind: Cluster
         metadata:
           name: ${schema.metadata.name}
+          namespace: shikanime-postgres
           annotations:
             kro.run/deletion-policy: Orphaned
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           affinity:
             enablePodAntiAffinity: true
@@ -104,14 +133,14 @@ spec:
               localeCollate: ${schema.spec.locale}
               owner: ${schema.metadata.name}
               secret:
-                name: ${schema.spec.secretName}
+                name: ${loginCopy.metadata.name}
           certificates:
             clientCASecret: ${schema.metadata.name}-tls
             replicationTLSSecret: ${schema.metadata.name}-replication-tls
             serverCASecret: ${schema.metadata.name}-tls
             serverTLSSecret: ${schema.metadata.name}-tls
           imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
-          instances: 2
+          instances: ${schema.spec.replicas}
           managed:
             services:
               disabledDefaultServices:
@@ -134,12 +163,12 @@ spec:
           primaryUpdateMethod: switchover
           resources:
             requests:
-              cpu: ${schema.spec.cpu}
-              memory: ${schema.spec.memory}
+              cpu: ${schema.spec.resources.requests.cpu}
+              memory: ${schema.spec.resources.requests.memory}
           resourcesUpdateStrategy: inPlace
           storage:
-            size: ${schema.spec.size}
-            storageClass: longhorn-scratch
+            size: ${schema.spec.volumeClaimTemplate.spec.resources.requests.storage}
+            storageClass: ${schema.spec.volumeClaimTemplate.spec.storageClassName}
     - id: database
       forEach:
         - entry: ${schema.spec.databases}
@@ -148,25 +177,47 @@ spec:
         kind: Database
         metadata:
           name: ${entry.name}
+          namespace: shikanime-postgres
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           name: ${entry.name}
           cluster:
             name: ${schema.metadata.name}
           extensions: '${entry.extensions.map(e, {"name": e})}'
           owner: ${schema.metadata.name}
+    - id: login
+      externalRef:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.spec.secretRef.name}
+    - id: loginCopy
+      template:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.metadata.name}-postgres-app
+          namespace: shikanime-postgres
+          annotations:
+            kro.run/deletion-policy: Orphaned
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+            cnpg.io/reload: ""
+        data: ${login.data}
+        type: ${login.type}
     - id: networkPolicy
       template:
         apiVersion: networking.k8s.io/v1
         kind: NetworkPolicy
         metadata:
           name: ${schema.metadata.name}
+          namespace: shikanime-postgres
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           ingress:
-            - from: '${schema.spec.clients.map(c, dyn({"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": schema.spec.namespace}}, "podSelector": {"matchLabels": c.labels}}))}'
+            - from: '${schema.spec.ingress.map(r, r.from).flatten().map(p, dyn({"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": schema.metadata.namespace}}, "podSelector": p.podSelector}))}'
               ports:
                 - port: 5432
             - from:
@@ -193,8 +244,9 @@ spec:
         kind: ScheduledBackup
         metadata:
           name: ${schema.metadata.name}
+          namespace: shikanime-postgres
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           backupOwnerReference: self
           cluster:
@@ -210,9 +262,8 @@ spec:
         kind: Service
         metadata:
           name: ${schema.metadata.name}-postgres
-          namespace: ${schema.spec.namespace}
           labels:
-            app.kubernetes.io/part-of: ${schema.metadata.labels["app.kubernetes.io/part-of"]}
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
-          externalName: ${schema.metadata.name}-rw.${schema.metadata.namespace}.svc.cluster.local
+          externalName: ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
           type: ExternalName
