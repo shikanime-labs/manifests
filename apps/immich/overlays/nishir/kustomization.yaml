@@ -50,3 +50,6 @@ secretGenerator:
   - name: immich-postgres-url
     envs:
       - immich-postgres-url/.enc.env
+  - name: immich-valkey-url
+    envs:
+      - immich-valkey-url/.enc.env
