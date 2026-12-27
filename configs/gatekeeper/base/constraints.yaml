@@ -210,5 +210,8 @@ spec:
       - shikanime-valkey
     scope: Namespaced
   parameters:
+    allowedLocalhostFiles:
+      - browser.json
     allowedProfiles:
+      - Localhost
       - RuntimeDefault
