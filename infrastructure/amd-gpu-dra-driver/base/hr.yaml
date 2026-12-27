@@ -15,7 +15,7 @@ spec:
         namespace: flux-system
   interval: 10m
   releaseName: amd-gpu-dra-driver
-  targetNamespace: amd-gpu-dra-driver-system
+  targetNamespace: amd-system
   values:
     kubeletPlugin:
       nodeSelector:
