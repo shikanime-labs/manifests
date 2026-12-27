@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: copyparty
+        minAllowed:
+          memory: 1792Mi
         maxAllowed:
           memory: 8Gi

@@ -1,0 +1,10 @@
+# forgejo-postgres
+
+CloudNativePG cluster for forgejo, in the `shikanime-postgres` namespace: two
+instances on different nodes, each on its own `longhorn-scratch` volume, with
+continuous backups to the `cnpg-backups` bucket.
+
+Clients connect to `forgejo-rw` over TLS, with the certificate cert-manager
+issues into the `forgejo-tls` Secret. Credentials come from the
+`forgejo-postgres-app` basic-auth Secret. Deleting the `Cluster` deletes its
+volume claims, so getting the data back then takes a restore from the bucket.

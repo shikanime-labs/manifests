@@ -4,13 +4,14 @@ resources:
   - gateway.yaml
 components:
   - ../../../components/monitoring
+  - ../../components/postgres
 patches:
-  - path: patch-sts.yaml
+  - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
         value:
-        - mautrix-discord.i.shikanime.studio
+        - discord.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
@@ -23,7 +24,7 @@ patches:
       - op: add
         path: /spec/hostnames
         value:
-        - mautrix-discord.i.shikanime.studio
+        - discord.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
@@ -32,3 +33,8 @@ patches:
     target:
       name: discord-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-discord-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-discord-postgres-app/.enc.env

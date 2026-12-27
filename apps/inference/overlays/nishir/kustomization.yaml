@@ -1,14 +1,14 @@
 resources:
   - ../../base
-  - ../../components/monitoring
-  - backendtrafficpolicy.yaml
+  - backendtlspolicy.yaml
   - cert.yaml
   - gateway.yaml
-  - gatewayconfig.yaml
-  - securitypolicy.yaml
 namespace: shikanime
-configurations:
-  - namereference.yaml
+components:
+  - ../../components/api-key
+  - ../../components/mcp
+  - ../../components/monitoring
+  - ../../components/normalize
 secretGenerator:
   - name: z-ai-key
     namespace: shikanime
@@ -38,10 +38,6 @@ secretGenerator:
       # Referenced by credentialRefs in securitypolicy.yaml: a content-hash
       # suffix orphans the live SecurityPolicy reference on every key edit.
       disableNameSuffixHash: true
-  - name: hetzner-key
-    namespace: shikanime
-    envs:
-      - hetzner-key/.enc.env
   - name: google-key
     namespace: shikanime
     envs:
@@ -62,12 +58,17 @@ secretGenerator:
     namespace: shikanime
     envs:
       - albert-key/.enc.env
+  - name: anthropic-key
+    namespace: shikanime
+    envs:
+      - anthropic-key/.enc.env
 patches:
   - patch: |-
       - op: add
         path: /spec/hostnames
         value:
           - inference.i.shikanime.studio
+          - inference.envoy-gateway-system.svc.cluster.local
       - op: add
         path: /spec/parentRefs
         value:
@@ -78,3 +79,19 @@ patches:
       version: v1beta1
       group: aigateway.envoyproxy.io
       kind: AIGatewayRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+          - inference.i.shikanime.studio
+          - inference.envoy-gateway-system.svc.cluster.local
+      - op: add
+        path: /spec/parentRefs
+        value:
+          - name: inference
+            kind: Gateway
+            group: gateway.networking.k8s.io
+    target:
+      version: v1beta1
+      group: aigateway.envoyproxy.io
+      kind: MCPRoute

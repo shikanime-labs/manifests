@@ -5,6 +5,7 @@ resources:
 namespace: shikanime
 components:
   - ../../components/monitoring
+  - ../../components/postgres
 patches:
   - path: patch-deploy.yaml
   - patch: |-
@@ -37,3 +38,7 @@ secretGenerator:
   - name: honcho-env
     envs:
       - honcho-env/.enc.env
+  - name: honcho-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - honcho-postgres-app/.enc.env

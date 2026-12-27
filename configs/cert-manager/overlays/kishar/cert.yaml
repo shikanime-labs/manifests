@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: kishar-ca
+  namespace: cert-manager-trust
+spec:
+  commonName: cluster.local
+  isCA: true
+  issuerRef:
+    name: kishar-selfsigned
+    kind: ClusterIssuer
+  secretName: kishar-ca

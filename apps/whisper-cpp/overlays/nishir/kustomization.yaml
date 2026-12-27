@@ -1,0 +1,9 @@
+resources:
+  - ../../base
+  - netpol.yaml
+namespace: shikanime
+components:
+  - ../../components/gpu
+  - ../../components/inference
+patches:
+  - path: patch-deploy.yaml

@@ -1,12 +1,8 @@
 # blocky-valkey
 
-Valkey 9 (valkey/valkey 9-alpine) on :6379 as blocky's redis cache
-(redis.address blocky-valkey.shikanime.svc.cluster.local:6379, required).
-Persistent: AOF enabled (--appendonly yes) on a 512Mi local-path volume.
-Only the blocky pod may connect (NetworkPolicy).
+Valkey for Blocky's shared cache, in the `shikanime-valkey` namespace, managed by
+the Hyperspike operator: one primary and one replica, with cluster mode off and
+no volume. Blocky connects to the `blocky` Service, which always leads to the
+primary, with the password in the `blocky-valkey` Secret.
 
-## Layout
-
-- `base/` — StatefulSet, Service, NetworkPolicy, VPA.
-- `overlays/nishir/` — base as-is, no patches.
-- `overlays/nishir-tailnet/` — `nishir-platform` labels.
+Blocky starts and runs without it, so losing both pods only empties the cache.

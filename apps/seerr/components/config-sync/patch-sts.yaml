@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: seerr
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: config-sync
+          image: rclone
+          args:
+            - copyto
+            - --copy-links
+            - /mnt/startup-config/settings.json
+            - /mnt/config/settings.json
+          command:
+            - rclone
+          volumeMounts:
+            - name: startup-config
+              mountPath: /mnt/startup-config
+              readOnly: true
+            - name: config
+              mountPath: /mnt/config
+          securityContext:
+            capabilities:
+              add:
+                - FOWNER
+      volumes:
+        - name: startup-config
+          secret:
+            secretName: seerr

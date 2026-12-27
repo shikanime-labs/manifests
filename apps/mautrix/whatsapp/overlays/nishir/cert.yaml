@@ -1,12 +1,13 @@
+---
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: studio-shikanime-i-whatsapp
   namespace: shikanime
 spec:
-  commonName: mautrix-whatsapp.i.shikanime.studio
+  commonName: whatsapp.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-whatsapp.i.shikanime.studio
+    - whatsapp.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
@@ -15,3 +16,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-whatsapp-postgres
+  namespace: shikanime
+spec:
+  commonName: mautrix-whatsapp
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-whatsapp-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

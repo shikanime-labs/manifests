@@ -42,66 +42,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: downloads-radarr-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 128Gi
-  claimRef:
-    name: downloads-radarr-data
-    namespace: shikanime
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: downloads-radarr-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: downloads-sonarr-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 256Gi
-  claimRef:
-    name: downloads-sonarr-data
-    namespace: shikanime
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: downloads-sonarr-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: downloads-lidarr-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 512Mi
-  claimRef:
-    name: downloads-lidarr-data
-    namespace: shikanime
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: downloads-lidarr-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
   name: downloads-whisparr-data
 spec:
   accessModes:
@@ -187,7 +127,7 @@ spec:
   accessModes:
     - ReadWriteMany
   capacity:
-    storage: 128Gi
+    storage: 256Gi
   claimRef:
     name: movies-data
     namespace: shikanime

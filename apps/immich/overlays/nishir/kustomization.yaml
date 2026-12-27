@@ -4,7 +4,11 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
+  - ../../components/gpu
+  - ../../components/machine-learning
   - ../../components/monitoring
+  - ../../components/postgres
+  - ../../components/valkey
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -39,3 +43,13 @@ secretGenerator:
       - immich-env/.enc.env
     options:
       disableNameSuffixHash: true
+  - name: immich-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - immich-postgres-app/.enc.env
+  - name: immich-postgres-url
+    envs:
+      - immich-postgres-url/.enc.env
+  - name: immich-valkey-url
+    envs:
+      - immich-valkey-url/.enc.env

@@ -1,0 +1,41 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: authelia
+spec:
+  commonName: authelia-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - authelia-rw
+    - authelia-rw.shikanime-postgres
+    - authelia-rw.shikanime-postgres.svc
+    - authelia-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: authelia-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: authelia-replication
+spec:
+  commonName: streaming_replica
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: authelia-replication-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

@@ -16,9 +16,6 @@ spec:
           containers:
             - name: qbittorrent-cleanup
               image: qbittorrent-cleanup
-              env:
-                - name: QBT_URL
-                  value: https://qbittorrent.shikanime.svc.cluster.local:8080
           restartPolicy: Never
   schedule: "*/2 * * * *"
   successfulJobsHistoryLimit: 3

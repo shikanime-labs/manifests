@@ -13,11 +13,3 @@ images:
   - name: qbittorrent
     newName: qbittorrentofficial/qbittorrent-nox
     newTag: 5.3.1-1@sha256:e1f616788e97894585e831da5a104aa09c6d91526fd00d5d931fff047dc3d8bf
-  - name: rclone
-    newName: rclone/rclone
-    newTag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
-configMapGenerator:
-  - name: qbittorrent-rclone
-    namespace: shikanime
-    files:
-      - qbittorrent-rclone/rclone.conf

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bazarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: bazarr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: PGSSLMODE
+              value: verify-full
+            - name: PGSSLROOTCERT
+              value: /etc/ssl/certs/ca-certificates.crt
+            - name: POSTGRES_ENABLED
+              value: "true"
+            - name: POSTGRES_HOST
+              value: bazarr-rw.shikanime-postgres.svc.cluster.local
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-app
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-app
+                  key: password
+            - name: POSTGRES_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres-app
+                  key: database
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: bazarr-postgres-tls
+            defaultMode: 0440

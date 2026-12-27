@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: synapse
+spec:
+  template:
+    spec:
+      containers:
+        - name: synapse
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: synapse-postgres-app
+                  key: password
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: synapse-postgres-tls
+            defaultMode: 0440

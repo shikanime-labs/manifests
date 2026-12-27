@@ -1,12 +1,14 @@
 resources:
   - ../../base
-namespace: shikanime
-patches:
-  - path: patch-sts.yaml
+  - cert.yaml
+namespace: shikanime-postgres
+configurations:
+  - namereference.yaml
 secretGenerator:
-  - name: immich-postgres-env
+  - name: immich-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - immich-postgres-env/.enc.env
-    options:
-      disableNameSuffixHash: true
+      - immich-postgres-app/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-media

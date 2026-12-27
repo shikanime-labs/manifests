@@ -1,0 +1,12 @@
+resources:
+  - ../../base
+components:
+  - ../../components/autoscaler
+  - ../../components/cert-manager
+labels:
+  - pairs:
+      app.kubernetes.io/component: cluster
+      app.kubernetes.io/instance: kishar
+      app.kubernetes.io/name: kishar
+      app.kubernetes.io/part-of: kishar-infrastructure
+      app.kubernetes.io/version: 0.0.0

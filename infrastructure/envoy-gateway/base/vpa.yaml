@@ -13,5 +13,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: envoy-gateway
+        minAllowed:
+          memory: 384Mi
         maxAllowed:
           memory: 1Gi

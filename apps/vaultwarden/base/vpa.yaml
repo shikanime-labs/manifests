@@ -5,12 +5,14 @@ metadata:
 spec:
   targetRef:
     apiVersion: apps/v1
-    kind: StatefulSet
+    kind: Deployment
     name: vaultwarden
   updatePolicy:
     updateMode: InPlaceOrRecreate
   resourcePolicy:
     containerPolicies:
       - containerName: vaultwarden
+        minAllowed:
+          memory: 192Mi
         maxAllowed:
           memory: 1Gi

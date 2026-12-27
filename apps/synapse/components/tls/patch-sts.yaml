@@ -8,20 +8,32 @@ spec:
       containers:
         - name: synapse
           livenessProbe:
+            failureThreshold: 15
             httpGet:
               port: https
               scheme: HTTPS
+            initialDelaySeconds: 150
+            periodSeconds: 30
+            timeoutSeconds: 30
           ports:
             - name: https
               containerPort: 8448
           readinessProbe:
+            failureThreshold: 15
             httpGet:
               port: https
               scheme: HTTPS
+            initialDelaySeconds: 80
+            periodSeconds: 20
+            timeoutSeconds: 20
           startupProbe:
+            failureThreshold: 180
             httpGet:
               port: https
               scheme: HTTPS
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 15
           volumeMounts:
             - name: tls
               mountPath: /etc/ssl/private

@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+namespace: shikanime-postgres
+configurations:
+  - namereference.yaml
+secretGenerator:
+  - name: mautrix-meta-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-meta-postgres-app/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-office

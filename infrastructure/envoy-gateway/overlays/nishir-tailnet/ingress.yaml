@@ -71,6 +71,6 @@ spec:
         - automata-webhook
   defaultBackend:
     service:
-      name: automata
+      name: hermes-agent
       port:
         number: 443

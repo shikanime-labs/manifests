@@ -1,0 +1,15 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: grafana-mcp
+spec:
+  groups:
+    - name: grafana-mcp
+      rules:
+        - alert: GrafanaMCPDown
+          expr: up{job="grafana-mcp"} == 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Grafana's MCP server has been down for 10 minutes

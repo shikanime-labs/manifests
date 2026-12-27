@@ -12,12 +12,12 @@ appservice:
     displayname: Discord bridge bot
     username: discordbot
   database:
-    type: sqlite3-fk-wal
+    type: postgres
     max_conn_idle_time: null
     max_conn_lifetime: null
     max_idle_conns: 2
     max_open_conns: 20
-    uri: file:/data/discord.db?_txlock=immediate
+    uri: postgres://mautrix-discord@mautrix-discord-rw.shikanime-postgres.svc.cluster.local/mautrix-discord?sslmode=verify-full
 bridge:
   animated_sticker:
     args:
@@ -138,33 +138,33 @@ logging:
 sops:
   version: 3.13.3
   encrypted_regex: ^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$
-  lastmodified: "2026-08-31T14:03:33Z"
-  mac: ENC[AES256_GCM,data:NAwxeDYzKU2Zt6nzdRCxeJig1y1E4OEho3wOxffXnI5ghsxawErw6SwNLgBbskHHNZfJlH1bxt26g1xxxstKg6DoakRJh04CzKsXp6wmt4eRrKCtlrPsmbajchQcsy7EdghctWxdBMj49z76WSpks9KrAi5xfQLk5D6tYYUkH6Y=,iv:KfRBNb0/mD0gFeEwhWsRR8olkRju+hjpzqlVpHe5Kho=,tag:i6nPSsw8xkzQT7HaJYN5EA==,type:str]
+  lastmodified: "2026-12-26T16:53:26Z"
+  mac: ENC[AES256_GCM,data:ttUDATDapdCtCb/3Aj1PexANwiKYBgcYJSwyW8AeoWnRLe2EaW2oi3exkAEOdVLcxJ7eighMDmxMYAQ11hVOQhvagDNOz4yA61e7SfSoJ61cse/LVCHxG0bV6URq5eseWx2uJ5fs1eHeBAVE3OaG6+bomDFu+qv018sEij5+CYQ=,iv:8mPTBaHH6/Zv3+h7HbspRmETGPuz/N95gsOkY5MR3/M=,tag:lwqYW4ieKtepdzv9pPVF+A==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB2dlN0QldML2hTTTNJMGlK
-        Y0xCZVdNUlBuVTR2L0ZPUEMrVysycVU0M0JBCmFoT2I3UE1ub1JPajY2ajlwUzFU
-        QnpvOE9LZG5QbjNOT1NtZDhZS0FIZEEKLS0tIDJUYkM3bmxQLzBwUjJwQmQ2ZlZt
-        aFhmeDFNQTlOQnVTemtSTklXTEZsV3MKr0CbYuplHyahn33P2HaNNjDHpHv5TU1t
-        88EX0AxPpUPJ64uldjIagIGDufedPr2lpoU5+PTNhj5YI1OHVoFQ0w==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB6TzlmSnMwNndVNGVrMHpv
+        WnRWdU1lczNPMU9teFJZRmdqWnN5Nm1xQzE4CjAvT3FFb2tJTzBlZ1lyMEhBUVdY
+        RURMTVNQMEcyczROd0EveExURlUvRTQKLS0tIE4zRXNOc0FpdEhPYmVPMjVab3pG
+        VjJVTkFYMFFuWmJVd2I1NTh6U1U5Y1EKrQgOluHlziW6I3yO/Ysy5frS1goA4CbU
+        uODD6xWu3m+kXtBu4xOygyanoZe0RhxzrBchUywU0k/faevS1Sxdww==
         -----END AGE ENCRYPTED FILE-----
       recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA1TElqT0pHaHB4UG1TSkww
-        MU9oYlpCa3RrYktCbU8zRjZKWVh2TU10d3d3CmJjaXo1QmdTTkhBUnZUVHQ3dlZK
-        N1plN3loWmRMcVVZRDhIaC9QOVhCNm8KLS0tIGRUdlN5SGJxUHA4R0FRV2xGbXUx
-        eGx5dGlKZUlGUm42eGdGZGplSlI3MVUKexK8ZWjqYS/+2GlglTYWG5caSRe5DZgc
-        EVtGAqw4ePEdwJGgkcuEO3L11lCMaTaXfPtXkGD+RZgObPNbo/DZrg==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBrUms5ejJjL0JxSEREcFBZ
+        OTBRbnNIbTNYWC80OEV2dXZqT1ROQ1JNTVM0Cnl4VU1IaFZ3a0ZKNDZjYTVjR0VL
+        cjFlbmJvSWkxeG1CT0xOU0lDcko0blkKLS0tIGdVTmR6d1Vqc2RRMSs0S0lYUThm
+        L1Z3aHptaTJacytMSUVOZDI4QUNvNkUK2sDfLPU5B+RmB7ALZXgceyvF8aSeezg5
+        SB0zQsA9w3vDcnkDWgk+8gKBqIJcUU/hY0fP5+CSHebXCRJDArding==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBQcGxkNi92aWxoWXE2WHdK
-        TUlGMWhTWkpyUFI4UXJqa0JKZnArQnM4QVVjCkdYNTdkcnRuS1krdWJYM1BmOGk4
-        cWFRcGU1SExMNXhZWGJFNnREUEx3NmcKLS0tIGJhck1ta0hHZDFvc1A2dTNQNUdo
-        YlFoRThEWiswWWpLOVBJNTFrcDVNbjAKZe43yeLE0yJVoVymAJFjgXsabM5phnz8
-        03lGrErJp3yOn7YvjsYGCmnq40E/5S+Sb8AE/5CIrmAJ9qdDk6dAxQ==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBzR0dIemcxZXlJc3NlSHZW
+        dUg1K05JUGlvMWt1MmN0T3VoS3l1aTNHRDNjCjFrWFhhUVBXNUhSV0RSWndoSzJt
+        M0ZZM09OZXZUNDJjNjVTZHJxb1grY2cKLS0tIGZoZ0tlOVBmRGJCWkdWRnhvd1Ra
+        YmhYYndrWEJJenF6WnU2Vm84MWJRVFEKldr0zhGsGEg6b2mLwSvp40jFosvefj+K
+        B8n4lq79RQa+Zl1xowQpGdSbV6s4aCGk0zWhfC0poH8sERsn4PEQvw==
         -----END AGE ENCRYPTED FILE-----
-      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
+      recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p

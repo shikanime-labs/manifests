@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: seerr
+spec:
+  template:
+    spec:
+      containers:
+        - name: seerr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: DB_TYPE
+              value: postgres
+            - name: DB_HOST
+              value: seerr-rw.shikanime-postgres.svc.cluster.local
+            - name: DB_SSL_CERT_FILE
+              value: /etc/ssl/postgres/tls.crt
+            - name: DB_SSL_KEY_FILE
+              value: /etc/ssl/postgres/tls.key
+            - name: DB_USE_SSL
+              value: "true"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: seerr-postgres-app
+                  key: username
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: seerr-postgres-app
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: seerr-postgres-app
+                  key: database
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: seerr-postgres-tls
+            defaultMode: 0440

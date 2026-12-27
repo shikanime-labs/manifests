@@ -1,0 +1,41 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: immich
+spec:
+  commonName: immich-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - immich-rw
+    - immich-rw.shikanime-postgres
+    - immich-rw.shikanime-postgres.svc
+    - immich-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: immich-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: immich-replication
+spec:
+  commonName: streaming_replica
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: immich-replication-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

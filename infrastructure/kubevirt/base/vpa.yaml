@@ -13,5 +13,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: virt-operator
+        minAllowed:
+          memory: 384Mi
         maxAllowed:
           memory: 1Gi

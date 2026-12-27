@@ -1,6 +1,8 @@
 resources:
   - ../../base
 namespace: shikanime
+components:
+  - ../../components/qbittorrent
 patches:
   - path: patch-cronjob.yaml
 secretGenerator:

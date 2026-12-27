@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lldap
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: lldap
+      app.kubernetes.io/name: lldap
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: lldap
+        app.kubernetes.io/name: lldap
+    spec:
+      containers:
+        - name: lldap
+          image: lldap
+          livenessProbe:
+            initialDelaySeconds: 10
+            tcpSocket:
+              port: ldap
+            timeoutSeconds: 5
+          ports:
+            - name: ldap
+              containerPort: 3890
+            - name: http
+              containerPort: 17170
+          readinessProbe:
+            initialDelaySeconds: 5
+            tcpSocket:
+              port: ldap
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+          securityContext:
+            capabilities:
+              add:
+                - CHOWN
+                - FOWNER
+                - SETUID
+                - SETGID
+            readOnlyRootFilesystem: false
+      securityContext:
+        fsGroup: 1000
+      volumes:
+        - name: data
+          emptyDir: {}

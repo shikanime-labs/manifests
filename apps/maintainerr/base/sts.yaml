@@ -22,6 +22,8 @@ spec:
         - name: maintainerr
           image: maintainerr
           env:
+            - name: TELEMETRY
+              value: "off"
             - name: TZ
               value: Europe/Paris
           livenessProbe:

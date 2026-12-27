@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: seerr
+        minAllowed:
+          memory: 288Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

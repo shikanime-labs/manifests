@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: qbittorrent-cleanup
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: qbittorrent-cleanup
+              env:
+                - name: QBT_URL
+                  value: https://qbittorrent.shikanime.svc.cluster.local:8080

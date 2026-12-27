@@ -29,3 +29,18 @@ spec:
               name: longhorn-manager
               version: v1
               kind: DaemonSet
+          - patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/volumeMounts/-
+                value:
+                  name: nginx-log
+                  mountPath: /var/log/nginx
+              - op: add
+                path: /spec/template/spec/volumes/-
+                value:
+                  name: nginx-log
+                  emptyDir: {}
+            target:
+              name: longhorn-ui
+              version: v1
+              kind: Deployment

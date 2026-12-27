@@ -20,7 +20,6 @@ metadata:
 spec:
   schema:
     name: OpenAI
-    # OpenRouter needs the /api/v1 base path; the default /v1 hits its web root.
     prefix: api/v1
   backendRef:
     name: openrouter
@@ -35,9 +34,6 @@ metadata:
 spec:
   schema:
     name: OpenAI
-    # The fleet z-ai credential is a CODING-PLAN key: it is entitled on
-    # api/coding/paas/v4 (verified live). The pay-as-you-go api/paas/v4
-    # rejects it with 1113 "Insufficient balance or no resource package".
     prefix: api/coding/paas/v4
   backendRef:
     name: z-ai
@@ -67,19 +63,6 @@ spec:
     name: OpenAI
   backendRef:
     name: deepseek
-    kind: Backend
-    group: gateway.envoyproxy.io
----
-apiVersion: aigateway.envoyproxy.io/v1beta1
-kind: AIServiceBackend
-metadata:
-  name: hetzner
-  namespace: shikanime
-spec:
-  schema:
-    name: OpenAI
-  backendRef:
-    name: hetzner
     kind: Backend
     group: gateway.envoyproxy.io
 ---
@@ -146,5 +129,18 @@ spec:
     name: OpenAI
   backendRef:
     name: albert
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: anthropic
+  namespace: shikanime
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: anthropic
     kind: Backend
     group: gateway.envoyproxy.io

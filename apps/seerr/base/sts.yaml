@@ -18,23 +18,6 @@ spec:
         app.kubernetes.io/instance: seerr
         app.kubernetes.io/name: seerr
     spec:
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/settings.json
-            - /mnt/config/settings.json
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
       containers:
         - name: seerr
           image: seerr
@@ -69,6 +52,12 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /app/config
+            - name: cache
+              mountPath: /app/config/cache
+      volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 2Gi
       securityContext:
         fsGroup: 1000
   volumeClaimTemplates:

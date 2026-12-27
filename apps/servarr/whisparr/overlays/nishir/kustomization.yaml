@@ -2,12 +2,11 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
 components:
+  - ../../components/oidc
+  - ../../components/postgres
   - ../../components/tls
-configurations:
-  - namereference.yaml
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -62,6 +61,17 @@ patches:
     target:
       name: whisparr-redirect
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://whisparr.i.shikanime.studio/oauth2/callback
+    target:
+      name: whisparr-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: whisparr-env
     envs:
@@ -72,3 +82,7 @@ secretGenerator:
   - name: whisparr-oidc-client
     envs:
       - whisparr-oidc-client/.enc.env
+  - name: whisparr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - whisparr-postgres-app/.enc.env

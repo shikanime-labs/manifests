@@ -21,35 +21,6 @@ spec:
       priorityClassName: inference-critical
       securityContext:
         fsGroup: 65532
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0380_1002.present
-                    operator: In
-                    values:
-                      - "true"
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 50
-              preference:
-                matchExpressions:
-                  - key: feature.node.kubernetes.io/network.speed.10g
-                    operator: In
-                    values:
-                      - "true"
-        podAntiAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            - labelSelector:
-                matchLabels:
-                  app.kubernetes.io/instance: llama-cpp
-                  app.kubernetes.io/name: llama-cpp
-              topologyKey: kubernetes.io/hostname
-      tolerations:
-        - key: shikanime.studio/inference
-          operator: Equal
-          value: "true"
-          effect: NoSchedule
       initContainers:
         - name: model-prefetch
           image: huggingface
@@ -68,9 +39,6 @@ spec:
           image: llama-cpp
           command:
             - llama-server
-          securityContext:
-            privileged: true
-            allowPrivilegeEscalation: true
           resources:
             requests:
               memory: 10Gi
@@ -109,10 +77,6 @@ spec:
             - name: models-preset
               mountPath: /etc/llama-cpp/preset
               readOnly: true
-            - name: dev-kfd
-              mountPath: /dev/kfd
-            - name: dev-dri
-              mountPath: /dev/dri
           env:
             - name: LLAMA_ARG_HOST
               value: 0.0.0.0
@@ -140,14 +104,6 @@ spec:
           configMap:
             name: llama-cpp-prefetch
             defaultMode: 0755
-        - name: dev-kfd
-          hostPath:
-            type: CharDevice
-            path: /dev/kfd
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
   volumeClaimTemplates:
     - metadata:
         name: cache-huggingface

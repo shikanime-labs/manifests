@@ -3,8 +3,10 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/postgres
 patches:
-  - path: patch-sts.yaml
+  - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
@@ -35,3 +37,7 @@ secretGenerator:
   - name: metatube-env
     envs:
       - metatube-env/.enc.env
+  - name: metatube-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - metatube-postgres-app/.enc.env

@@ -1,40 +1,42 @@
 {
+  description = "Kubernetes manifests for self-hosted applications";
+
   inputs = {
     devenv = {
-      url = "github:cachix/devenv";
       inputs = {
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
         nixpkgs.follows = "nixpkgs";
       };
+      url = "github:cachix/devenv";
     };
 
     devlib = {
-      url = "github:shikanime-labs/devlib";
       inputs = {
         devenv.follows = "devenv";
-        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/devlib";
     };
 
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
     };
 
     git-hooks = {
-      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
     };
   };
 
@@ -43,11 +45,13 @@
       "https://cachix.cachix.org"
       "https://devenv.cachix.org"
       "https://shikanime.cachix.org"
+      "https://shikanime-studio.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
       "shikanime.cachix.org-1:OrpjVTH6RzYf2R97IqcTWdLRejF6+XbpFNNZJxKG8Ts="
+      "shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0="
     ];
   };
 
@@ -62,11 +66,12 @@
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        devlib.flakeModule
         devenv.flakeModule
+        devlib.flakeModule
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
+
       perSystem = { lib, pkgs, ... }: with lib;
         {
           devenv = {
@@ -84,7 +89,7 @@
                       overlays = [
                         {
                           name = "nishir";
-                          keys = [ "age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64" ];
+                          keys = [ "age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p" ];
                         }
                       ];
 
@@ -106,6 +111,11 @@
                             key_groups = keyGroup;
                           }
                           {
+                            path_regex = "apps/hermes-agent/overlays/${env.name}(.*)?/hermes-agent/hosts\\.enc\\.yaml";
+                            encrypted_regex = "^(oauth_token)$";
+                            key_groups = keyGroup;
+                          }
+                          {
                             path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
                             encrypted_regex = "^(clientSecret|password)$";
                             key_groups = keyGroup;
@@ -113,15 +123,6 @@
                           {
                             path_regex = "apps/forgejo/overlays/${env.name}(.*)?/forgejo/app\\.enc\\.ini";
                             encrypted_regex = "^(PASSWD|SECRET_KEY|INTERNAL_TOKEN|LFS_JWT_SECRET|JWT_SECRET|PASSWORD)$";
-                            key_groups = keyGroup;
-                          }
-                          {
-                            path_regex = "apps/qbittorrent/overlays/${env.name}(.*)?/qbittorrent/qBittorrent\\.enc\\.conf";
-                            encrypted_regex = "^(WebUI\\\\Password_PBKDF2|MailNotification\\\\password|WebUI\\\\ServerDomains)$";
-                            key_groups = keyGroup;
-                          }
-                          {
-                            path_regex = "apps/hermes-agent/gateway/overlays/${env.name}(.*)?/hermes-agent-ssh/id_ed25519\\.enc\\.yaml";
                             key_groups = keyGroup;
                           }
                           {
@@ -157,11 +158,13 @@
             ];
             shells.default = {
               imports = [
+                devlib.devenvModules.alchemy
                 devlib.devenvModules.git
                 devlib.devenvModules.nix
-                devlib.devenvModules.opentofu
                 devlib.devenvModules.shell
               ];
+
+              languages.lua.enable = true;
 
               packages = [
                 pkgs.age
@@ -198,13 +201,14 @@
                 };
               };
 
-              treefmt.config.settings.global.excludes = [
-                "*.excalidraw"
-                "*.enc.xml"
-              ];
+              treefmt.config.settings = {
+                formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
+                global.excludes = [ "*.excalidraw" ];
+              };
             };
           };
         };
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"

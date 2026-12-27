@@ -1,0 +1,122 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - envoypatchpolicy.yaml
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/headerMutation
+        value:
+          remove:
+            - accept-encoding
+    target:
+      version: v1beta1
+      group: aigateway.envoyproxy.io
+      kind: AIServiceBackend
+configMapGenerator:
+  - name: inference-normalize-lua
+    namespace: shikanime
+    files:
+      - anthropic=inference-normalize/anthropic.lua
+      - busy=inference-normalize/busy.lua
+      - format=inference-normalize/format.lua
+      - google=inference-normalize/google.lua
+      - mistral=inference-normalize/mistral.lua
+      - nous=inference-normalize/nous.lua
+      - openai=inference-normalize/openai.lua
+      - openrouter=inference-normalize/openrouter.lua
+      - z-ai=inference-normalize/z-ai.lua
+    options:
+      annotations:
+        config.kubernetes.io/local-config: "true"
+replacements:
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.anthropic
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/anthropic].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.busy
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/busy].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.format
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/format].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.google
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/google].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.mistral
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/mistral].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.nous
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/nous].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.openai
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/openai].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.openrouter
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/openrouter].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.z-ai
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/z-ai].typed_config.default_source_code.inline_string

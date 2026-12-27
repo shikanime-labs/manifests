@@ -1,0 +1,41 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: whisparr
+spec:
+  commonName: whisparr-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - whisparr-rw
+    - whisparr-rw.shikanime-postgres
+    - whisparr-rw.shikanime-postgres.svc
+    - whisparr-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: whisparr-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: whisparr-replication
+spec:
+  commonName: streaming_replica
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: whisparr-replication-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

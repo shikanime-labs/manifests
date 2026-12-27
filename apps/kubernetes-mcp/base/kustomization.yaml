@@ -1,0 +1,16 @@
+resources:
+  - clusterrole.yaml
+  - clusterrolebinding.yaml
+  - deploy.yaml
+  - netpol.yaml
+  - sa.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: kubernetes-mcp-server
+    newName: ghcr.io/containers/kubernetes-mcp-server
+    newTag: v0.2.0@sha256:2435ffc744a763df4df29369b222ff4dac98a23ac10493ecf464b7ececd483e0
+configMapGenerator:
+  - name: kubernetes-mcp
+    files:
+      - kubernetes-mcp/config.toml

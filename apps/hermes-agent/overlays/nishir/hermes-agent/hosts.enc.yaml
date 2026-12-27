@@ -1,0 +1,31 @@
+github.com:
+  git_protocol: https
+  oauth_token: ENC[AES256_GCM,data:OgBzxqLy8YI1Gq1zGInJeGyNO6IMWNX5tKuyHdl9Bx8/IbE+9d/NIg==,iv:bnmgwUVDiYIJuf3tQEpj4D344/MJu/hCpeZWlqXwjLU=,tag:E3pqa7UPt7IfkBONfU4bWA==,type:str]
+  user: yorha-operator
+  users:
+    yorha-operator:
+      oauth_token: ENC[AES256_GCM,data:FC4NlJdwH/x/uPpaY+ebIuVrrivKD3pHeALiMAgVfd4ojltHWPrcNw==,iv:VGWxiwrwN0N01kijjt5aio3/aWHks1J+Gz6EBO47dYc=,tag:SEalTys4uvm72M5Vh0K44Q==,type:str]
+sops:
+  version: 3.13.3
+  encrypted_regex: ^(oauth_token)$
+  lastmodified: "2026-12-26T13:29:53Z"
+  mac: ENC[AES256_GCM,data:g3lw0LgoE09bifsWAAtrWbKQNvNBCwhCW+UlRGrzeWSfjVc+A87r//3xbc/Fz/16Gwq2ofQ8IlJ8XUm9xmCwxSaRXFXgXf++jqiRvLTgc3WmYgfjsCvVgeduDpz52zmqAyf9duW/tSwu+XRSh8LLmeSFHzbMQGVikxU7je4d/Wk=,iv:/FGW+gSvYuBGR0utHxTtGGuvkmOT1p0tMIntQr6bumw=,tag:BKYKj9CFT+Ay2vjpQA45Sw==,type:str]
+  age:
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBHa2JjWWtlTW43dGhQd2Ju
+        dlRqT3VXY3ZiQUVoU3lPR2lYMVVueTA4RkQ4CmQrb3BrUEtZeXFOT0Zya3pZZVRl
+        NDdmTzlOVm0raGJsd0N0S3FNUndEV1EKLS0tIG9KQmZEYnVhUmJPdHpIYW9TY25X
+        Z3BNSkQ3cGxldzdJeXdjMTcvSFVMcTgKjQFB62sZQfIzTK83ooQat5+NfriAW32Y
+        h/X5P4W+GvYL4TivQFHcBxpvJ3iw3phm8v8fJrUI+eeb7slkLhcF/w==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
+    - enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAzTTVxNHpJTWdTNXVPWVph
+        R2U3WnJ4MS9wOU0vaXFKZG81SVo5S2EwZGc0CkJNUVpabGdyNzFHTnppTVRHWWFG
+        WU1MZU1UKzFta1pBM05BNHpyencyL28KLS0tIDFZSWpUM0FhNzdYZkVQdklOK2tC
+        UjNWaGY4cU9jdGVOZEJtTFMxWnVJN2cKmMpD+Z4B0AJtf9D8BhywCpOI9dP1Px5T
+        dt4WxbRuwNSpIWpeUSqWGx6tO4wrXo28r1jDipN2L7mI1+9bc8GNuQ==
+        -----END AGE ENCRYPTED FILE-----
+      recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p

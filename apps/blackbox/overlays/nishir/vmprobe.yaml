@@ -1,0 +1,134 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
+  name: blackbox
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: http_2xx
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      relabelingConfigs:
+        - sourceLabels:
+            - instance
+          targetLabel: endpoint
+        - action: labeldrop
+          regex: instance
+      targets:
+        - https://a2a.automata.i.shikanime.studio
+        - https://accounts.i.shikanime.studio
+        - https://api.automata.i.shikanime.studio/health
+        - https://bazarr.i.shikanime.studio
+        - https://copyparty.i.shikanime.studio/health
+        - https://discord.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://flux.i.shikanime.studio/healthz
+        - https://forgejo.i.shikanime.studio
+        - https://gitea-mirror.i.shikanime.studio
+        - https://googlechat.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://grafana.i.shikanime.studio
+        - https://honcho.i.shikanime.studio/health
+        - https://immich.i.shikanime.studio
+        - https://jellyfin.i.shikanime.studio
+        - https://lidarr.i.shikanime.studio/ping
+        - https://linkedin.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://llama-cpp.i.shikanime.studio/health
+        - https://lldap.i.shikanime.studio
+        - https://logs.i.shikanime.studio/health
+        - https://longhorn.i.shikanime.studio/healthz
+        - https://maintainerr.i.shikanime.studio/api/health
+        - https://meta.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://metatube.i.shikanime.studio
+        - https://metrics.i.shikanime.studio/health
+        - https://prowlarr.i.shikanime.studio/ping
+        - https://qbittorrent.i.shikanime.studio/api/v2/app/version
+        - https://radarr.i.shikanime.studio/ping
+        - https://seerr.i.shikanime.studio
+        - https://signal.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://slack.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://sonarr.i.shikanime.studio/ping
+        - https://syncthing.i.shikanime.studio
+        - https://twitter.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://vaultwarden.i.shikanime.studio
+        - https://whatsapp.matrix.i.shikanime.studio/_matrix/mau/live
+        - https://whisparr.i.shikanime.studio/ping
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
+  name: blackbox-tailnet
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: http_2xx
+  params:
+    hostname:
+      - placeholder
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      relabelingConfigs:
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: endpoint
+          replacement: https://${1}.taila659a.ts.net${2}
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: __param_hostname
+          replacement: ${1}.taila659a.ts.net
+        - sourceLabels:
+            - __param_target
+          regex: https://(.*)\.taila659a\.ts\.net(.*)
+          targetLabel: __param_target
+          replacement: https://${1}-egress-proxy.tailscale-system.svc.cluster.local:443${2}
+      targets:
+        - https://matrix.taila659a.ts.net/_matrix/client/versions
+        - https://matrix-discord-media.taila659a.ts.net/_matrix/client/versions
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
+  name: blackbox-dns
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: dns_blocky
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      relabelingConfigs:
+        - sourceLabels:
+            - instance
+          targetLabel: endpoint
+        - action: labeldrop
+          regex: instance
+      targets:
+        - blocky.envoy-gateway-system.svc.cluster.local:53
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
+  name: blackbox-dns-tailnet
+spec:
+  jobName: blackbox
+  interval: 60s
+  module: dns_tailnet
+  vmProberSpec:
+    url: http://blackbox.shikanime.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      relabelingConfigs:
+        - sourceLabels:
+            - instance
+          targetLabel: endpoint
+        - action: labeldrop
+          regex: instance
+      targets:
+        - k8s-nameserver.tailscale-system.svc.cluster.local:53
+        - rke2-coredns-rke2-coredns.kube-system.svc.cluster.local:53

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: immich-ml
+spec:
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  template:
+    spec:
+      containers:
+        - name: immich-ml
+          resources:
+            claims:
+              - name: gpu
+          env:
+            - name: IMMICH_MACHINE_LEARNING_GPU_ACCELERATION
+              value: "true"
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: immich-ml-gpu

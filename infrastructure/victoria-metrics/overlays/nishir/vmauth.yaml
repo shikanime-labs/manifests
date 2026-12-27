@@ -10,6 +10,7 @@ spec:
   unauthorizedUserAccessSpec:
     url_map:
       - src_paths:
+          - ^/insert/journald.*
           - ^/insert/native.*
         url_prefix: http://vlogs-vlinsert.monitoring-system.svc.cluster.local:9481
       - src_paths:

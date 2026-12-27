@@ -18,7 +18,7 @@ spec:
               app.kubernetes.io/name: vmauth
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: grafana
+              app: grafana
       ports:
         - port: 9471
           protocol: TCP
@@ -37,6 +37,9 @@ spec:
     - Ingress
   ingress:
     - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vlagent
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: vmauth

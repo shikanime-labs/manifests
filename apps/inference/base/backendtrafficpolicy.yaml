@@ -1,0 +1,25 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: inference
+spec:
+  targetRefs:
+    - name: inference
+      group: gateway.networking.k8s.io
+      kind: Gateway
+  requestBuffer:
+    limit: 50Mi
+  retry:
+    numRetries: 6
+    numAttemptsPerPriority: 1
+    retryOn:
+      triggers:
+        - gateway-error
+        - connect-failure
+        - retriable-status-codes
+      httpStatusCodes:
+        - 402
+        - 429
+        - 502
+        - 503
+        - 504

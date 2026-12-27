@@ -1,0 +1,15 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: synapse
+spec:
+  groups:
+    - name: synapse
+      rules:
+        - alert: SynapseBridgeUnreachable
+          expr: count(sum by (exported_service) (increase(synapse_appservice_api_failed_transactions_total[1h])) > 5) > 0
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: "Synapse keeps failing to reach {{ $value }} of its bridges"

@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: qbittorrent
+        minAllowed:
+          memory: 576Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 768Mi

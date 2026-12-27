@@ -1,12 +1,14 @@
 resources:
   - ../../base
-namespace: shikanime
-patches:
-  - path: patch-sts.yaml
+  - cert.yaml
+namespace: shikanime-postgres
+configurations:
+  - namereference.yaml
 secretGenerator:
-  - name: honcho-postgres-env
-    type: basic-auth
+  - name: honcho-postgres-app
+    type: kubernetes.io/basic-auth
     envs:
-      - honcho-postgres-env/.enc.env
-    options:
-      disableNameSuffixHash: true
+      - honcho-postgres-app/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: nishir-automata

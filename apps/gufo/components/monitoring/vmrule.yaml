@@ -1,0 +1,51 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: gufo
+spec:
+  groups:
+    - name: gufo
+      rules:
+        - alert: GufoDown
+          expr: up{job="gufo"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: gufo has been down for 5 minutes
+        - alert: GufoDeviceLost
+          expr: increase(gufo_device_lost_total[30m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.instance }} lost its GPU in the last 30m. Gufo exits and restarts, and every request in flight failed.
+        - alert: GufoQueueSaturated
+          expr: histogram_quantile(0.5, sum by (pod, le) (rate(gufo_request_queue_seconds_bucket[15m]))) > 120
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Half of the requests to {{ $labels.pod }} wait over 2 minutes for a session. Demand exceeds its GPU; check who sends it and which other providers refuse.
+        - alert: GufoRefusingRequests
+          expr: |
+            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime/gufo/rule/0",envoy_response_code="429"}[15m]))
+            /
+            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime/gufo/rule/0"}[15m]))
+            > 0.5
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              Gufo refuses {{ $value | humanizePercentage }} of the attempts to reach it, because its queues are full.
+        - alert: GufoMemoryPressure
+          expr: increase(gufo_request_preemptions_total[15m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: >-
+              {{ $labels.pod }} stopped {{ $value | humanize }} requests in 15m to free session memory. Lower --sessions or --context, or free memory on the node.

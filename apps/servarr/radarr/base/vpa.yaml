@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: radarr
+        minAllowed:
+          memory: 320Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 2Gi

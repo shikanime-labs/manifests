@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metatube
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: metatube
+      app.kubernetes.io/name: metatube
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: metatube
+        app.kubernetes.io/name: metatube
+    spec:
+      containers:
+        - name: metatube
+          image: metatube
+          env:
+            - name: DB_AUTO_MIGRATE
+              value: "true"
+            - name: MT_MOVIE_PROVIDER_JAVBUS__PRIORITY
+              value: "0"
+            - name: MT_MOVIE_PROVIDER_DUGA__PRIORITY
+              value: "0"
+          livenessProbe:
+            initialDelaySeconds: 60
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            initialDelaySeconds: 30
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          startupProbe:
+            failureThreshold: 180
+            tcpSocket:
+              port: http
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 25m
+              memory: 96Mi

@@ -2,13 +2,15 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
+components:
+  - ../../components/postgres
 patches:
-  - path: patch-sts.yaml
+  - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
         value:
-        - mautrix-signal.i.shikanime.studio
+        - signal.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
@@ -21,7 +23,7 @@ patches:
       - op: add
         path: /spec/hostnames
         value:
-        - mautrix-signal.i.shikanime.studio
+        - signal.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
@@ -30,3 +32,8 @@ patches:
     target:
       name: signal-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-signal-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-signal-postgres-app/.enc.env

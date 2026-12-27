@@ -3,10 +3,6 @@ resources:
   - envoyproxy.yaml
   - gatewayclass.yaml
 namespace: shikanime
-images:
-  - name: honcho
-    newName: ghcr.io/plastic-labs/honcho
-    newTag: v3.9.0@sha256:9a2720cb9d9ff5c9eea101d1ba7a6176bb249bd23c05d433b6decec185b1e9d1
 configMapGenerator:
   - name: honcho
     files:

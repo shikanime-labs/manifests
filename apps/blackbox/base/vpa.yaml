@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: exporter
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 1Gi
+          memory: 512Mi

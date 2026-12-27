@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - path: patch-deploy.yaml
+images:
+  - name: honcho
+    newName: ghcr.io/plastic-labs/honcho
+    newTag: v3.10.0@sha256:4108e8daaa43e06bc498d616193a775893c6815181c9e1cffbb1cf4664d18c04

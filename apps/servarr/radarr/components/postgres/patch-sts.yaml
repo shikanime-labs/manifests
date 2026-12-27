@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: radarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: radarr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-app
+                  key: database
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-app
+                  key: password
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres-app
+                  key: username
+            - name: RADARR__POSTGRES__LOGDBCONNECTIONSTRING
+              value: Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=radarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
+            - name: RADARR__POSTGRES__MAINDBCONNECTIONSTRING
+              value: Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: radarr-postgres-tls
+            defaultMode: 0440

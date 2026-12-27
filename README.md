@@ -64,10 +64,11 @@ exist. Those are installed out-of-band using the manifests in `bootstraps/`.
 
 ### Clusters
 
-This repo currently defines one cluster tree:
+This repo currently defines these cluster trees:
 
 - `clusters/nishir/` (overlay: `tailnet`, components: kubevirt, longhorn,
   tailscale, tls, victoriametrics)
+- `clusters/kishar/` (overlay: `tailnet`, components: autoscaler, cert-manager)
 
 ### Cluster Services (Add-ons)
 

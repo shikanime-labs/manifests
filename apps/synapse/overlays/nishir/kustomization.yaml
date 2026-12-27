@@ -6,8 +6,10 @@ resources:
   - httproutefilter.yaml
 namespace: shikanime
 components:
-  - ../../components/tls
+  - ../../components/mautrix
   - ../../components/monitoring
+  - ../../components/postgres
+  - ../../components/tls
 patches:
   - patch: |-
       - op: add
@@ -19,6 +21,12 @@ patches:
         value:
         - name: synapse
           sectionName: https
+      - op: add
+        path: /spec/rules/1/filters
+        value:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: matrix.taila659a.ts.net
     target:
       name: matrix
       kind: HTTPRoute
@@ -26,12 +34,18 @@ patches:
       - op: add
         path: /spec/hostnames
         value:
-        - matrix-discord-media.i.shikanime.studio
+        - media.discord.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
         - name: synapse
           sectionName: https
+      - op: add
+        path: /spec/rules/1/filters
+        value:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: matrix.taila659a.ts.net
     target:
       name: matrix-discord-media
       kind: HTTPRoute
@@ -40,7 +54,7 @@ patches:
         path: /spec/hostnames
         value:
         - matrix.i.shikanime.studio
-        - matrix-discord-media.i.shikanime.studio
+        - media.discord.matrix.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:
@@ -53,3 +67,8 @@ patches:
       name: matrix-redirect
       kind: HTTPRoute
   - path: patch-sts.yaml
+secretGenerator:
+  - name: synapse-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - synapse-postgres-app/.enc.env

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mautrix-twitter
+spec:
+  template:
+    spec:
+      containers:
+        - name: mautrix
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mautrix-twitter-postgres-app
+                  key: password
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: mautrix-twitter-postgres-tls
+            defaultMode: 0440

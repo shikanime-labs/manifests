@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: maintainerr
+        minAllowed:
+          memory: 160Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

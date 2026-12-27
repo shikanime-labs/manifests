@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: honcho-deriver
+spec:
+  template:
+    spec:
+      containers:
+        - name: deriver
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: honcho-deriver-postgres-app
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: honcho-deriver-postgres-app
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: honcho-deriver-postgres-app
+                  key: database
+            - name: DB_CONNECTION_URI
+              value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
+      securityContext:
+        fsGroup: 101
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: honcho-postgres-tls
+            defaultMode: 0440

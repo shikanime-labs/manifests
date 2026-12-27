@@ -5,8 +5,11 @@ metadata:
   namespace: cert-manager-trust
 spec:
   commonName: cluster.local
+  duration: 87600h
   isCA: true
   issuerRef:
     name: nishir-selfsigned
     kind: ClusterIssuer
+  privateKey:
+    rotationPolicy: Never
   secretName: nishir-ca

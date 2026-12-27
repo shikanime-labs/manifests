@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - cert.yaml
+namespace: shikanime-postgres
+configurations:
+  - namereference.yaml
+secretGenerator:
+  - name: seerr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - seerr-postgres-app/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: seerr

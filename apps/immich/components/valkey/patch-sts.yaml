@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: immich
+spec:
+  template:
+    spec:
+      containers:
+        - name: immich
+          env:
+            # ioredis://<base64 of the connection settings as JSON>. Only this form
+            # takes a socketTimeout. Without it, Immich waits for minutes on a
+            # node that died instead of reconnecting.
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: immich-valkey-url
+                  key: url

@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - path: patch-deploy.yaml
+  - path: patch-svc.yaml
+  - patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --server.tls-cert-file=/etc/ssl/private/tls.crt
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --server.tls-key-file=/etc/ssl/private/tls.key
+    target:
+      name: grafana-mcp
+      kind: Deployment

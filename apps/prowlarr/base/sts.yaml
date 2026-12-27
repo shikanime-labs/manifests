@@ -18,23 +18,6 @@ spec:
         app.kubernetes.io/instance: prowlarr
         app.kubernetes.io/name: prowlarr
     spec:
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/config.xml
-            - /mnt/config/config.xml
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
       containers:
         - name: prowlarr
           image: prowlarr
@@ -42,17 +25,6 @@ spec:
             requests:
               cpu: 25m
               memory: 250Mi
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: S6_READ_ONLY_ROOT
-              value: "1"
-            - name: TZ
-              value: Europe/Paris
-            - name: PROWLARR__AUTH__METHOD
-              value: External
           livenessProbe:
             httpGet:
               path: /ping
@@ -80,6 +52,19 @@ spec:
               mountPath: /config
             - name: run
               mountPath: /run
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: S6_READ_ONLY_ROOT
+              value: "1"
+            - name: TZ
+              value: Europe/Paris
+            - name: PROWLARR__AUTH__METHOD
+              value: External
+            - name: PROWLARR__LOG__ANALYTICSENABLED
+              value: "False"
           securityContext:
             capabilities:
               add:

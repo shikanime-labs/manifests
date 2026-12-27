@@ -1,0 +1,21 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: pod-no-extra-privileges
+spec:
+  policyName: pod-no-extra-privileges
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: pod-read-only-root-filesystem
+spec:
+  policyName: pod-read-only-root-filesystem
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: pod-seccomp-runtime-default
+spec:
+  policyName: pod-seccomp-runtime-default

@@ -1,0 +1,94 @@
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: flux
+  namespace: shikanime
+spec:
+  path: /mcp/flux
+  backendRefs:
+    - name: flux
+      kind: Backend
+      group: gateway.envoyproxy.io
+      toolSelector:
+        # Needs permission to patch what it compares.
+        exclude:
+          - diff_kubernetes_manifest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: github
+  namespace: shikanime
+spec:
+  path: /mcp/github
+  backendRefs:
+    - name: github
+      kind: Backend
+      group: gateway.envoyproxy.io
+      path: /mcp/readonly
+      # The gateway checks Authorization for its own key, so clients send their
+      # GitHub token in another header.
+      forwardHeaders:
+        - name: X-GitHub-Authorization
+          backendHeader: Authorization
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: grafana
+  namespace: shikanime
+spec:
+  path: /mcp/grafana
+  backendRefs:
+    - name: grafana
+      kind: Backend
+      group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: kubernetes
+  namespace: shikanime
+spec:
+  path: /mcp/kubernetes
+  backendRefs:
+    - name: kubernetes
+      kind: Backend
+      group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: z-ai
+  namespace: shikanime
+spec:
+  path: /mcp/z-ai
+  backendRefs:
+    - name: z-ai-web-reader
+      kind: Backend
+      group: gateway.envoyproxy.io
+      path: /api/mcp/web_reader/mcp
+      securityPolicy:
+        apiKey:
+          secretRef:
+            name: z-ai-key
+            namespace: shikanime
+    - name: z-ai-web-search-prime
+      kind: Backend
+      group: gateway.envoyproxy.io
+      path: /api/mcp/web_search_prime/mcp
+      securityPolicy:
+        apiKey:
+          secretRef:
+            name: z-ai-key
+            namespace: shikanime
+    - name: z-ai-zread
+      kind: Backend
+      group: gateway.envoyproxy.io
+      path: /api/mcp/zread/mcp
+      securityPolicy:
+        apiKey:
+          secretRef:
+            name: z-ai-key
+            namespace: shikanime

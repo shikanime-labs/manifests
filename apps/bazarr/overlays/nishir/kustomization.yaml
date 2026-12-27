@@ -3,6 +3,9 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/config-sync
+  - ../../components/postgres
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -35,3 +38,7 @@ secretGenerator:
   - name: bazarr
     files:
       - config.yaml=bazarr/config.enc.yaml
+  - name: bazarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - bazarr-postgres-app/.enc.env

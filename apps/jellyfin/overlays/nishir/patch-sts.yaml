@@ -5,37 +5,18 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                  - key: network.speed.2.5g
-                    operator: In
-                    values:
-                      - "true"
-              weight: 50
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_8086.present
-                    operator: In
-                    values:
-                      - "true"
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0380_1002.present
-                    operator: In
-                    values:
-                      - "true"
       containers:
         - name: jellyfin
           volumeMounts:
             - name: movies-data
               mountPath: /data/movies
+              subPath: Movies
             - name: music-data
               mountPath: /data/music
+              subPath: Music
             - name: shows-data
               mountPath: /data/shows
+              subPath: Shows
             - name: sukebe-doujins-data
               mountPath: /data/sukebe/Doujins
             - name: sukebe-videos-data

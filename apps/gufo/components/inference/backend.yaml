@@ -1,0 +1,9 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: gufo
+spec:
+  endpoints:
+    - fqdn:
+        hostname: gufo.envoy-gateway-system.svc.cluster.local
+        port: 8731

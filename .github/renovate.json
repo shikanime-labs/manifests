@@ -11,6 +11,17 @@
         "url: https://raw\\.githubusercontent\\.com/(?\u003cregistry\u003e[^/]+/[^/]+)/(?\u003ccurrentValue\u003ev[^/]+)/"
       ],
       "versioningTemplate": "regex:^(?\u003ccompatibility\u003e\\d+)\\.(?\u003cmajor\u003e\\d+)\\.(?\u003cminor\u003e\\d+)?$"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "cloudnative-pg/grafana-dashboards",
+      "description": "The CloudNativePG dashboard is pinned to a chart release tag",
+      "extractVersionTemplate": "^cluster-v(?\u003cversion\u003e.+)$",
+      "managerFilePatterns": ["/(^|/)grafanadashboard\\.yaml$/"],
+      "matchStrings": [
+        "url: https://raw\\.githubusercontent\\.com/cloudnative-pg/grafana-dashboards/cluster-v(?\u003ccurrentValue\u003e[^/]+)/"
+      ]
     }
   ],
   "extends": ["config:best-practices", "security:openssf-scorecard"],
@@ -30,18 +41,13 @@
     },
     { "groupName": "rclone-sidecars", "matchPackageNames": ["rclone/rclone"] },
     {
-      "description": "Pinned to a Postgres major (pg15); do not auto-jump majors.",
-      "matchCurrentVersion": "!/^pg\\d+$/",
-      "matchPackageNames": ["/^pgvector/pgvector$/"]
-    },
-    {
       "allowedVersions": "\u003e=5.3.1-1",
       "description": "qbittorrent-nox 5.3.0 anchored ServerDomains and 401s the cleanup svc FQDN (#3242); 5.3.1-1+ is the fixed line (tags carry a -N revision suffix that docker versioning reads as a prerelease).",
       "matchPackageNames": ["qbittorrentofficial/qbittorrent-nox"]
     },
     {
-      "allowedVersions": "\u003e=8.1.2135",
-      "description": "Lidarr pre-8.x lines broke env-config and config seeding on the 0.8 data (#2949).",
+      "allowedVersions": "\u003c8",
+      "description": "The 8.1.2135 tag is Lidarr 0.8.1.2135 from 2021 without its leading zero (#2949).",
       "matchPackageNames": ["lscr.io/linuxserver/lidarr"]
     },
     {
@@ -55,19 +61,14 @@
       "matchPackageNames": ["authelia/authelia"]
     },
     {
-      "allowedVersions": "\u003e=16",
-      "description": "Immich-postgres v16+ is the VectorChord line with the migrated data dir (#2807).",
-      "matchPackageNames": ["ghcr.io/immich-app/postgres"]
-    },
-    {
       "allowedVersions": "!/^v26\\./",
       "description": "mau.dev schemes mautrix bridges as vYY.MM.x; reject the retired v0.YYMM.x-era v26.* tags so a calendar scheme reset can never sort as a major downgrade again (#3534, #3546).",
       "matchPackageNames": ["/^dock\\.mau\\.dev\\/mautrix\\//"]
     },
     {
       "allowedVersions": "!/_linux_/",
-      "description": "automata tags are git-describe builds (v1.0.4-\u003ccount\u003e-g\u003csha\u003e-dirty); docker versioning reads them as prereleases of v1.0.4 and never bumps (#1966). Order by build count; ignore per-platform tags.",
-      "matchPackageNames": ["ghcr.io/shikanime-labs/machines/automata"],
+      "description": "hermes-agent tags are git-describe builds (v1.0.4-\u003ccount\u003e-g\u003csha\u003e-dirty); docker versioning reads them as prereleases of v1.0.4 and never bumps (#1966). Order by build count; ignore per-platform tags.",
+      "matchPackageNames": ["ghcr.io/shikanime-labs/machines/hermes-agent"],
       "versioning": "regex:^v1\\.0\\.4-(?\u003cmajor\u003e\\d+)-g[0-9a-f]+(-dirty)?$"
     }
   ]

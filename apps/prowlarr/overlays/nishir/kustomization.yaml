@@ -2,14 +2,13 @@ resources:
   - ../../base
   - cert.yaml
   - gateway.yaml
-  - securitypolicy.yaml
 namespace: shikanime
 components:
+  - ../../components/config-sync
+  - ../../components/oidc
+  - ../../components/postgres
   - ../../components/tls
-configurations:
-  - namereference.yaml
 patches:
-  - path: patch-sts.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
@@ -62,6 +61,17 @@ patches:
     target:
       name: prowlarr-redirect
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://prowlarr.i.shikanime.studio/oauth2/callback
+    target:
+      name: prowlarr-oidc-client
+      kind: SecurityPolicy
 secretGenerator:
   - name: prowlarr-pkcs12-password
     envs:
@@ -72,3 +82,7 @@ secretGenerator:
   - name: prowlarr
     files:
       - config.xml=prowlarr/config.enc.yaml
+  - name: prowlarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - prowlarr-postgres-app/.enc.env

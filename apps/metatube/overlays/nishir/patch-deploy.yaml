@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metatube
+spec:
+  template:
+    spec:
+      containers:
+        - name: metatube
+          env:
+            - name: PGSSLROOTCERT
+              value: /etc/ssl/nishir/ca.crt
+          volumeMounts:
+            - name: cluster-ca
+              mountPath: /etc/ssl/nishir
+              readOnly: true
+          envFrom:
+            - secretRef:
+                name: metatube-env
+      volumes:
+        - name: cluster-ca
+          configMap:
+            name: nishir-cluster-ca

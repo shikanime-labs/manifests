@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: prowlarr-oidc-client
+spec:
+  targetRefs:
+    - name: prowlarr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    # Authelia exposes no end_session endpoint, so /logout only clears the
+    # Envoy session cookies; the provider session stays (documented EG
+    # behavior when discovery yields no end session endpoint).
+    logoutPath: /logout
+    clientID: prowlarr
+    clientSecret:
+      name: prowlarr-oidc-client

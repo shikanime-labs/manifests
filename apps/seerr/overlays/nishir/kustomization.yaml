@@ -3,6 +3,9 @@ resources:
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
+components:
+  - ../../components/config-sync
+  - ../../components/postgres
 patches:
   - path: patch-sts.yaml
   - patch: |-
@@ -35,3 +38,7 @@ secretGenerator:
   - name: seerr
     files:
       - settings.json=seerr/config.enc.yaml
+  - name: seerr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - seerr-postgres-app/.enc.env

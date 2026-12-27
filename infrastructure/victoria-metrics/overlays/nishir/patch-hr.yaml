@@ -340,6 +340,12 @@ spec:
                           name:
                             - metadata
                             - name
+    vmagent:
+      spec:
+        resources:
+          requests:
+            cpu: 250m
+            memory: 768Mi
     vmalert:
       spec:
         resources:
@@ -381,5 +387,8 @@ spec:
           storage:
             volumeClaimTemplate:
               spec:
+                resources:
+                  requests:
+                    storage: 128Gi
                 storageClassName: longhorn-ephemeral
       enabled: true

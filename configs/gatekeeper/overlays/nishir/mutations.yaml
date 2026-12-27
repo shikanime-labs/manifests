@@ -116,7 +116,7 @@ spec:
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
-            - llama-cpp
+            - gufo
     namespaces:
       - shikanime
     scope: Namespaced
@@ -126,11 +126,8 @@ spec:
         - preference:
             matchExpressions:
               - key: feature.node.kubernetes.io/pci-0380_1002.present
-                operator: In
-                values:
-                  - "true"
-          weight: 1
+                operator: DoesNotExist
+          weight: 100
     pathTests:
       - condition: MustNotExist
         subPath: spec.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution
----

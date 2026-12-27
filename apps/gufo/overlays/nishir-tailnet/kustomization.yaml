@@ -1,0 +1,12 @@
+resources:
+  - ../nishir
+  - envoyproxy.yaml
+  - gatewayclass.yaml
+namespace: shikanime
+labels:
+  - pairs:
+      app.kubernetes.io/component: inference
+      app.kubernetes.io/instance: gufo
+      app.kubernetes.io/name: gufo
+      app.kubernetes.io/part-of: nishir-inference
+      app.kubernetes.io/version: "0.45.0"

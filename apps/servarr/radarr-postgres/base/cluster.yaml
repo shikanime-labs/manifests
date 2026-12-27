@@ -1,0 +1,55 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: radarr
+spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 160Mi
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:3cf030e4f55fe5cc8f1ca8b8cd8ae0de8f6a3e532500a6d6e4c13131e99f559c
+  instances: 2
+  primaryUpdateMethod: switchover
+  resourcesUpdateStrategy: inPlace
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+  certificates:
+    clientCASecret: radarr-tls
+    replicationTLSSecret: radarr-replication-tls
+    serverCASecret: radarr-tls
+    serverTLSSecret: radarr-tls
+  storage:
+    size: 2Gi
+    storageClass: longhorn-scratch
+  postgresql:
+    parameters:
+      max_slot_wal_keep_size: 128MB
+      max_wal_size: 256MB
+      wal_keep_size: 128MB
+    pg_hba:
+      - hostssl all radarr all scram-sha-256 clientcert=verify-full
+      - host all all all reject
+    synchronous:
+      dataDurability: preferred
+      method: any
+      number: 1
+  bootstrap:
+    initdb:
+      database: radarr
+      localeCType: en_US.utf8
+      localeCollate: en_US.utf8
+      owner: radarr
+      secret:
+        name: radarr-postgres-app
+  managed:
+    services:
+      disabledDefaultServices:
+        - r
+        - ro
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cnpg-backups

@@ -1,0 +1,41 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bazarr
+spec:
+  commonName: bazarr-rw.shikanime-postgres.svc.cluster.local
+  dnsNames:
+    - bazarr-rw
+    - bazarr-rw.shikanime-postgres
+    - bazarr-rw.shikanime-postgres.svc
+    - bazarr-rw.shikanime-postgres.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: bazarr-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bazarr-replication
+spec:
+  commonName: streaming_replica
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: bazarr-replication-tls
+  secretTemplate:
+    labels:
+      cnpg.io/reload: ""
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

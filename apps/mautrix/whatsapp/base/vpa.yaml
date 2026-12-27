@@ -5,12 +5,14 @@ metadata:
 spec:
   targetRef:
     apiVersion: apps/v1
-    kind: StatefulSet
+    kind: Deployment
     name: mautrix-whatsapp
   updatePolicy:
     updateMode: InPlace
   resourcePolicy:
     containerPolicies:
       - containerName: mautrix
+        minAllowed:
+          memory: 64Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 512Mi

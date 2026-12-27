@@ -1,20 +1,20 @@
 # llama-cpp
 
-Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas, one pod
-per Strix Halo MS-S1 node `kushira`/`sashina` via
-`feature.node.kubernetes.io/pci-0380_1002.present` affinity plus
-required `podAntiAffinity` on `kubernetes.io/hostname`). Serves
-`qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
-pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
-peer and no macvlan lane are needed. Flash inference is served by
-`apps/halogen-flash/` and remote providers, not by llama.cpp.
+Self-hosted llama.cpp inference for `nishir`: the embedding pool. One
+`llama-server` router (StatefulSet `llama-cpp`) runs on `tulvash`, an UM880 node
+that holds its model volume, and claims the whole Radeon 780M through AMD's DRA
+driver. The Strix Halo nodes are left to `apps/gufo/`. It serves
+`qwen/qwen3-embedding-4b` from a single node: the model loads entirely in the
+pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC peer and no
+macvlan lane are needed. Flash inference is served by `apps/gufo/` and remote
+providers, not by llama.cpp.
 
 ## Layout
 
-- `base/` — StatefulSet (2 replicas, per-replica 64Gi `longhorn-scratch`
+- `base/` — StatefulSet (one replica, 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
+- `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
@@ -28,7 +28,7 @@ An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
 huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
 `hf download` per preset model, in parallel with per-PID error
 propagation, into flat `/models/<Model>-<Quant>/` directories on the
-per-replica 64Gi `longhorn-scratch` VCT `cache-huggingface` (~2x the
+64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
 second time at the image's native HF cache path
@@ -70,6 +70,9 @@ first decode on RADV
 ([ggml-org/llama.cpp#29028][radv-abort]);
 the fleet flip is
 [shikanime-labs/machines#1357][m1357].
+
+The image carries no gfx1103 (Radeon 780M) kernels, so
+`HSA_OVERRIDE_GFX_VERSION=11.0.2` makes ROCm load the gfx1102 ones.
 
 [radv-abort]: https://github.com/ggml-org/llama.cpp/issues/29028
 [m1357]: https://github.com/shikanime-labs/machines/pull/1357
@@ -116,9 +119,10 @@ Body: { "model": "<provider/model>", "messages": [...] }
 ```
 
 Served locally: `qwen/qwen3-embedding-4b`. The
-remaining routes go to remote providers only: `qwen/qwen4-35b-a3b` to
-`apps/halogen-flash` with the `shikanime/auto` alias falling back there
-when z-ai is unavailable, `z-ai/glm-5.4` and
+remaining routes go to remote providers, except
+`mistralai/mistral-nano-latest`, which goes to `apps/gufo` first, with the
+`shikanime/flash-auto` and `shikanime/pro-auto` aliases falling back there
+after Z.ai and Mistral, then to DeepSeek, `z-ai/glm-5.4` and
 `z-ai/glm-5.3-flash` to the Z.ai coding-plan endpoint, `mistralai/*` to
 Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the
 AI Studio endpoint, and the catch-all to nous/openrouter.

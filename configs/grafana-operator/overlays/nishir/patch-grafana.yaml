@@ -6,9 +6,8 @@ metadata:
 spec:
   deployment:
     spec:
-      replicas: 1
       strategy:
-        type: Recreate
+        type: RollingUpdate
       template:
         spec:
           containers:
@@ -16,7 +15,7 @@ spec:
               resources:
                 requests:
                   cpu: 100m
-                  memory: 512Mi
+                  memory: 768Mi
               startupProbe:
                 failureThreshold: 12
                 periodSeconds: 10
@@ -31,7 +30,19 @@ spec:
                   path: /api/health
                   port: 3000
                   scheme: HTTP
+              volumeMounts:
+                - name: cluster-ca
+                  mountPath: /etc/ssl/nishir
+                  readOnly: true
+                - name: postgres-tls
+                  mountPath: /etc/ssl/postgres
+                  readOnly: true
               env:
+                - name: GRAFANA_DATABASE_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: grafana-postgres-app
+                      key: password
                 - name: GRAFANA_OIDC_SECRET
                   valueFrom:
                     secretKeyRef:
@@ -42,20 +53,36 @@ spec:
                     secretKeyRef:
                       name: grafana-image-renderer-token
                       key: auth-token
-          affinity:
-            nodeAffinity:
-              requiredDuringSchedulingIgnoredDuringExecution:
-                nodeSelectorTerms:
-                  - matchExpressions:
-                      - key: kubernetes.io/hostname
-                        operator: NotIn
-                        values:
-                          - minish
+                - name: GRAFANA_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: grafana-secret-key
+                      key: secret-key
           securityContext:
             fsGroup: 10001
+          volumes:
+            - name: cluster-ca
+              configMap:
+                name: nishir-cluster-ca
+            - name: postgres-tls
+              secret:
+                secretName: grafana-postgres-tls
+                defaultMode: 0440
   config:
     auth:
       disable_login_form: "true"
+    database:
+      name: grafana
+      type: postgres
+      host: grafana-rw.shikanime-postgres.svc.cluster.local:5432
+      user: grafana
+      password: ${GRAFANA_DATABASE_PASSWORD}
+      ca_cert_path: /etc/ssl/nishir/ca.crt
+      client_cert_path: /etc/ssl/postgres/tls.crt
+      client_key_path: /etc/ssl/postgres/tls.key
+      ssl_mode: verify-full
+    security:
+      secret_key: ${GRAFANA_SECRET_KEY}
     server:
       root_url: https://grafana.i.shikanime.studio/
     auth.generic_oauth:

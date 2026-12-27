@@ -2,8 +2,6 @@ resources:
   - ../nishir
   - envoyproxy.yaml
   - gatewayclass.yaml
-  - netpol.yaml
-  - vmservicescrape.yaml
 namespace: shikanime
 patches:
   - patch: |-

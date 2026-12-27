@@ -5,9 +5,10 @@ resources:
   - netpol.yaml
 namespace: shikanime
 components:
+  - ../../components/postgres
   - ../../components/tls
 patches:
-  - path: patch-sts.yaml
+  - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
@@ -25,3 +26,7 @@ secretGenerator:
   - name: lldap-env
     envs:
       - lldap-env/.enc.env
+  - name: lldap-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - lldap-postgres-app/.enc.env

@@ -5,12 +5,14 @@ metadata:
 spec:
   targetRef:
     apiVersion: apps/v1
-    kind: StatefulSet
+    kind: Deployment
     name: metatube
   updatePolicy:
     updateMode: InPlaceOrRecreate
   resourcePolicy:
     containerPolicies:
       - containerName: metatube
+        minAllowed:
+          memory: 96Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 512Mi

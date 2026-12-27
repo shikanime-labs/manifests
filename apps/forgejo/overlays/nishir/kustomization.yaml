@@ -1,10 +1,12 @@
 resources:
   - ../../base
+  - backendtlspolicy.yaml
   - cert.yaml
   - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
+  - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-sts.yaml
@@ -43,3 +45,8 @@ patches:
     target:
       name: forgejo
       kind: TCPRoute
+secretGenerator:
+  - name: forgejo-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - forgejo-postgres-app/.enc.env

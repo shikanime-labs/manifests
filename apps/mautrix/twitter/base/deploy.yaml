@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mautrix-twitter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: mautrix-twitter
+      app.kubernetes.io/name: mautrix-twitter
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: mautrix-twitter
+        app.kubernetes.io/name: mautrix-twitter
+    spec:
+      containers:
+        - name: mautrix
+          image: mautrix
+          livenessProbe:
+            failureThreshold: 10
+            httpGet:
+              path: /_matrix/mau/live
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 15
+          ports:
+            - name: http
+              containerPort: 29327
+          readinessProbe:
+            failureThreshold: 10
+            httpGet:
+              path: /_matrix/mau/ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 10
+          startupProbe:
+            failureThreshold: 180
+            httpGet:
+              path: /_matrix/mau/ready
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+          securityContext:
+            capabilities:
+              add:
+                - CHOWN
+                - SETUID
+                - SETGID
+      securityContext:
+        fsGroup: 1337
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 1Gi

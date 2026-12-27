@@ -1,9 +1,9 @@
 ---
 name: manifest-authoring
-description:
-  "Use when authoring or editing Kubernetes manifests in a shikanime repo:
+description: >-
+  Use when authoring or editing Kubernetes manifests in a shikanime repo:
   one-kind-per-file naming, sorted resources lists, base/overlays shape, labels,
-  pod-port probes, YAGNI on new abstractions."
+  pod-port probes, YAGNI on new abstractions.
 version: 0.2.0
 author: Hermes Agent
 license: Apache-2.0

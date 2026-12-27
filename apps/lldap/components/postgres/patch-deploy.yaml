@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lldap
+spec:
+  template:
+    spec:
+      containers:
+        - name: lldap
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+          env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-app
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-app
+                  key: password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: lldap-postgres-app
+                  key: database
+            - name: LLDAP_DATABASE_URL
+              value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: lldap-postgres-tls
+            defaultMode: 0440

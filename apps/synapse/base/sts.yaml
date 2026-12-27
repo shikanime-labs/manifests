@@ -35,6 +35,7 @@ spec:
                 - SETGID
       securityContext:
         fsGroup: 991
+        fsGroupChangePolicy: OnRootMismatch
   volumeClaimTemplates:
     - metadata:
         name: data

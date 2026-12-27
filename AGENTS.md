@@ -23,8 +23,9 @@ provides** from **how operators are installed**. Conventions:
   single app: storage classes, recurring jobs, issuers, trust bundles,
   gatekeeper mutations, cluster-api machine templates. Consumed by
   `infrastructure/` and `clusters/`.
-- `modules/` — Reusable Kustomize/Terraform modules shared across trees (e.g.
-  `modules/longhorn/`).
+- `alchemy.run.ts` — Cloud resources outside the clusters, such as
+  backup buckets, managed with Alchemy. Deployed by hand with
+  `pnpm alchemy deploy`, not by Flux.
 - `clusters/` — Cluster entrypoints that compose cluster base + components +
   selected app overlays.
 - `bootstraps/` — Out-of-band controller/operator installation (Flux `HelmChart`
@@ -33,11 +34,15 @@ provides** from **how operators are installed**. Conventions:
 
 ### `apps/` (application workloads)
 
-- `apps/<app>/base/` — Common resources (`Deployment`/`StatefulSet`, `Service`,
-  `Ingress`, `vpa.yaml`, `pvc.yaml` as needed)
-- `apps/<app>/components/` — Optional Kustomize components (e.g. `tls/`, `ftp/`,
-  `v4l/`)
-- `apps/<app>/overlays/<cluster>/` — Cluster-specific patches/config
+- `apps/<app>/base/` — What every deployment of the app shares
+  (`Deployment`/`StatefulSet`, `Service`, `HTTPRoute`, `vpa.yaml`, `pvc.yaml` as
+  needed). It names no database, sign-on or other app it depends on
+- `apps/<app>/components/<feature>/` — Anything the app can run without, or that
+  depends on something else or on another app in `apps/` (e.g. `postgres/`,
+  `oidc/`, `tls/`, `gpu/`, `monitoring/`). A component owns all of its feature:
+  env, ports, mounts, routes, policies and `namereference.yaml`
+- `apps/<app>/overlays/<cluster>/` — What is specific to the environment:
+  secrets, hostnames, issuers, certificates, node affinity and shared volumes
 - `apps/<app>/overlays/<cluster>-tailnet/` — Tailnet flavor overlays
 
 Nested examples:
@@ -71,9 +76,11 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 
 ## Clusters
 
-- `nishir` — overlay: `tailnet`; components: autoscaler, cert-manager,
-  cluster-api, descheduler, envoy-ai-gateway, gatekeeper, longhorn, monitoring,
-  kubevirt, node-feature-discovery, tailscale, trust-manager
+- `nishir` — overlay: `tailnet`; components: amd-gpu-dra-driver,
+  autoscaler, cert-manager, cluster-api, descheduler, envoy-ai-gateway,
+  gatekeeper, intel-gpu-dra-driver, longhorn, monitoring, kubevirt,
+  node-feature-discovery, tailscale, trust-manager
+- `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
 
 ## Cluster Services
 
@@ -103,12 +110,22 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   — never override `HF_HOME` and never let the cache land on a read-only
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
+- Pod hardening: `clusters/nishir/base/mutatingadmissionpolicy.yaml` changes
+  the Kubernetes defaults for every new pod, so apps and chart values never
+  restate them. A value the pod sets itself wins, and a container that sets
+  `privileged: true` or `allowPrivilegeEscalation: true` keeps what it has. A
+  container that writes outside its volumes and `/tmp` sets
+  `readOnlyRootFilesystem: false`; add the app's name to the matching check in
+  `configs/gatekeeper/base/constraints.yaml` in the same PR
+- Namespace hardening: every `ns.yaml` sets its Pod Security labels. Gatekeeper
+  only adds `restricted` where a label is missing, and never changes one
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`
 - TLS: opt-in via `apps/<app>/components/tls/` — Certificate from the cluster CA
   issuer, policy wiring, and listener/service patches; the cluster overlay
   composes the component
 - Resources in a base are one kind per file, named
-  `<short-kube-resource-name>.yaml`, listed sorted
+  `<short-kube-resource-name>.yaml`, listed sorted. Several resources of one
+  kind are separate documents in that file
 - Monitoring: `components/monitoring/` carries the app's
   `vmservicescrape.yaml`, `netpol.yaml`, and `vmrule.yaml`; the overlay
   composes it via `components:` and owns the namespace. Every app that
@@ -136,6 +153,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - **Tailnet hostnames append:** JSON6902 `op: add` on `path: /spec/hostnames/-`
   with a scalar `value:`. Never a list value (appends a nested list) and never
   `op: replace` on `/spec/hostnames` in tailnet overlays.
+- **Component order:** components apply in the order listed, before the
+  overlay's own patches, and a patch puts its list entries ahead of the ones
+  already there. Reordering components can reorder a pod's env or volumes and
+  restart it: compare the rendered output.
 - **Patch placement:** every patch to a core kube resource (StatefulSet,
   Deployment, Service, ...) is a strategic-merge file `patch-<resource>.yaml`
   listed under `patches:`. JSON6902 inline entries (`patch: |-` + `target:`)
@@ -182,8 +203,13 @@ files.
 - SOPS uses per-app `encrypted_regex` rules (defined in `flake.nix`); only
   matched keys are ciphertext, the rest of the file stays plaintext.
 - Encrypted files use the `*.enc.*` naming pattern (e.g. `.enc.env`,
-  `config.enc.yaml`, `LDAP-Auth.enc.xml`), including leading-dot files such as
+  `config.enc.yaml`), including leading-dot files such as
   `apps/lldap/overlays/nishir/lldap/.enc.env`.
+- Files in a format SOPS does not support (XML, TOML, PEM, ...) are encrypted
+  whole and named `<name>.<ext>.enc.json` (e.g. `LDAP-Auth.xml.enc.json`). Map
+  them to the original name in `secretGenerator`
+  (`LDAP-Auth.xml=jellyfin-ldap/LDAP-Auth.xml.enc.json`): Flux picks the format
+  from that key.
 - Flux decrypts `.enc.*` transparently via its SOPS integration at reconcile
   time; no manual filename stripping is performed or committed.
 - Secret files live in a **subfolder named after the secret** (e.g.

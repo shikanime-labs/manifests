@@ -1,15 +1,14 @@
 resources:
   - ../../base
-namespace: shikanime
-patches:
-  - path: patch-sts.yaml
+  - cert.yaml
+namespace: shikanime-postgres
+configurations:
+  - namereference.yaml
 secretGenerator:
-  - name: authelia-postgres-env
+  - name: authelia-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - authelia-postgres-env/.enc.env
-    options:
-      disableNameSuffixHash: true
+      - authelia-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: authelia

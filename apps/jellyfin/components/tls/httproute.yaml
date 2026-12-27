@@ -3,11 +3,6 @@ kind: HTTPRoute
 metadata:
   name: jellyfin-https
 spec:
-  hostnames:
-    - jellyfin.i.shikanime.studio
-  parentRefs:
-    - name: jellyfin
-      sectionName: https
   rules:
     - backendRefs:
         - name: jellyfin

@@ -21,13 +21,6 @@ spec:
       containers:
         - name: bazarr
           image: bazarr
-          env:
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
-            - name: TZ
-              value: Europe/Paris
           livenessProbe:
             initialDelaySeconds: 60
             tcpSocket:
@@ -56,6 +49,13 @@ spec:
             requests:
               cpu: 25m
               memory: 309Mi
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: Europe/Paris
           securityContext:
             capabilities:
               add:
@@ -64,33 +64,9 @@ spec:
                 - SETGID
                 - SETUID
             readOnlyRootFilesystem: false
-      initContainers:
-        - name: config-sync
-          image: rclone
-          args:
-            - copyto
-            - --copy-links
-            - /mnt/startup-config/config.yaml
-            - /mnt/config/config.yaml
-          command:
-            - rclone
-          volumeMounts:
-            - name: config
-              mountPath: /mnt/config
-            - name: rclone-config
-              mountPath: /config/rclone/rclone.conf
-              readOnly: true
-              subPath: rclone.conf
-          securityContext:
-            capabilities:
-              add:
-                - FOWNER
       securityContext:
         fsGroup: 1000
       volumes:
-        - name: rclone-config
-          configMap:
-            name: bazarr-rclone
         - name: run
           emptyDir:
             medium: Memory

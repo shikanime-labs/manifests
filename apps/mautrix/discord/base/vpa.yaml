@@ -5,12 +5,14 @@ metadata:
 spec:
   targetRef:
     apiVersion: apps/v1
-    kind: StatefulSet
+    kind: Deployment
     name: mautrix-discord
   updatePolicy:
     updateMode: InPlace
   resourcePolicy:
     containerPolicies:
       - containerName: mautrix
+        minAllowed:
+          memory: 224Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

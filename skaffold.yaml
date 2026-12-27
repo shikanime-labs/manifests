@@ -10,6 +10,11 @@ profiles:
       kustomize:
         paths:
           - clusters/nishir/overlays/tailnet
+  - name: kishar-tailnet
+    manifests:
+      kustomize:
+        paths:
+          - clusters/kishar/overlays/tailnet
   - name: shana-tailnet
     activation:
       - kubeContext: rancher-desktop

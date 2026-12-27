@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: grafana-image-renderer
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/name: grafana-image-renderer
@@ -15,6 +15,10 @@ spec:
       containers:
         - name: renderer
           image: docker.io/grafana/grafana-image-renderer:v5.12.4
+          securityContext:
+            runAsGroup: 10001
+            runAsNonRoot: true
+            runAsUser: 10001
           ports:
             - name: http
               containerPort: 8081
@@ -34,15 +38,6 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
-            runAsGroup: 10001
-            runAsNonRoot: true
-            runAsUser: 10001
       volumes:
         - name: tmp
           emptyDir: {}

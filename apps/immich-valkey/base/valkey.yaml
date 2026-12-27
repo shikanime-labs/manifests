@@ -1,0 +1,45 @@
+apiVersion: hyperspike.io/v1
+kind: Valkey
+metadata:
+  name: immich
+spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+  prometheus: true
+  replicas: 1
+  standalone: true
+  persistence:
+    mode: aof
+  servicePassword:
+    name: immich-valkey
+    key: password
+  exporterResources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+  storage:
+    spec:
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: longhorn-scratch
+      accessModes:
+        - ReadWriteOnce
+  networkPolicy:
+    clients:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: shikanime
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/instance: immich
+    enabled: true
+    metrics:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring-system
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: vmagent

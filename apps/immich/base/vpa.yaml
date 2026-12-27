@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: immich
-        maxAllowed:
+        minAllowed:
           memory: 4Gi
+        maxAllowed:
+          memory: 8Gi

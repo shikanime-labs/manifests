@@ -19,9 +19,15 @@ auto_accept_invites:
   enabled: true
   only_from_local_users: true
 database:
-  name: sqlite3
+  name: psycopg2
   args:
-    database: /data/homeserver.db
+    user: synapse
+    database: synapse
+    host: synapse-rw.shikanime-postgres.svc.cluster.local
+    cp_min: 5
+    cp_max: 10
+    sslmode: verify-full
+    sslrootcert: /etc/ssl/certs/ca-certificates.crt
 encryption_enabled_by_default_for_room_type: all
 extra_well_known_client_content:
   m.integrations:
@@ -85,33 +91,33 @@ trusted_key_servers:
 sops:
   version: 3.13.3
   encrypted_regex: ^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$
-  lastmodified: "2026-12-11T10:57:10Z"
-  mac: ENC[AES256_GCM,data:wwKhiWQiqnpoANVz/BttLUBv38xfoeWZmhqHPuPsQ2sTEJysL09DVwa/iQADYkBhoqVZvJe9Q0VHjRysxIOxGg7RNocKa4GX3AdT9Z3ZPhuefcTQEDvQZxtgwPe6KPP056rE4UcN6A585McpTGkNzbfQYXDv13tOBR8SJf1KsdM=,iv:AwoWjc8lAABBk86w2Wjmfdtq8RJojzejlqkGz5MleSo=,tag:ZgZfd9QCHp8W5hvnzphqzg==,type:str]
+  lastmodified: "2026-12-26T16:53:26Z"
+  mac: ENC[AES256_GCM,data:b4vBYptdvLiS9g5K84aDtPkFau1xxphlCGHM89EeuebW6q4FvFmSR4vjTgWu4yBZR6tLV9xn3X/5TJoJCvqZRxt6Gg1KbfR2g3YGVbg6Lftngwlp8dtlTWKgkQzOAfpdafKljM+QTCnzPkl4p233OPeIoyIzSvf5BGutqk6uPlM=,iv:5HC6SsQdfH01fanFuT6bbBQJWLTRDn4kPOgj+za2Kak=,tag:3gcMCSgS+MNYulln02y4EQ==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAzWlI3ckZMem05Y3hlWWJ2
-        aWxzU2R4Um9aME9XRDQrREs2QWdabXZ3M2kwCjNkOWJ2TkVab01tdXFvVUhBY1N3
-        WDdWZXZpaU9PR2Nvcmw2SDZJMEtXRmMKLS0tIHJNd2NvMFNDYk9qQ3J4ZDZaODNH
-        S3RLSGtMM0VoQmVKMkdmUElsbDU0dnMKEPsbEEE0p3uUOLmtQRXbfNGB4vOpSAxA
-        ryiO7P6wjY23QdZAIIkeL5tpliPEK5gXZ8fHfKEwcO2i+I728Td1ng==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBDZlJGckRqemRvMGlLaEx1
+        NGx1c082ak5UUlNRUzdXRlpWQzVRSWludFI4CkxGdE1XSXE5SkFsYUQxRlhabjda
+        ME1tYjVFeHBoclpDakNkZUVTYzFrV0kKLS0tIGEvZzBlWDhYWGFyTWxYM2diVGYy
+        dzNWdkczQ3VIOE9QN3lhOFhmdXRvbjQKvSPIoXToMJ9KSJPvLF3BXcyZ+smaV+d7
+        9Q2GSIN1sHoE+1N8X15K0LjJdR4BK0g3lJ3QNrD2fy7gWyVCZ/LnLg==
         -----END AGE ENCRYPTED FILE-----
       recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMR3FkRllWdUFBd1RwSzBF
-        THVIcFFSN1Fidk0wUXlMY2t5WEsva1RqZFN3CmNCdXYvaDBuYTVSd0o2ckF2aE9r
-        bVl3SG1TMkpNU2pRazc2QTZvZkZlOUkKLS0tIGdaQnk0TkZtV1BlbnU5MFkyNHB5
-        SE5XNVJrNlRQVXFCazFiaUcxNVFwM3cK/QxC8y3vzVtej26bmFoQXNaRtBA7aVmf
-        AZybguIz6tI6goX22yU1lyDNjFr7KS9x8zzeG2VXTHGm0gpMPg+3/w==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBlTnB0VS9CZlYzcGE3OC9Y
+        U3ZIK0htbisreXJBaVVYdlBKRFBwWW5xeVhBCmE3M2FkdHZMSDNCNnVYd1IwZHpF
+        Z283UVB2NVdKZk5RTDdNUmRpaFI4U28KLS0tIEZxamVDVzg3SVMrcmI3djU4QTBz
+        ZGdqOCtXWURNU3ZhQlpPU1p3Q1lQZlEK6f6MA38F+fZk/jV6vyBOT7X+JeLhn9nQ
+        cnaDK+9QIz+Y1h2zsfSF7klNemRv7lh2EZw3URZgcTjrD6WVyi7U2Q==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA1NzRzeUVOOEhoaTRSUXJ1
-        QmIrSVoxYnpqUnhhdEQ5T09KS1NkbFpudUdNCmN6WmRheEwzM3ErRkxqa1JsaGJM
-        MHRqMitqbmNPMW5hd3EvMFpCZk9EZFEKLS0tIDBXRS9DUXJBMDd6d0FuZFE4ZVpi
-        Ykwyam1rdGFXVmxvOStHcmZCeTlNOWMK5mkJLOtiZmum/cB7R+xMqYla77mzz1SI
-        UwH0Wua/UNhzPPWebNlMSZ5jxbFKYCRGKDY4UVuNVqV1RNTMy1DSag==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4T1VWUUU3aDJYR1AzbE85
+        dHZYbllPWHJaemRIOFpJQk9xM2VNNGNvdUgwCm9KLzBlV2U5OGNZWm8wU2FhQnRX
+        TThocUI2QVlkaG9nUHVyQ1h4WDhrNk0KLS0tIEFUbm1jbGlJNlpLMXkyR1ZGaGU0
+        bkdpdEVIWndhT1QyZ1pzL3d2Y0x6MzAKXnOdCWHeiDdYZdPkLouiZtqofr5Rhxwv
+        /nQtVnNsOlYd92szv2awDBbIWLvedqBTZaytbB78gWL6Ab0/yMl9WA==
         -----END AGE ENCRYPTED FILE-----
-      recipient: age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64
+      recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p

@@ -179,6 +179,3 @@ spec:
               enabled:
                 - RemoveDuplicates
                 - RemovePodsViolatingTopologySpreadConstraint
-    podSecurityContext:
-      seccompProfile:
-        type: RuntimeDefault

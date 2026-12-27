@@ -33,7 +33,7 @@ metadata:
 spec:
   task: backup
   concurrency: 1
-  cron: 0 2 * * *
+  cron: 0 7 * * *
   retain: 7
   groups:
     - capacity
@@ -47,7 +47,7 @@ metadata:
 spec:
   task: backup
   concurrency: 1
-  cron: 0 3 * * 0
+  cron: 0 13 * * 0
   retain: 4
   groups:
     - capacity

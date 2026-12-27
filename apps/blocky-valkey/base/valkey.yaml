@@ -1,0 +1,38 @@
+apiVersion: hyperspike.io/v1
+kind: Valkey
+metadata:
+  name: blocky
+spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+  emptyDir: {}
+  prometheus: true
+  replicas: 1
+  standalone: true
+  persistence:
+    mode: none
+  servicePassword:
+    name: blocky-valkey
+    key: password
+  exporterResources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+  networkPolicy:
+    clients:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: shikanime
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/instance: blocky
+    enabled: true
+    metrics:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring-system
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: vmagent

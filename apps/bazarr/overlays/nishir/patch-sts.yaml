@@ -5,23 +5,15 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                  - key: network.speed.2.5g
-                    operator: In
-                    values:
-                      - "true"
-              weight: 50
       containers:
         - name: bazarr
           volumeMounts:
             - name: movies-data
               mountPath: /data/movies
+              subPath: Movies
             - name: shows-data
               mountPath: /data/shows
+              subPath: Shows
       volumes:
         - name: movies-data
           persistentVolumeClaim:
@@ -29,12 +21,3 @@ spec:
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data
-        - name: startup-config
-          secret:
-            secretName: bazarr
-      initContainers:
-        - name: config-sync
-          volumeMounts:
-            - name: startup-config
-              mountPath: /mnt/startup-config
-              readOnly: true

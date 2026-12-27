@@ -24,18 +24,36 @@ spec:
     bootstrap:
       rke2:
         version: v0.22.0
+        createNamespace: false
     cert-manager:
       enabled: true
     controlPlane:
       rke2:
         version: v0.22.0
+        createNamespace: false
     core:
       cluster-api:
         version: v1.11.5
+        createNamespace: false
     enableHelmHook: true
     infrastructure:
       hetzner:
         version: v1.1.9
+        createNamespace: false
     leaderElection:
       enabled: true
     replicaCount: 2
+    volumeMounts:
+      manager:
+        - name: config
+          mountPath: /home/nonroot/.config
+        - name: cert
+          mountPath: /tmp/k8s-webhook-server/serving-certs
+          readOnly: true
+    volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: capi-operator-webhook-service-cert
+      - name: config
+        emptyDir: {}

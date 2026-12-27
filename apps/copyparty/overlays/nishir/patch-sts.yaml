@@ -5,16 +5,6 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                  - key: network.speed.2.5g
-                    operator: In
-                    values:
-                      - "true"
-              weight: 50
       containers:
         - name: copyparty
           volumeMounts:
@@ -26,10 +16,13 @@ spec:
               mountPath: /data/games
             - name: movies-data
               mountPath: /data/movies
+              subPath: Movies
             - name: music-data
               mountPath: /data/music
+              subPath: Music
             - name: shows-data
               mountPath: /data/shows
+              subPath: Shows
             - name: staging-data
               mountPath: /data/staging
             - name: sukebe-doujins-data

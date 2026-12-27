@@ -9,5 +9,5 @@ patches:
       kind: Namespace
   - path: patch-operator-priority.yaml
     target:
-      kind: Deployment
       name: cdi-operator
+      kind: Deployment

@@ -58,9 +58,10 @@ spec:
           resources:
             requests:
               cpu: 49m
-              memory: 4Gi
+              memory: 3Gi
       securityContext:
         fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
   volumeClaimTemplates:
     - metadata:
         name: data

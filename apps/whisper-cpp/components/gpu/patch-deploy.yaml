@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whisper-cpp
+spec:
+  template:
+    spec:
+      containers:
+        - name: whisper-cpp
+          resources:
+            claims:
+              - name: gpu
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: whisper-cpp-gpu

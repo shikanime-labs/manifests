@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: whisparr
+        minAllowed:
+          memory: 192Mi
         maxAllowed:
-          memory: 4Gi
+          memory: 1Gi

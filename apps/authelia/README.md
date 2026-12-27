@@ -2,12 +2,12 @@
 
 Authentication/authorization server and OIDC 1.0 identity provider for the
 nishir platform, replacing dex. A three-replica Deployment running
-`authelia/authelia` (4.39.20) serving HTTPS :9091 with the cluster CA cert
+`authelia/authelia` serving HTTPS :9091 with the cluster CA cert
 (via the `tls` component) plus a Prometheus exporter on :9959. Configuration
 is the SOPS-encrypted `configuration.enc.yaml`, emitted as
 `configuration.yaml`, mounted read-only at
-`/config`; state lives in Postgres (`authelia-postgres`) and sessions in
-Valkey (`authelia-valkey`).
+`/config`; state lives in Postgres (`apps/authelia-postgres`) and sessions in
+Valkey (`apps/authelia-valkey`).
 
 OIDC clients are migrated 1:1 from dex (forgejo, gitea-mirror, synapse,
 hermes-agent, vaultwarden, immich, copyparty); client secrets are stored as
@@ -21,21 +21,16 @@ re-encrypting, the `encrypted_regex` collaterally matches `server.tls.key`
 
 ## Layout
 
-- `base/` — sts.yaml (config Secret volume + sqlite PVC), svc.yaml (http,
-  metrics), netpol.yaml, vpa.yaml.
-- `components/monitoring/` — vmservicescrape for the metrics port.
-- `components/tls/` — patches the Deployment (serving certs) and adds an https
-  Service port.
-- `overlays/nishir/` — cluster CA cert, tls component.
-- `overlays/nishir-tailnet/` — BYOD tailnet gateway on
-  `accounts.taila659a.ts.net` plus monitoring component, and the
-  secretGenerator feeding `authelia` from
-  `authelia/configuration.enc.yaml` as `configuration.yaml`.
-
-## Cutover note
-
-2FA/TOTP device registrations and other user DB content live in the old
-sqlite (`/config/db.sqlite3` on the PVC). They do NOT migrate automatically:
-either export/import the sqlite content into Postgres before flipping the
-storage backend, or users re-enroll.
-scaling follows once the cutover is verified live.
+- `base/` — Deployment, PodDisruptionBudget, Service (:9091, metrics :9959),
+  HTTPRoutes, NetworkPolicy (forgejo), VPA.
+- `components/monitoring/` — scrape, alerts, NetworkPolicy for vmagent.
+- `components/postgres/` — points the Deployment at the CloudNativePG database
+  over TLS, over the address in the configuration file.
+- `components/tls/` — serving certificate on the Deployment and the Service
+  port.
+- `components/valkey/` — connects to Valkey over TLS with a client certificate,
+  over the address in the configuration file.
+- `overlays/nishir/` — Certificate, Gateway, BackendTLSPolicy, all four
+  components.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the `authelia` Secret from `authelia/configuration.enc.yaml`.

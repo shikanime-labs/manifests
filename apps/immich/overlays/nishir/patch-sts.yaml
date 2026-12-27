@@ -5,35 +5,21 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_8086.present
-                    operator: In
-                    values:
-                      - "true"
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0380_1002.present
-                    operator: In
-                    values:
-                      - "true"
+      nodeSelector:
+        kubernetes.io/hostname: kirvesh
       containers:
         - name: immich
+          env:
+            - name: NODE_EXTRA_CA_CERTS
+              value: /etc/ssl/certs/ca-certificates.crt
           volumeMounts:
             - name: data
               mountPath: /usr/src/app/upload
             - name: timeline-data
               mountPath: /mnt/timeline
               readOnly: true
-            - name: dev-dri
-              mountPath: /dev/dri
             - name: config
               mountPath: /etc/immich
-              readOnly: true
-            - name: secrets
-              mountPath: /run/secrets/immich-postgres
               readOnly: true
           envFrom:
             - secretRef:
@@ -42,13 +28,6 @@ spec:
         - name: timeline-data
           persistentVolumeClaim:
             claimName: timeline-data
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
         - name: config
           secret:
             secretName: immich-config
-        - name: secrets
-          secret:
-            secretName: immich-postgres-env
