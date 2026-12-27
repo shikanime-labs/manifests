@@ -1,27 +1,72 @@
 apiVersion: kro.run/v1alpha1
 kind: ResourceGraphDefinition
 metadata:
-  name: postgres
+  name: postgres-database
 spec:
   schema:
     apiVersion: v1alpha1
     group: shikanime.studio
-    kind: Postgres
+    kind: PostgresDatabase
     scope: Namespaced
-    shortNames:
-      - pg
+    spec:
+      extensions: '[]string | default=[]'
+      instanceRef:
+        name: string | required=true immutable=true
+      owner: string | description="User that owns the database. Defaults to the main user of the instance"
+  resources:
+    - id: postgresInstance
+      externalRef:
+        apiVersion: shikanime.studio/v1alpha1
+        kind: PostgresInstance
+        metadata:
+          name: ${schema.spec.instanceRef.name}
+    - id: database
+      readyWhen:
+        - ${database.status.applied}
+      template:
+        apiVersion: postgresql.cnpg.io/v1
+        kind: Database
+        metadata:
+          name: ${schema.metadata.name}
+          namespace: shikanime-postgres
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          name: ${schema.metadata.name}
+          cluster:
+            name: ${postgresInstance.metadata.name}
+          extensions: '${schema.spec.extensions.map(e, {"name": e})}'
+          owner: ${schema.spec.?owner.orValue(postgresInstance.metadata.name)}
+---
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: postgres-instance
+spec:
+  schema:
+    apiVersion: v1alpha1
+    group: shikanime.studio
+    kind: PostgresInstance
+    scope: Namespaced
     types:
-      Database:
-        extensions: '[]string | default=[]'
-        name: string | required=true
       IngressRule:
         from: '[]Peer | required=true minItems=1'
       LabelSelector:
         matchLabels: map[string]string | required=true
       Peer:
         podSelector: LabelSelector | required=true
+      ServiceSelector:
+        role: string | enum="primary,replica,any" default="primary" description="Instances behind the Service"
+      ServiceTemplate:
+        metadata: ServiceTemplateMetadata | required=true
+        spec: ServiceTemplateSpec
+      ServiceTemplateMetadata:
+        annotations: 'map[string]string | default={}'
+        labels: 'map[string]string | default={}'
+        name: string | required=true
+      ServiceTemplateSpec:
+        selector: ServiceSelector
     spec:
-      databases: '[]Database | default=[] description="Databases beside the main one, or its extensions"'
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       locale: string | default="en_US.utf8" immutable=true
       parameters: 'map[string]string | default={"max_slot_wal_keep_size":"128MB","max_wal_size":"256MB","wal_keep_size":"128MB"}'
@@ -32,6 +77,7 @@ spec:
           memory: string | default="128Mi"
       secretRef:
         name: string | required=true description="Login of the owner, of type kubernetes.io/basic-auth"
+      serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-postgres reaches the primary"'
       volumeClaimTemplate:
         spec:
           resources:
@@ -66,15 +112,21 @@ spec:
             app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
         spec:
           commonName: ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
-          dnsNames:
-            - ${schema.metadata.name}-postgres
-            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}
-            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}.svc
-            - ${schema.metadata.name}-postgres.${schema.metadata.namespace}.svc.cluster.local
-            - ${schema.metadata.name}-rw
-            - ${schema.metadata.name}-rw.shikanime-postgres
-            - ${schema.metadata.name}-rw.shikanime-postgres.svc
-            - ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
+          dnsNames: >-
+            ${(size(schema.spec.serviceTemplates) == 0
+            ? [schema.metadata.name + "-postgres"]
+            : schema.spec.serviceTemplates.map(s, s.metadata.name))
+            .map(n, [
+            n,
+            n + "." + schema.metadata.namespace,
+            n + "." + schema.metadata.namespace + ".svc",
+            n + "." + schema.metadata.namespace + ".svc.cluster.local"
+            ]).flatten() + [
+            schema.metadata.name + "-rw",
+            schema.metadata.name + "-rw.shikanime-postgres",
+            schema.metadata.name + "-rw.shikanime-postgres.svc",
+            schema.metadata.name + "-rw.shikanime-postgres.svc.cluster.local"
+            ]}
           issuerRef:
             name: nishir
             kind: ClusterIssuer
@@ -143,9 +195,9 @@ spec:
           instances: ${schema.spec.replicas}
           managed:
             services:
-              disabledDefaultServices:
-                - r
-                - ro
+              disabledDefaultServices: >-
+                ${(schema.spec.serviceTemplates.exists(s, s.spec.selector.role == "any") ? [] : ["r"])
+                + (schema.spec.serviceTemplates.exists(s, s.spec.selector.role == "replica") ? [] : ["ro"])}
           plugins:
             - name: barman-cloud.cloudnative-pg.io
               isWALArchiver: true
@@ -154,7 +206,7 @@ spec:
           postgresql:
             parameters: ${schema.spec.parameters}
             pg_hba:
-              - hostssl all ${schema.metadata.name} all scram-sha-256 clientcert=verify-full
+              - hostssl all all all scram-sha-256 clientcert=verify-full
               - host all all all reject
             synchronous:
               dataDurability: preferred
@@ -169,23 +221,6 @@ spec:
           storage:
             size: ${schema.spec.volumeClaimTemplate.spec.resources.requests.storage}
             storageClass: ${schema.spec.volumeClaimTemplate.spec.storageClassName}
-    - id: database
-      forEach:
-        - entry: ${schema.spec.databases}
-      template:
-        apiVersion: postgresql.cnpg.io/v1
-        kind: Database
-        metadata:
-          name: ${entry.name}
-          namespace: shikanime-postgres
-          labels:
-            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
-        spec:
-          name: ${entry.name}
-          cluster:
-            name: ${schema.metadata.name}
-          extensions: '${entry.extensions.map(e, {"name": e})}'
-          owner: ${schema.metadata.name}
     - id: login
       externalRef:
         apiVersion: v1
@@ -256,7 +291,9 @@ spec:
           pluginConfiguration:
             name: barman-cloud.cloudnative-pg.io
           schedule: "0 0 3 * * *"
-    - id: service
+    - id: defaultService
+      includeWhen:
+        - ${size(schema.spec.serviceTemplates) == 0}
       template:
         apiVersion: v1
         kind: Service
@@ -267,3 +304,76 @@ spec:
         spec:
           externalName: ${schema.metadata.name}-rw.shikanime-postgres.svc.cluster.local
           type: ExternalName
+    - id: service
+      forEach:
+        - serviceTemplate: ${schema.spec.serviceTemplates}
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${serviceTemplate.metadata.name}
+          annotations: ${serviceTemplate.metadata.annotations}
+          labels: '${{"app.kubernetes.io/part-of": schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}.merge(serviceTemplate.metadata.labels)}'
+        spec:
+          externalName: '${schema.metadata.name + {"any": "-r", "primary": "-rw", "replica": "-ro"}[serviceTemplate.spec.selector.role] + ".shikanime-postgres.svc.cluster.local"}'
+          type: ExternalName
+---
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: postgres-user
+spec:
+  schema:
+    apiVersion: v1alpha1
+    group: shikanime.studio
+    kind: PostgresUser
+    scope: Namespaced
+    spec:
+      instanceRef:
+        name: string | required=true immutable=true
+      secretRef:
+        name: string | required=true description="Login of the user, of type kubernetes.io/basic-auth"
+  resources:
+    - id: postgresInstance
+      externalRef:
+        apiVersion: shikanime.studio/v1alpha1
+        kind: PostgresInstance
+        metadata:
+          name: ${schema.spec.instanceRef.name}
+    - id: login
+      externalRef:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.spec.secretRef.name}
+    - id: loginCopy
+      template:
+        apiVersion: v1
+        kind: Secret
+        metadata:
+          name: ${schema.metadata.name}-postgres-user
+          namespace: shikanime-postgres
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+            cnpg.io/reload: ""
+        data: ${login.data}
+        type: ${login.type}
+    - id: role
+      readyWhen:
+        - ${role.status.applied}
+      template:
+        apiVersion: postgresql.cnpg.io/v1
+        kind: DatabaseRole
+        metadata:
+          name: ${schema.metadata.name}
+          namespace: shikanime-postgres
+          labels:
+            app.kubernetes.io/part-of: ${schema.metadata.?labels["app.kubernetes.io/part-of"].orValue(schema.metadata.name)}
+        spec:
+          name: ${schema.metadata.name}
+          cluster:
+            name: ${postgresInstance.metadata.name}
+          login: true
+          password:
+            mode: secret
+            secret: ${loginCopy.metadata.name}

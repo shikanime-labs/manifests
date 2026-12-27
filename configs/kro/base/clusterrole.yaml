@@ -21,9 +21,15 @@ rules:
   - apiGroups:
       - shikanime.studio
     resources:
-      - postgres
-      - postgres/finalizers
-      - postgres/status
+      - postgresdatabases
+      - postgresdatabases/finalizers
+      - postgresdatabases/status
+      - postgresinstances
+      - postgresinstances/finalizers
+      - postgresinstances/status
+      - postgresusers
+      - postgresusers/finalizers
+      - postgresusers/status
     verbs:
       - get
       - list
@@ -58,6 +64,7 @@ rules:
       - postgresql.cnpg.io
     resources:
       - clusters
+      - databaseroles
       - databases
       - scheduledbackups
     verbs:

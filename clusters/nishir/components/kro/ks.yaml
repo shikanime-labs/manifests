@@ -33,7 +33,13 @@ spec:
   healthChecks:
     - apiVersion: kro.run/v1alpha1
       kind: ResourceGraphDefinition
-      name: postgres
+      name: postgres-database
+    - apiVersion: kro.run/v1alpha1
+      kind: ResourceGraphDefinition
+      name: postgres-instance
+    - apiVersion: kro.run/v1alpha1
+      kind: ResourceGraphDefinition
+      name: postgres-user
   interval: 10m
   path: ./configs/kro/overlays/nishir
   prune: true
