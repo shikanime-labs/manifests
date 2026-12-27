@@ -1,0 +1,9 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: hyperspike
+  namespace: flux-system
+spec:
+  url: oci://ghcr.io/hyperspike/charts
+  type: oci
+  interval: 1h

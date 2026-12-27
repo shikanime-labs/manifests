@@ -5,7 +5,8 @@ manager on HTTP :2283, plus a :8081 metrics port scraped by vmagent. Uploads
 live on the `data` volumeClaimTemplate (64Gi, `longhorn-capacity` on nishir)
 beside a read-only `timeline-data` PVC. DB credentials come from files under
 /run/secrets/immich-postgres (DB_USERNAME_FILE / DB_PASSWORD_FILE /
-DB_DATABASE_NAME_FILE); it also reaches immich-valkey :6379 and immich-ml :3003.
+DB_DATABASE_NAME_FILE); it also reaches its
+Valkey (`apps/immich-valkey`) on :6379 and immich-ml on :3003.
 The NetworkPolicy admits only tailscale-system on http and vmagent on metrics.
 
 ## Layout
