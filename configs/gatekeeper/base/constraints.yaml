@@ -11,12 +11,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - llama-cpp
     namespaces:
       - shikanime
     scope: Namespaced
@@ -82,12 +76,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - llama-cpp
     namespaces:
       - shikanime
     scope: Namespaced
@@ -138,12 +126,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - llama-cpp
     namespaces:
       - shikanime
     scope: Namespaced
