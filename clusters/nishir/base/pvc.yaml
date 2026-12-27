@@ -32,51 +32,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: downloads-radarr-data
-  namespace: shikanime
-spec:
-  resources:
-    requests:
-      storage: 256Gi
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
-  volumeName: downloads-radarr-data
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: downloads-sonarr-data
-  namespace: shikanime
-spec:
-  resources:
-    requests:
-      storage: 256Gi
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
-  volumeName: downloads-sonarr-data
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: downloads-lidarr-data
-  namespace: shikanime
-spec:
-  resources:
-    requests:
-      storage: 512Mi
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
-  volumeName: downloads-lidarr-data
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
   name: downloads-whisparr-data
   namespace: shikanime
 spec:
