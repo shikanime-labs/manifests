@@ -2,6 +2,11 @@
   description = "Kubernetes manifests for self-hosted applications";
 
   inputs = {
+    crds-catalog = {
+      flake = false;
+      url = "github:datreeio/CRDs-catalog";
+    };
+
     devenv = {
       inputs = {
         flake-parts.follows = "flake-parts";
@@ -57,6 +62,7 @@
 
   outputs =
     inputs@{
+      crds-catalog,
       devenv,
       devlib,
       flake-parts,
@@ -74,6 +80,51 @@
 
       perSystem = { lib, pkgs, ... }: with lib;
         {
+          checks.kubeconform =
+            let
+              kubernetesSchemas = pkgs.fetchFromGitHub {
+                owner = "yannh";
+                repo = "kubernetes-json-schema";
+                rev = "d1c4696e4196b30341bd6831f1eaead0585ce936";
+                sparseCheckout = [ "master-standalone-strict" ];
+                hash = "sha256-gXl+OWo+cywIDgFlKfFmEJO0U19df8f9rz8l7XossJ8=";
+              };
+
+              validate = pkgs.writeShellApplication {
+                name = "validate";
+                runtimeInputs = [
+                  pkgs.kubeconform
+                  pkgs.kustomize
+                ];
+                text = ''
+                  dir="$(dirname "$1")"
+                  if ! output="$(
+                    exec 2>&1
+                    kustomize build "$dir" | kubeconform \
+                      -ignore-missing-schemas \
+                      -schema-location '${kubernetesSchemas}/master-standalone-strict/{{.ResourceKind}}{{.KindSuffix}}.json' \
+                      -schema-location '${crds-catalog}/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+                      -strict
+                  )"; then
+                    printf '%s:\n%s\n' "$dir" "$output"
+                    exit 1
+                  fi
+                '';
+              };
+            in
+            # KubeVirt and CDI load their upstream release files by URL, which the
+            # sandbox can't reach.
+            pkgs.runCommand "kubeconform-check" { src = ./.; } ''
+              cd "$src"
+              find . -name kustomization.yaml \
+                -not -path '*/components/*' \
+                -not -path '*/cdi/*' \
+                -not -path '*/kubevirt/*' \
+                -print0 \
+                | xargs -0 -n 1 -P "$NIX_BUILD_CORES" ${getExe validate}
+              touch "$out"
+            '';
+
           devenv = {
             modules = [
               {
@@ -186,20 +237,6 @@
                 pkgs.skaffold
                 pkgs.victorialogs
               ];
-
-              tasks = {
-                "manifests:kubeconform" = {
-                  before = [ "devenv:enterTest" ];
-                  exec = ''
-                    for file in "$@"; do
-                      ${pkgs.kustomize}/bin/kustomize build "$(dirname "$file")" | \
-                        ${pkgs.kubeconform}/bin/kubeconform \
-                          -exit-on-error \
-                          -strict
-                    done
-                  '';
-                };
-              };
 
               treefmt.config.settings = {
                 formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];

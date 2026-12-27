@@ -17,6 +17,22 @@
         "type": "github"
       }
     },
+    "crds-catalog": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798365156,
+        "narHash": "sha256-piYmmbYL7HSA3poZFeS2L8ZalOCYJ+ZbFltWAmcgm/4=",
+        "owner": "datreeio",
+        "repo": "CRDs-catalog",
+        "rev": "b2fda0af6c83ddb67f0f3190d0170c5daac622e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "datreeio",
+        "repo": "CRDs-catalog",
+        "type": "github"
+      }
+    },
     "devenv": {
       "inputs": {
         "crate2nix": "crate2nix",
@@ -255,6 +271,7 @@
     },
     "root": {
       "inputs": {
+        "crds-catalog": "crds-catalog",
         "devenv": "devenv",
         "devlib": "devlib",
         "flake-parts": "flake-parts",
