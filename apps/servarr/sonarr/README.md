@@ -13,6 +13,8 @@ prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `sonarr-tls`.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
-  pkcs12-password SOPS Secrets, mounts `shows-data` and `downloads-sonarr-data`.
+  pkcs12-password SOPS Secrets, mounts all of
+  `shows-data` at `/media/sonarr`: `Downloads/` and `Shows/` share one mount
+  so imports are hardlinks.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `sonarr`), netpol for
   `tailscale-system`, `nishir-media` labels.

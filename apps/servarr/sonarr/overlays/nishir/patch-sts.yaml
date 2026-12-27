@@ -9,10 +9,7 @@ spec:
         - name: sonarr
           volumeMounts:
             - name: shows-data
-              mountPath: /data/shows
-            - name: downloads-sonarr-data
-              mountPath: /downloads/sonarr
-              subPath: sonarr
+              mountPath: /media/sonarr
           envFrom:
             - secretRef:
                 name: sonarr-env
@@ -20,6 +17,3 @@ spec:
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data
-        - name: downloads-sonarr-data
-          persistentVolumeClaim:
-            claimName: downloads-sonarr-data

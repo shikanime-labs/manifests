@@ -12,7 +12,8 @@ spec:
               mountPath: /media/radarr/Movies
               subPath: Movies
             - name: shows-data
-              mountPath: /data/shows
+              mountPath: /media/sonarr/Shows
+              subPath: Shows
       volumes:
         - name: movies-data
           persistentVolumeClaim:
