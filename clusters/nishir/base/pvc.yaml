@@ -37,7 +37,7 @@ metadata:
 spec:
   resources:
     requests:
-      storage: 128Gi
+      storage: 256Gi
   storageClassName: longhorn-ephemeral
   volumeMode: Filesystem
   volumeName: downloads-radarr-data
@@ -112,7 +112,7 @@ metadata:
 spec:
   resources:
     requests:
-      storage: 128Gi
+      storage: 192Gi
   storageClassName: longhorn-ephemeral
   volumeMode: Filesystem
   volumeName: movies-data
