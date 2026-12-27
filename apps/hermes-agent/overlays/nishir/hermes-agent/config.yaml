@@ -68,6 +68,10 @@ a2a_agents:
     url: https://tulvash.taila659a.ts.net:9900
 agent:
   reasoning_effort: max
+auxiliary:
+  vision:
+    model: mistralai/mistral-nano-latest
+    provider: shikanime
 bot_desktop:
   auto_start: true
 bot_peers:
