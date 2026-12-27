@@ -59,8 +59,6 @@ image user's default paths.
 `mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
 openrouter, which serve the same model. `shikanime/flash-auto` and
 `shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash.
-`shikanime/vision-auto`, for reading images, starts here and falls back
-to GLM Flash on nous and openrouter.
 
 Each replica holds its own prompt cache, so Gufo has its own gateway, which
 hashes `x-session-id` over the replicas (`backendtrafficpolicy.yaml`): every
