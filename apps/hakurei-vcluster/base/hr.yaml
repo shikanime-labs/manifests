@@ -4,6 +4,9 @@ kind: HelmRelease
 metadata:
   name: hakurei-vcluster
   namespace: flux-system
+  # Uninstalling the virtual cluster deletes the claims of its database.
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   chart:
     spec:
@@ -58,6 +61,8 @@ kind: HelmRelease
 metadata:
   name: cloudnative-pg
   namespace: hakurei
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   chart:
     spec:
