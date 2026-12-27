@@ -21,6 +21,7 @@ spec:
               mountPath: /data/music
             - name: shows-data
               mountPath: /data/shows
+              subPath: Shows
             - name: staging-data
               mountPath: /data/staging
             - name: sukebe-doujins-data

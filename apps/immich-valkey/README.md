@@ -1,12 +1,12 @@
 # immich-valkey
 
-Valkey 7 (valkey/valkey 7-alpine) on :6379 as the immich stack's cache
-(REDIS_HOSTNAME immich-valkey). Persistent: AOF enabled (--appendonly yes)
-on a 512Mi local-path volume. Only the immich pod may connect
-(NetworkPolicy).
+Valkey for Immich's job queues, in the `shikanime-valkey` namespace, managed by
+the Hyperspike operator: one primary and one replica, with cluster mode off.
+Immich connects to the `immich` Service, which always leads to the primary.
 
-## Layout
+A planned stop, such as a node drain, hands over to the replica without losing
+writes. When the primary is lost, the operator promotes the replica. Only the
+operator does that, so there is no failover while it is down.
 
-- `base/` — StatefulSet, Service, NetworkPolicy, VPA.
-- `overlays/nishir/` — base as-is, no patches.
-- `overlays/nishir-tailnet/` — `nishir-media` labels.
+Hyperspike runs it because the Valkey project's own operator only supports
+cluster mode, which Immich's queues can't use.
