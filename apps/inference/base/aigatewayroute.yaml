@@ -479,8 +479,6 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        # One entry, because Envoy ignores priorities between entries of the same
-        # provider. OpenRouter tries the models in order.
         - name: openrouter
           priority: 0
           modelNameOverride: z-ai/glm-5.3:free
@@ -491,9 +489,9 @@ spec:
                   [
                     "z-ai/glm-5.3:free",
                     "nvidia/nemotron-3.5-super-vl:free",
-                    "prime-intellect/intellect-4:free"
+                    "prime-intellect/intellect-4:free",
+                    "openrouter/free"
                   ]
-        # Nous refuses this model without a client and a user tag.
         - name: nous
           priority: 1
           modelNameOverride: upstage/solar-mini-4-5:free
