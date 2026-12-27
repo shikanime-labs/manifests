@@ -6,15 +6,17 @@ metadata:
 spec:
   enforcementAction: dryrun
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -47,15 +49,18 @@ metadata:
 spec:
   enforcementAction: dryrun
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - local-path-provisioner
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedCapabilities:
@@ -169,6 +174,12 @@ metadata:
 spec:
   enforcementAction: dryrun
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
@@ -176,6 +187,12 @@ spec:
           - Pod
     labelSelector:
       matchExpressions:
+        - key: app.kubernetes.io/managed-by
+          operator: NotIn
+          values:
+            - cdi-controller
+            - cdi-operator
+            - envoy-gateway
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
@@ -186,10 +203,6 @@ spec:
             - radarr
             - sonarr
             - whisparr
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -199,15 +212,17 @@ metadata:
 spec:
   enforcementAction: dryrun
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedLocalhostFiles:

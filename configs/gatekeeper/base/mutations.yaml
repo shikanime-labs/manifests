@@ -32,15 +32,17 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.allowPrivilegeEscalation
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -92,15 +94,18 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.capabilities.drop
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - local-path-provisioner
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -244,15 +249,17 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.seccompProfile.type
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -275,15 +282,17 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.allowPrivilegeEscalation
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -339,15 +348,18 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.capabilities.drop
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - local-path-provisioner
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -373,15 +385,17 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.seccompProfile.type
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -406,15 +420,17 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.allowPrivilegeEscalation
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -439,15 +455,18 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.capabilities.drop
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - local-path-provisioner
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -504,15 +523,25 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.readOnlyRootFilesystem
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
+    labelSelector:
+      matchExpressions:
+        - key: app.kubernetes.io/managed-by
+          operator: NotIn
+          values:
+            - cdi-controller
+            - cdi-operator
+            - envoy-gateway
     scope: Namespaced
   parameters:
     assign:
@@ -537,15 +566,17 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.seccompProfile.type
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -570,15 +601,25 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.readOnlyRootFilesystem
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
+    labelSelector:
+      matchExpressions:
+        - key: app.kubernetes.io/managed-by
+          operator: NotIn
+          values:
+            - cdi-controller
+            - cdi-operator
+            - envoy-gateway
     scope: Namespaced
   parameters:
     assign:
@@ -636,15 +677,25 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.readOnlyRootFilesystem
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
+    labelSelector:
+      matchExpressions:
+        - key: app.kubernetes.io/managed-by
+          operator: NotIn
+          values:
+            - cdi-controller
+            - cdi-operator
+            - envoy-gateway
     scope: Namespaced
   parameters:
     assign:
@@ -667,15 +718,17 @@ spec:
         - v1
   location: spec.securityContext.seccompProfile.type
   match:
+    excludedNamespaces:
+      - amd-system
+      - kube-system
+      - kubevirt-system
+      - longhorn-system
+      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
     scope: Namespaced
   parameters:
     assign:
@@ -771,3 +824,54 @@ spec:
   parameters:
     assign:
       value: false
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-audit-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/audit"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-enforce-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/enforce"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-warn-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/warn"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
