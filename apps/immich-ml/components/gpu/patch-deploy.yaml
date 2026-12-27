@@ -8,8 +8,11 @@ spec:
       containers:
         - name: immich-ml
           resources:
-            limits:
-              gpu.intel.com/i915: 1
+            claims:
+              - name: gpu
           env:
             - name: IMMICH_MACHINE_LEARNING_GPU_ACCELERATION
               value: "true"
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: immich-ml-gpu
