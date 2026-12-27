@@ -13,6 +13,7 @@ spec:
               subPath: movies
             - name: music-data
               mountPath: /data/music
+              subPath: music
             - name: shows-data
               mountPath: /data/shows
               subPath: shows
