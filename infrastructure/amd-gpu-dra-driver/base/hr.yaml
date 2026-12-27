@@ -20,5 +20,17 @@ spec:
     deletionPropagation: foreground
   values:
     kubeletPlugin:
-      nodeSelector:
-        feature.node.kubernetes.io/pci-0300_1002.present: "true"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0380_1002.present
+                    operator: In
+                    values:
+                      - "true"
