@@ -88,15 +88,8 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: cache-huggingface
+          emptyDir:
+            sizeLimit: 2Gi
         - name: tmp
           emptyDir: {}
-  volumeClaimTemplates:
-    - metadata:
-        name: cache-huggingface
-      spec:
-        resources:
-          requests:
-            storage: 1Gi
-        storageClassName: local-path
-        accessModes:
-          - ReadWriteOncePod

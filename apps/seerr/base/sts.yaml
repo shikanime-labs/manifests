@@ -52,6 +52,12 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /app/config
+            - name: cache
+              mountPath: /app/config/cache
+      volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 2Gi
       securityContext:
         fsGroup: 1000
   volumeClaimTemplates:
