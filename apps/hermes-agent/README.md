@@ -36,6 +36,14 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
   reach the eight hosts on 9900 (A2A) and 8642 (API server, used by Hermes
   peers), as the tailnet policy allows.
 
+## Desktop
+
+Hermes starts an Xfce screen when it first uses the browser or computer use, and
+stops it after 30 idle minutes. Watch it or take it over from the Screen pane of
+the webapp, after signing in. The screen has no port of its own. Brave keeps its
+logins in `/var/hermes/bot-desktop/browser-profile`, so whoever can use the
+webapp can use those accounts.
+
 ## State
 
 `HERMES_MANAGED` makes Hermes refuse settings changes: edit
