@@ -3,14 +3,15 @@
 Matrix bridge suite (dock.mau.dev/mautrix/*) for the shikanime office Matrix
 deployment. Each bridge is its own base/overlays app: a single-replica
 Deployment serving the appservice API on a per-bridge port, with SOPS-encrypted
-config/doublepuppet/registration secrets and a tailnet Ingress per bridge. The
-same registration and doublepuppet secrets are projected into synapse's
-startup-config, so every bridge registers as an appservice on boot. Members:
+config/doublepuppet/registration secrets and a Gateway on the tailnet per
+bridge. The same registration and doublepuppet secrets are projected into
+synapse's startup-config, so every bridge registers as an appservice on boot.
+Members:
 
 - `discord` — Discord (port 29334, media via the synapse gateway)
 - `googlechat` — Google Chat (port 29320, metrics + VMServiceScrape)
 - `linkedin` — LinkedIn (port 29341)
-- `meta` — Meta Messenger, WhatsApp and Instagram (port 29319)
+- `meta` — Meta Messenger (port 29319)
 - `signal` — Signal (port 29328)
 - `slack` — Slack (port 29335)
 - `twitter` — Twitter/X (port 29327)

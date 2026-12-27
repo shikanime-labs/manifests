@@ -10,9 +10,10 @@ routes direct Discord media downloads to the bridge.
 
 ## Layout
 
-- `base/` — deploy.yaml, svc.yaml (http :29334), netpol.yaml (synapse only),
-  vpa.yaml.
-- `overlays/nishir/` — Certificate, Gateway, database password.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingresses `matrix-discord` and `matrix-discord-media`, netpol for
-  tailscale-system.
+- `base/` — Deployment, Service (http :29334), HTTPRoutes, NetworkPolicy
+  (synapse only), VPA.
+- `components/postgres/` — the database in `discord-postgres` over TLS, login
+  from the `mautrix-discord-postgres-app` Secret.
+- `overlays/nishir/` — Certificate, Gateway, database login.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the config, doublepuppet and registration Secret.

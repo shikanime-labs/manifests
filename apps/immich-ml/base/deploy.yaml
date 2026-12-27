@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: immich-ml
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich-ml

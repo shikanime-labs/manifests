@@ -19,16 +19,16 @@ direct media downloads. TLS terminates on :443 from the
 
 ## Layout
 
-- `base/` — sts.yaml (1 replica, 64Gi PVC), svc.yaml (http :8008, metrics
-  :9090), netpol.yaml, pvc.yaml, vpa.yaml, httproute.yaml (matrix,
-  matrix-discord-media, matrix-redirect).
-- `components/monitoring/` — VMServiceScrape on the metrics port.
-- `components/tls/` — https :8448 port, TLS secret mount, probes.
-- `overlays/nishir/` — Certificate `synapse-tls` (nishir issuer), PVC pin to
-  `longhorn-standard`, Gateway (synapse),
-  BackendTLSPolicy for synapse's TLS backend, patch-httproute (hostnames +
-  parentRefs).
-- `overlays/nishir-tailnet/` — SOPS homeserver.yaml + log config
-  secretGenerator; GatewayClass + EnvoyProxy (tailscale LB), HTTPRouteFilter
-  for the static mautrix well-known response; netpol opens metrics to vmagent
-  and https to envoy-gateway-system.
+- `base/` — StatefulSet (64Gi `data` volume), Service (http :8008, metrics
+  :9090), HTTPRoutes, VPA.
+- `components/mautrix/` — the registration files of the eight bridges and the
+  route for Discord media.
+- `components/monitoring/` — scrape, alerts, NetworkPolicy for vmagent.
+- `components/postgres/` — the database in `synapse-postgres` over TLS, login
+  from the `synapse-postgres-app` Secret.
+- `components/tls/` — HTTPS :8448 port, certificate, probes, NetworkPolicy for
+  the bridges and hermes-agent.
+- `overlays/nishir/` — Certificate, Gateway, BackendTLSPolicy, HTTPRouteFilter
+  for the static bridge list, all components.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the `synapse` Secret with `homeserver.yaml` and the log settings.

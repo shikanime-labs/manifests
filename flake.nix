@@ -1,40 +1,42 @@
 {
+  description = "Kubernetes manifests for self-hosted applications";
+
   inputs = {
     devenv = {
-      url = "github:cachix/devenv";
       inputs = {
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
         nixpkgs.follows = "nixpkgs";
       };
+      url = "github:cachix/devenv";
     };
 
     devlib = {
-      url = "github:shikanime-labs/devlib";
       inputs = {
         devenv.follows = "devenv";
-        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/devlib";
     };
 
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
     };
 
     git-hooks = {
-      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
     };
   };
 
@@ -43,11 +45,13 @@
       "https://cachix.cachix.org"
       "https://devenv.cachix.org"
       "https://shikanime.cachix.org"
+      "https://shikanime-studio.cachix.org"
     ];
     extra-trusted-public-keys = [
       "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
       "shikanime.cachix.org-1:OrpjVTH6RzYf2R97IqcTWdLRejF6+XbpFNNZJxKG8Ts="
+      "shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0="
     ];
   };
 
@@ -62,11 +66,12 @@
     }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        devlib.flakeModule
         devenv.flakeModule
+        devlib.flakeModule
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
+
       perSystem = { lib, pkgs, ... }: with lib;
         {
           devenv = {
@@ -203,6 +208,7 @@
             };
           };
         };
+
       systems = [
         "x86_64-linux"
         "aarch64-linux"
