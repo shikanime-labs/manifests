@@ -9,10 +9,7 @@ spec:
         - name: lidarr
           volumeMounts:
             - name: music-data
-              mountPath: /data/music
-            - name: downloads-lidarr-data
-              mountPath: /downloads/lidarr
-              subPath: lidarr
+              mountPath: /data
           envFrom:
             - secretRef:
                 name: lidarr-env
@@ -20,6 +17,3 @@ spec:
         - name: music-data
           persistentVolumeClaim:
             claimName: music-data
-        - name: downloads-lidarr-data
-          persistentVolumeClaim:
-            claimName: downloads-lidarr-data

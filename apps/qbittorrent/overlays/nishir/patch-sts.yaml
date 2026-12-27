@@ -12,22 +12,13 @@ spec:
               mountPath: /downloads
             - name: movies-data
               mountPath: /downloads/radarr
-              subPath: downloads/complete
-            - name: movies-data
-              mountPath: /downloads/incomplete/radarr
-              subPath: downloads/incomplete
+              subPath: Downloads
             - name: shows-data
               mountPath: /downloads/sonarr
-              subPath: downloads/complete
-            - name: shows-data
-              mountPath: /downloads/incomplete/sonarr
-              subPath: downloads/incomplete
-            - name: downloads-lidarr-data
+              subPath: Downloads
+            - name: music-data
               mountPath: /downloads/lidarr
-              subPath: lidarr
-            - name: downloads-lidarr-data
-              mountPath: /downloads/incomplete/lidarr
-              subPath: incomplete/lidarr
+              subPath: Downloads
             - name: downloads-whisparr-data
               mountPath: /downloads/whisparr
               subPath: whisparr
@@ -44,9 +35,9 @@ spec:
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data
-        - name: downloads-lidarr-data
+        - name: music-data
           persistentVolumeClaim:
-            claimName: downloads-lidarr-data
+            claimName: music-data
         - name: downloads-whisparr-data
           persistentVolumeClaim:
             claimName: downloads-whisparr-data
