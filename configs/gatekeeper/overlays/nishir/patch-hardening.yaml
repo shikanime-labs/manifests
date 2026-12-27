@@ -1,0 +1,17 @@
+- op: remove
+  path: /spec/match/namespaces
+- op: add
+  path: /spec/match/excludedNamespaces
+  value:
+    - amd-system
+    - cdi-system
+    - envoy-ai-gateway-system
+    - envoy-gateway-system
+    - gatekeeper-system
+    - intel-system
+    - kube-system
+    - kubevirt-system
+    - local-path-provisioner
+    - longhorn-system
+    - node-feature-discovery-system
+    - tailscale-system

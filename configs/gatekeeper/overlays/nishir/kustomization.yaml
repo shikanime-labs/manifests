@@ -1,3 +1,12 @@
 resources:
   - ../../base
   - mutations.yaml
+patches:
+  - path: patch-hardening.yaml
+    target:
+      kind: Assign
+      name: set-pod-((init|ephemeral)-)?(allow-privilege-escalation-false|capabilities-drop-all|read-only-root-filesystem-true|seccomp-profile-runtime-default(-container)?)
+  - path: patch-hardening.yaml
+    target:
+      group: constraints.gatekeeper.sh
+      name: pod-(allow-privilege-escalation|capabilities|read-only-root-filesystem|seccomp-profile)

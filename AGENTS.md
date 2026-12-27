@@ -110,11 +110,11 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   — never override `HF_HOME` and never let the cache land on a read-only
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
-- Pod hardening: `configs/gatekeeper/base/mutations.yaml` sets the defaults for
-  every pod in `shikanime`, `shikanime-postgres` and `shikanime-valkey`, so an
-  app never restates them. A value the app sets
-  itself wins: that is the escape hatch. Add the app's name to the matching
-  check in `constraints.yaml` in the same PR
+- Pod hardening: `configs/gatekeeper/base/mutations.yaml` sets the defaults, so
+  apps and chart values never restate them. On nishir they cover every namespace
+  not listed in `overlays/nishir/patch-hardening.yaml`; add one there if its pods
+  are privileged. A value the pod sets itself wins: that is the escape hatch. Add
+  the app's name to the matching check in `constraints.yaml` in the same PR
 - Namespace hardening: on nishir, Gatekeeper gives a namespace the `restricted`
   Pod Security labels it doesn't set. A namespace that needs more sets its own
   labels in `ns.yaml`
