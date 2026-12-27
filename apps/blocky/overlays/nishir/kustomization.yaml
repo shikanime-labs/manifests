@@ -6,10 +6,14 @@ namespace: shikanime
 components:
   - ../../components/basic-auth
   - ../../components/monitoring
+  - ../../components/valkey
 secretGenerator:
   - name: blocky-auth
     envs:
       - blocky-auth/.enc.env
+  - name: blocky-valkey
+    envs:
+      - blocky-valkey/.enc.env
 patches:
   - patch: |-
       - op: add

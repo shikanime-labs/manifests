@@ -160,6 +160,10 @@ metadata:
   name: apps-authelia-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: config-hyperspike
   healthChecks:
@@ -235,6 +239,10 @@ metadata:
   name: apps-immich-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: config-hyperspike
   healthChecks:
@@ -1734,11 +1742,15 @@ metadata:
   name: apps-blocky-valkey
   namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
-    - name: config-valkey-operator
+    - name: config-hyperspike
   healthChecks:
-    - apiVersion: valkey.io/v1alpha1
-      kind: ValkeyCluster
+    - apiVersion: hyperspike.io/v1
+      kind: Valkey
       name: blocky
       namespace: shikanime-valkey
   interval: 10m

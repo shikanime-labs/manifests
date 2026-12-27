@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blocky
+spec:
+  template:
+    spec:
+      containers:
+        - name: blocky
+          env:
+            - name: BLOCKY_CONFIG_FILE
+              value: /config/config.yml
+          volumeMounts:
+            - name: config
+              mountPath: /config
+      volumes:
+        - name: config
+          configMap:
+            name: blocky
