@@ -23,18 +23,22 @@ spec:
   values:
     bootstrap:
       rke2:
+        createNamespace: false
         version: v0.22.0
     cert-manager:
       enabled: true
     controlPlane:
       rke2:
+        createNamespace: false
         version: v0.22.0
     core:
       cluster-api:
+        createNamespace: false
         version: v1.11.5
     enableHelmHook: true
     infrastructure:
       hetzner:
+        createNamespace: false
         version: v1.1.9
     leaderElection:
       enabled: true
