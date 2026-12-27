@@ -1,14 +1,14 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
-  name: mautrix-googlechat
+  name: mautrix-twitter
 spec:
   template:
     spec:
       volumes:
         - name: startup-config
           secret:
-            secretName: mautrix-googlechat
+            secretName: mautrix-twitter
       containers:
         - name: mautrix
           volumeMounts:

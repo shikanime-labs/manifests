@@ -1,7 +1,7 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
-  name: mautrix-discord
+  name: mautrix-whatsapp
 spec:
   template:
     spec:
@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-discord-postgres-app
+                  name: mautrix-whatsapp-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls
@@ -24,5 +24,5 @@ spec:
       volumes:
         - name: postgres-tls
           secret:
-            secretName: mautrix-discord-postgres-tls
+            secretName: mautrix-whatsapp-postgres-tls
             defaultMode: 0440

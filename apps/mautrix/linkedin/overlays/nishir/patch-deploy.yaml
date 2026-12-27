@@ -1,14 +1,14 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
-  name: mautrix-meta
+  name: mautrix-linkedin
 spec:
   template:
     spec:
       volumes:
         - name: startup-config
           secret:
-            secretName: mautrix-meta
+            secretName: mautrix-linkedin
       containers:
         - name: mautrix
           volumeMounts:

@@ -1,7 +1,7 @@
 # discord
 
 Mautrix bridge linking Matrix to Discord, running dock.mau.dev/mautrix/discord
-as a single-replica StatefulSet. Serves the appservice API on :29334 with
+as a single-replica Deployment. Serves the appservice API on :29334 with
 live/ready probes under /_matrix/mau/*. Config, double-puppet, and registration
 files are SOPS-encrypted secrets mounted read-only into /data; the same secrets
 are projected into synapse's startup-config so the bridge registers as an
@@ -10,9 +10,9 @@ routes direct Discord media downloads to the bridge.
 
 ## Layout
 
-- `base/` — sts.yaml, svc.yaml (http :29334), netpol.yaml (synapse only),
-  pvc.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch.
+- `base/` — deploy.yaml, svc.yaml (http :29334), netpol.yaml (synapse only),
+  vpa.yaml.
+- `overlays/nishir/` — Certificate, Gateway, database password.
 - `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
   tailscale Ingresses `matrix-discord` and `matrix-discord-media`, netpol for
   tailscale-system.

@@ -1,22 +1,20 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
-  name: mautrix-discord
+  name: mautrix-slack
 spec:
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/instance: mautrix-discord
-      app.kubernetes.io/name: mautrix-discord
-  serviceName: mautrix-discord
+      app.kubernetes.io/instance: mautrix-slack
+      app.kubernetes.io/name: mautrix-slack
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
-        app.kubernetes.io/instance: mautrix-discord
-        app.kubernetes.io/name: mautrix-discord
+        app.kubernetes.io/instance: mautrix-slack
+        app.kubernetes.io/name: mautrix-slack
     spec:
       containers:
         - name: mautrix
@@ -31,7 +29,7 @@ spec:
             timeoutSeconds: 15
           ports:
             - name: http
-              containerPort: 29334
+              containerPort: 29335
           readinessProbe:
             failureThreshold: 10
             httpGet:
@@ -54,7 +52,7 @@ spec:
           resources:
             requests:
               cpu: 25m
-              memory: 250Mi
+              memory: 96Mi
           securityContext:
             capabilities:
               add:
@@ -63,14 +61,7 @@ spec:
                 - SETGID
       securityContext:
         fsGroup: 1337
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        resources:
-          requests:
-            storage: 512Mi
-        storageClassName: longhorn-standard
-        volumeMode: Filesystem
-        accessModes:
-          - ReadWriteOncePod
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 1Gi

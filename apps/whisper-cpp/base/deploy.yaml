@@ -1,13 +1,11 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: whisper-cpp
 spec:
-  serviceName: whisper-cpp-headless
   replicas: 1
-  persistentVolumeClaimRetentionPolicy:
-    whenDeleted: Retain
-    whenScaled: Retain
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/instance: whisper-cpp
