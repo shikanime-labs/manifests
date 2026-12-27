@@ -3,10 +3,26 @@ kind: Cluster
 metadata:
   name: immich
 spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 640Mi
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
+  instances: 2
+  primaryUpdateMethod: switchover
+  resourcesUpdateStrategy: inPlace
   affinity:
     enablePodAntiAffinity: true
     podAntiAffinityType: required
     topologyKey: kubernetes.io/hostname
+  certificates:
+    clientCASecret: immich-tls
+    replicationTLSSecret: immich-replication-tls
+    serverCASecret: immich-tls
+    serverTLSSecret: immich-tls
+  storage:
+    size: 4Gi
+    storageClass: longhorn-scratch
   bootstrap:
     initdb:
       database: immich
@@ -17,13 +33,6 @@ spec:
       owner: immich
       secret:
         name: immich-postgres-app
-  certificates:
-    clientCASecret: immich-tls
-    replicationTLSSecret: immich-replication-tls
-    serverCASecret: immich-tls
-    serverTLSSecret: immich-tls
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
-  instances: 2
   managed:
     roles:
       - name: immich
@@ -73,12 +82,3 @@ spec:
       dataDurability: preferred
       method: any
       number: 1
-  primaryUpdateMethod: switchover
-  resources:
-    requests:
-      cpu: 25m
-      memory: 640Mi
-  resourcesUpdateStrategy: inPlace
-  storage:
-    size: 4Gi
-    storageClass: longhorn-scratch

@@ -1,33 +1,22 @@
+---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
   name: pod-no-extra-privileges
 spec:
-  failurePolicy: Ignore
-  matchConstraints:
-    resourceRules:
-      - apiGroups: [""]
-        apiVersions: [v1]
-        operations: [CREATE]
-        resources: [pods]
-  reinvocationPolicy: IfNeeded
   variables:
     # Containers that ask for more rights keep what they set.
     - name: containers
       expression: >-
-        (object.spec.containers + object.spec.?initContainers.orValue([]))
-        .filter(c, !c.?securityContext.privileged.orValue(false))
-        .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
+        (object.spec.containers + object.spec.?initContainers.orValue([])) .filter(c, !c.?securityContext.privileged.orValue(false)) .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
     - name: escalation
       expression: >-
-        variables.containers
-        .filter(c, !c.?securityContext.allowPrivilegeEscalation.hasValue())
-        .map(c, c.name)
+        variables.containers .filter(c, !c.?securityContext.allowPrivilegeEscalation.hasValue()) .map(c, c.name)
     - name: capabilities
       expression: >-
-        variables.containers
-        .filter(c, !c.?securityContext.capabilities.drop.hasValue())
-        .map(c, c.name)
+        variables.containers .filter(c, !c.?securityContext.capabilities.drop.hasValue()) .map(c, c.name)
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
   mutations:
     - patchType: ApplyConfiguration
       applyConfiguration:
@@ -66,37 +55,31 @@ spec:
               drop: ["ALL"]
             }
           })
+  matchConstraints:
+    resourceRules:
+      - resources: [pods]
+        apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
   name: pod-read-only-root-filesystem
 spec:
-  failurePolicy: Ignore
-  matchConstraints:
-    resourceRules:
-      - apiGroups: [""]
-        apiVersions: [v1]
-        operations: [CREATE]
-        resources: [pods]
-  reinvocationPolicy: IfNeeded
   variables:
     # Containers that ask for more rights keep what they set.
     - name: containers
       expression: >-
-        (object.spec.containers + object.spec.?initContainers.orValue([]))
-        .filter(c, !c.?securityContext.privileged.orValue(false))
-        .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
+        (object.spec.containers + object.spec.?initContainers.orValue([])) .filter(c, !c.?securityContext.privileged.orValue(false)) .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
     - name: rootfs
       expression: >-
-        variables.containers
-        .filter(c, !c.?securityContext.readOnlyRootFilesystem.hasValue())
-        .map(c, c.name)
+        variables.containers .filter(c, !c.?securityContext.readOnlyRootFilesystem.hasValue()) .map(c, c.name)
     - name: tmp
       expression: >-
-        variables.containers
-        .filter(c, c.name in variables.rootfs && !c.?volumeMounts.orValue([]).exists(m, m.mountPath == '/tmp'))
-        .map(c, c.name)
+        variables.containers .filter(c, c.name in variables.rootfs && !c.?volumeMounts.orValue([]).exists(m, m.mountPath == '/tmp')) .map(c, c.name)
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
   mutations:
     - patchType: ApplyConfiguration
       applyConfiguration:
@@ -129,35 +112,31 @@ spec:
               })
             }
           }
+  matchConstraints:
+    resourceRules:
+      - resources: [pods]
+        apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
   name: pod-seccomp-runtime-default
 spec:
-  failurePolicy: Ignore
-  matchConstraints:
-    resourceRules:
-      - apiGroups: [""]
-        apiVersions: [v1]
-        operations: [CREATE]
-        resources: [pods]
-  matchConditions:
-    - name: pod-leaves-it-unset
-      expression: "!object.spec.?securityContext.seccompProfile.hasValue()"
-  reinvocationPolicy: IfNeeded
   variables:
     # Containers that ask for more rights keep what they set.
     - name: containers
       expression: >-
-        (object.spec.containers + object.spec.?initContainers.orValue([]))
-        .filter(c, !c.?securityContext.privileged.orValue(false))
-        .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
+        (object.spec.containers + object.spec.?initContainers.orValue([])) .filter(c, !c.?securityContext.privileged.orValue(false)) .filter(c, !c.?securityContext.allowPrivilegeEscalation.orValue(false))
     - name: seccomp
       expression: >-
-        variables.containers
-        .filter(c, !c.?securityContext.seccompProfile.hasValue())
-        .map(c, c.name)
+        variables.containers .filter(c, !c.?securityContext.seccompProfile.hasValue()) .map(c, c.name)
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  matchConditions:
+    - name: pod-leaves-it-unset
+      expression: "!object.spec.?securityContext.seccompProfile.hasValue()"
   mutations:
     - patchType: ApplyConfiguration
       applyConfiguration:
@@ -174,3 +153,9 @@ spec:
               })
             }
           }
+  matchConstraints:
+    resourceRules:
+      - resources: [pods]
+        apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]

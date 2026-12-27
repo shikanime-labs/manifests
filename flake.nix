@@ -153,13 +153,11 @@
             ];
             shells.default = {
               imports = [
+                devlib.devenvModules.alchemy
                 devlib.devenvModules.git
-                devlib.devenvModules.javascript
                 devlib.devenvModules.nix
                 devlib.devenvModules.shell
               ];
-
-              gitignore.content = [ ".alchemy/" ];
 
               languages.lua.enable = true;
 

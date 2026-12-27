@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: whisparr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -31,10 +35,6 @@ spec:
                 secretKeyRef:
                   name: whisparr-postgres-app
                   key: username
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
       volumes:
         - name: postgres-tls
           secret:

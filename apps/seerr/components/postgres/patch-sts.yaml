@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: seerr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: DB_TYPE
               value: postgres
@@ -33,10 +37,6 @@ spec:
                 secretKeyRef:
                   name: seerr-postgres-app
                   key: database
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
       volumes:
         - name: postgres-tls
           secret:

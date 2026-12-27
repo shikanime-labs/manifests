@@ -4,17 +4,17 @@ metadata:
   name: inference-normalize
   namespace: shikanime
 spec:
+  type: JSONPatch
   targetRef:
     name: inference
     group: gateway.networking.k8s.io
     kind: Gateway
-  type: JSONPatch
   # Envoy decides on a retry before the Gateway's own filters see the response,
   # so the filters go in each cluster: one patch per AIGatewayRoute rule, with
   # the scripts of its providers. Responses go through them from the bottom up.
   jsonPatches:
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/anthropic/rule/0
+    - name: httproute/shikanime/anthropic/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -47,8 +47,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/anthropic/rule/1
+    - name: httproute/shikanime/anthropic/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -81,8 +81,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/anthropic/rule/2
+    - name: httproute/shikanime/anthropic/rule/2
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -115,8 +115,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/anthropic/rule/3
+    - name: httproute/shikanime/anthropic/rule/3
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -149,8 +149,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/deepseek/rule/0
+    - name: httproute/shikanime/deepseek/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -183,8 +183,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/deepseek/rule/1
+    - name: httproute/shikanime/deepseek/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -212,8 +212,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/default/rule/0
+    - name: httproute/shikanime/default/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -241,42 +241,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/google/rule/0
-      operation:
-        op: add
-        path: /typed_extension_protocol_options
-        value:
-          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
-            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
-            explicit_http_config:
-              http_protocol_options: {}
-            http_filters:
-              - name: envoy.filters.http.lua/format
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/google
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/nous
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/openrouter
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.upstream_codec
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/google/rule/1
+    - name: httproute/shikanime/google/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -309,8 +275,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/google/rule/2
+    - name: httproute/shikanime/google/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -343,8 +309,42 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/meta/rule/0
+    - name: httproute/shikanime/google/rule/2
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      operation:
+        op: add
+        path: /typed_extension_protocol_options
+        value:
+          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+            explicit_http_config:
+              http_protocol_options: {}
+            http_filters:
+              - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/google
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/nous
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/openrouter
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.upstream_codec
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
+    - name: httproute/shikanime/meta/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -372,8 +372,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/meta/rule/1
+    - name: httproute/shikanime/meta/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -401,8 +401,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/meta/rule/2
+    - name: httproute/shikanime/meta/rule/2
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -430,8 +430,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/mistral/rule/0
+    - name: httproute/shikanime/mistral/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -464,8 +464,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/mistral/rule/1
+    - name: httproute/shikanime/mistral/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -503,8 +503,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/moonshot/rule/0
+    - name: httproute/shikanime/moonshot/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -532,42 +532,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/openai/rule/0
-      operation:
-        op: add
-        path: /typed_extension_protocol_options
-        value:
-          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
-            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
-            explicit_http_config:
-              http_protocol_options: {}
-            http_filters:
-              - name: envoy.filters.http.lua/format
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/nous
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/openai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/openrouter
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.upstream_codec
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/openai/rule/1
+    - name: httproute/shikanime/openai/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -600,8 +566,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/openai/rule/2
+    - name: httproute/shikanime/openai/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -634,8 +600,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/openai/rule/3
+    - name: httproute/shikanime/openai/rule/2
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -668,8 +634,42 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/openai/rule/4
+    - name: httproute/shikanime/openai/rule/3
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      operation:
+        op: add
+        path: /typed_extension_protocol_options
+        value:
+          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+            explicit_http_config:
+              http_protocol_options: {}
+            http_filters:
+              - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/nous
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/openai
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/openrouter
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.upstream_codec
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
+    - name: httproute/shikanime/openai/rule/4
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -692,8 +692,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/qwen/rule/0
+    - name: httproute/shikanime/qwen/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -716,52 +716,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/shikanime/rule/0
-      operation:
-        op: add
-        path: /typed_extension_protocol_options
-        value:
-          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
-            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
-            explicit_http_config:
-              http_protocol_options: {}
-            http_filters:
-              - name: envoy.filters.http.lua/busy
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/format
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/mistral
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/nous
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/openrouter
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/z-ai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.upstream_codec
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/shikanime/rule/1
+    - name: httproute/shikanime/shikanime/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -804,8 +760,52 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/z-ai/rule/0
+    - name: httproute/shikanime/shikanime/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      operation:
+        op: add
+        path: /typed_extension_protocol_options
+        value:
+          envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+            "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+            explicit_http_config:
+              http_protocol_options: {}
+            http_filters:
+              - name: envoy.filters.http.lua/busy
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/mistral
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/nous
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/openrouter
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/z-ai
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.upstream_codec
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
+    - name: httproute/shikanime/z-ai/rule/0
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
@@ -843,8 +843,8 @@ spec:
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
-    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
-      name: httproute/shikanime/z-ai/rule/1
+    - name: httproute/shikanime/z-ai/rule/1
+      type: type.googleapis.com/envoy.config.cluster.v3.Cluster
       operation:
         op: add
         path: /typed_extension_protocol_options
