@@ -175,7 +175,6 @@
                 pkgs.gcx
                 pkgs.grafanactl
                 pkgs.kubectl
-                pkgs.kubevirt
                 pkgs.kubernetes-helm
                 pkgs.kustomize
                 pkgs.prometheus-alertmanager

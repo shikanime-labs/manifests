@@ -49,28 +49,18 @@ Most operators in `infrastructure/<operator>/` are Flux `HelmRelease`
 optional `vpa.yaml` and a `components/monitoring/` block. Observed
 trees: `cert-manager`, `longhorn`, `gatekeeper`, `envoy-gateway`,
 `envoy-ai-gateway`, `tailscale`, `trust-manager`, `victoria-metrics`,
-`grafana-operator`, `kubevirt`.
+`grafana-operator`.
 
 A multi-chart operator merges its charts into one multi-doc `hr.yaml`
 and deploys into a matching `<operator>-system` namespace via
 `targetNamespace` (e.g. `infrastructure/envoy/` →
 `envoy-gateway-system`).
 
-KubeVirt is the documented exception: it has no official Helm chart, so
-it uses the upstream operator + CR manifest pair instead of the
-`HelmRelease` pattern
-(`infrastructure/kubevirt/base/kustomization.yaml` pulls the operator
-YAML from the release URL and adds local `netpol.yaml` + `vpa.yaml`).
-KubeVirt requires `/dev/kvm` on every node that should run VMs (nested
-virt if nodes are themselves VMs), and the operator manifest already
-sets the `kubevirt-system` namespace to the `privileged` Pod Security
-Standard.
-
 ## Configs
 
 `configs/<area>/` holds shared resources that are not tied to a single
-app: storage classes, issuers, mutations, machine templates, recurring
-jobs. Observed: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
+app: storage classes, issuers, mutations, recurring
+jobs. Observed: `cert-manager`, `gatekeeper`, `longhorn`,
 `node-feature-discovery`, `tailscale`. Structure mirrors the app shape:
 `base/` for shared resources, `overlays/<cluster>/` for cluster-specific
 patches.

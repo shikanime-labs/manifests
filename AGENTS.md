@@ -21,8 +21,7 @@ provides** from **how operators are installed**. Conventions:
   base `ns.yaml`, `vpa.yaml`, and a `components/monitoring/` block.
 - `configs/` — Global, operator-dependent configuration that is NOT tied to a
   single app: storage classes, recurring jobs, issuers, trust bundles,
-  gatekeeper mutations, cluster-api machine templates. Consumed by
-  `infrastructure/` and `clusters/`.
+  gatekeeper mutations. Consumed by `infrastructure/` and `clusters/`.
 - `alchemy.run.ts` — Cloud resources outside the clusters, such as
   backup buckets, managed with Alchemy. Deployed by hand with
   `pnpm alchemy deploy`, not by Flux.
@@ -60,10 +59,10 @@ Nested examples:
 ### `configs/` (global operator-dependent config)
 
 - `configs/<area>/base/` — shared resources (StorageClass, recurring jobs,
-  issuers, mutations, machine templates)
+  issuers, mutations)
 - `configs/<area>/overlays/<cluster>/` — cluster-specific patches
 
-Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
+Examples: `cert-manager`, `gatekeeper`, `longhorn`,
 `node-feature-discovery`, `tailscale`.
 
 ### `clusters/` (entrypoints)
@@ -77,8 +76,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 ## Clusters
 
 - `nishir` — overlay: `tailnet`; components: amd-gpu-dra-driver,
-  autoscaler, cert-manager, cluster-api, descheduler, envoy-ai-gateway,
-  gatekeeper, intel-gpu-dra-driver, longhorn, monitoring, kubevirt,
+  autoscaler, cert-manager, descheduler, envoy-ai-gateway,
+  gatekeeper, intel-gpu-dra-driver, longhorn, monitoring,
   node-feature-discovery, tailscale, trust-manager
 - `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
 

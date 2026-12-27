@@ -56,7 +56,6 @@ before re-debugging the fix.
 | Signature | Cause | Fix |
 | --- | --- | --- |
 | `health check failed ... Deployment/x` while workload is a STS | `ks.yaml` health-check `kind` drift | fix the kind in the owning `ks.yaml` |
-| `health check failed ... VirtualMachine status 'InProgress'` | KubeVirt `RestartRequired` (see `kubevirt-restart-required-recovery`) | `virtctl restart <vm>` |
 | `status 'Failed'` on a StatefulSet, KS pinned at old revision | app pod crash-looping pins `lastAppliedRevision` | fix the config AND let the pod start once (delete the pod to pick up new Secret) — the KS will not advance while the target STS keeps failing |
 | `fatal ... errors loading the configuration` | bad config, still on old revision | fix config |
 | `fatal ... startup checks` + LDAP/SMTP/DNS timeouts | config PARSED; egress/DNS broken | test DNS/egress from a probe pod; check CoreDNS `forward` per-node resolvers |

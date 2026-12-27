@@ -4,9 +4,7 @@ resources:
 components:
   - ../../components/amd-gpu-dra-driver
   - ../../components/autoscaler
-  - ../../components/cdi
   - ../../components/cert-manager
-  - ../../components/cluster-api
   - ../../components/cnpg
   - ../../components/descheduler
   - ../../components/envoy-gateway
@@ -20,7 +18,6 @@ components:
   - ../../components/victoria-metrics
   - ../../components/victoria-logs
   - ../../components/grafana-operator
-  - ../../components/kubevirt
   - ../../components/node-feature-discovery
   - ../../components/tailscale
   - ../../components/trust-manager
