@@ -9,10 +9,13 @@ and vmagent.
 
 ## Layout
 
-- `base/` — Deployment (alembic-upgrade initContainer, health probes), Service
-  (:8000), HPA, VPA, netpol.
-- `components/monitoring/` — VMServiceScrape on /metrics.
-- `overlays/nishir/` — namespace, config.toml ConfigMap, SOPS env Secret,
-  monitoring component.
-- `overlays/nishir-tailnet/` — Tailscale Ingress, netpol patch admitting
-  tailscale-system, labels.
+- `base/` — Deployment (health probes), Service (:8000), HTTPRoutes,
+  NetworkPolicy, VPA.
+- `components/monitoring/` — scrape, alerts, dashboard, NetworkPolicy for
+  vmagent.
+- `components/postgres/` — the database in `honcho-postgres` over TLS, and the
+  init containers that migrate its schema and create the embedding indexes.
+- `overlays/nishir/` — Certificate, Gateway, both components, the `honcho-env`
+  Secret.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  `config.toml`.

@@ -4,8 +4,7 @@ Multi-protocol file server: a single-replica StatefulSet serving HTTP on :3923,
 with FTP/FTPS/SFTP layered on via components. Config comes from a ConfigMap
 (`config.conf`) plus a 512Mi config PVC; the nishir overlay mounts the
 media/share PVCs (archives, movies, music, ...) under /data. The NetworkPolicy
-admits HTTP, ftp-control, ftp data 12000-12099, ftps and sftp from
-`tailscale-system`.
+admits no other pod: clients come in through the Gateway.
 
 Auth is anonymous-first: the catch-alls strip `X-WEBAUTH-USER`/`X-Id-Token`,
 while the OIDC-gated `copyparty-sso` route (Envoy
@@ -13,13 +12,16 @@ session cookie or `/?h`) is where the gateway mints identity for members.
 
 ## Layout
 
-- `base/` — sts.yaml (:3923), svc.yaml (http), pvc.yaml (config 512Mi),
-  netpol.yaml, vpa.yaml.
-- `components/ftp/` — LoadBalancer Service `ftp` (21 + 12000-12099) and STS port
-  patch.
-- `components/{ftps,sftp,tls,zeroconf}/` — optional protocol/TLS/ zeroconf
-  patches.
-- `overlays/nishir/` — cluster CA cert, all components, data PVC mounts, 2.5GbE
-  node affinity.
-- `overlays/nishir-tailnet/` — Tailscale LB Gateway, config from
-  `copyparty/config.conf`.
+- `base/` — StatefulSet (:3923, 512Mi `config` volume), Service, HTTPRoutes,
+  NetworkPolicy, VPA.
+- `components/ftp/` — Service `ftp` (21, data 12000-12058) and its TCPRoutes.
+- `components/ftps/`, `components/sftp/` — ports 990 and 22 on that Service,
+  with their TCPRoutes.
+- `components/oidc/` — sign-in with Authelia at the gateway (SecurityPolicy) and
+  its callback route.
+- `components/tls/` — serving certificate on the web port.
+- `components/zeroconf/` — ports 5353 and 1900 for local discovery.
+- `overlays/nishir/` — Certificate, Gateway, all components, data volumes, node
+  affinity.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the settings from `copyparty/config.conf`.
