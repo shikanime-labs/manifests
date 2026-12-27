@@ -7,14 +7,9 @@ spec:
     spec:
       containers:
         - name: immich
-          securityContext:
-            allowPrivilegeEscalation: true
-            privileged: true
-          volumeMounts:
-            - name: dev-dri
-              mountPath: /dev/dri
-      volumes:
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
+          resources:
+            claims:
+              - name: gpu
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: immich-gpu

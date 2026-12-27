@@ -1,0 +1,8 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: rocm-k8s-gpu-dra-driver
+  namespace: flux-system
+spec:
+  url: https://rocm.github.io/k8s-gpu-dra-driver
+  interval: 1h

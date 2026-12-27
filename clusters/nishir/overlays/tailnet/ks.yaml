@@ -461,6 +461,7 @@ spec:
     - name: apps-immich-ml
     - name: apps-immich-valkey
     - name: apps-postgres-immich
+    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -568,6 +569,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
@@ -2304,6 +2306,8 @@ metadata:
   name: apps-whisper-cpp
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infrastructure-amd-gpu-dra-driver
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
