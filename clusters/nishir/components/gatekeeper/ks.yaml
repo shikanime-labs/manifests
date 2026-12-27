@@ -37,7 +37,6 @@ spec:
       name: sops-age
   deletionPolicy: Orphan
   dependsOn:
-    - name: gatekeeper-library
     - name: infrastructure-gatekeeper
   interval: 10m
   path: ./configs/gatekeeper/overlays/nishir
