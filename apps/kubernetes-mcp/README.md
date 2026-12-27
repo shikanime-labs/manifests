@@ -10,3 +10,11 @@ vmagent on the metrics port.
 
 It serves HTTPS with a certificate from the cluster CA, which the gateway
 checks. It can't ask for a client certificate.
+
+## Layout
+
+- `base/` — Deployment, Service, ServiceAccount and its ClusterRole,
+  NetworkPolicy, VPA.
+- `components/monitoring/` — scrape, alerts, NetworkPolicy for vmagent.
+- `components/tls/` — serving certificate.
+- `overlays/nishir/` — Certificate, both components.

@@ -5,12 +5,12 @@ polling `GITEA_URL` (forgejo.shikanime.svc.cluster.local) into the
 `infinity-blackmirror` organization, with `AUTO_MIRROR_REPOS`,
 `MIRROR_ISSUES`/`LABELS`/`MILESTONES`/`PULL_REQUESTS`/`RELEASES`/`WIKI` and
 friends enabled. Serves a small web UI on :80 (pod port 4321) and stores state
-on a 2Gi PVC; the NetworkPolicy admits HTTP only from `tailscale-system`.
+on the 16Gi `data` volume.
 
 ## Layout
 
-- `base/` — sts.yaml (mirror env, :4321), svc.yaml (http :80), pvc.yaml (2Gi),
-  netpol.yaml, vpa.yaml.
-- `overlays/nishir/` — PVC patch only.
-- `overlays/nishir-tailnet/` — Tailscale Ingress, netpol/sts patches (Tailscale
-  header auth, `BETTER_AUTH_*`), secretGenerator from `gitea-mirror/.enc.env`.
+- `base/` — StatefulSet (:4321), Service (:80), HTTPRoutes, VPA.
+- `components/forgejo/` — the address of Forgejo and the mirror settings.
+- `overlays/nishir/` — Certificate, Gateway, forgejo component.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the `gitea-mirror-env` Secret.
