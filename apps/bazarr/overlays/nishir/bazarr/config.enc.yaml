@@ -147,7 +147,7 @@ whisperai:
   endpoint: http://127.0.0.1:9000
   loglevel: INFO
   pass_video_name: false
-  response: 5
+  response: 60
   timeout: 3600
 radarr:
   apikey: ENC[AES256_GCM,data:bAEw5Y1Pcy2jS3LKPExGF+ceEdMfBanSwrQaNg1pTAA=,iv:nj7uLmxIqGQ0g8GBLny23Nkc89W8GussqrdaJibrh0g=,tag:oGmLJqMRSwJErPxEkJ7pHA==,type:str]
@@ -288,6 +288,7 @@ general:
     - supersubtitles
     - titrari
     - tvsubtitles
+    - whisperai
     - wizdom
     - yavkanet
     - yifysubtitles
@@ -340,8 +341,8 @@ general:
 sops:
   version: 3.13.1
   encrypted_regex: ^(apikey|api_key|password|token|cookies|passkey|flask_secret_key|encryption_key|hashed_password|anti_captcha_key|gemini_key)$
-  lastmodified: "2026-08-01T11:24:42Z"
-  mac: ENC[AES256_GCM,data:rggbp4KCLvaogwOIALWbdbmH/gEih2nnai2xoLigO03qmcYroNEgY+GbWK5yhNMMGi37T14sQjLWbqoI6k4RWEkCMUmfbpOKIlN7lYnQbnTolrRZ6rWIhA3+YNyh8KFa+ke2EIjTuZ023xGo1DJp0qoMpjcvD8F+/OHOfNC5qgs=,iv:UG1h27j05JKpnvhS1pCH2DQG4BpoYvau/KsTJ4eY1Lg=,tag:svFPURR4bIeKpfJTXk9G4A==,type:str]
+  lastmodified: "2026-12-27T19:52:54Z"
+  mac: ENC[AES256_GCM,data:MyLPP8O4TaPAYgH/pRYxViWXs5aNlWwx4elIvEJ4A+WsRXTJdrZpQkGVjRNKcwxz5QBEqYkpf5HDUpX3wppfFaeMPboehYcpjYFt3tO/MDqQajqUIW0ayPmTnylkt+B0koWAZbawKTgL8gaO9M+d5rqx+VcI/ytrfmQzGvUYhHk=,iv:kqKefVvUH3ciWWISbKMnsrrSPfh5RnyROi+98hmv3zo=,tag:0wB1PiqaiRV6iIhukmyOWA==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
