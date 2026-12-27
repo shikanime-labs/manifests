@@ -212,23 +212,3 @@ spec:
   parameters:
     allowedProfiles:
       - RuntimeDefault
----
-apiVersion: constraints.gatekeeper.sh/v1beta1
-kind: K8sReplicaLimits
-metadata:
-  name: valkey-replicas
-spec:
-  enforcementAction: dryrun
-  match:
-    kinds:
-      - apiGroups:
-          - hyperspike.io
-        kinds:
-          - Valkey
-    namespaces:
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    ranges:
-      - min_replicas: 1
-        max_replicas: 9
