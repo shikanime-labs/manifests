@@ -8,7 +8,6 @@ spec:
       containers:
         - name: sonarr
           volumeMounts:
-            # Imports are hardlinks only within a single mount.
             - name: shows-data
               mountPath: /media/sonarr
           envFrom:

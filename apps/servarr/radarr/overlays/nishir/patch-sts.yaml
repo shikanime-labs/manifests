@@ -8,7 +8,6 @@ spec:
       containers:
         - name: radarr
           volumeMounts:
-            # Imports are hardlinks only within a single mount.
             - name: movies-data
               mountPath: /media/radarr
           envFrom:
