@@ -2241,8 +2241,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-immich
-    - name: apps-jellyfin
+    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
     - name: infrastructure-victoria-metrics

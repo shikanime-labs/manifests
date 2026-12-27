@@ -5,6 +5,11 @@ metadata:
 spec:
   template:
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: tulvash
+      resourceClaims:
+        - name: gpu
+          resourceClaimName: gpu-tulvash
       containers:
         - name: jellyfin
           volumeMounts:

@@ -7,6 +7,9 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: kirvesh
+      resourceClaims:
+        - name: gpu
+          resourceClaimName: gpu-kirvesh
       containers:
         - name: immich
           env:

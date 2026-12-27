@@ -2,10 +2,10 @@
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
 one `llama-server` router on each of `tulvash` and `kirvesh` (Radeon 780M).
-Each is its own StatefulSet, because it shares a GPU with another app: AMD's
-DRA driver hands out whole GPUs, and pods share one only by naming the same
-ResourceClaim, which ties them to one node. On `tulvash` that is Jellyfin's
-`jellyfin-gpu`, on `kirvesh` Immich's `immich-gpu`. The Strix Halo
+Each is its own StatefulSet, because a pod shares a GPU only by naming the
+same ResourceClaim, and a claim belongs to one node: `gpu-tulvash`, shared with
+Jellyfin, and `gpu-kirvesh`, shared with Immich. Both claims are in
+`clusters/nishir/base/`. The Strix Halo
 nodes are left to `apps/gufo/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
