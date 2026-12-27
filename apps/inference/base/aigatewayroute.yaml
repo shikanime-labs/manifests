@@ -470,6 +470,40 @@ spec:
         - name: openrouter
           priority: 5
           modelNameOverride: ~z-ai/glm-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/free-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        # One entry, because Envoy ignores priorities between entries of the same
+        # provider. OpenRouter tries the models in order.
+        - name: openrouter
+          priority: 0
+          modelNameOverride: z-ai/glm-5.3:free
+          bodyMutation:
+            set:
+              - path: models
+                value: |-
+                  [
+                    "z-ai/glm-5.3:free",
+                    "nvidia/nemotron-3.5-super-vl:free",
+                    "prime-intellect/intellect-4:free"
+                  ]
+        # Nous refuses this model without a client and a user tag.
+        - name: nous
+          priority: 1
+          modelNameOverride: upstage/solar-mini-4-5:free
+          bodyMutation:
+            set:
+              - path: tags
+                value: '["client=nishir", "user=nishir"]'
+        - name: gufo
+          priority: 2
+          modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
