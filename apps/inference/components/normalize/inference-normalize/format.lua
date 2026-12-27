@@ -57,16 +57,16 @@ end
 
 -- Clients such as Hermes choose their recovery by the words in these messages.
 local MESSAGES = {
-  ["401"] = "Access to this model was denied.",
-  ["402"] = "Credits exhausted for this model.",
-  ["403"] = "Access to this model was denied.",
-  ["404"] = "The requested model or endpoint was not found.",
-  ["408"] = "The request timed out.",
-  ["413"] = "Payload too large.",
-  ["429"] = "Rate limit reached. Try again later."
+  ["401"] = "You don't have access to this model.",
+  ["402"] = "There are no credits left for this model.",
+  ["403"] = "You don't have access to this model.",
+  ["404"] = "We couldn't find this model or endpoint.",
+  ["408"] = "The model took too long to answer. Please try again.",
+  ["413"] = "This request is too large.",
+  ["429"] = "You have reached the rate limit for this model. Please try again later."
 }
-local INVALID = "The request was refused because it is not valid for this model."
-local UNAVAILABLE = "The model is temporarily unavailable. Try again later."
+local INVALID = "This model can't accept the request because part of it isn't valid."
+local UNAVAILABLE = "This model is temporarily unavailable. Please try again later."
 
 local TYPES = {
   ["401"] = "authentication_error",
@@ -80,45 +80,45 @@ local CODES = { ["402"] = "insufficient_quota", ["429"] = "rate_limit_exceeded" 
 -- Lua patterns, matched in this order against the provider's lowercase error.
 local KNOWN = {
   {
-    message = "The request was blocked by a content_filter.",
+    message = "This request was blocked by the content filter.",
     code = "content_filter",
     "content_filter", "content policy", "content exists risk", "due to safety",
     "flagged", "unsafe or sensitive", "usage policies"
   },
   {
-    message = "The signature of a thinking block is not valid.",
+    message = "The signature of a thinking block isn't valid.",
     "thinking.*signature", "signature.*thinking", "thinking.*cannot be modified"
   },
   {
-    message = "Unsupported parameter",
+    message = "This model doesn't support ",
     code = "unsupported_parameter",
     "extra inputs are not permitted", "unknown name", "unknown.parameter",
     "unrecognized request argument", "unsupported.parameter"
   },
   {
-    message = "Tool message content must be a string.",
+    message = "For this model, tool message content must be a string.",
     "expected string, got array", "expected string, got list", "text is not set",
     "tool content must be a string", "tool message content must be a string",
     "tool message must be a string"
   },
   {
-    message = "Image too large.",
+    message = "This image is too large for the model.",
     code = "image_too_large",
     "image dimensions exceed", "image exceeds", "image size exceeds", "image.too.large"
   },
   {
-    message = "Model not found with support for tool use.",
+    message = "We couldn't find a version of this model that supports tools.",
     code = "model_not_found",
     "support tool use"
   },
   {
-    message = "Model not found.",
+    message = "We couldn't find this model.",
     code = "model_not_found",
     "model.not.found", "model.*does not exist", "no such model", "not a valid model",
     "unknown model", "unsupported model"
   },
   {
-    message = "No endpoints available matching your data policy.",
+    message = "There are no endpoints available matching your data policy for this model.",
     "matching your data policy", "matching your guardrail"
   }
 }
@@ -160,16 +160,16 @@ local function overflow_message(s)
     prompt = tonumber(input) + (tonumber(tools) or 0)
   end
   if not limit then
-    return "prompt is too long: it exceeds this model's maximum context length."
+    return "The prompt is too long for this model's maximum context length."
   end
   local message = string.format("this model's maximum context length is %d tokens", limit)
   if not prompt then
-    return "prompt is too long: " .. message .. "."
+    return "The prompt is too long: " .. message .. "."
   elseif prompt < limit then
-    return string.format("max_tokens is too large: %s and the prompt has %d, available_tokens: %d",
+    return string.format("The max_tokens value is too large: %s and the prompt uses %d (available_tokens: %d).",
       message, prompt, limit - prompt)
   end
-  return string.format("prompt is too long: %d tokens > %d maximum", prompt, limit)
+  return string.format("The prompt is too long: it has %d tokens, but %s.", prompt, message)
 end
 
 local function text(value)
@@ -207,7 +207,7 @@ local function describe(status, said, param)
   local s = string.lower(said)
   if status == "429" then
     if string.find(s, "overloaded") or string.find(s, "at capacity") then
-      return "The model is overloaded. Try again later."
+      return "This model is overloaded right now. Please try again later."
     end
     local reset = string.match(s, "resets? at %d[%d:%-t ]*%d") or string.match(s, "resets? in %d+%.?%d* ?%a+")
     return MESSAGES[status] .. (reset and " It " .. string.gsub(reset, "^resets?", "resets") .. "." or "")
@@ -220,7 +220,7 @@ local function describe(status, said, param)
         return known.message, known.code
       end
       param = param or string.match(said, "['\"`]([%w_%.]+)\\?['\"`]")
-      return known.message .. (param and ": '" .. param .. "'." or "."), known.code
+      return known.message .. (param and "the '" .. param .. "' parameter." or "one of the parameters in this request."), known.code
     end
   end
   if first(OVERFLOWS, s) then
@@ -229,13 +229,13 @@ local function describe(status, said, param)
   local cap = string.match(s, "max_[%a_]*tokens.-less than or equal to (%d+)")
     or string.match(s, "max_[%a_]*tokens.-%[%d+, ?(%d+)%]")
   if cap then
-    return "max_tokens is too large: it must be at most " .. cap .. "."
+    return "max_tokens is too large for this model. It can be at most " .. cap .. "."
   elseif MESSAGES[status] then
     return MESSAGES[status]
   elseif tonumber(status) >= 500 then
     return UNAVAILABLE
   end
-  return INVALID .. (param and " Check '" .. param .. "'." or "")
+  return INVALID .. (param and " Please check '" .. param .. "'." or "")
 end
 
 function envoy_on_response(handle)
