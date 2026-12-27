@@ -10,6 +10,5 @@ string from the `uri` key of the `hakurei-app` Secret.
 
 Flux never deletes the `Cluster` or the virtual cluster, even when their manifests
 are removed. There are no backups yet. Deleting either by hand removes the volume
-claims. Longhorn
-keeps the volumes, but getting saved battles and characters back from them is
-manual.
+claims. Longhorn keeps the volumes, but getting saved battles and characters back
+from them is manual.

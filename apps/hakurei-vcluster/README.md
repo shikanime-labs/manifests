@@ -30,8 +30,8 @@ checked them. Pods in a `restricted` namespace inside must set their own securit
 context.
 
 vCluster applies a later change to its DNS settings inside, but not to the copy
-that its DNS pods read, the `coredns-x-kube-system-x-hakurei` ConfigMap on nishir.
-Check that ConfigMap after such a change.
+that its DNS pods read, the `coredns-x-kube-system-x-hakurei` ConfigMap on
+nishir. Check that ConfigMap after such a change.
 
 ## Access
 
