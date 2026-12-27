@@ -65,3 +65,7 @@ normally. hermes ships the value per conversation (`session_affinity_header`).
 The inference gateway sees that gateway as one provider. Hashing there instead
 would stop its fallback, because Envoy's hash picks the provider again on every
 retry.
+
+`--max-pending=0` turns Gufo's own queue off: a replica whose 4 sessions are all
+busy answers 429 at once. Gufo's gateway then tries the other replica, and when
+both are full the inference gateway goes on to the next provider.
