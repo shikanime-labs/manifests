@@ -8,12 +8,6 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: mautrix-googlechat
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: mautrix-googlechat
       ports:
         - port: postgres
   podSelector:

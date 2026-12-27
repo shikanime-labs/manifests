@@ -11,12 +11,6 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: honcho-deriver
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: honcho
       ports:
         - port: postgres
   podSelector:

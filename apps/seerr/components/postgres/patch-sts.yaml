@@ -12,6 +12,10 @@ spec:
               value: postgres
             - name: DB_HOST
               value: seerr-rw.shikanime-postgres.svc.cluster.local
+            - name: DB_SSL_CERT_FILE
+              value: /etc/ssl/postgres/tls.crt
+            - name: DB_SSL_KEY_FILE
+              value: /etc/ssl/postgres/tls.key
             - name: DB_USE_SSL
               value: "true"
             - name: DB_USER
@@ -29,3 +33,12 @@ spec:
                 secretKeyRef:
                   name: seerr-postgres-env
                   key: database
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: seerr-postgres-tls
+            defaultMode: 0440

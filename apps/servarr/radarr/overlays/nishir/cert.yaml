@@ -42,3 +42,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: radarr-postgres
+  namespace: shikanime
+spec:
+  commonName: radarr
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: radarr-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

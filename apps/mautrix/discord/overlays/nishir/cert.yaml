@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-discord
   namespace: shikanime
 spec:
-  commonName: mautrix-discord.i.shikanime.studio
+  commonName: discord.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-discord.i.shikanime.studio
+    - discord.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
@@ -15,3 +15,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-discord-postgres
+  namespace: shikanime
+spec:
+  commonName: mautrix-discord
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-discord-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

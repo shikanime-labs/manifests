@@ -8,6 +8,10 @@ spec:
       containers:
         - name: radarr
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
@@ -31,3 +35,12 @@ spec:
               value:
                 Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
                 Mode=VerifyFull
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: radarr-postgres-tls
+            defaultMode: 0440

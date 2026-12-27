@@ -10,13 +10,13 @@ components:
   - ../../components/monitoring
   - ../../components/postgres
   - ../../components/tls
+  - ../../components/valkey
 patches:
   - path: patch-deploy.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
         value:
-        - authelia.i.shikanime.studio
         - accounts.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
@@ -30,7 +30,7 @@ patches:
       - op: add
         path: /spec/hostnames
         value:
-        - authelia.i.shikanime.studio
+        - accounts.i.shikanime.studio
       - op: add
         path: /spec/parentRefs
         value:

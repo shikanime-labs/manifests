@@ -42,3 +42,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: prowlarr-postgres
+  namespace: shikanime
+spec:
+  commonName: prowlarr
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: prowlarr-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

@@ -8,6 +8,10 @@ spec:
       containers:
         - name: honcho
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -25,6 +29,10 @@ spec:
                   key: database
             - name: DB_CONNECTION_URI
               value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
       initContainers:
         - name: embedding-indexes
           image: honcho
@@ -67,6 +75,10 @@ spec:
                       )
                   print(f"halfvec({dims}) hnsw indexes present")
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -84,6 +96,10 @@ spec:
                   key: database
             - name: DB_CONNECTION_URI
               value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
         - name: alembic-upgrade
           image: honcho
           command:
@@ -94,6 +110,10 @@ spec:
             - secretRef:
                 name: honcho-env
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -111,3 +131,14 @@ spec:
                   key: database
             - name: DB_CONNECTION_URI
               value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      securityContext:
+        fsGroup: 101
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: honcho-postgres-tls
+            defaultMode: 0440

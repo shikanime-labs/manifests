@@ -8,6 +8,10 @@ spec:
       containers:
         - name: bazarr
           env:
+            - name: PGSSLCERT
+              value: /etc/ssl/postgres/tls.crt
+            - name: PGSSLKEY
+              value: /etc/ssl/postgres/tls.key
             - name: PGSSLMODE
               value: verify-full
             - name: PGSSLROOTCERT
@@ -31,3 +35,12 @@ spec:
                 secretKeyRef:
                   name: bazarr-postgres-env
                   key: database
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
+      volumes:
+        - name: postgres-tls
+          secret:
+            secretName: bazarr-postgres-tls
+            defaultMode: 0440

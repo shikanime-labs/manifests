@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-twitter
   namespace: shikanime
 spec:
-  commonName: mautrix-twitter.i.shikanime.studio
+  commonName: twitter.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-twitter.i.shikanime.studio
+    - twitter.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
@@ -15,3 +15,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-twitter-postgres
+  namespace: shikanime
+spec:
+  commonName: mautrix-twitter
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-twitter-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

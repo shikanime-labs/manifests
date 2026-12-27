@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-googlechat
   namespace: shikanime
 spec:
-  commonName: mautrix-googlechat.i.shikanime.studio
+  commonName: googlechat.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-googlechat.i.shikanime.studio
+    - googlechat.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
@@ -15,3 +15,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-googlechat-postgres
+  namespace: shikanime
+spec:
+  commonName: mautrix-googlechat
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-googlechat-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

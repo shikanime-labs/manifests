@@ -8,12 +8,6 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: mautrix-discord
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: shikanime-postgres
-          podSelector:
-            matchLabels:
-              cnpg.io/cluster: mautrix-discord
       ports:
         - port: postgres
   podSelector:

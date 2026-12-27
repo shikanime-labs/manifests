@@ -35,3 +35,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vaultwarden-postgres
+  namespace: shikanime
+spec:
+  commonName: vaultwarden
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: vaultwarden-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

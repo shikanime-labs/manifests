@@ -4,9 +4,9 @@ metadata:
   name: studio-shikanime-i-signal
   namespace: shikanime
 spec:
-  commonName: mautrix-signal.i.shikanime.studio
+  commonName: signal.matrix.i.shikanime.studio
   dnsNames:
-    - mautrix-signal.i.shikanime.studio
+    - signal.matrix.i.shikanime.studio
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
@@ -15,3 +15,19 @@ spec:
     - digital signature
     - key encipherment
     - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mautrix-signal-postgres
+  namespace: shikanime
+spec:
+  commonName: mautrix-signal
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: mautrix-signal-postgres-tls
+  usages:
+    - client auth
+    - digital signature
+    - key encipherment

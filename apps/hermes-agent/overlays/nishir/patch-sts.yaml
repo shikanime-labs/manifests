@@ -36,7 +36,7 @@ spec:
               value: https://synapse.shikanime.svc.cluster.local:8448
           resources:
             limits:
-              devic.es/gpu: 1
+              gpu.intel.com/i915: 1
           securityContext:
             seccompProfile:
               type: Localhost
