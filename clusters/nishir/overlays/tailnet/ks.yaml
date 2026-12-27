@@ -2293,6 +2293,8 @@ metadata:
   name: apps-gufo
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: infrastructure-amd-gpu-dra-driver
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet

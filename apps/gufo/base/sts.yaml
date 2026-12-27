@@ -64,11 +64,6 @@ spec:
             requests:
               memory: 112Gi
               cpu: 1554m
-          securityContext:
-            privileged: true
-            allowPrivilegeEscalation: true
-            seccompProfile:
-              type: Unconfined
           ports:
             - name: http
               containerPort: 8731
@@ -100,19 +95,6 @@ spec:
               mountPath: /home/gufo/.local/share/gufo/models
             - name: cache
               mountPath: /home/gufo/.cache
-            - name: dev-kfd
-              mountPath: /dev/kfd
-            - name: dev-dri
-              mountPath: /dev/dri
-      volumes:
-        - name: dev-kfd
-          hostPath:
-            type: CharDevice
-            path: /dev/kfd
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
   volumeClaimTemplates:
     - metadata:
         name: models
