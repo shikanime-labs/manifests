@@ -39,3 +39,17 @@ spec:
     leaderElection:
       enabled: true
     replicaCount: 2
+    volumeMounts:
+      manager:
+        - mountPath: /home/nonroot/.config
+          name: config
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+    volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: capi-operator-webhook-service-cert
+      - name: config
+        emptyDir: {}
