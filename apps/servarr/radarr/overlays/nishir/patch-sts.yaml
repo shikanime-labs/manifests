@@ -9,7 +9,7 @@ spec:
         - name: radarr
           volumeMounts:
             - name: movies-data
-              mountPath: /media/radarr
+              mountPath: /downloads/radarr
           envFrom:
             - secretRef:
                 name: radarr-env
