@@ -13,7 +13,7 @@ spec:
             - name: A2A_PUBLIC_URL
               value: https://a2a.automata.i.shikanime.studio
             - name: AGENT_BROWSER_ARGS
-              value: --use-angle=gl-egl
+              value: ""
             - name: EMAIL_AUTHSERV_ID
               value: mx.google.com
             - name: EMAIL_IMAP_HOST
@@ -34,9 +34,6 @@ spec:
               value: "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
             - name: MATRIX_HOMESERVER
               value: https://synapse.shikanime.svc.cluster.local:8448
-          resources:
-            limits:
-              gpu.intel.com/i915: 1
           securityContext:
             seccompProfile:
               type: Localhost
