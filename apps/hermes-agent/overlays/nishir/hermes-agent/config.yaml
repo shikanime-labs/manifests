@@ -288,8 +288,11 @@ platforms:
               not_equals: true
             - field: pull_request.mergeable
               not_equals: false
-            - field: pull_request.requested_reviewers
-              regex: '"login": "yorha-operator"'
+            - any:
+                - field: pull_request.requested_reviewers
+                  regex: '"login": "yorha-operator"'
+                - field: pull_request.requested_teams
+                  regex: '"slug": "core"'
             - field: sender.login
               in:
                 - shikanime
