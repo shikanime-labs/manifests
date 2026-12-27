@@ -1,18 +1,26 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: blocky-valkey
+  name: blocky
 spec:
   ingress:
     - from:
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime
+          podSelector:
             matchLabels:
               app.kubernetes.io/instance: blocky
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: valkey-operator-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: valkey-operator
       ports:
-        - port: valkey
+        - port: 6379
   podSelector:
     matchLabels:
-      app.kubernetes.io/instance: blocky-valkey
-      app.kubernetes.io/name: valkey
+      valkey.io/cluster: blocky
   policyTypes:
     - Ingress
