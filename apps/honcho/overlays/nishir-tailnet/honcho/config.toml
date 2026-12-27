@@ -154,6 +154,7 @@ MAX_TOKENS_LONG = 4000
 [summary.model_config]
 transport = "openai"
 model = "shikanime/flash-auto"
+thinking_effort = "low"
 
 [summary.model_config.overrides]
 base_url = "https://inference.i.shikanime.studio/v1"
