@@ -55,6 +55,7 @@ spec:
             - --model=nemochonk-nano-95b-a7b-q4
             - --served-model-name=nemochonk-nano-95b-a7b
             - --sessions=4
+            - --max-pending=0
             - --max-tokens=16384
             - --cache-ram-bytes=17179869184
             - --cache-disk=/home/gufo/.cache/prompt
