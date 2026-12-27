@@ -192,5 +192,8 @@ spec:
       - shikanime
     scope: Namespaced
   parameters:
+    allowedLocalhostFiles:
+      - browser.json
     allowedProfiles:
+      - Localhost
       - RuntimeDefault
