@@ -37,8 +37,13 @@ reserves this memory.
 
 The first start downloads about 60 GB into the `models` claim, at the revision
 that Gufo pins, and checks every file. The `cache` claim holds the prompt cache
-(64 GiB at most), so a conversation survives a restart. Both are mounted at the
+(256 GiB at most), so a conversation survives a restart. Both are mounted at the
 image user's default paths.
+
+The cache limit is larger than the claim's 128Gi. local-path doesn't enforce
+claim sizes, and a StatefulSet's claim templates can't be changed in place, so
+check the node's free disk space before raising the limit. At 64 GiB, prompts
+already in use filled the cache, and Gufo evicted new ones within seconds.
 
 ## Layout
 
