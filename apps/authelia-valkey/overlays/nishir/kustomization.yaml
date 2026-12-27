@@ -1,6 +1,12 @@
 resources:
   - ../../base
+configurations:
+  - namereference.yaml
 namespace: shikanime-valkey
+secretGenerator:
+  - name: authelia-valkey
+    envs:
+      - authelia-valkey/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: authelia
