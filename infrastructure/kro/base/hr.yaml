@@ -1,0 +1,35 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kro
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      version: 0.10.0
+      chart: kro
+      interval: 1h
+      sourceRef:
+        name: kro
+        kind: HelmRepository
+        namespace: flux-system
+  install:
+    crds: CreateReplace
+  interval: 10m
+  releaseName: kro
+  targetNamespace: kro-system
+  upgrade:
+    crds: CreateReplace
+  values:
+    config:
+      featureGates:
+        DeletionPolicy: true
+    deployment:
+      replicaCount: 2
+      resources:
+        limits: null
+        requests:
+          cpu: 10m
+          memory: 128Mi
+    rbac:
+      mode: aggregation
