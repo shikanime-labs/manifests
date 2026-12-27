@@ -54,18 +54,19 @@ Skills, plugins and the coder, designer and reviewer profiles come from
 `sks-selfupdate`. The webhooks need `sks-triage` and the other skills they name.
 Only the list of enabled plugins is in `config.yaml`.
 
-The image holds Hermes and its tools, so the pod has no init container. Hermes
-hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
-`hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
+Hermes hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in
+with `hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
 
 `HERMES_HOME` is `/var/hermes`. The commands Hermes runs get
 `/var/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
 mounted in its `.config`. Each profile's `home` is a link to that folder.
 
-A new claim needs `cron`, `logs`, `memories`, `sessions` and `home/.config`
-before the first start: `HERMES_MANAGED` stops Hermes from creating the first
-four, and Kubernetes would create the last one as root. They and the claim's
-own folder must belong to 65532, or Hermes refuses its control socket.
+On a new claim, two init containers prepare what Hermes needs to start: the
+owner of the claim's folder, the folders that `HERMES_MANAGED` stops Hermes from
+creating, a clone of `shikanime-labs/skills` in `home/skills` and the three
+profiles. On an existing claim they change nothing. Still missing on a new
+claim: `INFERENCE_API_KEY` in each profile's `.env`, the ponytail plugin, the
+cron jobs, the vault, and all sessions and memory, Matrix keys included.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.

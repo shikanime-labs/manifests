@@ -31,6 +31,48 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/hermes
+      initContainers:
+        - name: chown-data
+          image: hermes-agent
+          args:
+            - 65532:65532
+            - /var/hermes
+          command:
+            - chown
+          volumeMounts:
+            - name: data
+              mountPath: /var/hermes
+          securityContext:
+            capabilities:
+              add:
+                - CHOWN
+            runAsGroup: 0
+            runAsNonRoot: false
+            runAsUser: 0
+        - name: bootstrap
+          image: hermes-agent
+          args:
+            - |
+              cd /var/hermes
+              mkdir -p cron home/.config logs memories sessions
+              test -d home/skills || git clone https://github.com/shikanime-labs/skills home/skills
+              for profile in home/skills/profiles/*; do
+                name=$(basename "$profile")
+                if ! test -d "profiles/$name"; then
+                  hermes profile install --yes "$profile"
+                  rmdir "profiles/$name/home"
+                  ln -s ../../home "profiles/$name/home"
+                fi
+              done
+          command:
+            - bash
+            - -euc
+          env:
+            - name: HERMES_MANAGED
+              value: "true"
+          volumeMounts:
+            - name: data
+              mountPath: /var/hermes
       priorityClassName: shikanime-critical
       securityContext:
         runAsGroup: 65532
