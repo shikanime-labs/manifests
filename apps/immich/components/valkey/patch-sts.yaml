@@ -8,7 +8,8 @@ spec:
       containers:
         - name: immich
           env:
-            - name: REDIS_HOSTNAME
-              value: immich-valkey
-            - name: REDIS_PORT
-              value: "6379"
+            # {"host":"immich.shikanime-valkey.svc.cluster.local","port":6379,"socketTimeout":30000}
+            # Only this form takes a socketTimeout. Without it, Immich waits for
+            # minutes on a node that died instead of reconnecting.
+            - name: REDIS_URL
+              value: ioredis://eyJob3N0IjoiaW1taWNoLnNoaWthbmltZS12YWxrZXkuc3ZjLmNsdXN0ZXIubG9jYWwiLCJwb3J0Ijo2Mzc5LCJzb2NrZXRUaW1lb3V0IjozMDAwMH0=
