@@ -49,8 +49,15 @@ spec:
     kind: Instance
     scope: Namespaced
     types:
+      CredentialsReference:
+        kind: string | required=true enum="Secret"
+        name: string | required=true
       IngressRule:
         from: '[]Peer | required=true minItems=1'
+      IssuerReference:
+        group: string | required=true enum="cert-manager.io"
+        kind: string | required=true enum="ClusterIssuer"
+        name: string | required=true
       LabelSelector:
         matchLabels: map[string]string | required=true
       Peer:
@@ -66,7 +73,11 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
+      TLSConfig:
+        issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
+        mode: string | required=true enum="Mutual,Simple" description="Mutual requires a client certificate, Simple only encrypts"
     spec:
+      credentialsRef: CredentialsReference | required=true description="Login of the owner of the main database, in a Secret of type kubernetes.io/basic-auth"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       locale: string | default="en_US.utf8" immutable=true
       parameters: 'map[string]string | default={"max_slot_wal_keep_size":"128MB","max_wal_size":"256MB","wal_keep_size":"128MB"}'
@@ -75,9 +86,8 @@ spec:
         requests:
           cpu: string | default="25m"
           memory: string | default="128Mi"
-      secretRef:
-        name: string | required=true description="Login of the owner, of type kubernetes.io/basic-auth"
       serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-postgres reaches the primary"'
+      tls: TLSConfig | required=true
       volumeClaimTemplate:
         spec:
           resources:
@@ -128,8 +138,8 @@ spec:
             schema.metadata.name + "-rw.shikanime-postgres.svc.cluster.local"
             ]}
           issuerRef:
-            name: nishir
-            kind: ClusterIssuer
+            name: ${schema.spec.tls.issuerRef.name}
+            kind: ${schema.spec.tls.issuerRef.kind}
           secretName: ${schema.metadata.name}-tls
           secretTemplate:
             labels:
@@ -150,8 +160,8 @@ spec:
         spec:
           commonName: streaming_replica
           issuerRef:
-            name: nishir
-            kind: ClusterIssuer
+            name: ${schema.spec.tls.issuerRef.name}
+            kind: ${schema.spec.tls.issuerRef.kind}
           secretName: ${schema.metadata.name}-replication-tls
           secretTemplate:
             labels:
@@ -206,7 +216,7 @@ spec:
           postgresql:
             parameters: ${schema.spec.parameters}
             pg_hba:
-              - hostssl all all all scram-sha-256 clientcert=verify-full
+              - '${"hostssl all all all scram-sha-256" + (schema.spec.tls.mode == "Mutual" ? " clientcert=verify-full" : "")}'
               - host all all all reject
             synchronous:
               dataDurability: preferred
@@ -226,7 +236,7 @@ spec:
         apiVersion: v1
         kind: Secret
         metadata:
-          name: ${schema.spec.secretRef.name}
+          name: ${schema.spec.credentialsRef.name}
     - id: loginCopy
       template:
         apiVersion: v1
@@ -328,11 +338,14 @@ spec:
     group: postgres.shikanime.studio
     kind: User
     scope: Namespaced
+    types:
+      CredentialsReference:
+        kind: string | required=true enum="Secret"
+        name: string | required=true
     spec:
+      credentialsRef: CredentialsReference | required=true description="Login of the user, in a Secret of type kubernetes.io/basic-auth"
       instanceRef:
         name: string | required=true immutable=true
-      secretRef:
-        name: string | required=true description="Login of the user, of type kubernetes.io/basic-auth"
   resources:
     - id: postgresInstance
       externalRef:
@@ -345,7 +358,7 @@ spec:
         apiVersion: v1
         kind: Secret
         metadata:
-          name: ${schema.spec.secretRef.name}
+          name: ${schema.spec.credentialsRef.name}
     - id: loginCopy
       template:
         apiVersion: v1
@@ -389,8 +402,15 @@ spec:
     kind: Instance
     scope: Namespaced
     types:
+      CredentialsReference:
+        kind: string | required=true enum="Secret"
+        name: string | required=true
       IngressRule:
         from: '[]Peer | required=true minItems=1'
+      IssuerReference:
+        group: string | required=true enum="cert-manager.io"
+        kind: string | required=true enum="ClusterIssuer"
+        name: string | required=true
       LabelSelector:
         matchLabels: map[string]string | required=true
       Peer:
@@ -406,17 +426,19 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
+      TLSConfig:
+        issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
+        mode: string | required=true enum="Mutual,Simple" description="Mutual requires a client certificate, Simple only encrypts"
     spec:
+      credentialsRef: CredentialsReference | required=true description="Password of the default user, in the password key of a Secret"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       replicas: integer | default=2 minimum=2
       resources:
         requests:
           cpu: string | default="25m"
           memory: string | default="64Mi"
-      secretRef:
-        name: string | required=true description="Secret whose password key holds the password"
       serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-valkey reaches the primary"'
-      tls: boolean | default=false description="Encrypt connections and require a client certificate"
+      tls: TLSConfig | description="Connections are not encrypted without it"
       volumeClaimTemplate:
         spec:
           resources:
@@ -436,7 +458,7 @@ spec:
         apiVersion: v1
         kind: Secret
         metadata:
-          name: ${schema.spec.secretRef.name}
+          name: ${schema.spec.credentialsRef.name}
     - id: loginCopy
       template:
         apiVersion: v1
@@ -465,7 +487,7 @@ spec:
             requests:
               cpu: 10m
               memory: 32Mi
-          issuerRef: '${schema.spec.tls ? {"kind": "ClusterIssuer", "name": "nishir"} : omit()}'
+          issuerRef: '${has(schema.spec.tls) ? {"kind": schema.spec.tls.issuerRef.kind, "name": schema.spec.tls.issuerRef.name} : omit()}'
           networkPolicy:
             clients: '${schema.spec.ingress.map(r, r.from).flatten().map(p, dyn({"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": schema.metadata.namespace}}, "podSelector": p.podSelector}))}'
             enabled: true
@@ -489,8 +511,8 @@ spec:
             name: ${loginCopy.metadata.name}
           standalone: true
           storage: '${has(schema.spec.volumeClaimTemplate) ? {"spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": schema.spec.volumeClaimTemplate.spec.resources.requests.storage}}, "storageClassName": schema.spec.volumeClaimTemplate.spec.?storageClassName.orValue("longhorn-scratch")}} : omit()}'
-          tls: '${schema.spec.tls ? true : omit()}'
-          tlsClientAuth: '${schema.spec.tls ? {"mode": "Required"} : omit()}'
+          tls: '${has(schema.spec.tls) ? true : omit()}'
+          tlsClientAuth: '${has(schema.spec.tls) && schema.spec.tls.mode == "Mutual" ? {"mode": "Required"} : omit()}'
     - id: defaultService
       includeWhen:
         - ${size(schema.spec.serviceTemplates) == 0}
