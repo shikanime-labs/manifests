@@ -20,9 +20,9 @@ rules:
   - apiGroups:
       - shikanime.studio
     resources:
-      - postgreses
-      - postgreses/finalizers
-      - postgreses/status
+      - postgres
+      - postgres/finalizers
+      - postgres/status
     verbs:
       - get
       - list
