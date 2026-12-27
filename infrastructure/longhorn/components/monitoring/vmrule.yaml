@@ -97,6 +97,13 @@ spec:
           annotations:
             summary: "Longhorn Volume Backup Stalled"
             description: "Volume {{ $labels.volume }} has not completed a backup in {{ $value | humanizeDuration }}."
+        - alert: LonghornDailyBackupOverdue
+          expr: time() - max by (cronjob) (kube_cronjob_status_last_successful_time{namespace="longhorn-system",cronjob="daily-backup"}) > 30 * 3600
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Longhorn's {{ $labels.cronjob }} job last finished {{ $value | humanizeDuration }} ago. A volume whose backup hangs holds up the others."
         - alert: LonghornInstanceManagerCPUUsageWarning
           expr: (longhorn_instance_manager_cpu_usage_millicpu / longhorn_instance_manager_cpu_requests_millicpu) * 100 > 300
           for: 5m
