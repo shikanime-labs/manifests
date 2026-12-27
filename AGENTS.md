@@ -115,6 +115,9 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   app never restates them. A value the app sets
   itself wins: that is the escape hatch. Add the app's name to the matching
   check in `constraints.yaml` in the same PR
+- Namespace hardening: on nishir, Gatekeeper gives a namespace the `restricted`
+  Pod Security labels it doesn't set. A namespace that needs more sets its own
+  labels in `ns.yaml`
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`
 - TLS: opt-in via `apps/<app>/components/tls/` — Certificate from the cluster CA
   issuer, policy wiring, and listener/service patches; the cluster overlay
