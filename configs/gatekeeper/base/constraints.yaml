@@ -16,7 +16,6 @@ spec:
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
-            - gufo
             - llama-cpp
     namespaces:
       - shikanime
@@ -88,7 +87,6 @@ spec:
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
-            - gufo
             - llama-cpp
     namespaces:
       - shikanime
@@ -145,7 +143,6 @@ spec:
         - key: app.kubernetes.io/name
           operator: NotIn
           values:
-            - gufo
             - llama-cpp
     namespaces:
       - shikanime
@@ -209,12 +206,6 @@ spec:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/name
-          operator: NotIn
-          values:
-            - gufo
     namespaces:
       - shikanime
     scope: Namespaced
