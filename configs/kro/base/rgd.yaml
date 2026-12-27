@@ -19,6 +19,43 @@ spec:
       name: string | immutable=true description="Name of the database in Postgres. Defaults to metadata.name"
       owner: string | description="User that owns the database. Defaults to the main user of the instance"
       reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the database when this object is deleted"
+    status:
+      conditions:
+        - |-
+          ${runtime.newCondition({
+            type: 'Accepted',
+            status: runtime.condition(schema, 'GraphResolved').status,
+            reason: runtime.condition(schema, 'GraphResolved').reason,
+            message: runtime.condition(schema, 'GraphResolved').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Available',
+            status: database.?status.?applied.orValue(false) ? 'True' : 'False',
+            reason: database.?status.?applied.orValue(false) ? 'Available' : 'NotAvailable',
+            message: database.?status.?message.orValue("")
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Ready',
+            status: runtime.condition(schema, 'Ready').status,
+            reason: runtime.condition(schema, 'Ready').reason,
+            message: runtime.condition(schema, 'Ready').message
+          })}
+      observedGeneration: ${schema.metadata.generation}
+    additionalPrinterColumns:
+      - name: Instance
+        type: string
+        jsonPath: .spec.instanceRef.name
+      - name: Available
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Available")].status
+      - name: Ready
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Ready")].status
+      - name: Age
+        type: date
+        jsonPath: .metadata.creationTimestamp
   resources:
     - id: postgresInstance
       externalRef:
@@ -61,29 +98,35 @@ spec:
       ClientCertificate:
         secretName: string | required=true
       CredentialsReference:
-        kind: string | required=true enum="Secret"
+        kind: string | default="Secret" enum="Secret"
         name: string | required=true
       ImageCatalogReference:
+        apiGroup: string | default="postgresql.cnpg.io" enum="postgresql.cnpg.io"
         kind: string | default="ClusterImageCatalog" enum="ClusterImageCatalog"
         name: string | default="postgres"
+      DataSourceReference:
+        apiGroup: string | required=true enum="postgres.shikanime.studio"
+        kind: string | required=true enum="Instance"
+        name: string | required=true description="Instance whose backups are read. It can be gone, but can't have the same name as this one"
+        serverName: string | description="Folder of the backups, when the source has set backup.serverName"
+        targetTime: string | pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$" description="Moment to restore. Defaults to the latest one"
+      ExtensionImage:
+        name: string | required=true
       IngressRule:
         from: '[]Peer | required=true minItems=1'
       IssuerReference:
-        group: string | required=true enum="cert-manager.io"
+        group: string | default="cert-manager.io" enum="cert-manager.io"
         kind: string | required=true enum="ClusterIssuer"
         name: string | required=true
       LabelSelector:
-        matchLabels: map[string]string | required=true
+        matchExpressions: '[]LabelSelectorRequirement'
+        matchLabels: map[string]string
+      LabelSelectorRequirement:
+        key: string | required=true
+        operator: string | required=true enum="In,NotIn,Exists,DoesNotExist"
+        values: '[]string'
       Peer:
         podSelector: LabelSelector | required=true
-      Restore:
-        sourceRef: RestoreSourceReference | required=true
-        serverName: string | description="Folder of the backups, when the source has set backup.serverName"
-        targetTime: string | pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$" description="Moment to restore. Defaults to the latest one"
-      RestoreSourceReference:
-        group: string | required=true enum="postgres.shikanime.studio"
-        kind: string | required=true enum="Instance"
-        name: string | required=true description="Instance whose backups are read. It can be gone, but can't have the same name as this one"
       ServiceSelector:
         role: string | enum="primary,replica,any" default="primary" description="Instances behind the Service"
       ServiceTemplate:
@@ -95,17 +138,18 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
-      TLSClientAuth:
-        mode: string | required=true enum="Required,Optional" description="Whether clients must present a certificate"
       TLSConfig:
-        clientAuth: TLSClientAuth | required=true
+        clientCertificate: ClientCertificate | description="Issues a client certificate into this Secret, next to the instance"
         issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
+        validation: TLSValidation
+      TLSValidation:
+        mode: string | default="AllowValidOnly" enum="AllowValidOnly,AllowInsecureFallback" description="AllowInsecureFallback also accepts clients without a certificate"
     spec:
       backup: Backup
-      clientCertificate: ClientCertificate | description="Issues a client certificate for the owner into this Secret, next to the instance"
       credentialsRef: CredentialsReference | required=true description="Login of the owner of the main database, in a Secret of type kubernetes.io/basic-auth"
       database: string | immutable=true description="Name of the main database and of its owner. Defaults to metadata.name"
-      extensionImages: '[]string | default=[] description="Extensions to load from the image catalog. A Database then creates them"'
+      dataSourceRef: DataSourceReference | immutable=true description="Starts from the backups of another instance instead of empty. Needs the same version and database"
+      extensionImages: '[]ExtensionImage | default=[] description="Extensions to load from the image catalog. A Database then creates them"'
       icuLocale: string | immutable=true description="Needs localeProvider icu"
       imageCatalogRef: ImageCatalogReference | description="Images of each major version"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
@@ -115,14 +159,16 @@ spec:
       reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the servers and their data when this object is deleted"
       replicas: integer | default=2 minimum=2
       resources:
+        limits:
+          cpu: string
+          memory: string
         requests:
           cpu: string | default="25m"
           memory: string | default="128Mi"
-      restore: Restore | immutable=true description="Starts from the backups of another instance instead of empty. Needs the same version and database"
       serviceTemplates: '[]ServiceTemplate | default=[] description="Services to create in this namespace. Without any, <name>-postgres reaches the primary"'
       sharedPreloadLibraries: '[]string | default=[] description="Libraries to load when the servers start"'
       tls: TLSConfig | required=true
-      version: integer | default=19 minimum=18 maximum=19 description="Major version of Postgres. Raising it upgrades the servers and stops them meanwhile"
+      version: string | default="19" enum="18,19" description="Major version of Postgres. Raising it upgrades the servers and stops them meanwhile"
       volumeClaimTemplate:
         spec:
           resources:
@@ -130,18 +176,53 @@ spec:
               storage: string | default="1Gi"
           storageClassName: string | default="longhorn-scratch"
     status:
+      addresses: >-
+        ${(size(schema.spec.serviceTemplates) == 0
+        ? [schema.metadata.name + "-postgres"]
+        : schema.spec.serviceTemplates.map(s, s.metadata.name))
+        .map(n, {"type": "Hostname", "value": n + "." + schema.metadata.namespace + ".svc.cluster.local"})}
+      conditions:
+        - |-
+          ${runtime.newCondition({
+            type: 'Accepted',
+            status: runtime.condition(schema, 'GraphResolved').status,
+            reason: runtime.condition(schema, 'GraphResolved').reason,
+            message: runtime.condition(schema, 'GraphResolved').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Available',
+            status: runtime.condition(cluster, 'Ready').status == 'True' ? 'True' : 'False',
+            reason: runtime.condition(cluster, 'Ready').status == 'True' ? 'Available' : 'NotAvailable',
+            message: runtime.condition(cluster, 'Ready').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Ready',
+            status: runtime.condition(schema, 'Ready').status,
+            reason: runtime.condition(schema, 'Ready').reason,
+            message: runtime.condition(schema, 'Ready').message
+          })}
+      observedGeneration: ${schema.metadata.generation}
       readyReplicas: ${cluster.status.readyInstances}
       replicas: ${cluster.status.instances}
+      version: ${string(cluster.status.pgDataImageInfo.majorVersion)}
     additionalPrinterColumns:
-      - name: Ready
+      - name: Version
         type: string
-        jsonPath: .status.conditions[?(@.type=="Ready")].status
+        jsonPath: .status.version
+      - name: Address
+        type: string
+        jsonPath: .status.addresses[0].value
       - name: Replicas
         type: integer
         jsonPath: .status.replicas
       - name: Available
-        type: integer
-        jsonPath: .status.readyReplicas
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Available")].status
+      - name: Ready
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Ready")].status
       - name: Age
         type: date
         jsonPath: .metadata.creationTimestamp
@@ -211,7 +292,7 @@ spec:
             - key encipherment
     - id: clientCertificate
       includeWhen:
-        - ${has(schema.spec.clientCertificate)}
+        - ${has(schema.spec.tls.clientCertificate)}
       template:
         apiVersion: cert-manager.io/v1
         kind: Certificate
@@ -224,7 +305,7 @@ spec:
           issuerRef:
             name: ${schema.spec.tls.issuerRef.name}
             kind: ${schema.spec.tls.issuerRef.kind}
-          secretName: ${schema.spec.clientCertificate.secretName}
+          secretName: ${schema.spec.tls.clientCertificate.secretName}
           usages:
             - client auth
             - digital signature
@@ -249,7 +330,7 @@ spec:
             topologyKey: kubernetes.io/hostname
           bootstrap:
             initdb: >-
-              ${has(schema.spec.restore) ? omit() : {
+              ${has(schema.spec.dataSourceRef) ? omit() : {
               "database": schema.spec.?database.orValue(schema.metadata.name),
               ?"icuLocale": schema.spec.?icuLocale,
               ?"localeProvider": schema.spec.?localeProvider,
@@ -259,12 +340,12 @@ spec:
               "secret": {"name": loginCopy.metadata.name}
               }}
             recovery: >-
-              ${has(schema.spec.restore) ? {
+              ${has(schema.spec.dataSourceRef) ? {
               "database": schema.spec.?database.orValue(schema.metadata.name),
               "owner": schema.spec.?database.orValue(schema.metadata.name),
               "secret": {"name": loginCopy.metadata.name},
-              "source": schema.spec.restore.sourceRef.name,
-              ?"recoveryTarget": has(schema.spec.restore.targetTime) ? optional.of({"targetTime": string(schema.spec.restore.targetTime)}) : optional.none()
+              "source": schema.spec.dataSourceRef.name,
+              ?"recoveryTarget": has(schema.spec.dataSourceRef.targetTime) ? optional.of({"targetTime": string(schema.spec.dataSourceRef.targetTime)}) : optional.none()
               } : omit()}
           certificates:
             clientCASecret: ${schema.metadata.name}-tls
@@ -272,18 +353,18 @@ spec:
             serverCASecret: ${schema.metadata.name}-tls
             serverTLSSecret: ${schema.metadata.name}-tls
           externalClusters: >-
-            ${has(schema.spec.restore) ? [{
-            "name": schema.spec.restore.sourceRef.name,
+            ${has(schema.spec.dataSourceRef) ? [{
+            "name": schema.spec.dataSourceRef.name,
             "plugin": {
             "name": "barman-cloud.cloudnative-pg.io",
-            "parameters": {"barmanObjectName": "cnpg-backups", "serverName": schema.spec.restore.?serverName.orValue(schema.spec.restore.sourceRef.name)}
+            "parameters": {"barmanObjectName": "cnpg-backups", "serverName": schema.spec.dataSourceRef.?serverName.orValue(schema.spec.dataSourceRef.name)}
             }
             }] : omit()}
           imageCatalogRef:
-            apiGroup: postgresql.cnpg.io
-            kind: ClusterImageCatalog
+            apiGroup: ${schema.spec.imageCatalogRef.apiGroup}
+            kind: ${schema.spec.imageCatalogRef.kind}
             name: ${schema.spec.imageCatalogRef.name}
-            major: ${schema.spec.version}
+            major: ${int(schema.spec.version)}
           instances: ${schema.spec.replicas}
           managed:
             services:
@@ -295,10 +376,10 @@ spec:
               isWALArchiver: true
               parameters: '${{"barmanObjectName": "cnpg-backups", ?"serverName": schema.spec.?backup.?serverName}}'
           postgresql:
-            extensions: '${size(schema.spec.extensionImages) == 0 ? omit() : schema.spec.extensionImages.map(e, {"name": e})}'
+            extensions: '${size(schema.spec.extensionImages) == 0 ? omit() : schema.spec.extensionImages.map(e, {"name": e.name})}'
             parameters: ${schema.spec.parameters}
             pg_hba:
-              - '${"hostssl all all all scram-sha-256" + (schema.spec.tls.clientAuth.mode == "Required" ? " clientcert=verify-full" : "")}'
+              - '${"hostssl all all all scram-sha-256" + (schema.spec.tls.validation.mode == "AllowValidOnly" ? " clientcert=verify-full" : "")}'
               - host all all all reject
             shared_preload_libraries: '${size(schema.spec.sharedPreloadLibraries) == 0 ? omit() : schema.spec.sharedPreloadLibraries}'
             synchronous:
@@ -306,10 +387,7 @@ spec:
               method: any
               number: 1
           primaryUpdateMethod: switchover
-          resources:
-            requests:
-              cpu: ${schema.spec.resources.requests.cpu}
-              memory: ${schema.spec.resources.requests.memory}
+          resources: ${dyn(schema.spec.resources)}
           resourcesUpdateStrategy: inPlace
           storage:
             size: ${schema.spec.volumeClaimTemplate.spec.resources.requests.storage}
@@ -429,15 +507,53 @@ spec:
       ClientCertificate:
         secretName: string | required=true
       CredentialsReference:
-        kind: string | required=true enum="Secret"
+        kind: string | default="Secret" enum="Secret"
         name: string | required=true
     spec:
-      clientCertificate: ClientCertificate | description="Issues a client certificate for the user into this Secret, next to the user"
       credentialsRef: CredentialsReference | required=true description="Login of the user, in a Secret of type kubernetes.io/basic-auth"
       instanceRef:
         name: string | required=true immutable=true
       name: string | immutable=true description="Name of the user in Postgres. Defaults to metadata.name"
       reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the user when this object is deleted"
+      tls:
+        clientCertificate: ClientCertificate | description="Issues a client certificate for the user into this Secret, next to the user"
+    status:
+      conditions:
+        - |-
+          ${runtime.newCondition({
+            type: 'Accepted',
+            status: runtime.condition(schema, 'GraphResolved').status,
+            reason: runtime.condition(schema, 'GraphResolved').reason,
+            message: runtime.condition(schema, 'GraphResolved').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Available',
+            status: role.?status.?applied.orValue(false) ? 'True' : 'False',
+            reason: role.?status.?applied.orValue(false) ? 'Available' : 'NotAvailable',
+            message: role.?status.?message.orValue("")
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Ready',
+            status: runtime.condition(schema, 'Ready').status,
+            reason: runtime.condition(schema, 'Ready').reason,
+            message: runtime.condition(schema, 'Ready').message
+          })}
+      observedGeneration: ${schema.metadata.generation}
+    additionalPrinterColumns:
+      - name: Instance
+        type: string
+        jsonPath: .spec.instanceRef.name
+      - name: Available
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Available")].status
+      - name: Ready
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Ready")].status
+      - name: Age
+        type: date
+        jsonPath: .metadata.creationTimestamp
   resources:
     - id: postgresInstance
       externalRef:
@@ -447,7 +563,7 @@ spec:
           name: ${schema.spec.instanceRef.name}
     - id: clientCertificate
       includeWhen:
-        - ${has(schema.spec.clientCertificate)}
+        - ${has(schema.spec.tls) && has(schema.spec.tls.clientCertificate)}
       template:
         apiVersion: cert-manager.io/v1
         kind: Certificate
@@ -460,7 +576,7 @@ spec:
           issuerRef:
             name: ${postgresInstance.spec.tls.issuerRef.name}
             kind: ${postgresInstance.spec.tls.issuerRef.kind}
-          secretName: ${schema.spec.clientCertificate.secretName}
+          secretName: ${schema.spec.tls.clientCertificate.secretName}
           usages:
             - client auth
             - digital signature
@@ -518,16 +634,21 @@ spec:
       ClientCertificate:
         secretName: string | required=true
       CredentialsReference:
-        kind: string | required=true enum="Secret"
+        kind: string | default="Secret" enum="Secret"
         name: string | required=true
       IngressRule:
         from: '[]Peer | required=true minItems=1'
       IssuerReference:
-        group: string | required=true enum="cert-manager.io"
+        group: string | default="cert-manager.io" enum="cert-manager.io"
         kind: string | required=true enum="ClusterIssuer"
         name: string | required=true
       LabelSelector:
-        matchLabels: map[string]string | required=true
+        matchExpressions: '[]LabelSelectorRequirement'
+        matchLabels: map[string]string
+      LabelSelectorRequirement:
+        key: string | required=true
+        operator: string | required=true enum="In,NotIn,Exists,DoesNotExist"
+        values: '[]string'
       Peer:
         podSelector: LabelSelector | required=true
       ServiceSelector:
@@ -541,19 +662,22 @@ spec:
         name: string | required=true
       ServiceTemplateSpec:
         selector: ServiceSelector
-      TLSClientAuth:
-        mode: string | required=true enum="Required,Optional" description="Whether clients must present a certificate"
       TLSConfig:
-        clientAuth: TLSClientAuth | required=true
+        clientCertificate: ClientCertificate | description="Issues a client certificate into this Secret, next to the instance"
         issuerRef: IssuerReference | required=true description="Issuer of the server certificate. Client certificates must come from the same CA"
+        validation: TLSValidation
+      TLSValidation:
+        mode: string | default="AllowValidOnly" enum="AllowValidOnly,AllowInsecureFallback" description="AllowInsecureFallback also accepts clients without a certificate"
     spec:
-      clientCertificate: ClientCertificate | description="Issues a client certificate into this Secret, next to the instance. Needs tls"
       credentialsRef: CredentialsReference | required=true description="Password of the default user, in the password key of a Secret"
       ingress: '[]IngressRule | required=true minItems=1 description="Pods of this namespace allowed to connect, as in a NetworkPolicy"'
       parameters: 'map[string]string | default={} description="Settings of valkey.conf, such as maxmemory and maxmemory-policy"'
       reclaimPolicy: string | default="Retain" enum="Retain,Delete" description="What happens to the servers and their data when this object is deleted"
       replicas: integer | default=2 minimum=2
       resources:
+        limits:
+          cpu: string
+          memory: string
         requests:
           cpu: string | default="25m"
           memory: string | default="64Mi"
@@ -565,7 +689,47 @@ spec:
             requests:
               storage: string
           storageClassName: string
+    status:
+      addresses: >-
+        ${(size(schema.spec.serviceTemplates) == 0
+        ? [schema.metadata.name + "-valkey"]
+        : schema.spec.serviceTemplates.map(s, s.metadata.name))
+        .map(n, {"type": "Hostname", "value": n + "." + schema.metadata.namespace + ".svc.cluster.local"})}
+      conditions:
+        - |-
+          ${runtime.newCondition({
+            type: 'Accepted',
+            status: runtime.condition(schema, 'GraphResolved').status,
+            reason: runtime.condition(schema, 'GraphResolved').reason,
+            message: runtime.condition(schema, 'GraphResolved').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Available',
+            status: valkey.?status.?ready.orValue(false) ? 'True' : 'False',
+            reason: valkey.?status.?ready.orValue(false) ? 'Available' : 'NotAvailable',
+            message: runtime.condition(valkey, 'Ready').message
+          })}
+        - |-
+          ${runtime.newCondition({
+            type: 'Ready',
+            status: runtime.condition(schema, 'Ready').status,
+            reason: runtime.condition(schema, 'Ready').reason,
+            message: runtime.condition(schema, 'Ready').message
+          })}
+      observedGeneration: ${schema.metadata.generation}
+      readyReplicas: ${valkey.status.nodes.filter(n, n.?reachable.orValue(false)).size()}
+      replicas: ${valkey.status.nodes.size()}
     additionalPrinterColumns:
+      - name: Address
+        type: string
+        jsonPath: .status.addresses[0].value
+      - name: Replicas
+        type: integer
+        jsonPath: .status.replicas
+      - name: Available
+        type: string
+        jsonPath: .status.conditions[?(@.type=="Available")].status
       - name: Ready
         type: string
         jsonPath: .status.conditions[?(@.type=="Ready")].status
@@ -575,7 +739,7 @@ spec:
   resources:
     - id: clientCertificate
       includeWhen:
-        - ${has(schema.spec.clientCertificate) && has(schema.spec.tls)}
+        - ${has(schema.spec.tls) && has(schema.spec.tls.clientCertificate)}
       template:
         apiVersion: cert-manager.io/v1
         kind: Certificate
@@ -588,7 +752,7 @@ spec:
           issuerRef:
             name: ${schema.spec.tls.issuerRef.name}
             kind: ${schema.spec.tls.issuerRef.kind}
-          secretName: ${schema.spec.clientCertificate.secretName}
+          secretName: ${schema.spec.tls.clientCertificate.secretName}
           usages:
             - client auth
             - digital signature
@@ -648,17 +812,14 @@ spec:
           persistentVolumeClaimRetentionPolicy: '${has(schema.spec.volumeClaimTemplate) && schema.spec.reclaimPolicy == "Delete" ? {"whenDeleted": "Delete"} : omit()}'
           prometheus: true
           replicas: ${schema.spec.replicas - 1}
-          resources:
-            requests:
-              cpu: ${schema.spec.resources.requests.cpu}
-              memory: ${schema.spec.resources.requests.memory}
+          resources: ${dyn(schema.spec.resources)}
           servicePassword:
             key: password
             name: ${loginCopy.metadata.name}
           standalone: true
           storage: '${has(schema.spec.volumeClaimTemplate) ? {"spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": schema.spec.volumeClaimTemplate.spec.resources.requests.storage}}, "storageClassName": schema.spec.volumeClaimTemplate.spec.?storageClassName.orValue("longhorn-scratch")}} : omit()}'
           tls: '${has(schema.spec.tls) ? true : omit()}'
-          tlsClientAuth: '${has(schema.spec.tls) ? {"mode": schema.spec.tls.clientAuth.mode} : omit()}'
+          tlsClientAuth: '${has(schema.spec.tls) ? {"mode": schema.spec.tls.validation.mode == "AllowValidOnly" ? "Required" : "Optional"} : omit()}'
     - id: defaultService
       includeWhen:
         - ${size(schema.spec.serviceTemplates) == 0}
