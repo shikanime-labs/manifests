@@ -25,3 +25,6 @@ spec:
         enabled: false
       nodeSelector:
         feature.node.kubernetes.io/pci-0300_8086.present: "true"
+      resources:
+        requests:
+          memory: 64Mi
