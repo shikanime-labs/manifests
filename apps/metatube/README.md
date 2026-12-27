@@ -9,6 +9,6 @@ through HTTP(S)_PROXY (<https://secure.mse.waseda.ac.jp>).
 ## Layout
 
 - `base/` — Deployment, Service, NetworkPolicy, VPA.
-- `components/postgres/` — Postgres DSN from the `metatube-postgres-env` Secret.
+- `components/postgres/` — Postgres DSN from the `metatube-postgres-app` Secret.
 - `overlays/nishir/` — `metatube` Secret (.enc.env).
 - `overlays/nishir-tailnet/` — Tailscale Ingress, `nishir-media` labels.

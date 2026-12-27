@@ -32,3 +32,8 @@ patches:
     target:
       name: whatsapp-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-whatsapp-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-whatsapp-postgres-app/.enc.env

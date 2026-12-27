@@ -11,7 +11,7 @@ spec:
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: immich-postgres-env
+                  name: immich-postgres-app
                   key: username
             - name: DB_PASSWORD
               valueFrom:
@@ -21,7 +21,7 @@ spec:
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
-                  name: immich-postgres-env
+                  name: immich-postgres-app
                   key: database
             - name: DB_URL
               value: postgres://$(DB_USER):$(DB_PASSWORD)@immich-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt&sslcert=/etc/ssl/postgres/tls.crt&sslkey=/etc/ssl/postgres/tls.key

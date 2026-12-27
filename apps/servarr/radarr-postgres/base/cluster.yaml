@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: radarr
       secret:
-        name: radarr-postgres-env
+        name: radarr-postgres-app
   certificates:
     clientCASecret: radarr-tls
     replicationTLSSecret: radarr-replication-tls

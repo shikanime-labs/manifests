@@ -32,3 +32,8 @@ patches:
     target:
       name: signal-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-signal-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-signal-postgres-app/.enc.env

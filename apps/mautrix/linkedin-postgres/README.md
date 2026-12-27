@@ -6,6 +6,6 @@ continuous backups to the `cnpg-backups` bucket.
 
 Clients connect to `mautrix-linkedin-rw` over TLS, with the certificate
 cert-manager issues into the `mautrix-linkedin-tls` Secret. Credentials come
-from the `mautrix-linkedin-postgres-env` basic-auth Secret. Losing the disk or
+from the `mautrix-linkedin-postgres-app` basic-auth Secret. Losing the disk or
 deleting the `Cluster` loses the volume, so getting the data back then takes a
 restore from the bucket.

@@ -82,3 +82,7 @@ secretGenerator:
   - name: prowlarr
     files:
       - config.xml=prowlarr/config.enc.yaml
+  - name: prowlarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - prowlarr-postgres-app/.enc.env

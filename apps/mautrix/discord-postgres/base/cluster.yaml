@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-discord
       secret:
-        name: mautrix-discord-postgres-env
+        name: mautrix-discord-postgres-app
   certificates:
     clientCASecret: mautrix-discord-tls
     replicationTLSSecret: mautrix-discord-replication-tls

@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: prowlarr
       secret:
-        name: prowlarr-postgres-env
+        name: prowlarr-postgres-app
   certificates:
     clientCASecret: prowlarr-tls
     replicationTLSSecret: prowlarr-replication-tls

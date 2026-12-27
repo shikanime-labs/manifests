@@ -32,3 +32,8 @@ patches:
     target:
       name: twitter-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-twitter-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-twitter-postgres-app/.enc.env

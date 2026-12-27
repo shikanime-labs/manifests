@@ -10,7 +10,7 @@ spec:
       localeCollate: C
       owner: synapse
       secret:
-        name: synapse-postgres-env
+        name: synapse-postgres-app
   certificates:
     clientCASecret: synapse-tls
     replicationTLSSecret: synapse-replication-tls

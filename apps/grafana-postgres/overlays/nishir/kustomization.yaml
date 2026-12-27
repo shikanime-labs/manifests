@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: grafana-postgres-env
+  - name: grafana-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - grafana-postgres-env/.enc.env
+      - grafana-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: monitoring

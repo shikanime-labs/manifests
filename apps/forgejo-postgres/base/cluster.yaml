@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: forgejo
       secret:
-        name: forgejo-postgres-env
+        name: forgejo-postgres-app
   certificates:
     clientCASecret: forgejo-tls
     replicationTLSSecret: forgejo-replication-tls

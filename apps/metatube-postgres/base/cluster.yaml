@@ -14,7 +14,7 @@ spec:
       localeCollate: en_US.utf8
       owner: metatube
       secret:
-        name: metatube-postgres-env
+        name: metatube-postgres-app
   certificates:
     clientCASecret: metatube-tls
     replicationTLSSecret: metatube-replication-tls

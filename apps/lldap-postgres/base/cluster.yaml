@@ -14,7 +14,7 @@ spec:
       localeCollate: en_US.utf8
       owner: lldap
       secret:
-        name: lldap-postgres-env
+        name: lldap-postgres-app
   certificates:
     clientCASecret: lldap-tls
     replicationTLSSecret: lldap-replication-tls

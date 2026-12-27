@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: mautrix-discord-postgres-env
+  - name: mautrix-discord-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - mautrix-discord-postgres-env/.enc.env
+      - mautrix-discord-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-office

@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-googlechat
       secret:
-        name: mautrix-googlechat-postgres-env
+        name: mautrix-googlechat-postgres-app
   certificates:
     clientCASecret: mautrix-googlechat-tls
     replicationTLSSecret: mautrix-googlechat-replication-tls

@@ -12,7 +12,7 @@ spec:
       localeProvider: icu
       owner: immich
       secret:
-        name: immich-postgres-env
+        name: immich-postgres-app
   certificates:
     clientCASecret: immich-tls
     replicationTLSSecret: immich-replication-tls

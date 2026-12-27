@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: honcho
       secret:
-        name: honcho-postgres-env
+        name: honcho-postgres-app
   certificates:
     clientCASecret: honcho-tls
     replicationTLSSecret: honcho-replication-tls

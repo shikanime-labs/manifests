@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-whatsapp-postgres-env
+                  name: mautrix-whatsapp-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls

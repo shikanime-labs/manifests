@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-twitter
       secret:
-        name: mautrix-twitter-postgres-env
+        name: mautrix-twitter-postgres-app
   certificates:
     clientCASecret: mautrix-twitter-tls
     replicationTLSSecret: mautrix-twitter-replication-tls

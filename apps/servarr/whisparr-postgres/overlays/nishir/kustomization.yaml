@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: whisparr-postgres-env
+  - name: whisparr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - whisparr-postgres-env/.enc.env
+      - whisparr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: whisparr

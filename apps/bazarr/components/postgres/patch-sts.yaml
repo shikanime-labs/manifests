@@ -23,17 +23,17 @@ spec:
             - name: POSTGRES_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: bazarr-postgres-env
+                  name: bazarr-postgres-app
                   key: username
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: bazarr-postgres-env
+                  name: bazarr-postgres-app
                   key: password
             - name: POSTGRES_DATABASE
               valueFrom:
                 secretKeyRef:
-                  name: bazarr-postgres-env
+                  name: bazarr-postgres-app
                   key: database
           volumeMounts:
             - name: postgres-tls
