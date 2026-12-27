@@ -62,11 +62,10 @@ with `hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
 mounted in its `.config`. Each profile's `home` is a link to that folder.
 
 On a new claim, two init containers prepare what Hermes needs to start: the
-owner of the claim's folder, the folders that `HERMES_MANAGED` stops Hermes from
-creating, a clone of `shikanime-labs/skills` in `home/skills` and the three
-profiles. On an existing claim they change nothing. Still missing on a new
-claim: `INFERENCE_API_KEY` in each profile's `.env`, the ponytail plugin, the
-cron jobs, the vault, and all sessions and memory, Matrix keys included.
+owner of the claim's folder, and the folders that `HERMES_MANAGED` stops Hermes
+from creating. On an existing claim they change nothing. Skills, profiles and
+their `INFERENCE_API_KEY`, plugins and cron jobs come back afterwards. Sessions,
+memory, the vault and Matrix keys come from a backup only.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.

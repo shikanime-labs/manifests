@@ -49,27 +49,17 @@ spec:
             runAsGroup: 0
             runAsNonRoot: false
             runAsUser: 0
-        - name: bootstrap
+        - name: create-folders
           image: hermes-agent
           args:
-            - |
-              cd /var/hermes
-              mkdir -p cron home/.config logs memories sessions
-              test -d home/skills || git clone https://github.com/shikanime-labs/skills home/skills
-              for profile in home/skills/profiles/*; do
-                name=$(basename "$profile")
-                if ! test -d "profiles/$name"; then
-                  hermes profile install --yes "$profile"
-                  rmdir "profiles/$name/home"
-                  ln -s ../../home "profiles/$name/home"
-                fi
-              done
+            - -p
+            - /var/hermes/cron
+            - /var/hermes/home/.config
+            - /var/hermes/logs
+            - /var/hermes/memories
+            - /var/hermes/sessions
           command:
-            - bash
-            - -euc
-          env:
-            - name: HERMES_MANAGED
-              value: "true"
+            - mkdir
           volumeMounts:
             - name: data
               mountPath: /var/hermes
