@@ -1,4 +1,4 @@
-# authelia-postgres
+# Authelia Postgres
 
 CloudNativePG cluster for authelia, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume.

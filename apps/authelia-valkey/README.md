@@ -1,4 +1,4 @@
-# authelia-valkey
+# Authelia Valkey
 
 Valkey for Authelia's sessions, in the `shikanime-valkey` namespace, managed by
 the Hyperspike operator: one primary and one replica, with cluster mode off.

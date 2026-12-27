@@ -1,4 +1,4 @@
-# seerr-postgres
+# Seerr Postgres
 
 CloudNativePG cluster for seerr, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume, with

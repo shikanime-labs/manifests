@@ -1,4 +1,4 @@
-# meta
+# Meta
 
 Mautrix bridge linking Matrix to Meta Messenger (WhatsApp and Instagram),
 running dock.mau.dev/mautrix/meta as a single-replica Deployment. Serves the
@@ -11,6 +11,7 @@ startup-config so the bridge registers as an appservice.
 
 - `base/` — deploy.yaml, svc.yaml (http :29319), netpol.yaml (synapse only),
   vpa.yaml.
+- `components/postgres/` — Postgres credentials and a read-only TLS mount.
 - `overlays/nishir/` — Certificate, Gateway, database password.
 - `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
   tailscale Ingress `matrix-meta`, netpol for tailscale-system.

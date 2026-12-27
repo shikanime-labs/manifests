@@ -1,4 +1,4 @@
-# slack
+# Slack
 
 Mautrix bridge linking Matrix to Slack, running dock.mau.dev/mautrix/slack as a
 single-replica Deployment. Serves the appservice API on :29335 with live/ready
@@ -11,6 +11,7 @@ appservice.
 
 - `base/` — deploy.yaml, svc.yaml (http :29335), netpol.yaml (synapse only),
   vpa.yaml.
+- `components/postgres/` — Postgres credentials and a read-only TLS mount.
 - `overlays/nishir/` — Certificate, Gateway, database password.
 - `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
   tailscale Ingress `matrix-slack`, netpol for tailscale-system.

@@ -1,4 +1,4 @@
-# mautrix-meta-postgres
+# Mautrix Meta Postgres
 
 CloudNativePG cluster for mautrix-meta, in the `shikanime-postgres` namespace:
 two instances on different nodes, each on its own `longhorn-scratch` volume,

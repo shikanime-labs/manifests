@@ -1,4 +1,4 @@
-# mautrix-twitter-postgres
+# Mautrix Twitter Postgres
 
 CloudNativePG cluster for mautrix-twitter, in the `shikanime-postgres`
 namespace: two instances on different nodes, each on its own `longhorn-scratch`

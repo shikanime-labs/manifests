@@ -1,4 +1,4 @@
-# immich-valkey
+# Immich Valkey
 
 Valkey for Immich's job queues, in the `shikanime-valkey` namespace, managed by
 the Hyperspike operator: one primary and one replica, with cluster mode off.

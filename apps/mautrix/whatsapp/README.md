@@ -1,4 +1,4 @@
-# whatsapp
+# Whatsapp
 
 Mautrix bridge linking Matrix to WhatsApp, running dock.mau.dev/mautrix/whatsapp
 as a single-replica Deployment. Serves the appservice API on :29318 with
@@ -11,6 +11,7 @@ appservice.
 
 - `base/` — deploy.yaml, svc.yaml (http :29318), netpol.yaml (synapse only),
   vpa.yaml.
+- `components/postgres/` — Postgres credentials and a read-only TLS mount.
 - `overlays/nishir/` — Certificate, Gateway, database password.
 - `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
   tailscale Ingress `matrix-whatsapp`, netpol for tailscale-system.

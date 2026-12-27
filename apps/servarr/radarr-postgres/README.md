@@ -1,4 +1,4 @@
-# radarr-postgres
+# Radarr Postgres
 
 CloudNativePG cluster for radarr, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume, with

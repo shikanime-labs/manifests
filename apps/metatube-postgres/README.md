@@ -1,4 +1,4 @@
-# metatube-postgres
+# Metatube Postgres
 
 CloudNativePG cluster for metatube, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume.

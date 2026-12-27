@@ -1,4 +1,4 @@
-# honcho-deriver
+# Honcho Deriver
 
 Standalone Honcho deriver worker: drains the deriver queue and derives
 per-peer observations, summaries, and working representations. Runs
@@ -9,7 +9,11 @@ by the honcho Service (the endpoint black-hole incident in #2200).
 
 ## Layout
 
-- `base/` — Deployment (no ports), VPA, deny-ingress netpol.
-- `overlays/nishir/` — namespace, LLM key secret generator (stable name;
-  DB credentials come from the stable `honcho-postgres` secret).
+- `base/` — Deployment with metrics port 9090, VPA, deny-ingress netpol.
+- `components/monitoring/` — VMPodScrape on the metrics port, vmagent netpol.
+- `components/postgres/` — Postgres credentials from
+  `honcho-deriver-postgres-app`, TLS from `honcho-postgres-tls`, and a
+  verify-full DSN to `honcho-rw.shikanime-postgres`.
+- `overlays/nishir/` — namespace, monitoring and postgres components, LLM key
+  and Postgres secret generators.
 - `overlays/nishir-tailnet/` — namespace + workload labels + config.toml.

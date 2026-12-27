@@ -1,4 +1,4 @@
-# mautrix-whatsapp-postgres
+# Mautrix Whatsapp Postgres
 
 CloudNativePG cluster for mautrix-whatsapp, in the `shikanime-postgres`
 namespace: two instances on different nodes, each on its own `longhorn-scratch`

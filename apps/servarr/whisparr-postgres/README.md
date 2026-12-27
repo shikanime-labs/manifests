@@ -1,4 +1,4 @@
-# whisparr-postgres
+# Whisparr Postgres
 
 CloudNativePG cluster for whisparr, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume, with

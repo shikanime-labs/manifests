@@ -1,4 +1,4 @@
-# prowlarr-postgres
+# Prowlarr Postgres
 
 CloudNativePG cluster for prowlarr, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume, with

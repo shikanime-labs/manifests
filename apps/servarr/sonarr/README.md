@@ -1,15 +1,20 @@
-# sonarr
+# Sonarr
 
-Sonarr (lscr.io/linuxserver/sonarr 4.0.19) manages the TV show library: it
+Sonarr (lscr.io/linuxserver/sonarr 4.0.20) manages the TV show library: it
 queries prowlarr for releases and hands them to qbittorrent. Web UI on :8989
 (svc `sonarr`); the TLS component re-exposes it on https :9898, admitted from
-prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
+prowlarr, bazarr, seerr, jellyfin and maintainerr by the NetworkPolicy.
 
 ## Layout
 
-- `base/` — StatefulSet (http :8989, `/ping` probes, rclone init container
-  seeding config.xml from the `sonarr` Secret), Service, PVC `sonarr-config`
-  (4Gi), NetworkPolicy (ingress from prowlarr, bazarr, seerr, jellyfin), VPA.
+- `base/` — StatefulSet (http :8989, `/ping` probes), Service, two
+  HTTPRoutes, the `config` volumeClaimTemplate, 4Gi `longhorn-standard`,
+  NetworkPolicy (ingress from prowlarr, bazarr, seerr, jellyfin and
+  maintainerr), VPA.
+- `components/oidc/` — `sonarr-api` and `sonarr-health` HTTPRoutes, the OIDC
+  SecurityPolicy, and client Secret name reference.
+- `components/postgres/` — Postgres host, main and log databases, credentials
+  from `sonarr-postgres-app`, and TLS from `sonarr-postgres-tls`.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `sonarr-tls`.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and

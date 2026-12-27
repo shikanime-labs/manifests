@@ -1,4 +1,4 @@
-# lldap-postgres
+# Lldap Postgres
 
 CloudNativePG cluster for lldap, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume. Lldap

@@ -1,4 +1,4 @@
-# llama-cpp
+# Llama Cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool. One
 `llama-server` router (StatefulSet `llama-cpp`) runs on `tulvash`, an UM880 node
@@ -12,11 +12,15 @@ providers, not by llama.cpp.
 ## Layout
 
 - `base/` — StatefulSet (one replica, 64Gi `local-path`
-  VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
-  HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
+  VCT `cache-huggingface`), Service, HTTPRoutes, VPA, preset + prefetch
+  ConfigMap generators.
+- `components/inference/` — Envoy `Backend` and OpenAI-schema
+  `AIServiceBackend` for the router on :9931.
 - `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
+- `components/oidc/` — OIDC `SecurityPolicy`, `/v1` and `/health` routes, and
+  Secret name reference.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
   pieces (Certificate per host, Gateway, GatewayConfig, SecurityPolicy
   OIDC), gateway netpol, OIDC/env secrets.
@@ -79,8 +83,9 @@ The image carries no gfx1103 (Radeon 780M) kernels, so
 
 ## Envoy AI Gateway
 
-`base/` carries the Envoy AI Gateway objects. `Backend llama-cpp` points
-at the router Service (`llama-cpp.shikanime.svc.cluster.local:9931`).
+`components/inference/` carries the router `Backend` and OpenAI-schema
+`AIServiceBackend`. `Backend llama-cpp` points at the router Service
+(`llama-cpp.shikanime.svc.cluster.local:9931`).
 `AIGatewayRoute default` maps each route key to that backend at
 `priority: 0` and fails over to `nous` / `openrouter`; route timeouts are
 `0s` on the AIGatewayRoute and `600s` on the HTTPRoutes (long
@@ -130,11 +135,11 @@ AI Studio endpoint, and the catch-all to nous/openrouter.
 ## Web UI
 
 The llama.cpp built-in chat UI (same `:9931` port) is exposed through the
-dedicated BYOD `llama-cpp` Gateway (`GatewayClass` + `EnvoyProxy` +
-`Gateway` in `overlays/nishir-tailnet/`, tailscale loadBalancerClass) at
+dedicated BYOD `llama-cpp` Gateway (`overlays/nishir/gateway.yaml`) at
 `llama-cpp.i.shikanime.studio` / `llama-cpp-gateway.taila659a.ts.net`, behind
 authelia OIDC (`SecurityPolicy llama-cpp-oidc-client`) with TLS from the
-`studio-shikanime-i-llama-cpp` Certificate. Browser
+`studio-shikanime-i-llama-cpp` Certificate; the tailscale `GatewayClass` +
+`EnvoyProxy` live in `apps/inference/overlays/nishir-tailnet/`. Browser
 `/v1` calls are split onto the `llama-cpp-api` HTTPRoute (with the overlay
 setting `LLAMA_ARG_CORS_ORIGINS=https://inference.i.shikanime.studio`) so
 they get 401 JSON with CORS headers instead of an OIDC redirect.
@@ -144,9 +149,4 @@ they get 401 JSON with CORS headers instead of an OIDC redirect.
 - `components/monitoring/` exposes the router `:9931/metrics` to vmagent
   (`VMServiceScrape llama-cpp`).
 - `vpa.yaml` targets the StatefulSet (`updateMode: InPlace`).
-- The router container requests 32Gi, sized from the removed 27B path's
-  resident set: 20.5 GiB of UD-Q6_K weights, the 1.9 GiB DFlash2
-  Q8_0 drafter, and the 8.5 GiB q8_0 KV of the 262144-token context (16
-  of the 65 layers carry KV, `full_attention_interval = 4`). One model
-  is resident at a time (`LLAMA_ARG_MODELS_MAX=1`); the 8.8 GiB
-  embedding path fits well under it.
+- The router container requests 10Gi memory and 63m cpu.

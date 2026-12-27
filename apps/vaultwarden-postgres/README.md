@@ -1,4 +1,4 @@
-# vaultwarden-postgres
+# Vaultwarden Postgres
 
 CloudNativePG cluster for vaultwarden, in the `shikanime-postgres` namespace:
 two instances on different nodes, each on its own `longhorn-scratch` volume.

@@ -1,9 +1,10 @@
-# jellyfin
+# Jellyfin
 
 Jellyfin media server (jellyfin/jellyfin 10.11.11) exposing HTTP :8096 and UDP
 :7359 discovery; the Service (ClientIP affinity) fronts :8096. Config lives on
-the 32Gi `jellyfin-config` PVC, and the NetworkPolicy admits the servarr family
-(bazarr, lidarr, radarr, seerr, sonarr, whisparr) on http.
+the 32Gi `config` VCT at longhorn-standard with a second 16Gi `cache` VCT at
+local-path, and the NetworkPolicy admits the servarr family (bazarr, lidarr,
+maintainerr, radarr, seerr, sonarr, whisparr) on http.
 
 ## Layout
 

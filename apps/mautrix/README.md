@@ -1,4 +1,4 @@
-# mautrix
+# Mautrix
 
 Matrix bridge suite (dock.mau.dev/mautrix/*) for the shikanime office Matrix
 deployment. Each bridge is its own base/overlays app: a single-replica
@@ -15,6 +15,10 @@ startup-config, so every bridge registers as an appservice on boot. Members:
 - `slack` — Slack (port 29335)
 - `twitter` — Twitter/X (port 29327)
 - `whatsapp` — WhatsApp (port 29318)
+- `components/monitoring/` — shared VMRule component
+- `discord-postgres`, `googlechat-postgres`, `linkedin-postgres`,
+  `meta-postgres`, `signal-postgres`, `slack-postgres`, `twitter-postgres`,
+  `whatsapp-postgres` — one Postgres per bridge
 
 The bridges keep their data in Postgres. `/data` is an `emptyDir` that only
 holds log files, which also go to stdout, and is lost with the pod. The strategy

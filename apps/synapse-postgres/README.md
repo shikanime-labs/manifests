@@ -1,4 +1,4 @@
-# synapse-postgres
+# Synapse Postgres
 
 CloudNativePG cluster for synapse, in the `shikanime-postgres` namespace: two
 instances on different nodes, each on its own `longhorn-scratch` volume, with

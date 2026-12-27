@@ -1,4 +1,4 @@
-# googlechat
+# Googlechat
 
 Mautrix bridge linking Matrix to Google Chat, running
 dock.mau.dev/mautrix/googlechat as a single-replica Deployment. Serves the
@@ -12,6 +12,8 @@ appservice.
 
 - `base/` — deploy.yaml, svc.yaml (http :29320, metrics :9100), netpol.yaml,
   vpa.yaml.
+- `components/monitoring/` — VMServiceScrape on /metrics, vmagent netpol.
+- `components/postgres/` — Postgres credentials and a read-only TLS mount.
 - `overlays/nishir/` — Certificate, Gateway, database password.
 - `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
   tailscale Ingress `matrix-googlechat`, netpol for tailscale-system,

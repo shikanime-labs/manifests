@@ -1,4 +1,4 @@
-# mautrix-discord-postgres
+# Mautrix Discord Postgres
 
 CloudNativePG cluster for mautrix-discord, in the `shikanime-postgres`
 namespace: two instances on different nodes, each on its own `longhorn-scratch`

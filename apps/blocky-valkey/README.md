@@ -1,4 +1,4 @@
-# blocky-valkey
+# Blocky Valkey
 
 Valkey for Blocky's shared cache, in the `shikanime-valkey` namespace, managed by
 the Hyperspike operator: one primary and one replica, with cluster mode off and
