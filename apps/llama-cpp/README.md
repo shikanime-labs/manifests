@@ -14,14 +14,16 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — Services and HTTPRoutes.
-- `base/server/` — StatefulSet (one replica, 64Gi `local-path` VCT
-  `cache-huggingface`), VPA, preset + prefetch ConfigMap generators.
+- `base/` — StatefulSet (one replica, 64Gi `local-path` VCT
+  `cache-huggingface`), VPA, preset + prefetch ConfigMap generators. Each node's
+  overlay builds it once.
 - `components/gpu/` — the GPU claim and the ROCm version override.
+- `components/inference/` — what the servers share: Services, HTTPRoutes and
+  Envoy `Backend`/`AIServiceBackend`.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
-- `overlays/nishir/kirvesh/`, `overlays/nishir/tulvash/` — `base/server/` once
-  per node, with that node's GPU claim.
+- `overlays/nishir/kirvesh/`, `overlays/nishir/tulvash/` — `base/` once per
+  node, with that node's GPU claim.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
   pieces (Certificate per host, Gateway, GatewayConfig, SecurityPolicy
   OIDC), gateway netpol, OIDC/env secrets.
