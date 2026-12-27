@@ -35,11 +35,6 @@ spec:
             - name: tmp
               mountPath: /tmp
           securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
             runAsGroup: 10001
             runAsNonRoot: true
             runAsUser: 10001

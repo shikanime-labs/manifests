@@ -110,14 +110,15 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   — never override `HF_HOME` and never let the cache land on a read-only
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
-- Pod hardening: `configs/gatekeeper/base/mutations.yaml` sets the defaults for
-  every pod in `shikanime`, `shikanime-postgres` and `shikanime-valkey`, so an
-  app never restates them. A value the app sets
-  itself wins: that is the escape hatch. Add the app's name to the matching
-  check in `constraints.yaml` in the same PR
-- Namespace hardening: on nishir, Gatekeeper gives a namespace the `restricted`
-  Pod Security labels it doesn't set. A namespace that needs more sets its own
-  labels in `ns.yaml`
+- Pod hardening: `clusters/nishir/base/mutatingadmissionpolicy.yaml` changes
+  the Kubernetes defaults for every new pod, so apps and chart values never
+  restate them. A value the pod sets itself wins, and a container that sets
+  `privileged: true` or `allowPrivilegeEscalation: true` keeps what it has. A
+  container that writes outside its volumes and `/tmp` sets
+  `readOnlyRootFilesystem: false`; add the app's name to the matching check in
+  `configs/gatekeeper/base/constraints.yaml` in the same PR
+- Namespace hardening: every `ns.yaml` sets its Pod Security labels. Gatekeeper
+  only adds `restricted` where a label is missing, and never changes one
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`
 - TLS: opt-in via `apps/<app>/components/tls/` — Certificate from the cluster CA
   issuer, policy wiring, and listener/service patches; the cluster overlay

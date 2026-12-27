@@ -14,6 +14,43 @@ spec:
         kind: HelmRepository
         namespace: flux-system
   interval: 10m
+  # The chart can't set these on the pod that creates and deletes volumes, which
+  # may hold files of any user.
+  postRenderers:
+    - kustomize:
+        patches:
+          - patch: |
+              apiVersion: v1
+              kind: ConfigMap
+              metadata:
+                name: local-path-config
+              data:
+                helperPod.yaml: |-
+                  apiVersion: v1
+                  kind: Pod
+                  metadata:
+                    name: helper-pod
+                  spec:
+                    priorityClassName: system-node-critical
+                    tolerations:
+                      - key: node.kubernetes.io/disk-pressure
+                        operator: Exists
+                        effect: NoSchedule
+                    containers:
+                      - name: helper-pod
+                        image: busybox:latest
+                        imagePullPolicy: IfNotPresent
+                        securityContext:
+                          capabilities:
+                            add:
+                              - DAC_OVERRIDE
+                              - FOWNER
+                            drop:
+                              - ALL
+            target:
+              name: local-path-config
+              version: v1
+              kind: ConfigMap
   releaseName: local-path-provisioner
   targetNamespace: local-path-provisioner
   values:

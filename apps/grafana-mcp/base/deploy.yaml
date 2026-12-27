@@ -53,15 +53,8 @@ spec:
               mountPath: /etc/grafana-mcp
               readOnly: true
           securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
             runAsNonRoot: true
             runAsUser: 1000
-            seccompProfile:
-              type: RuntimeDefault
       volumes:
         - name: token
           secret:

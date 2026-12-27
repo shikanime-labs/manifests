@@ -16,6 +16,24 @@ spec:
   install:
     crds: Create
   interval: 10m
+  postRenderers:
+    - kustomize:
+        patches:
+          - patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/volumeMounts/-
+                value:
+                  name: config
+                  mountPath: /root/.config
+              - op: add
+                path: /spec/template/spec/volumes/-
+                value:
+                  name: config
+                  emptyDir: {}
+            target:
+              name: operator
+              version: v1
+              kind: Deployment
   releaseName: tailscale-operator
   targetNamespace: tailscale-system
   upgrade:
