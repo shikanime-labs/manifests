@@ -1,0 +1,10 @@
+- op: add
+  path: /spec/match/labelSelector
+  value:
+    matchExpressions:
+      - key: app.kubernetes.io/managed-by
+        operator: NotIn
+        values:
+          - cdi-controller
+          - cdi-operator
+          - envoy-gateway

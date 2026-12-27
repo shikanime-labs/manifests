@@ -10,3 +10,19 @@ patches:
     target:
       group: constraints.gatekeeper.sh
       name: pod-(allow-privilege-escalation|capabilities|read-only-root-filesystem|seccomp-profile)
+  - path: patch-read-only-root.yaml
+    target:
+      kind: Assign
+      name: set-pod-((init|ephemeral)-)?read-only-root-filesystem-true
+  - path: patch-read-only-root-check.yaml
+    target:
+      group: constraints.gatekeeper.sh
+      name: pod-read-only-root-filesystem
+  - path: patch-capabilities.yaml
+    target:
+      kind: Assign
+      name: set-pod-((init|ephemeral)-)?capabilities-drop-all
+  - path: patch-capabilities.yaml
+    target:
+      group: constraints.gatekeeper.sh
+      name: pod-capabilities
