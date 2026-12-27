@@ -6,6 +6,7 @@ configMapGenerator:
   - name: inference-normalize-lua
     namespace: shikanime
     files:
+      - anthropic=inference-normalize/anthropic.lua
       - format=inference-normalize/format.lua
       - google=inference-normalize/google.lua
       - mistral=inference-normalize/mistral.lua
@@ -28,6 +29,16 @@ patches:
       version: v1beta1
       kind: AIServiceBackend
 replacements:
+  - source:
+      kind: ConfigMap
+      name: inference-normalize-lua
+      fieldPath: data.anthropic
+    targets:
+      - select:
+          kind: EnvoyPatchPolicy
+          name: inference-normalize
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/anthropic].typed_config.default_source_code.inline_string
   - source:
       kind: ConfigMap
       name: inference-normalize-lua
