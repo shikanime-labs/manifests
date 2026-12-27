@@ -11,6 +11,7 @@ spec:
   replicas: 1
   standalone: true
   tls: true
+  emptyDir: {}
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -25,7 +26,6 @@ spec:
     requests:
       cpu: 10m
       memory: 32Mi
-  emptyDir: {}
   networkPolicy:
     clients:
       - namespaceSelector:

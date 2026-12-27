@@ -10,6 +10,7 @@ spec:
   prometheus: true
   replicas: 1
   standalone: true
+  emptyDir: {}
   persistence:
     mode: aof
   servicePassword:
@@ -19,7 +20,6 @@ spec:
     requests:
       cpu: 10m
       memory: 32Mi
-  emptyDir: {}
   networkPolicy:
     clients:
       - namespaceSelector:
