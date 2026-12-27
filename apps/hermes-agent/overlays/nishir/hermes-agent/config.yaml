@@ -130,6 +130,8 @@ fallback_providers:
     provider: shikanime
   - model: mistralai/mistral-nano-latest
     provider: shikanime
+kanban:
+  orchestrator_profile: orchestrator
 matrix:
   allowed_rooms:
     - "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
@@ -203,6 +205,10 @@ platform_toolsets:
     - hermes-discord
     - a2a
     - kanban
+  matrix:
+    - hermes-matrix
+    - a2a
+    - kanban
 platforms:
   a2a:
     enabled: true
@@ -236,14 +242,16 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Triage GitHub issue #{issue.number} in {repository.full_name}.
-          skills:
-            - sks-triage
+            Issue {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {issue.html_url}
+            - Title: {issue.title}
+            - Author: {issue.user.login}
+            - Text: {issue.body}
+
+            Usual request: triage it with `sks-triage`, without implementing it.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-mention:
           coalesce:
             key: repository.full_name
@@ -264,14 +272,15 @@ platforms:
               in:
                 - shikanime
           prompt: |
-            Answer the mention in {comment.html_url}.
-          skills:
-            - sks-triage
+            Comment {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {comment.html_url}
+            - Text: {comment.body}
+
+            Usual request: do what the comment asks with `sks-triage`, and reply
+            to it.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-pr:
           coalesce:
             key: pull_request.number
@@ -302,14 +311,18 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Review pull request #{number} in {repository.full_name}.
-          skills:
-            - sks-review
+            Pull request {action} by {sender.login} in {repository.full_name}.
+
+            - Link: {pull_request.html_url}
+            - Title: {pull_request.title}
+            - Author: {pull_request.user.login}
+            - Head: {pull_request.head.sha}
+            - Text: {pull_request.body}
+
+            Usual request: review this head with `sks-review`, without pushing or
+            merging.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-pr-land:
           coalesce:
             key: pull_request.number
@@ -337,15 +350,18 @@ platforms:
                 - MEMBER
                 - OWNER
           prompt: |
-            Land pull request #{pull_request.number} in {repository.full_name} after
-            review by {sender.login} ({review.state}).
-          skills:
-            - sks-land
+            Review {review.state} by {sender.login} in {repository.full_name}.
+
+            - Pull request: {pull_request.html_url}
+            - Title: {pull_request.title}
+            - Head: {pull_request.head.sha}
+            - Review: {review.html_url}
+            - Text: {review.body}
+
+            Usual request: settle the review and land the pull request with
+            `sks-land`.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-project:
           coalesce:
             key: repository.full_name
@@ -369,21 +385,18 @@ platforms:
               in:
                 - shikanime
           prompt: |
-            Dispatch issue for project item {projects_v2_item.id}: resolve its
-            number and repository with the GraphQL node API
-            (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
-            number, repository{name, owner{login}}) and implement it.
+            Project item moved to In Progress by {sender.login}.
 
-            Follow the dev loop. Cap the run: implement the issue, land the
-            PR if it is small and fastlane-eligible; anything bigger stays
-            a reviewed PR. Never write to the project board.
-          skills:
-            - sks-dev
+            - Item: {projects_v2_item.id}
+            - Issue node: {projects_v2_item.content_node_id}
+
+            Usual request: implement the issue with `sks-dev`. Its number and
+            repository come from the GraphQL node API (fragment on Issue: number,
+            repository{name, owner{login}}). Land the PR if it is small and
+            fastlane-eligible; anything bigger stays a reviewed PR. Never write to
+            the project board.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
         github-refine:
           coalesce:
             key: issue.number
@@ -404,16 +417,18 @@ platforms:
                 - shikanime
                 - yorha-operator
           prompt: |
-            Refine GitHub issue #{issue.number} in {repository.full_name}:
-            converge the solution with all assignees before any development.
-            Implementation needs an explicit go-ahead.
-          skills:
-            - sks-issue-refine
+            Issue assigned to {assignee.login} by {sender.login} in
+            {repository.full_name}.
+
+            - Link: {issue.html_url}
+            - Title: {issue.title}
+            - Text: {issue.body}
+
+            Usual request: converge the solution with all assignees with
+            `sks-issue-refine`, before any development. Implementation needs an
+            explicit go-ahead.
           toolsets:
-            - terminal
-            - file
-            - web
-            - skills
+            - kanban
 plugins:
   enabled:
     - disk-cleanup
@@ -438,9 +453,6 @@ providers:
 sessions:
   auto_archive: true
   auto_prune: true
-skills:
-  auto_load:
-    - sks-harness
 stt:
   language: ""
   local:
