@@ -18,6 +18,7 @@ configMapGenerator:
     namespace: shikanime
     files:
       - anthropic=inference-normalize/anthropic.lua
+      - busy=inference-normalize/busy.lua
       - format=inference-normalize/format.lua
       - google=inference-normalize/google.lua
       - mistral=inference-normalize/mistral.lua
@@ -39,6 +40,16 @@ replacements:
           kind: EnvoyPatchPolicy
         fieldPaths:
           - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/anthropic].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.busy
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/busy].typed_config.default_source_code.inline_string
   - source:
       name: inference-normalize-lua
       kind: ConfigMap

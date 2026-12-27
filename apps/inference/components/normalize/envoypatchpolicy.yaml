@@ -475,6 +475,11 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.lua/busy
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
               - name: envoy.filters.http.lua/format
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
@@ -722,6 +727,11 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.lua/busy
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
               - name: envoy.filters.http.lua/format
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
@@ -761,6 +771,11 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.lua/busy
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
               - name: envoy.filters.http.lua/format
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
