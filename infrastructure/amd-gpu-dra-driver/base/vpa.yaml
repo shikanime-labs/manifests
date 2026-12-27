@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: k8s-gpu-dra-driver-kubeletplugin
+  namespace: amd-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: DaemonSet
+    name: k8s-gpu-dra-driver-kubeletplugin
+  updatePolicy:
+    updateMode: "Off"
+  resourcePolicy:
+    containerPolicies:
+      - containerName: plugin
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 256Mi
