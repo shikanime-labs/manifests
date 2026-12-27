@@ -11,6 +11,10 @@ components:
   - ../../components/postgres
   - ../../components/tls
   - ../../components/valkey
+secretGenerator:
+  - name: authelia-valkey
+    envs:
+      - authelia-valkey/.enc.env
 patches:
   - path: patch-deploy.yaml
   - patch: |-

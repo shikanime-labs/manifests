@@ -21,4 +21,5 @@ ports:
 prometheus:
   enable: true
 redis:
-  address: valkey-blocky.shikanime-valkey.svc.cluster.local:6379
+  address: blocky.shikanime-valkey.svc.cluster.local:6379
+  password: file:/etc/valkey/password

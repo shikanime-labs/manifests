@@ -4,7 +4,6 @@ metadata:
   name: infrastructure-valkey-operator
   namespace: flux-system
 spec:
-  deletionPolicy: Orphan
   dependsOn:
     - name: infrastructure-autoscaler
   healthChecks:
@@ -25,7 +24,6 @@ metadata:
   name: config-valkey-operator
   namespace: flux-system
 spec:
-  deletionPolicy: Orphan
   dependsOn:
     - name: infrastructure-valkey-operator
     - name: infrastructure-victoria-metrics

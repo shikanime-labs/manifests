@@ -10,6 +10,11 @@ spec:
           env:
             - name: AUTHELIA_SESSION_REDIS_HOST
               value: authelia.shikanime-valkey.svc.cluster.local
+            - name: AUTHELIA_SESSION_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: authelia-valkey
+                  key: password
             - name: AUTHELIA_SESSION_REDIS_PORT
               value: "6379"
             - name: AUTHELIA_SESSION_REDIS_TLS_CERTIFICATE_CHAIN_FILE
@@ -18,6 +23,8 @@ spec:
               value: /etc/ssl/valkey/tls.key
             - name: AUTHELIA_SESSION_REDIS_TLS_SERVER_NAME
               value: authelia.shikanime-valkey.svc.cluster.local
+            - name: AUTHELIA_SESSION_REDIS_USERNAME
+              value: default
           volumeMounts:
             - name: valkey-tls
               mountPath: /etc/ssl/valkey

@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blocky
+spec:
+  template:
+    spec:
+      containers:
+        - name: blocky
+          volumeMounts:
+            - name: valkey
+              mountPath: /etc/valkey
+              readOnly: true
+      volumes:
+        - name: valkey
+          secret:
+            secretName: blocky-valkey
