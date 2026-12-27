@@ -5,28 +5,6 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_1002.present
-                    operator: In
-                    values:
-                      - "true"
-              weight: 100
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_8086.present
-                    operator: In
-                    values:
-                      - "true"
-              - matchExpressions:
-                  - key: feature.node.kubernetes.io/pci-0300_1002.present
-                    operator: In
-                    values:
-                      - "true"
       containers:
         - name: jellyfin
           volumeMounts:

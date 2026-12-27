@@ -76,10 +76,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 
 ## Clusters
 
-- `nishir` — overlay: `tailnet`; components: autoscaler, cert-manager,
-  cluster-api, descheduler, envoy-ai-gateway, gatekeeper, intel-gpu-plugin,
-  longhorn, monitoring, kubevirt, node-feature-discovery, tailscale,
-  trust-manager
+- `nishir` — overlay: `tailnet`; components: amd-gpu-dra-driver,
+  autoscaler, cert-manager, cluster-api, descheduler, envoy-ai-gateway,
+  gatekeeper, intel-gpu-plugin, longhorn, monitoring, kubevirt,
+  node-feature-discovery, tailscale, trust-manager
 - `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
 
 ## Cluster Services

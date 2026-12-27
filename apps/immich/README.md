@@ -13,9 +13,9 @@ The NetworkPolicy admits only tailscale-system on http and vmagent on metrics.
 - `base/` — StatefulSet, Service, NetworkPolicy, VPA.
 - `components/monitoring/` — VMServiceScrape on /metrics (60s).
 - `overlays/nishir/` — `immich` Secret (.enc.env), PVC swap to `immich-data` +
-  `timeline-data`, monitoring component, UM880 Radeon 780M node
-  affinity with Intel iGPU fallback + `/dev/dri` mount for hardware transcoding
-  (ffmpeg `accel: vaapi` in the server config).
+  `timeline-data`, monitoring component, a claim on a whole Radeon 780M through
+  AMD's DRA driver for hardware transcoding (ffmpeg `accel: vaapi` in the server
+  config), pinned to kirvesh, which holds the only replica of its volume.
 - `overlays/nishir-tailnet/` — Tailscale Ingress, SOPS `config.yaml`
   (externalDomain immich.i.shikanime.studio, ffmpeg VAAPI, SMTP, Authelia
   OAuth) as a hash-suffixed `immich-config` Secret, so a config edit rolls the
