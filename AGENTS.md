@@ -111,11 +111,11 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
 - Pod hardening: `configs/gatekeeper/base/mutations.yaml` sets the defaults, so
-  apps and chart values never restate them. They cover every
-  namespace. A value the pod sets itself wins: that is the escape hatch. Add the
-  app's name to the matching check in `constraints.yaml` in the same PR. Pods
-  whose operator or chart can't set the value are exempted from that one default
-  in both files; only namespaces of privileged pods skip all of them
+  apps and chart values never restate them. A value the pod sets itself wins:
+  that is the escape hatch. Add the app's name to the matching check in
+  `constraints.yaml` in the same PR. The defaults apply where the namespace's
+  `pod-security.kubernetes.io/audit` label is `restricted`; a namespace whose
+  pods are privileged sets it to `privileged`. Never list namespaces to exclude
 - Namespace hardening: every `ns.yaml` sets its Pod Security labels. Gatekeeper
   only adds `restricted` where a label is missing, and never changes one
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`

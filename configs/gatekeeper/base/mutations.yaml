@@ -32,17 +32,14 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.allowPrivilegeEscalation
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -94,18 +91,14 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.capabilities.drop
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - local-path-provisioner
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -249,17 +242,14 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.seccompProfile.type
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -282,17 +272,14 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.allowPrivilegeEscalation
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -348,18 +335,14 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.capabilities.drop
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - local-path-provisioner
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -385,17 +368,14 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.seccompProfile.type
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -420,17 +400,14 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.allowPrivilegeEscalation
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -455,18 +432,14 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.capabilities.drop
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - local-path-provisioner
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -523,25 +496,14 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.readOnlyRootFilesystem
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/managed-by
-          operator: NotIn
-          values:
-            - cdi-controller
-            - cdi-operator
-            - envoy-gateway
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -566,17 +528,14 @@ spec:
         - v1
   location: spec.ephemeralContainers[name:*].securityContext.seccompProfile.type
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -601,25 +560,14 @@ spec:
         - v1
   location: spec.initContainers[name:*].securityContext.readOnlyRootFilesystem
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/managed-by
-          operator: NotIn
-          values:
-            - cdi-controller
-            - cdi-operator
-            - envoy-gateway
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -650,6 +598,8 @@ spec:
         kinds:
           - Pod
     namespaces:
+      - cdi-system
+      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:
@@ -677,25 +627,14 @@ spec:
         - v1
   location: spec.containers[name:*].securityContext.readOnlyRootFilesystem
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
-    labelSelector:
-      matchExpressions:
-        - key: app.kubernetes.io/managed-by
-          operator: NotIn
-          values:
-            - cdi-controller
-            - cdi-operator
-            - envoy-gateway
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -718,17 +657,14 @@ spec:
         - v1
   location: spec.securityContext.seccompProfile.type
   match:
-    excludedNamespaces:
-      - amd-system
-      - kube-system
-      - kubevirt-system
-      - longhorn-system
-      - tailscale-system
     kinds:
       - apiGroups:
           - ""
         kinds:
           - Pod
+    namespaceSelector:
+      matchLabels:
+        pod-security.kubernetes.io/audit: restricted
     scope: Namespaced
   parameters:
     assign:
@@ -757,6 +693,8 @@ spec:
         kinds:
           - Pod
     namespaces:
+      - cdi-system
+      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:
@@ -788,6 +726,8 @@ spec:
         kinds:
           - Pod
     namespaces:
+      - cdi-system
+      - envoy-gateway-system
       - shikanime
     scope: Namespaced
   parameters:

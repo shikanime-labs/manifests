@@ -3,3 +3,8 @@ resources:
   - netpol.yaml
   - vpa.yaml
 namespace: kubevirt-system
+patches:
+  - path: patch-ns.yaml
+    target:
+      name: kubevirt
+      kind: Namespace
