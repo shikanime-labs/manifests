@@ -29,31 +29,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-bazarr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: bazarr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/bazarr-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-blackbox
   namespace: flux-system
 spec:
@@ -126,32 +101,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-grafana-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: infrastructure-victoria-metrics
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: grafana-postgres
-      namespace: monitoring-system
-  interval: 10m
-  path: ./apps/grafana-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-copyparty
   namespace: flux-system
 spec:
@@ -200,34 +149,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/authelia/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-authelia-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: infrastructure-cnpg
-    - name: infrastructure-tailscale
-    - name: infrastructure-victoria-metrics
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: authelia-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/authelia-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -291,31 +212,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-forgejo-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: forgejo-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/forgejo-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-gitea-mirror
   namespace: flux-system
 spec:
@@ -335,58 +231,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/gitea-mirror/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-honcho-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: honcho-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/honcho-postgres-legacy/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-immich-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: infrastructure-tailscale
-    - name: infrastructure-victoria-metrics
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: immich-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/immich-postgres-legacy/overlays/nishir-tailnet
   prune: true
   sourceRef:
     name: flux-system
@@ -667,31 +511,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-lldap-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: lldap-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/lldap-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-mautrix-discord
   namespace: flux-system
 spec:
@@ -712,31 +531,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/mautrix/discord/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-mautrix-discord-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-discord-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/discord-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -773,31 +567,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-mautrix-googlechat-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-googlechat-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/googlechat-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-mautrix-linkedin
   namespace: flux-system
 spec:
@@ -818,31 +587,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/mautrix/linkedin/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-mautrix-linkedin-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-linkedin-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/linkedin-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -879,31 +623,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-mautrix-meta-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-meta-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/meta-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-mautrix-signal
   namespace: flux-system
 spec:
@@ -924,31 +643,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/mautrix/signal/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-mautrix-signal-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-signal-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/signal-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -985,31 +679,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-mautrix-slack-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-slack-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/slack-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-mautrix-twitter
   namespace: flux-system
 spec:
@@ -1030,31 +699,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/mautrix/twitter/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-mautrix-twitter-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-twitter-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/twitter-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1091,31 +735,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-mautrix-whatsapp-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: mautrix-whatsapp-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/mautrix/whatsapp-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-metatube
   namespace: flux-system
 spec:
@@ -1135,31 +754,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/metatube/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-metatube-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: metatube-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/metatube-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -1793,31 +1387,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-prowlarr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: prowlarr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/prowlarr-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-qbittorrent
   namespace: flux-system
 spec:
@@ -1895,31 +1464,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-radarr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: radarr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/servarr/radarr-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-maintainerr
   namespace: flux-system
 spec:
@@ -1973,31 +1517,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-seerr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: seerr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/seerr-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-sonarr
   namespace: flux-system
 spec:
@@ -2017,31 +1536,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/servarr/sonarr/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-sonarr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: sonarr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/servarr/sonarr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -2071,31 +1565,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/synapse/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-synapse-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: synapse-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/synapse-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
@@ -2156,31 +1625,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-vaultwarden-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: vaultwarden-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/vaultwarden-postgres-legacy/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-whisparr
   namespace: flux-system
 spec:
@@ -2200,31 +1644,6 @@ spec:
       namespace: shikanime
   interval: 10m
   path: ./apps/servarr/whisparr/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-whisparr-postgres
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: whisparr-postgres
-      namespace: shikanime
-  interval: 10m
-  path: ./apps/servarr/whisparr-postgres-legacy/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
