@@ -44,10 +44,11 @@ spec:
       dataDurability: preferred
       method: any
       number: 1
+  primaryUpdateMethod: switchover
   resources:
     requests:
-      cpu: 50m
-      memory: 160Mi
+      cpu: 25m
+      memory: 128Mi
   resourcesUpdateStrategy: inPlace
   storage:
     size: 1Gi
