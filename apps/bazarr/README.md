@@ -28,8 +28,10 @@ script on `127.0.0.1:9000`) passes the audio to the `whisper-cpp` app:
   outside providers.
 - It sends about five minutes at a time, so Hermes's voice messages wait for one
   piece at most, not for a whole film.
-- It refuses translations: large-v3-turbo can't translate, so a subtitle is
-  always in the language that is spoken.
+- It refuses translations, because large-v3-turbo can't translate. The language
+  profile asks for English only, so videos in other languages get nothing.
+- It drops what whisper.cpp hears in the last second of a piece, often invented
+  words, and starts the next piece there.
 
 `whisperai.response` is 60 seconds instead of 5, because Bazarr applies it to
 sending the whole soundtrack, not only to connecting.

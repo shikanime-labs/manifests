@@ -22,6 +22,7 @@ SAMPLE_BYTES = 2
 PIECE_SECONDS = 300
 CUT_SECONDS = 30
 DETECT_SECONDS = 30
+TAIL_SECONDS = 1
 
 
 def transcribe(samples, **fields):
@@ -102,6 +103,13 @@ def subtitles(body, start, size, language):
             token_timestamps="false",
         )
         for segment in result["segments"]:
+            if segment["start"] > len(samples) / (RATE * SAMPLE_BYTES) - TAIL_SECONDS:
+                # whisper.cpp invents words for the last scrap of a recording.
+                # Leave it to the next piece, which hears what follows.
+                if done + len(samples) < size:
+                    at = int(segment["start"] * RATE) * SAMPLE_BYTES
+                    samples = samples[:at]
+                break
             text = segment["text"].strip()
             if text:
                 begin = timestamp(offset + segment["start"])
