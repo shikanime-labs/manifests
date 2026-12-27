@@ -53,7 +53,6 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 3600s
       backendRefs:
         - name: gufo
           priority: 0
@@ -425,7 +424,6 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 3600s
       backendRefs:
         - name: z-ai
           priority: 0
@@ -453,7 +451,6 @@ spec:
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
-      streamIdleTimeout: 3600s
       backendRefs:
         - name: z-ai
           priority: 0
