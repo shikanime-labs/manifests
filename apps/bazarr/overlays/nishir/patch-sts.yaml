@@ -9,7 +9,8 @@ spec:
         - name: bazarr
           volumeMounts:
             - name: movies-data
-              mountPath: /data/movies
+              mountPath: /media/radarr/Movies
+              subPath: Movies
             - name: shows-data
               mountPath: /data/shows
       volumes:

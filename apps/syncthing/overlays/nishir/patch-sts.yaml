@@ -16,6 +16,7 @@ spec:
               mountPath: /var/syncthing/Games
             - name: movies-data
               mountPath: /var/syncthing/Movies
+              subPath: Movies
             - name: music-data
               mountPath: /var/syncthing/Music
             - name: shows-data

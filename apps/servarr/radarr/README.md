@@ -13,7 +13,8 @@ prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `radarr-tls`.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
-  pkcs12-password SOPS Secrets, mounts `movies-data` and
-  `downloads-radarr-data`.
+  pkcs12-password SOPS Secrets, mounts all of
+  `movies-data` at `/media/radarr`: `Downloads/` and `Movies/` share one mount
+  so imports are hardlinks.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `radarr`), netpol for
   `tailscale-system`, `nishir-media` labels.

@@ -10,6 +10,7 @@ spec:
           volumeMounts:
             - name: movies-data
               mountPath: /data/movies
+              subPath: Movies
             - name: music-data
               mountPath: /data/music
             - name: shows-data
