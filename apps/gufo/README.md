@@ -51,6 +51,8 @@ image user's default paths.
   `HTTPRoute` and `BackendTrafficPolicy` of Gufo's own gateway.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
   vmagent netpol ingress. Its panels are on the Inference dashboard.
+- `components/sort-arguments/` — `EnvoyPatchPolicy` with the Lua filter that keeps
+  tool call arguments in one order, on Gufo's own gateway.
 - `overlays/nishir/` — all components, `Gateway`, gateway netpol.
 - `overlays/nishir-tailnet/` — `EnvoyProxy`, `GatewayClass`, five-key label set.
 
@@ -75,3 +77,9 @@ When both queues are full it keeps retrying for about 30 seconds, before the
 inference gateway goes on to the next provider. After its first two tries, a
 request with `x-session-id` keeps asking the same replica, because its hash
 doesn't change.
+
+Envoy AI Gateway 1.3.0 converts Anthropic requests to OpenAI's format and writes
+the arguments of past tool calls in random key order, so the prompt changed on
+every turn and Gufo read it again. `components/sort-arguments/` sorts the keys
+of requests that carry `anthropic-version`. Other clients keep their own order,
+which is stable. Drop the component once the AI gateway keeps the order.
