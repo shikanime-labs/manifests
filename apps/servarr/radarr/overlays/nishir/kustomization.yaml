@@ -7,10 +7,6 @@ components:
   - ../../components/oidc
   - ../../components/postgres
   - ../../components/tls
-images:
-  - name: busybox
-    newName: docker.io/library/busybox
-    newTag: 1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
 patches:
   - path: patch-sts.yaml
   - patch: |-

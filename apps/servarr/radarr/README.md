@@ -15,7 +15,7 @@ prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
 - `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
   pkcs12-password SOPS Secrets, mounts all of
   `movies-data` once, at `/media/radarr`, because hardlinks fail across mounts.
-  An init container links `/data/movies` to its `Movies/` and
-  `/downloads/radarr` to its `Downloads/Complete/`.
+  A remote path mapping turns qBittorrent's `/downloads/radarr/` into
+  `/media/radarr/Downloads/Complete/`.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `radarr`), netpol for
   `tailscale-system`, `nishir-media` labels.
