@@ -1,7 +1,7 @@
 apiVersion: resource.k8s.io/v1
 kind: ResourceClaimTemplate
 metadata:
-  name: gpu-jellyfin
+  name: jellyfin-gpu
 spec:
   spec:
     devices:
