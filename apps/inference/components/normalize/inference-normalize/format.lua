@@ -229,7 +229,7 @@ local function describe(status, said, param)
   local cap = string.match(s, "max_[%a_]*tokens.-less than or equal to (%d+)")
     or string.match(s, "max_[%a_]*tokens.-%[%d+, ?(%d+)%]")
   if cap then
-    return "max_tokens is too large for this model. It can be at most " .. cap .. "."
+    return "max_tokens is too large: it must be at most " .. cap .. "."
   elseif MESSAGES[status] then
     return MESSAGES[status]
   elseif tonumber(status) >= 500 then
