@@ -13,6 +13,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -52,6 +54,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedCapabilities:
@@ -78,6 +82,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -94,6 +100,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -110,6 +118,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     hostNetwork: false
@@ -128,6 +138,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -144,6 +156,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     procMount: Default
@@ -174,6 +188,8 @@ spec:
             - whisparr
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
 ---
 apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -190,6 +206,8 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-postgres
+      - shikanime-valkey
     scope: Namespaced
   parameters:
     allowedLocalhostFiles:

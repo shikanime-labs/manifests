@@ -69,5 +69,8 @@ would stop its fallback, because Envoy's hash picks the provider again on every
 retry.
 
 `--max-pending=0` turns Gufo's own queue off: a replica whose 4 sessions are all
-busy answers 429 at once. Gufo's gateway then tries the other replica, and when
-both are full the inference gateway goes on to the next provider.
+busy answers 429 at once. Gufo's gateway then tries the other replica. When
+both are full it keeps retrying for about 30 seconds, so that a session can free
+up, before the inference gateway goes on to the next provider. After its first
+two tries, a request with `x-session-id` keeps asking the same replica, because
+its hash doesn't change.
