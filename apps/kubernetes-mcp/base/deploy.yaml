@@ -13,6 +13,7 @@ spec:
         app.kubernetes.io/instance: kubernetes-mcp
         app.kubernetes.io/name: kubernetes-mcp
     spec:
+      automountServiceAccountToken: true
       containers:
         - name: kubernetes-mcp
           image: kubernetes-mcp-server
@@ -38,15 +39,8 @@ spec:
               mountPath: /etc/kubernetes-mcp-server
               readOnly: true
           securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
             runAsNonRoot: true
             runAsUser: 65532
-            seccompProfile:
-              type: RuntimeDefault
       serviceAccountName: kubernetes-mcp
       volumes:
         - name: config
