@@ -130,6 +130,8 @@ fallback_providers:
     provider: shikanime
   - model: mistralai/mistral-nano-latest
     provider: shikanime
+kanban:
+  orchestrator_profile: orchestrator
 matrix:
   allowed_rooms:
     - "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
@@ -203,6 +205,10 @@ platform_toolsets:
     - hermes-discord
     - a2a
     - kanban
+  matrix:
+    - hermes-matrix
+    - a2a
+    - kanban
 platforms:
   a2a:
     enabled: true
@@ -235,6 +241,7 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
+          profile: orchestrator
           prompt: |
             Triage GitHub issue #{issue.number} in {repository.full_name}.
           skills:
@@ -263,6 +270,7 @@ platforms:
             - field: sender.login
               in:
                 - shikanime
+          profile: orchestrator
           prompt: |
             Answer the mention in {comment.html_url}.
           skills:
@@ -301,6 +309,7 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
+          profile: orchestrator
           prompt: |
             Review pull request #{number} in {repository.full_name}.
           skills:
@@ -336,6 +345,7 @@ platforms:
                 - COLLABORATOR
                 - MEMBER
                 - OWNER
+          profile: orchestrator
           prompt: |
             Land pull request #{pull_request.number} in {repository.full_name} after
             review by {sender.login} ({review.state}).
@@ -368,6 +378,7 @@ platforms:
             - field: sender.login
               in:
                 - shikanime
+          profile: orchestrator
           prompt: |
             Dispatch issue for project item {projects_v2_item.id}: resolve its
             number and repository with the GraphQL node API
@@ -403,6 +414,7 @@ platforms:
               in:
                 - shikanime
                 - yorha-operator
+          profile: orchestrator
           prompt: |
             Refine GitHub issue #{issue.number} in {repository.full_name}:
             converge the solution with all assignees before any development.
@@ -438,9 +450,6 @@ providers:
 sessions:
   auto_archive: true
   auto_prune: true
-skills:
-  auto_load:
-    - sks-harness
 stt:
   language: ""
   local:

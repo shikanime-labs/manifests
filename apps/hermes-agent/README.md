@@ -49,9 +49,13 @@ webapp can use those accounts.
 `HERMES_MANAGED` makes Hermes refuse settings changes: edit
 `overlays/nishir/hermes-agent/` instead. Everything else lives on the claim,
 including sessions, memory, the vault, Matrix keys, cron jobs and skills.
-Skills, plugins and the coder, designer and reviewer profiles come from
-`shikanime-labs/skills`: the agent installs and updates them with
-`sks-selfupdate`. The webhooks need `sks-triage` and the other skills they name.
+The default profile loads no catalog skill. It keeps the main conversation and
+hands work to the `orchestrator` profile with a card on the Hermes board, which
+runs the coder, designer and reviewer profiles and reports one result.
+`SOUL.md` tells it how to install and update the profiles and the clone of
+`shikanime-labs/skills` they read. Each profile needs its own
+`INFERENCE_API_KEY` in its `.env`, set by hand. GitHub webhooks run in the
+`orchestrator` profile: the HTTPRoute sends `/webhooks` to its path.
 Only the list of enabled plugins is in `config.yaml`.
 
 The image holds Hermes and its tools, so the pod has no init container. Hermes
