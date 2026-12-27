@@ -111,7 +111,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
 - Pod hardening: `configs/gatekeeper/base/mutations.yaml` sets the defaults for
-  every pod in `shikanime`, so an app never restates them. A value the app sets
+  every pod in `shikanime`, `shikanime-postgres` and `shikanime-valkey`, so an
+  app never restates them. A value the app sets
   itself wins: that is the escape hatch. Add the app's name to the matching
   check in `constraints.yaml` in the same PR
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`
