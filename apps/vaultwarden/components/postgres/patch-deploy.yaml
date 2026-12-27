@@ -15,17 +15,17 @@ spec:
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: vaultwarden-postgres-env
+                  name: vaultwarden-postgres-app
                   key: username
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: vaultwarden-postgres-env
+                  name: vaultwarden-postgres-app
                   key: password
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
-                  name: vaultwarden-postgres-env
+                  name: vaultwarden-postgres-app
                   key: database
             - name: DATABASE_URL
               value: postgresql://$(DB_USER):$(DB_PASSWORD)@vaultwarden-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full

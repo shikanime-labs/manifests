@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: sonarr-postgres-env
+  - name: sonarr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - sonarr-postgres-env/.enc.env
+      - sonarr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: sonarr

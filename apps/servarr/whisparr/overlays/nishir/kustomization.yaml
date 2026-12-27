@@ -82,3 +82,7 @@ secretGenerator:
   - name: whisparr-oidc-client
     envs:
       - whisparr-oidc-client/.enc.env
+  - name: whisparr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - whisparr-postgres-app/.enc.env

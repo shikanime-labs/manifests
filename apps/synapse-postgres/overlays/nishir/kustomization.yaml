@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: synapse-postgres-env
+  - name: synapse-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - synapse-postgres-env/.enc.env
+      - synapse-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: synapse

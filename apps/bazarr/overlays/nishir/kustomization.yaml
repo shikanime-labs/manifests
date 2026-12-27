@@ -38,3 +38,7 @@ secretGenerator:
   - name: bazarr
     files:
       - config.yaml=bazarr/config.enc.yaml
+  - name: bazarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - bazarr-postgres-app/.enc.env

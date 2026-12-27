@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: sonarr
       secret:
-        name: sonarr-postgres-env
+        name: sonarr-postgres-app
   certificates:
     clientCASecret: sonarr-tls
     replicationTLSSecret: sonarr-replication-tls

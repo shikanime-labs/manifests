@@ -1,0 +1,6 @@
+nameReference:
+  - kind: Secret
+    fieldSpecs:
+      - kind: Grafana
+        group: grafana.integreatly.org
+        path: spec/deployment/spec/template/spec/containers/env/valueFrom/secretKeyRef/name

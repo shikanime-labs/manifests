@@ -6,6 +6,6 @@ to the `cnpg-backups` bucket.
 
 Clients connect to `mautrix-meta-rw` over TLS, with the certificate cert-manager
 issues into the `mautrix-meta-tls` Secret. Credentials come from the
-`mautrix-meta-postgres-env` basic-auth Secret. Losing the disk or deleting the
+`mautrix-meta-postgres-app` basic-auth Secret. Losing the disk or deleting the
 `Cluster` loses the volume, so getting the data back then takes a restore from
 the bucket.

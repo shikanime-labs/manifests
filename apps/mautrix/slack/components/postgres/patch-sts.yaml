@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-slack-postgres-env
+                  name: mautrix-slack-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls

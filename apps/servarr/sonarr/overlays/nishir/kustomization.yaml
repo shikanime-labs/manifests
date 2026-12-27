@@ -82,3 +82,7 @@ secretGenerator:
   - name: sonarr-oidc-client
     envs:
       - sonarr-oidc-client/.enc.env
+  - name: sonarr-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - sonarr-postgres-app/.enc.env

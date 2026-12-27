@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-slack
       secret:
-        name: mautrix-slack-postgres-env
+        name: mautrix-slack-postgres-app
   certificates:
     clientCASecret: mautrix-slack-tls
     replicationTLSSecret: mautrix-slack-replication-tls

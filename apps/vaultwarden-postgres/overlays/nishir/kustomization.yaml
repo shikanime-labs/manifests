@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: vaultwarden-postgres-env
+  - name: vaultwarden-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - vaultwarden-postgres-env/.enc.env
+      - vaultwarden-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: vaultwarden

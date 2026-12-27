@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: mautrix-slack-postgres-env
+  - name: mautrix-slack-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - mautrix-slack-postgres-env/.enc.env
+      - mautrix-slack-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: nishir-office

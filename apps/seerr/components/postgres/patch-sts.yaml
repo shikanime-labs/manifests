@@ -21,17 +21,17 @@ spec:
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: seerr-postgres-env
+                  name: seerr-postgres-app
                   key: username
             - name: DB_PASS
               valueFrom:
                 secretKeyRef:
-                  name: seerr-postgres-env
+                  name: seerr-postgres-app
                   key: password
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
-                  name: seerr-postgres-env
+                  name: seerr-postgres-app
                   key: database
           volumeMounts:
             - name: postgres-tls

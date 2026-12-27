@@ -34,3 +34,8 @@ patches:
     target:
       name: googlechat-redirect
       kind: HTTPRoute
+secretGenerator:
+  - name: mautrix-googlechat-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - mautrix-googlechat-postgres-app/.enc.env

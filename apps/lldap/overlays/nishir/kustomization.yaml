@@ -26,3 +26,7 @@ secretGenerator:
   - name: lldap-env
     envs:
       - lldap-env/.enc.env
+  - name: lldap-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - lldap-postgres-app/.enc.env

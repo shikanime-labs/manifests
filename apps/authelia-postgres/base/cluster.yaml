@@ -14,7 +14,7 @@ spec:
       localeCollate: en_US.utf8
       owner: authelia
       secret:
-        name: authelia-postgres-env
+        name: authelia-postgres-app
   certificates:
     clientCASecret: authelia-tls
     replicationTLSSecret: authelia-replication-tls

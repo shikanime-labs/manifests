@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: mautrix-whatsapp
       secret:
-        name: mautrix-whatsapp-postgres-env
+        name: mautrix-whatsapp-postgres-app
   certificates:
     clientCASecret: mautrix-whatsapp-tls
     replicationTLSSecret: mautrix-whatsapp-replication-tls

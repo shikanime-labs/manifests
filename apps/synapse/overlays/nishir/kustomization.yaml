@@ -67,3 +67,8 @@ patches:
       name: matrix-redirect
       kind: HTTPRoute
   - path: patch-sts.yaml
+secretGenerator:
+  - name: synapse-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - synapse-postgres-app/.enc.env

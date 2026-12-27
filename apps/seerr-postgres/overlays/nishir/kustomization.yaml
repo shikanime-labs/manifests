@@ -5,10 +5,10 @@ configurations:
   - namereference.yaml
 namespace: shikanime-postgres
 secretGenerator:
-  - name: seerr-postgres-env
+  - name: seerr-postgres-app
     type: kubernetes.io/basic-auth
     envs:
-      - seerr-postgres-env/.enc.env
+      - seerr-postgres-app/.enc.env
 labels:
   - pairs:
       app.kubernetes.io/part-of: seerr

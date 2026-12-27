@@ -10,7 +10,7 @@ spec:
       localeCollate: en_US.utf8
       owner: seerr
       secret:
-        name: seerr-postgres-env
+        name: seerr-postgres-app
   certificates:
     clientCASecret: seerr-tls
     replicationTLSSecret: seerr-replication-tls

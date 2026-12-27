@@ -43,6 +43,10 @@ secretGenerator:
       - immich-env/.enc.env
     options:
       disableNameSuffixHash: true
+  - name: immich-postgres-app
+    type: kubernetes.io/basic-auth
+    envs:
+      - immich-postgres-app/.enc.env
   - name: immich-postgres-url
     envs:
       - immich-postgres-url/.enc.env

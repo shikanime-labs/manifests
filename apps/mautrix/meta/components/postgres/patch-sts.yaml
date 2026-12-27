@@ -15,7 +15,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mautrix-meta-postgres-env
+                  name: mautrix-meta-postgres-app
                   key: password
           volumeMounts:
             - name: postgres-tls
