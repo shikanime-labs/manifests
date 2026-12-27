@@ -413,9 +413,9 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
+    - name: infrastructure-intel-gpu-dra-driver
     - name: infrastructure-tailscale
     - name: infrastructure-victoria-metrics
   healthChecks:
@@ -1660,6 +1660,7 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
     - name: infrastructure-victoria-metrics

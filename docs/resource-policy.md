@@ -14,8 +14,9 @@ per-workload judgement calls.
 - **request** is what the scheduler books; it must equal the workload's p90
   measured usage (VPA `status.recommendation.target`).
 - **limits do not exist** on this fleet, apart from Envoy proxies (512Mi, 2Gi
-  for inference) and what charts set themselves — a limit only ever throttles;
-  bursts draw from spare node capacity.
+  for inference), Jellyfin (2Gi, because it shares a node with etcd) and what
+  charts set themselves — a limit only ever throttles; bursts draw from spare
+  node capacity.
 - **efficiency** is `usage / request`. Healthy band 40-85%. Under 30% is
   over-requested; over 100% is fine only when the container has no limit.
 - **drift** is `request / VPA target`. 0.8-2.0× is in-band. Over 2× for two

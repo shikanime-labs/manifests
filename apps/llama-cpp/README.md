@@ -1,21 +1,20 @@
 # llama-cpp
 
-Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
-nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
-`feature.node.kubernetes.io/pci-0300_1002.present` affinity, one pod per node
-(required `podAntiAffinity` on `kubernetes.io/hostname`). The Strix Halo
-nodes are left to `apps/gufo/`. Serves
-`qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
-pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
-peer and no macvlan lane are needed. Flash inference is served by
-`apps/gufo/` and remote providers, not by llama.cpp.
+Self-hosted llama.cpp inference for `nishir`: the embedding pool. One
+`llama-server` router (StatefulSet `llama-cpp`) runs on `tulvash`, an UM880 node
+that holds its model volume, and claims the whole Radeon 780M through AMD's DRA
+driver. The Strix Halo nodes are left to `apps/gufo/`. It serves
+`qwen/qwen3-embedding-4b` from a single node: the model loads entirely in the
+pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC peer and no
+macvlan lane are needed. Flash inference is served by `apps/gufo/` and remote
+providers, not by llama.cpp.
 
 ## Layout
 
-- `base/` — StatefulSet (2 replicas, per-replica 64Gi `local-path`
+- `base/` — StatefulSet (one replica, 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
+- `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
@@ -29,7 +28,7 @@ An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
 huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
 `hf download` per preset model, in parallel with per-PID error
 propagation, into flat `/models/<Model>-<Quant>/` directories on the
-per-replica 64Gi `local-path` VCT `cache-huggingface` (~2x the
+64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
 second time at the image's native HF cache path

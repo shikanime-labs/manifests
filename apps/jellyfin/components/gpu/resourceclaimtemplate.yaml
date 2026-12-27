@@ -1,11 +1,11 @@
 apiVersion: resource.k8s.io/v1
 kind: ResourceClaimTemplate
 metadata:
-  name: jellyfin-gpu
+  name: gpu-jellyfin
 spec:
   spec:
     devices:
       requests:
         - name: gpu
           exactly:
-            deviceClassName: gpu.amd.com
+            deviceClassName: gpu.intel.com
