@@ -7,7 +7,7 @@ nishir platform, replacing dex. A three-replica Deployment running
 is the SOPS-encrypted `configuration.enc.yaml`, emitted as
 `configuration.yaml`, mounted read-only at
 `/config`; state lives in Postgres (`apps/authelia-postgres`) and sessions in
-Valkey (`authelia-valkey`).
+Valkey (`apps/authelia-valkey`).
 
 OIDC clients are migrated 1:1 from dex (forgejo, gitea-mirror, synapse,
 hermes-agent, vaultwarden, immich, copyparty); client secrets are stored as
@@ -29,7 +29,7 @@ re-encrypting, the `encrypted_regex` collaterally matches `server.tls.key`
 - `components/tls/` — patches the Deployment (serving certs) and adds an https
   Service port.
 - `components/valkey/` — connects to Valkey over TLS with a client certificate,
-  over the port in the configuration file.
+  over the address in the configuration file.
 - `overlays/nishir/` — cluster CA cert, tls component.
 - `overlays/nishir-tailnet/` — BYOD tailnet gateway on
   `accounts.taila659a.ts.net` plus monitoring component, and the

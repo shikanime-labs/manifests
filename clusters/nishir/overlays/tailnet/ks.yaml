@@ -160,20 +160,13 @@ metadata:
   name: apps-authelia-valkey
   namespace: flux-system
 spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
   dependsOn:
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cert-manager
-    - name: infrastructure-tailscale
-    - name: infrastructure-victoria-metrics
+    - name: config-hyperspike
   healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: authelia-valkey
-      namespace: shikanime
+    - apiVersion: hyperspike.io/v1
+      kind: Valkey
+      name: authelia
+      namespace: shikanime-valkey
   interval: 10m
   path: ./apps/authelia-valkey/overlays/nishir
   prune: true
