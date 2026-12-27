@@ -1,10 +1,10 @@
 # llama-cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-one `llama-server` router (StatefulSet `llama-cpp`) on `kirvesh` (Radeon 780M).
-It shares the GPU with Immich: both pods name the claim `gpu-kirvesh`, from
-`clusters/nishir/base/`. Its ordinal starts at 1, because the model volume on
-`kirvesh` is `cache-huggingface-llama-cpp-1`. The Strix Halo
+a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
+nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
+`feature.node.kubernetes.io/pci-0300_1002.present` affinity, one pod per node
+(required `podAntiAffinity` on `kubernetes.io/hostname`). The Strix Halo
 nodes are left to `apps/gufo/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
@@ -13,10 +13,9 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — StatefulSet (one replica, 64Gi `local-path`
+- `base/` — StatefulSet (2 replicas, per-replica 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
   HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
-- `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
@@ -30,7 +29,7 @@ An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
 huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
 `hf download` per preset model, in parallel with per-PID error
 propagation, into flat `/models/<Model>-<Quant>/` directories on the
-64Gi `local-path` VCT `cache-huggingface` (~2x the
+per-replica 64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
 second time at the image's native HF cache path

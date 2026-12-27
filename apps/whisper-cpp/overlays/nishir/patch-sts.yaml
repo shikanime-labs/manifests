@@ -5,8 +5,12 @@ metadata:
 spec:
   template:
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: krensha
-      resourceClaims:
-        - name: gpu
-          resourceClaimName: gpu-krensha
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"

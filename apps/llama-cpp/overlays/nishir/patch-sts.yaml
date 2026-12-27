@@ -3,18 +3,19 @@ kind: StatefulSet
 metadata:
   name: llama-cpp
 spec:
-  # The model volume on kirvesh is the one of ordinal 1.
-  ordinals:
-    start: 1
   template:
     spec:
-      nodeSelector:
-        kubernetes.io/hostname: kirvesh
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: feature.node.kubernetes.io/pci-0300_1002.present
+                    operator: In
+                    values:
+                      - "true"
       initContainers:
         - name: model-prefetch
           envFrom:
             - secretRef:
                 name: llama-cpp-env
-      resourceClaims:
-        - name: gpu
-          resourceClaimName: gpu-kirvesh

@@ -4,7 +4,7 @@ metadata:
   name: llama-cpp
 spec:
   serviceName: llama-cpp
-  replicas: 1
+  replicas: 2
   persistentVolumeClaimRetentionPolicy:
     whenDeleted: Retain
     whenScaled: Retain
@@ -21,6 +21,14 @@ spec:
       priorityClassName: inference-critical
       securityContext:
         fsGroup: 65532
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: llama-cpp
+                  app.kubernetes.io/name: llama-cpp
+              topologyKey: kubernetes.io/hostname
       initContainers:
         - name: model-prefetch
           image: huggingface
