@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: lldap
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app.kubernetes.io/instance: lldap
