@@ -71,3 +71,7 @@ retry.
 `--max-pending=0` turns Gufo's own queue off: a replica whose 4 sessions are all
 busy answers 429 at once. Gufo's gateway then tries the other replica, and when
 both are full the inference gateway goes on to the next provider.
+
+Gufo cancels its running requests as soon as it is told to stop, so a `preStop`
+hook waits until none are left, for up to 15 minutes. New requests go to the
+other replica in the meantime.

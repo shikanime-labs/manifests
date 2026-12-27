@@ -19,6 +19,7 @@ spec:
         app.kubernetes.io/name: gufo
     spec:
       priorityClassName: inference-critical
+      terminationGracePeriodSeconds: 900
       securityContext:
         fsGroup: 1000
       affinity:
@@ -67,6 +68,18 @@ spec:
           ports:
             - name: http
               containerPort: 8731
+          lifecycle:
+            preStop:
+              exec:
+                command:
+                  - bash
+                  - -c
+                  - |
+                    sleep 5
+                    while metrics=$(curl -fsS -m 5 http://localhost:8731/metrics) &&
+                      [[ ! $metrics =~ requests_processing(\{[^}]*\})?\ 0(\.0+)?($'\n'|$) ]]; do
+                      sleep 2
+                    done
           livenessProbe:
             failureThreshold: 30
             httpGet:
