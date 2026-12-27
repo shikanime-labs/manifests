@@ -1,10 +1,11 @@
 # llama-cpp
 
 Self-hosted llama.cpp inference for `nishir`: the embedding pool —
-a `llama-server` router (StatefulSet `llama-cpp`, 2 replicas) on the UM880
-nodes `krensha`/`kirvesh`/`tulvash` (Radeon 780M) via
-`feature.node.kubernetes.io/pci-0300_1002.present` affinity, one pod per node
-(required `podAntiAffinity` on `kubernetes.io/hostname`). The Strix Halo
+one `llama-server` router on each of `tulvash` and `kirvesh` (Radeon 780M).
+Each is its own StatefulSet, because it shares a GPU with another app: AMD's
+DRA driver hands out whole GPUs, and pods share one only by naming the same
+ResourceClaim, which ties them to one node. On `tulvash` that is Jellyfin's
+`jellyfin-gpu`, on `kirvesh` Immich's `immich-gpu`. The Strix Halo
 nodes are left to `apps/gufo/`. Serves
 `qwen/qwen3-embedding-4b`, single-node: it loads entirely in its
 pod's pool (`--gpu-layers 999` via preset `n-gpu-layers`), so no RPC
@@ -13,11 +14,14 @@ peer and no macvlan lane are needed. Flash inference is served by
 
 ## Layout
 
-- `base/` — StatefulSet (2 replicas, per-replica 64Gi `local-path`
-  VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
-  HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
+- `base/` — Services and HTTPRoutes.
+- `base/server/` — StatefulSet (one replica, 64Gi `local-path` VCT
+  `cache-huggingface`), VPA, preset + prefetch ConfigMap generators.
+- `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
+- `overlays/nishir/kirvesh/`, `overlays/nishir/tulvash/` — `base/server/` once
+  per node, with that node's GPU claim.
 - `overlays/nishir/` — monitoring component, BYOD `llama-cpp` Gateway
   pieces (Certificate per host, Gateway, GatewayConfig, SecurityPolicy
   OIDC), gateway netpol, OIDC/env secrets.
@@ -144,7 +148,7 @@ they get 401 JSON with CORS headers instead of an OIDC redirect.
 
 - `components/monitoring/` exposes the router `:9931/metrics` to vmagent
   (`VMServiceScrape llama-cpp`).
-- `vpa.yaml` targets the StatefulSet (`updateMode: InPlace`).
+- `vpa.yaml` targets each StatefulSet (`updateMode: InPlace`).
 - The router container requests 32Gi, sized from the removed 27B path's
   resident set: 20.5 GiB of UD-Q6_K weights, the 1.9 GiB DFlash2
   Q8_0 drafter, and the 8.5 GiB q8_0 KV of the 262144-token context (16

@@ -7,23 +7,11 @@ spec:
     spec:
       containers:
         - name: llama-cpp
-          securityContext:
-            privileged: true
-            allowPrivilegeEscalation: true
+          resources:
+            claims:
+              - name: gpu
           env:
             - name: HSA_OVERRIDE_GFX_VERSION
               value: 11.0.2
-          volumeMounts:
-            - name: dev-kfd
-              mountPath: /dev/kfd
-            - name: dev-dri
-              mountPath: /dev/dri
-      volumes:
-        - name: dev-kfd
-          hostPath:
-            type: CharDevice
-            path: /dev/kfd
-        - name: dev-dri
-          hostPath:
-            type: Directory
-            path: /dev/dri
+      resourceClaims:
+        - name: gpu

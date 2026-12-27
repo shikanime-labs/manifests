@@ -2241,13 +2241,19 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
+    - name: apps-immich
+    - name: apps-jellyfin
     - name: infrastructure-cert-manager
     - name: infrastructure-tailscale
     - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: apps/v1
       kind: StatefulSet
-      name: llama-cpp
+      name: llama-cpp-kirvesh
+      namespace: shikanime
+    - apiVersion: apps/v1
+      kind: StatefulSet
+      name: llama-cpp-tulvash
       namespace: shikanime
   interval: 10m
   path: ./apps/llama-cpp/overlays/nishir-tailnet

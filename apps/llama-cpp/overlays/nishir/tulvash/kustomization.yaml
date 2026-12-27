@@ -1,0 +1,11 @@
+resources:
+  - ../../../base/server
+nameSuffix: -tulvash
+labels:
+  - pairs:
+      kubernetes.io/hostname: tulvash
+    includeSelectors: true
+components:
+  - ../../../components/gpu
+patches:
+  - path: patch-sts.yaml

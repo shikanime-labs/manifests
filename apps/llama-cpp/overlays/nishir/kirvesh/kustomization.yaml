@@ -1,0 +1,11 @@
+resources:
+  - ../../../base/server
+nameSuffix: -kirvesh
+labels:
+  - pairs:
+      kubernetes.io/hostname: kirvesh
+    includeSelectors: true
+components:
+  - ../../../components/gpu
+patches:
+  - path: patch-sts.yaml
