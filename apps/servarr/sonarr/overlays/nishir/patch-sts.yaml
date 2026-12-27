@@ -5,15 +5,37 @@ metadata:
 spec:
   template:
     spec:
+      initContainers:
+        - name: links
+          image: busybox
+          command:
+            - sh
+            - -ec
+            - |
+              mkdir -p /links/data /links/downloads
+              ln -sfn /volumes/shows-data/Shows /links/data/shows
+              ln -sfn /volumes/shows-data/Downloads/Complete /links/downloads/sonarr
+          volumeMounts:
+            - name: links
+              mountPath: /links
       containers:
         - name: sonarr
           volumeMounts:
+            # Imports are hardlinks only within a single mount.
             - name: shows-data
-              mountPath: /downloads/sonarr
+              mountPath: /volumes/shows-data
+            - name: links
+              mountPath: /data
+              subPath: data
+            - name: links
+              mountPath: /downloads
+              subPath: downloads
           envFrom:
             - secretRef:
                 name: sonarr-env
       volumes:
+        - name: links
+          emptyDir: {}
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data

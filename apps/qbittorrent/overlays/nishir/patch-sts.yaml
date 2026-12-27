@@ -11,11 +11,17 @@ spec:
             - name: downloads-data
               mountPath: /downloads
             - name: movies-data
-              mountPath: /downloads/radarr/Downloads
-              subPath: Downloads
+              mountPath: /downloads/radarr
+              subPath: Downloads/Complete
+            - name: movies-data
+              mountPath: /downloads/incomplete/radarr
+              subPath: Downloads/Incomplete
             - name: shows-data
-              mountPath: /downloads/sonarr/Downloads
-              subPath: Downloads
+              mountPath: /downloads/sonarr
+              subPath: Downloads/Complete
+            - name: shows-data
+              mountPath: /downloads/incomplete/sonarr
+              subPath: Downloads/Incomplete
             - name: downloads-lidarr-data
               mountPath: /downloads/lidarr
               subPath: lidarr

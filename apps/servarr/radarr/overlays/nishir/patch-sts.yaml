@@ -5,15 +5,37 @@ metadata:
 spec:
   template:
     spec:
+      initContainers:
+        - name: links
+          image: busybox
+          command:
+            - sh
+            - -ec
+            - |
+              mkdir -p /links/data /links/downloads
+              ln -sfn /volumes/movies-data/Movies /links/data/movies
+              ln -sfn /volumes/movies-data/Downloads/Complete /links/downloads/radarr
+          volumeMounts:
+            - name: links
+              mountPath: /links
       containers:
         - name: radarr
           volumeMounts:
+            # Imports are hardlinks only within a single mount.
             - name: movies-data
-              mountPath: /downloads/radarr
+              mountPath: /volumes/movies-data
+            - name: links
+              mountPath: /data
+              subPath: data
+            - name: links
+              mountPath: /downloads
+              subPath: downloads
           envFrom:
             - secretRef:
                 name: radarr-env
       volumes:
+        - name: links
+          emptyDir: {}
         - name: movies-data
           persistentVolumeClaim:
             claimName: movies-data

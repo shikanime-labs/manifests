@@ -56,11 +56,11 @@ sonarr:
     baseUrl: ""
     activeProfileId: ENC[AES256_GCM,data:kQ==,iv:rjgPeSPVunbU0vfnZ5z7xegHQDs32yr/YX9DhGx3r3A=,tag:Nt+d2xsqY73LQeiK8TQHpw==,type:int]
     activeProfileName: ENC[AES256_GCM,data:tqGivrdhLeg=,iv:XuiWYIOpTUCVIADZiqjodKr/wBtaz9lfyMnZKwqIBG0=,tag:e8UpuH0bOWfH5IT+cqpyAQ==,type:str]
-    activeDirectory: ENC[AES256_GCM,data:pTjJe9DzKX91QO99iWGRz4fitMDaqyQ=,iv:MwfRfvEIRFujfaLwisezUWYRCOFILjXNb2aT5bJtJPE=,tag:QMHz0tBAGlALYsN3Ul5wwQ==,type:str]
+    activeDirectory: ENC[AES256_GCM,data:y7E/BAyU4lIi6PQ=,iv:BwGP2Oa7eeV94FM13mOtRtmSndbCDXXsrfD/+HDeAMw=,tag:ZsMWgMNwuMQmAsWNy2pm1g==,type:str]
     animeSeriesType: ENC[AES256_GCM,data:yQAjdxY=,iv:1Ip85M5OXoMbBJG2pThpyBGRaro/QJ/FJbn7TQgnsvM=,tag:oTSWuJUWoaYAl2UHr9yhwg==,type:str]
     activeAnimeProfileId: ENC[AES256_GCM,data:jA==,iv:v0fHNoqNpXNU0Xot6UOMft6PSZd/OSRHNjUiqm0TCzQ=,tag:tzcyJJruGSFIe39V5jcDBA==,type:int]
     activeAnimeProfileName: ENC[AES256_GCM,data:PforUpk=,iv:RQCTkhFC0BWCW0SOwtZl+pv7kyV8eHduKGQBQMN/adg=,tag:uQLEbzC0LA8SeVfu+Oylaw==,type:str]
-    activeAnimeDirectory: ENC[AES256_GCM,data:53BUAWGf4ZrQOlV//UV5hldXD1ERxA0=,iv:12L+o2z96ltmi7pu4N4W4p0yzfxRwxCT3UpqcM1GvTc=,tag:KQKVSMvFWBKJ41Nk8iMTOg==,type:str]
+    activeAnimeDirectory: ENC[AES256_GCM,data:lB7i0KtFKxXv08o=,iv:Ax2BHBaHYpt8k/r0OKJTBuBqYgosiuENQf9KH9+GbqA=,tag:X3qpIKUskbyIxncihmdzDw==,type:str]
     tags: []
     animeTags: []
     is4k: ENC[AES256_GCM,data:v1yCfeg=,iv:+37WbioZg5csTsWF0gUvqv9Iw3uFcz0pBRC6P/Wfk54=,tag:tHlz2KYQ/fiAoyEKA9eKGg==,type:bool]
@@ -81,7 +81,7 @@ radarr:
     baseUrl: ""
     activeProfileId: ENC[AES256_GCM,data:+g==,iv:hLajejyhqJi+iQQyiWAL8HHGS7JHOO8bKWoEmxHg0lo=,tag:LEhDB97VYBYMplC77EY1MQ==,type:int]
     activeProfileName: ENC[AES256_GCM,data:nd9Uk7yVdao=,iv:rgrfPaWz8nwW2+qt2bs54N3/6iS2q2RrRSsJoGwvt9o=,tag:lufRjY2ukfwCGN3j2bC59w==,type:str]
-    activeDirectory: ENC[AES256_GCM,data:4vZ0yTrs2nj57jkY5+6uA8Om5n6ZwHqQ,iv:Tl1vMGvkHi6+OFaDtAXwRRkTXp/Q6o6isCp1+QIjXEk=,tag:Akzgap3PMw3jQbQRbFDQtg==,type:str]
+    activeDirectory: ENC[AES256_GCM,data:aumqv+NIqDm+hSTb,iv:FhXORwIEOIRS1SDoHgCPCXfi0T3rimCCgbW4zEBM6ng=,tag:pY7HgNaZrF+fu7XacoAWCw==,type:str]
     is4k: ENC[AES256_GCM,data:wIuKFyk=,iv:pDfUHVROdZBeAqPgAz1Prf1KRhbCXI+xSg/bHNwpP7E=,tag:1xoKDvUQxJqmTbWf27F2Zw==,type:bool]
     minimumAvailability: ENC[AES256_GCM,data:EWoynhiiEmc=,iv:/L3ovDZWxCgTVTavUtBf6plF/+/qH8zgyntnL5DogLw=,tag:4VvaMIh/+qM70JR+LGnEBA==,type:str]
     tags: []
@@ -175,8 +175,8 @@ jellyfin:
 sops:
   version: 3.13.3
   encrypted_regex: .*
-  lastmodified: "2026-12-27T12:42:25Z"
-  mac: ENC[AES256_GCM,data:Y9Y1VBee0tr50YhC8U/PCiOVvLg5O0xYQ0NrW3xvWCItN+B/q5y6WnkBqeDlxSCFRl5EgLU0LpoftThxegQqRJktdacvOovoTroM4S6yb7+DNNjhWBiHxyHH2uyNziBTjCkvmiGQdLokXsU2df2aLcSkkkysvnVwK0Ezm/YVjSQ=,iv:jlIEd7jixJxkEQxmAQyRJO37bQeiCtj5BtiNbRK0Fus=,tag:wKYF7TgD305aSxBNnk5UZw==,type:str]
+  lastmodified: "2026-10-21T09:54:45Z"
+  mac: ENC[AES256_GCM,data:G0x3lWcOK6Ax1XSlJOyR7qFXC2/jM7aS7IuiF5SrVkNgt7osaXYbVHXunXmES80n8B5CW/5dnqeD4v7TMnaSEx3PuDJ1j02sDn1rDDINCRbSI3Q874bLh4VFNO2wEqU5IiyIrnumBPVife16TXNBMo6jMfEV7ps1vI6k9OnxDQs=,iv:9hjPWW9UcbLhk6aWRNznjK1S6fPXmUCdbP4a8NfO5gE=,tag:E0u9O1ClDkDz6SdXWOKgxw==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

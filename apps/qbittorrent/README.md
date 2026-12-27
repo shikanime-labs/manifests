@@ -14,9 +14,9 @@ Envoy Gateway (no separate tracker Service).
 - `components/tls/` — web UI over HTTPS :8080 (tls.crt/key from Secret
   `qbittorrent-tls`).
 - `overlays/nishir/` — Certificate, PVC patch, mounts `downloads-data` plus
-  per-arr subPath PVCs (lidarr/whisparr + incomplete/). Of `movies-data` and
-  `shows-data` it mounts only `Downloads/`, at the path Radarr and Sonarr see:
-  `/downloads/radarr/Downloads` and `/downloads/sonarr/Downloads`.
+  per-arr subPath PVCs (lidarr/whisparr + incomplete/). Radarr's and Sonarr's
+  come from `Downloads/Complete/` and `Downloads/Incomplete/` of `movies-data`
+  and `shows-data`.
 - `overlays/nishir-tailnet/` — Envoy Gateway ingress: HTTPRoute for the web
   UI, TCPRoute for the `bittorrent` listener (6881), UDPRoute for the tracker
   (6881), netpol opened to `envoy-gateway-system`.
