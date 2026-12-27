@@ -10,9 +10,6 @@ spec:
       kind: HTTPRoute
   requestBuffer:
     limit: 50Mi
-  timeout:
-    http:
-      streamIdleTimeout: 3600s
   retry:
     numRetries: 1
     retryOn:
