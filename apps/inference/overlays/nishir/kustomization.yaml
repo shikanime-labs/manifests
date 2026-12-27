@@ -58,6 +58,10 @@ secretGenerator:
     namespace: shikanime
     envs:
       - albert-key/.enc.env
+  - name: anthropic-key
+    namespace: shikanime
+    envs:
+      - anthropic-key/.enc.env
 patches:
   - patch: |-
       - op: add

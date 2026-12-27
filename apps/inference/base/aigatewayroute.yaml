@@ -496,3 +496,83 @@ spec:
         - name: openrouter
           priority: 2
           modelNameOverride: ~moonshotai/kimi-pro-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: anthropic
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-fable-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-fable-5-2
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-fable-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-fable-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-opus-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-opus-5-6
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-opus-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-opus-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-sonnet-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-sonnet-5-6
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-sonnet-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-sonnet-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-haiku-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-haiku-5-5
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-haiku-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-haiku-latest
