@@ -13,8 +13,8 @@ spec:
             - -ec
             - |
               mkdir -p /links/data /links/downloads
-              ln -sfn /volumes/movies-data/Movies /links/data/movies
-              ln -sfn /volumes/movies-data/Downloads/Complete /links/downloads/radarr
+              ln -sfn /media/radarr/Movies /links/data/movies
+              ln -sfn /media/radarr/Downloads/Complete /links/downloads/radarr
           volumeMounts:
             - name: links
               mountPath: /links
@@ -23,7 +23,7 @@ spec:
           volumeMounts:
             # Imports are hardlinks only within a single mount.
             - name: movies-data
-              mountPath: /volumes/movies-data
+              mountPath: /media/radarr
             - name: links
               mountPath: /data
               subPath: data

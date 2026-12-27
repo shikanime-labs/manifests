@@ -13,8 +13,8 @@ spec:
             - -ec
             - |
               mkdir -p /links/data /links/downloads
-              ln -sfn /volumes/shows-data/Shows /links/data/shows
-              ln -sfn /volumes/shows-data/Downloads/Complete /links/downloads/sonarr
+              ln -sfn /media/sonarr/Shows /links/data/shows
+              ln -sfn /media/sonarr/Downloads/Complete /links/downloads/sonarr
           volumeMounts:
             - name: links
               mountPath: /links
@@ -23,7 +23,7 @@ spec:
           volumeMounts:
             # Imports are hardlinks only within a single mount.
             - name: shows-data
-              mountPath: /volumes/shows-data
+              mountPath: /media/sonarr
             - name: links
               mountPath: /data
               subPath: data
