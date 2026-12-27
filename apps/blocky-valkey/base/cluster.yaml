@@ -15,8 +15,6 @@ spec:
         cpu: 10m
         memory: 32Mi
   image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
-  podDisruptionBudget:
-    mode: Disabled
   podSecurityContext:
     fsGroup: 1000
     runAsGroup: 1000
