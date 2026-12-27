@@ -3,10 +3,30 @@ kind: Valkey
 metadata:
   name: immich
 spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+  prometheus: true
+  replicas: 1
+  standalone: true
+  persistence:
+    mode: aof
+  servicePassword:
+    name: immich-valkey
+    key: password
   exporterResources:
     requests:
       cpu: 10m
       memory: 32Mi
+  storage:
+    spec:
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: longhorn-scratch
+      accessModes:
+        - ReadWriteOnce
   networkPolicy:
     clients:
       - namespaceSelector:
@@ -23,23 +43,3 @@ spec:
         podSelector:
           matchLabels:
             app.kubernetes.io/name: vmagent
-  persistence:
-    mode: aof
-  prometheus: true
-  replicas: 1
-  resources:
-    requests:
-      cpu: 25m
-      memory: 64Mi
-  servicePassword:
-    key: password
-    name: immich-valkey
-  standalone: true
-  storage:
-    spec:
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: 1Gi
-      storageClassName: longhorn-scratch

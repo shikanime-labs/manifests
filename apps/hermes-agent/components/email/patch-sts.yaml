@@ -7,16 +7,16 @@ spec:
     spec:
       containers:
         - name: hermes-agent
+          volumeMounts:
+            - name: himalaya
+              mountPath: /var/hermes/home/.config/himalaya
+              readOnly: true
           env:
             - name: EMAIL_ADDRESS
               valueFrom:
                 secretKeyRef:
                   name: hermes-agent-email
                   key: EMAIL_ADDRESS
-          volumeMounts:
-            - name: himalaya
-              mountPath: /var/hermes/home/.config/himalaya
-              readOnly: true
       volumes:
         - name: himalaya
           projected:

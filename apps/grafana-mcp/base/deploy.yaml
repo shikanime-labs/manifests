@@ -26,6 +26,9 @@ spec:
             - --healthz-address=:9090
             - --metrics
             - --metrics-address=:9090
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
           env:
             - name: GRAFANA_SERVICE_ACCOUNT_TOKEN_FILE
               value: /etc/grafana-mcp/token
@@ -52,9 +55,6 @@ spec:
             - name: token
               mountPath: /etc/grafana-mcp
               readOnly: true
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 1000
       volumes:
         - name: token
           secret:
