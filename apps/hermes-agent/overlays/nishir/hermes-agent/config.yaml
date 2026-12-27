@@ -190,7 +190,7 @@ moa:
           provider: shikanime
 model:
   base_url: https://inference.i.shikanime.studio/v1
-  default: z-ai/glm-flash-latest
+  default: shikanime/flash-auto
   provider: custom:shikanime
 platform_toolsets:
   api_server:
@@ -462,6 +462,10 @@ stt:
     base_url: https://inference.envoy-gateway-system.svc.cluster.local/v1
     model: openai/whisper-large-latest
   provider: openai
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
 tts:
   provider: piper
 webapp:
