@@ -16,6 +16,6 @@ prowlarr, bazarr, seerr and jellyfin by the NetworkPolicy.
   pkcs12-password SOPS Secrets, mounts all of
   `movies-data` once, at `/data`, because hardlinks fail across mounts. A
   remote path mapping turns qBittorrent's `/downloads/radarr/` into
-  `/data/Downloads/Complete/`.
+  `/data/downloads/complete/`.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `radarr`), netpol for
   `tailscale-system`, `nishir-media` labels.
