@@ -126,12 +126,14 @@ local KNOWN = {
 local LIMITS = {
   "maximum context length is (%d+)", "(%d+) maximum context length",
   "context is (%d+)", "context size %((%d+)", "context length of (%d+)",
-  "context window of (%d+)", "max_model_len[^%d]*(%d+)", "tokens allowed %((%d+)"
+  "context window of (%d+)", "max_model_len[^%d]*(%d+)", "tokens allowed %((%d+)",
+  "tokens > (%d+) maximum"
 }
 local PROMPTS = {
   "(%d+) in the messages", "at least (%d+) input tokens", "(%d+) input tokens",
   "prompt has (%d+) tokens", "prompt contains (%d+) tokens", "token count %((%d+)",
-  "request %((%d+) tokens", "requested about (%d+) tokens", "requested (%d+) tokens"
+  "request %((%d+) tokens", "requested about (%d+) tokens", "requested (%d+) tokens",
+  "too long: (%d+) tokens"
 }
 local OVERFLOWS = {
   "context_length_exceeded", "context length", "context size", "context window",
@@ -149,6 +151,7 @@ local function first(patterns, s)
   return nil
 end
 
+-- Claude Code compacts the conversation when it reads "prompt is too long".
 local function overflow_message(s)
   local limit, prompt = tonumber(first(LIMITS, s)), tonumber(first(PROMPTS, s))
   local input, tools = string.match(s, "(%d+) of text input, (%d+) of tool input")
@@ -157,16 +160,16 @@ local function overflow_message(s)
     prompt = tonumber(input) + (tonumber(tools) or 0)
   end
   if not limit then
-    return "The prompt exceeds this model's maximum context length."
+    return "prompt is too long: it exceeds this model's maximum context length."
   end
-  local message = string.format("This model's maximum context length is %d tokens", limit)
+  local message = string.format("this model's maximum context length is %d tokens", limit)
   if not prompt then
-    return message .. ", and the prompt exceeds it."
+    return "prompt is too long: " .. message .. "."
   elseif prompt < limit then
-    return string.format("max_tokens is too large. %s and the prompt has %d, available_tokens: %d",
+    return string.format("max_tokens is too large: %s and the prompt has %d, available_tokens: %d",
       message, prompt, limit - prompt)
   end
-  return string.format("%s, but the prompt has %d.", message, prompt)
+  return string.format("prompt is too long: %d tokens > %d maximum", prompt, limit)
 end
 
 local function text(value)
