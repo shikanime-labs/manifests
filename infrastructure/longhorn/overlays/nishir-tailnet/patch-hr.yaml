@@ -29,3 +29,12 @@ spec:
               name: longhorn-manager
               version: v1
               kind: DaemonSet
+          - patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/securityContext
+                value:
+                  readOnlyRootFilesystem: false
+            target:
+              name: longhorn-ui
+              version: v1
+              kind: Deployment

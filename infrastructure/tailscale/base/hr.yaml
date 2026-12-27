@@ -25,5 +25,8 @@ spec:
     apiServerProxyConfig:
       allowImpersonation: "true"
       mode: "true"
+    operatorConfig:
+      securityContext:
+        readOnlyRootFilesystem: false
     proxyConfig:
       defaultTags: tag:web

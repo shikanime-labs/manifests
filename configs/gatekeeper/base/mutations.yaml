@@ -21,37 +21,6 @@ spec:
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
 metadata:
-  name: set-pod-allow-privilege-escalation-false
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.containers[name:*].securityContext.allowPrivilegeEscalation
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: false
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.containers[name:*].securityContext.allowPrivilegeEscalation
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
   name: set-serviceaccount-automount-token-false
 spec:
   applyTo:
@@ -77,38 +46,6 @@ spec:
     pathTests:
       - condition: MustNotExist
         subPath: automountServiceAccountToken
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-capabilities-drop-all
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.containers[name:*].securityContext.capabilities.drop
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value:
-        - ALL
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.containers[name:*].securityContext.capabilities.drop
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -233,70 +170,6 @@ spec:
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
 metadata:
-  name: set-pod-seccomp-profile-runtime-default-container
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.containers[name:*].securityContext.seccompProfile.type
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: RuntimeDefault
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.containers[name:*].securityContext.seccompProfile.type
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-init-allow-privilege-escalation-false
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.initContainers[name:*].securityContext.allowPrivilegeEscalation
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: false
-    pathTests:
-      - condition: MustExist
-        subPath: spec.initContainers
-      - condition: MustNotExist
-        subPath: spec.initContainers[name:*].securityContext.allowPrivilegeEscalation
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
   name: set-pod-init-privileged-false
 spec:
   applyTo:
@@ -324,73 +197,6 @@ spec:
         subPath: spec.initContainers
       - condition: MustNotExist
         subPath: spec.initContainers[name:*].securityContext.privileged
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-init-capabilities-drop-all
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.initContainers[name:*].securityContext.capabilities.drop
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value:
-        - ALL
-    pathTests:
-      - condition: MustExist
-        subPath: spec.initContainers
-      - condition: MustNotExist
-        subPath: spec.initContainers[name:*].securityContext.capabilities.drop
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-init-seccomp-profile-runtime-default
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.initContainers[name:*].securityContext.seccompProfile.type
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: RuntimeDefault
-    pathTests:
-      - condition: MustExist
-        subPath: spec.initContainers
-      - condition: MustNotExist
-        subPath: spec.initContainers[name:*].securityContext.seccompProfile.type
 ---
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
@@ -559,196 +365,6 @@ spec:
 apiVersion: mutations.gatekeeper.sh/v1
 kind: Assign
 metadata:
-  name: set-pod-init-read-only-root-filesystem-true
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.initContainers[name:*].securityContext.readOnlyRootFilesystem
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: true
-    pathTests:
-      - condition: MustExist
-        subPath: spec.initContainers
-      - condition: MustNotExist
-        subPath: spec.initContainers[name:*].securityContext.readOnlyRootFilesystem
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-init-tmp-emptydir-volume-mount
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.initContainers[name:*].volumeMounts[mountPath:"/tmp"]
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value:
-        name: tmp
-        mountPath: /tmp
-    pathTests:
-      - condition: MustExist
-        subPath: spec.initContainers
-      - condition: MustNotExist
-        subPath: spec.initContainers[name:*].volumeMounts[mountPath:"/tmp"]
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-read-only-root-filesystem-true
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.containers[name:*].securityContext.readOnlyRootFilesystem
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: true
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.containers[name:*].securityContext.readOnlyRootFilesystem
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-seccomp-profile-runtime-default
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.securityContext.seccompProfile.type
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-      - shikanime-postgres
-      - shikanime-valkey
-    scope: Namespaced
-  parameters:
-    assign:
-      value: RuntimeDefault
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.securityContext.seccompProfile.type
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-tmp-emptydir-volume
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.volumes[name:tmp]
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value:
-        name: tmp
-        emptyDir: {}
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.volumes[name:tmp]
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
-  name: set-pod-tmp-emptydir-volume-mount
-spec:
-  applyTo:
-    - groups:
-        - ""
-      kinds:
-        - Pod
-      versions:
-        - v1
-  location: spec.containers[name:*].volumeMounts[mountPath:"/tmp"]
-  match:
-    kinds:
-      - apiGroups:
-          - ""
-        kinds:
-          - Pod
-    namespaces:
-      - shikanime
-    scope: Namespaced
-  parameters:
-    assign:
-      value:
-        name: tmp
-        mountPath: /tmp
-    pathTests:
-      - condition: MustNotExist
-        subPath: spec.containers[name:*].volumeMounts[mountPath:"/tmp"]
----
-apiVersion: mutations.gatekeeper.sh/v1
-kind: Assign
-metadata:
   name: set-pod-enable-service-links-false
 spec:
   applyTo:
@@ -771,3 +387,54 @@ spec:
   parameters:
     assign:
       value: false
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-audit-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/audit"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-enforce-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/enforce"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
+---
+apiVersion: mutations.gatekeeper.sh/v1
+kind: AssignMetadata
+metadata:
+  name: set-namespace-pod-security-warn-restricted
+spec:
+  location: metadata.labels."pod-security.kubernetes.io/warn"
+  match:
+    kinds:
+      - apiGroups:
+          - ""
+        kinds:
+          - Namespace
+    scope: Cluster
+  parameters:
+    assign:
+      value: restricted
