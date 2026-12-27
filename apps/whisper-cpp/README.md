@@ -2,7 +2,7 @@
 
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp) transcribing speech with
 Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
-780M of an UM880 node (tulvash, krensha or kirvesh), through Vulkan.
+780M of krensha, an UM880 node, through Vulkan.
 
 ## Routing
 
@@ -23,7 +23,7 @@ would be English.
 ## Scheduling
 
 The pod has no priority class, so it never evicts another app: without room on
-an UM880 node it stays Pending and the gateway uses Albert.
+krensha it stays Pending and the gateway uses Albert.
 
 Measured on krensha on 2026-12-26: the model and its buffers sit in the 2 GiB
 of memory set aside for the GPU, outside what Kubernetes hands out. The pod used
@@ -34,9 +34,10 @@ some room for long recordings.
 
 - `base/` — StatefulSet with the model on a `local-path` claim, headless
   Service, VPA. The init container downloads the model.
-- `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
+- `components/gpu/` — the GPU claim, through AMD's DRA driver.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
-- `overlays/nishir/` — UM880 node affinity, gateway netpol.
+- `overlays/nishir/` — pinned to krensha with its `gpu-krensha` claim, gateway
+  netpol.
 - `overlays/nishir-tailnet/` — five-key label set.
 
 The server has no metrics endpoint, so it ships no scrape or alert of its own.

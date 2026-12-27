@@ -14,6 +14,18 @@ spec:
 apiVersion: resource.k8s.io/v1
 kind: ResourceClaim
 metadata:
+  name: gpu-krensha
+  namespace: shikanime
+spec:
+  devices:
+    requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.amd.com
+---
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaim
+metadata:
   name: gpu-tulvash
   namespace: shikanime
 spec:
