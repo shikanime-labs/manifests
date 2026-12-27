@@ -8,14 +8,16 @@ spec:
       containers:
         - name: authelia
           env:
+            - name: AUTHELIA_SESSION_REDIS_HOST
+              value: authelia.shikanime-valkey.svc.cluster.local
             - name: AUTHELIA_SESSION_REDIS_PORT
-              value: "6380"
+              value: "6379"
             - name: AUTHELIA_SESSION_REDIS_TLS_CERTIFICATE_CHAIN_FILE
               value: /etc/ssl/valkey/tls.crt
             - name: AUTHELIA_SESSION_REDIS_TLS_PRIVATE_KEY_FILE
               value: /etc/ssl/valkey/tls.key
             - name: AUTHELIA_SESSION_REDIS_TLS_SERVER_NAME
-              value: authelia-valkey.shikanime.svc.cluster.local
+              value: authelia.shikanime-valkey.svc.cluster.local
           volumeMounts:
             - name: valkey-tls
               mountPath: /etc/ssl/valkey

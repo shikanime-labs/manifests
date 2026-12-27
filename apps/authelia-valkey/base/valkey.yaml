@@ -1,0 +1,49 @@
+apiVersion: hyperspike.io/v1
+kind: Valkey
+metadata:
+  name: authelia
+spec:
+  anonymousAuth: true
+  exporterResources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+  issuerRef:
+    kind: ClusterIssuer
+    name: nishir
+  networkPolicy:
+    clients:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: shikanime
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/instance: authelia
+    enabled: true
+    metrics:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: monitoring-system
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: vmagent
+  persistence:
+    mode: aof
+  prometheus: true
+  replicas: 1
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+  standalone: true
+  storage:
+    spec:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+      storageClassName: longhorn-scratch
+  tls: true
+  tlsClientAuth:
+    mode: Required
