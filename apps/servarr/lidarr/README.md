@@ -16,6 +16,7 @@ NetworkPolicy admits from prowlarr.
   pkcs12-password SOPS Secrets, mounts all of
   `music-data` once, at `/data`, because hardlinks fail across mounts. A
   remote path mapping turns qBittorrent's `/downloads/lidarr/` into
-  `/data/downloads/complete/`.
+  `/data/downloads/complete/`. The volume's folders are
+  capitalised, with lowercase links beside them, so `/data/music` is `Music/`.
 - `overlays/nishir-tailnet/` — tailscale Ingress (host `lidarr`), netpol for
   `tailscale-system`, `nishir-media` labels.

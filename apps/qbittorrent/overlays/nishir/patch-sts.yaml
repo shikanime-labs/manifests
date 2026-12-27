@@ -12,22 +12,22 @@ spec:
               mountPath: /downloads
             - name: movies-data
               mountPath: /downloads/radarr
-              subPath: downloads/complete
+              subPath: Downloads/Complete
             - name: movies-data
               mountPath: /downloads/incomplete/radarr
-              subPath: downloads/incomplete
+              subPath: Downloads/Incomplete
             - name: shows-data
               mountPath: /downloads/sonarr
-              subPath: downloads/complete
+              subPath: Downloads/Complete
             - name: shows-data
               mountPath: /downloads/incomplete/sonarr
-              subPath: downloads/incomplete
+              subPath: Downloads/Incomplete
             - name: music-data
               mountPath: /downloads/lidarr
-              subPath: downloads/complete
+              subPath: Downloads/Complete
             - name: music-data
               mountPath: /downloads/incomplete/lidarr
-              subPath: downloads/incomplete
+              subPath: Downloads/Incomplete
             - name: downloads-whisparr-data
               mountPath: /downloads/whisparr
               subPath: whisparr
