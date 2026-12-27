@@ -116,9 +116,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   app's name to the matching check in `constraints.yaml` in the same PR. Pods
   whose operator or chart can't set the value are exempted from that one default
   in both files; only namespaces of privileged pods skip all of them
-- Namespace hardening: Gatekeeper gives a namespace the `restricted`
-  Pod Security labels it doesn't set. A namespace that needs more sets its own
-  labels in `ns.yaml`
+- Namespace hardening: every `ns.yaml` sets its Pod Security labels. Gatekeeper
+  only adds `restricted` where a label is missing, and never changes one
 - Secrets/config: `*.enc.*` files fed into `secretGenerator`
 - TLS: opt-in via `apps/<app>/components/tls/` — Certificate from the cluster CA
   issuer, policy wiring, and listener/service patches; the cluster overlay
