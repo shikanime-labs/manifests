@@ -110,7 +110,7 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   — never override `HF_HOME` and never let the cache land on a read-only
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
-- Pod hardening: `configs/admission/base/mutatingadmissionpolicy.yaml` changes
+- Pod hardening: `clusters/nishir/base/mutatingadmissionpolicy.yaml` changes
   the Kubernetes defaults for every new pod, so apps and chart values never
   restate them. A value the pod sets itself wins, and a container that sets
   `privileged: true` or `allowPrivilegeEscalation: true` keeps what it has. A
