@@ -492,15 +492,8 @@ spec:
                     "prime-intellect/intellect-4:free",
                     "openrouter/free"
                   ]
-        - name: nous
-          priority: 1
-          modelNameOverride: upstage/solar-mini-4-5:free
-          bodyMutation:
-            set:
-              - path: tags
-                value: '["client=nishir", "user=nishir"]'
         - name: gufo
-          priority: 2
+          priority: 1
           modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1

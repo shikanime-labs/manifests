@@ -825,11 +825,6 @@ spec:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
                     inline_string: ""
-              - name: envoy.filters.http.lua/nous
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
               - name: envoy.filters.http.lua/openrouter
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
