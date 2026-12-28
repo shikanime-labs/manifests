@@ -10,5 +10,12 @@ spec:
         # the name that vCluster gives it here.
         - name: hakurei-x-hakurei-x-hakurei
           port: 50051
+      # Players must not decide which of the game's traces are kept.
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            remove:
+              - traceparent
+              - tracestate
       timeouts:
         request: 0s
