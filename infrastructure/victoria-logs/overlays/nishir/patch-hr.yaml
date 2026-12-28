@@ -5,6 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   values:
+    vlselect:
+      extraArgs:
+        search.allowPartialResponse: "true"
     vlstorage:
       persistentVolume:
         storageClassName: longhorn-ephemeral
