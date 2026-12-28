@@ -1,8 +1,8 @@
 # sonarr
 
-Sonarr (lscr.io/linuxserver/sonarr) manages the TV show library: it
-queries prowlarr for releases and hands them to qbittorrent. Web UI on :8989
-(svc `sonarr`); the TLS component re-exposes it on https :9898, admitted from
+Sonarr (lscr.io/linuxserver/sonarr) manages the TV show library: it queries
+prowlarr for releases and hands them to qbittorrent. Web UI on :8989 (svc
+`sonarr`); the TLS component re-exposes it on https :9898, admitted from
 prowlarr, bazarr, seerr, jellyfin, maintainerr and profilarr by the
 NetworkPolicy.
 
