@@ -90,4 +90,5 @@ spec:
           emptyDir:
             sizeLimit: 2Gi
         - name: tmp
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 1Gi

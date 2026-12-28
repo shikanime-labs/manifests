@@ -33,6 +33,13 @@ per-workload judgement calls.
   recommender's own per-pod minimum is 64Mi instead of the default 250Mi, so
   small apps stop over-booking.
 
+## Scratch volumes
+
+Every `emptyDir` has a `sizeLimit`, so that one pod can't fill its node's disk
+or memory. On nishir, a volume that sets none gets 1Gi when its pod is created.
+Set another value where the default doesn't fit: going over the limit evicts
+the pod, or fails the write when the medium is `Memory`.
+
 ## Enforcement
 
 The audit re-derives per workload: replicas, request, measured use, efficiency

@@ -56,4 +56,5 @@ spec:
           defaultMode: 420
           secretName: capi-operator-webhook-service-cert
       - name: config
-        emptyDir: {}
+        emptyDir:
+          sizeLimit: 128Mi

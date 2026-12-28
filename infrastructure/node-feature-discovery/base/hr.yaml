@@ -20,10 +20,16 @@ spec:
     featureGates:
       NodeFeatureGroupAPI: true
     master:
+      enableTaints: true
       replicaCount: 2
       extraArgs:
         - -feature-gates=NodeFeatureGroupAPI=true
     worker:
+      tolerations:
+        - key: shikanime.studio/inference
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
       config:
         core:
           labelSources:

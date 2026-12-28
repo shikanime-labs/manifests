@@ -2,6 +2,33 @@
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
+  name: pod-emptydir-size-limit
+spec:
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  matchConditions:
+    - name: pod-has-emptydir-without-limit
+      expression: >-
+        object.spec.?volumes.orValue([]).exists(v, has(v.emptyDir) && !has(v.emptyDir.sizeLimit))
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: |-
+          object.spec.volumes.filter(v, has(v.emptyDir) && !has(v.emptyDir.sizeLimit)).map(v, JSONPatch{
+            op: "add",
+            path: "/spec/volumes/" + string(object.spec.volumes.map(x, x.name).indexOf(v.name)) + "/emptyDir/sizeLimit",
+            value: "1Gi"
+          })
+  matchConstraints:
+    resourceRules:
+      - resources: [pods]
+        apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
   name: pod-no-extra-privileges
 spec:
   variables:

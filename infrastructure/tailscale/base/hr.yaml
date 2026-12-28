@@ -29,7 +29,8 @@ spec:
                 path: /spec/template/spec/volumes/-
                 value:
                   name: config
-                  emptyDir: {}
+                  emptyDir:
+                    sizeLimit: 128Mi
             target:
               name: operator
               version: v1

@@ -39,7 +39,8 @@ spec:
                 path: /spec/template/spec/volumes/-
                 value:
                   name: nginx-log
-                  emptyDir: {}
+                  emptyDir:
+                    sizeLimit: 256Mi
             target:
               name: longhorn-ui
               version: v1
