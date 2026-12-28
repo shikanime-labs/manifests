@@ -2,9 +2,8 @@
 
 CloudNativePG cluster for [hakurei](../hakurei), in the `hakurei` namespace of the
 virtual cluster [hakurei-vcluster](../hakurei-vcluster), which also runs the
-operator: two instances on different nodes. While the second one
-keeps up, a commit waits until it has it too, so losing one machine loses
-nothing. While it is down or catching up, commits don't wait, and losing the first
+operator: two instances on different nodes. While the second one keeps up, a
+commit waits until it has it too, so losing one machine loses nothing. While it is down or catching up, commits don't wait, and losing the first
 one then loses the latest ones.
 
 CloudNativePG generates the password. The game server reads the whole connection
@@ -136,5 +135,5 @@ the port.
    players' data.
 
 This was rehearsed on 2026-12-28 on a test cluster with Postgres 18, and a copy of
-a running standby's volume in place of step 3. The battle in it went on from where
-the copy was taken. The Flux and Longhorn steps have not been tried.
+a running standby's volume in place of step 3. The battle in it went on from
+where the copy was taken. The Flux and Longhorn steps have not been tried.
