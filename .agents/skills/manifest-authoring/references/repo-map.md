@@ -14,12 +14,13 @@ belongs to, or when touching `infrastructure/`, `configs/`, or
 | `apps/<app>/components/`      | Optional Kustomize components (e.g. `tls/`, `ftp/`, `v4l/`, …). |
 | `apps/<app>/overlays/<cluster>/` | Cluster-specific patches/config for `<cluster>`. |
 | `apps/<app>/overlays/<cluster>-tailnet/` | Tailnet flavor overlay (hostnames) for `<cluster>`. |
-| `clusters/<cluster>/`         | Cluster entrypoint and shared cluster bits.     |
-| `clusters/<cluster>/base/`    | Namespaces, shared PVCs, default policies for that cluster. |
+| `clusters/<cluster>/`         | Cluster entrypoint, made of Flux resources.     |
+| `clusters/<cluster>/base/`    | `ks.yaml`, which applies the cluster's `configs/default/` overlay, and Flux's own settings. |
 | `clusters/<cluster>/components/` | Cluster-wide components (tls, tailscale, longhorn, monitoring, …). |
 | `clusters/<cluster>/overlays/<overlay>/` | Build entrypoint composing base + components + app overlays. |
 | `infrastructure/<operator>/`  | Per-operator platform deployments, mostly Flux `HelmRelease` + `helmrepo.yaml`; some carry base `ns.yaml`, `vpa.yaml`, and a `components/monitoring/` block. |
 | `configs/<area>/`             | Global, operator-dependent config NOT tied to a single app (storage classes, issuers, mutations, machine templates). |
+| `configs/default/`            | Kubernetes-native resources: namespaces, shared PVCs, default policies. `base/` is shared by every cluster, `overlays/<cluster>/` is specific to one. |
 | `bootstraps/<cluster>/`       | Out-of-band controller/operator installation (Flux `HelmChart` resources). The Kustomize overlays assume these already exist. |
 
 ## Placement Rules
@@ -31,7 +32,8 @@ cases:
   the common part in `base/` and the per-cluster patch in
   `overlays/<cluster>/`.
 - **Cluster-shared resource** (namespace, shared PVC, default policy) →
-  `clusters/<cluster>/base/`.
+  `configs/default/base/` if every cluster has it, else
+  `configs/default/overlays/<cluster>/`.
 - **Cluster-wide component** consumed by many apps (monitoring scrape,
   tailscale, longhorn settings) →
   `clusters/<cluster>/components/<name>/`.

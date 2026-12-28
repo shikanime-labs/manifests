@@ -38,4 +38,4 @@ with base. A partial overlay patch silently drops fields. Verify with
 
 Standalone `pvc.yaml` (not inside a VCT) covers claims shared across
 workloads (e.g. a syncthing shared data RWX claim under
-`clusters/<cluster>/base/`).
+`configs/default/overlays/<cluster>/`).

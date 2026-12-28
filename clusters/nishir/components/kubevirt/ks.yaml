@@ -10,6 +10,8 @@ spec:
     secretRef:
       name: sops-age
   deletionPolicy: Orphan
+  dependsOn:
+    - name: config-default
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment

@@ -10,6 +10,8 @@ spec:
     secretRef:
       name: sops-age
   deletionPolicy: Orphan
+  dependsOn:
+    - name: config-default
   healthChecks:
     - apiVersion: gateway.networking.k8s.io/v1
       kind: HTTPRoute

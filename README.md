@@ -15,8 +15,9 @@ This repo is organized around Kustomize:
 
 - `apps/` contains application manifests (bases, optional components, and
   per-cluster overlays)
-- `clusters/` contains cluster entrypoints that compose shared cluster bits +
-  app overlays
+- `clusters/` contains cluster entrypoints, made of Flux resources
+- `configs/` contains cluster settings: `configs/default/` for what is native to
+  Kubernetes, `configs/<operator>/` for the rest
 - `bootstraps/` contains cluster bootstrap inputs (controllers/operators
   installation lives here)
 - `skaffold.yaml` provides renderable profiles that point at the cluster overlay
@@ -39,7 +40,9 @@ Each app is typically structured like:
 
 Each cluster typically looks like:
 
-- `clusters/<cluster>/base/`: namespaces, shared PVCs, default policies, etc.
+- `clusters/<cluster>/base/`: the Flux Kustomization of `configs/default/`
+- `configs/default/`: namespaces, shared PVCs, default policies, etc. (`base/`
+  is shared by every cluster, `overlays/<cluster>/` is specific to one)
 - `clusters/<cluster>/components/`: cluster-wide components (e.g. `tls/`,
   `tailscale/`, `longhorn/`)
 - `clusters/<cluster>/overlays/<overlay>/`: build entrypoints that compose
