@@ -234,7 +234,6 @@ platforms:
               in:
                 - opened
                 - reopened
-                - edited
             - field: issue.pull_request
               missing: true
             - field: sender.login
@@ -294,9 +293,7 @@ platforms:
               in:
                 - opened
                 - reopened
-                - synchronize
                 - review_requested
-                - edited
             - field: pull_request.draft
               not_equals: true
             - field: pull_request.mergeable
