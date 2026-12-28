@@ -28,15 +28,24 @@ spec:
             requests:
               cpu: 500m
               memory: 4Gi
+          # Set here so the default /run doesn't hide the image's /run/opengl-driver.
+          securityContext:
+            readOnlyRootFilesystem: true
           volumeMounts:
             - name: data
               mountPath: /var/hermes
+            - name: tmp
+              mountPath: /tmp
       priorityClassName: shikanime-critical
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
       serviceAccountName: hermes-agent
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
   volumeClaimTemplates:
     - metadata:
         name: data
