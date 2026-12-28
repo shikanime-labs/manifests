@@ -85,8 +85,13 @@ spec:
               mountPath: /cache
             - name: config
               mountPath: /config
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: cache
+          emptyDir:
+            sizeLimit: 16Gi
+        - name: tmp
           emptyDir:
             sizeLimit: 16Gi
       securityContext:
