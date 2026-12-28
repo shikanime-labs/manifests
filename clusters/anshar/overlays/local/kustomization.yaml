@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+components:
+  - ../../components/autoscaler
+  - ../../components/cert-manager
+  - ../../components/envoy-gateway
+  - ../../components/local-path-provisioner
+labels:
+  - pairs:
+      app.kubernetes.io/component: cluster
+      app.kubernetes.io/instance: anshar
+      app.kubernetes.io/name: anshar
+      app.kubernetes.io/part-of: anshar-infrastructure
+      app.kubernetes.io/version: 0.0.0

@@ -22,3 +22,8 @@ profiles:
       kustomize:
         paths:
           - clusters/shana/overlays/tailnet
+  - name: anshar-local
+    manifests:
+      kustomize:
+        paths:
+          - clusters/anshar/overlays/local

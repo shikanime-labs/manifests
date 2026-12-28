@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: anshar-ca
+  namespace: cert-manager-trust
+spec:
+  commonName: cluster.local
+  isCA: true
+  issuerRef:
+    name: anshar-selfsigned
+    kind: ClusterIssuer
+  secretName: anshar-ca

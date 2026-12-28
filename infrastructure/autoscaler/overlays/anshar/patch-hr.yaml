@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vpa
+  namespace: flux-system
+spec:
+  values:
+    admissionController:
+      certManager:
+        issuerRef:
+          name: anshar
+          kind: ClusterIssuer
+      podDisruptionBudget:
+        enabled: false
+      replicas: 1
+    recommender:
+      podDisruptionBudget:
+        enabled: false
+      replicas: 1
+    updater:
+      podDisruptionBudget:
+        enabled: false
+      replicas: 1

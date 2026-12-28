@@ -88,6 +88,9 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   gatekeeper, intel-gpu-dra-driver, longhorn, monitoring, kubevirt,
   node-feature-discovery, tailscale, trust-manager
 - `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
+- `anshar` — overlay: `local`; components: autoscaler, cert-manager,
+  envoy-gateway, local-path-provisioner. Portable development cluster: keep it
+  free of the tailnet, Longhorn, encrypted files and host names
 
 ## Cluster Services
 
