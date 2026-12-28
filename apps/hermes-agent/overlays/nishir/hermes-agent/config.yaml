@@ -106,6 +106,8 @@ bot_peers:
 browser:
   executable_path: /bin/brave
   headed: true
+cron:
+  max_parallel_jobs: 1
 curator:
   consolidate: true
   prune_builtins: true
@@ -131,6 +133,7 @@ fallback_providers:
   - model: mistralai/mistral-nano-latest
     provider: shikanime
 kanban:
+  max_in_progress: 2
   orchestrator_profile: orchestrator
 matrix:
   allowed_rooms:
@@ -234,7 +237,6 @@ platforms:
               in:
                 - opened
                 - reopened
-                - edited
             - field: issue.pull_request
               missing: true
             - field: sender.login
@@ -294,9 +296,7 @@ platforms:
               in:
                 - opened
                 - reopened
-                - synchronize
                 - review_requested
-                - edited
             - field: pull_request.draft
               not_equals: true
             - field: pull_request.mergeable
