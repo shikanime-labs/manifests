@@ -6,7 +6,7 @@ spec:
   resources:
     requests:
       cpu: 25m
-      memory: 640Mi
+      memory: 1Gi
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
   instances: 2
   primaryUpdateMethod: switchover
