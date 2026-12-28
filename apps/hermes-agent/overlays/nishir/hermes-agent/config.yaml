@@ -108,6 +108,7 @@ browser:
   headed: true
 cron:
   max_parallel_jobs: 1
+  reuse_conversation: true
 curator:
   consolidate: true
   prune_builtins: true
@@ -224,9 +225,11 @@ platforms:
       rate_limit: 120
       routes:
         github-issue:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: issue.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - issues
           filters:
@@ -250,10 +253,15 @@ platforms:
             - Text: {issue.body}
 
             Usual request: triage it with `sks-triage`, without implementing it.
+          reuse_session: true
+          toolsets:
+            - kanban
         github-mention:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: repository.full_name
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - issue_comment
             - pull_request_review_comment
@@ -275,10 +283,15 @@ platforms:
 
             Usual request: do what the comment asks with `sks-triage`, and reply
             to it.
+          reuse_session: true
+          toolsets:
+            - kanban
         github-pr:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: pull_request.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - pull_request
           filters:
@@ -313,10 +326,15 @@ platforms:
 
             Usual request: review this head with `sks-review`, without pushing or
             merging.
+          reuse_session: true
+          toolsets:
+            - kanban
         github-pr-land:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: pull_request.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - pull_request_review
           filters:
@@ -348,10 +366,15 @@ platforms:
 
             Usual request: settle the review and land the pull request with
             `sks-land`.
+          reuse_session: true
+          toolsets:
+            - kanban
         github-project:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: repository.full_name
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - projects_v2_item
           filters:
@@ -379,10 +402,15 @@ platforms:
             repository{name, owner{login}}). Land the PR if it is small and
             fastlane-eligible; anything bigger stays a reviewed PR. Never write to
             the project board.
+          reuse_session: true
+          toolsets:
+            - kanban
         github-refine:
-          batch:
-            max_events: 200
-          cron_job: github-events
+          coalesce:
+            key: issue.number
+            max_wait_seconds: 300
+            window_seconds: 30
+          deliver: log
           events:
             - issues
           filters:
@@ -407,6 +435,9 @@ platforms:
             Usual request: converge the solution with all assignees with
             `sks-issue-refine`, before any development. Implementation needs an
             explicit go-ahead.
+          reuse_session: true
+          toolsets:
+            - kanban
 plugins:
   enabled:
     - disk-cleanup

@@ -38,24 +38,12 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 ## Cron and webhooks
 
-One scheduled cron job runs at a time (`cron.max_parallel_jobs`), the others
-wait. Every GitHub webhook route feeds one more cron job, `github-events`, which
-also runs one at a time in the default profile. Events that arrive during a run
-wait in memory for the next one, which takes them all and sees the result of the
-run before it. The job decides which events need work and writes the requests for
-the orchestrator.
-
-The job lives on the claim. Without it, or while it is paused, Hermes drops the
-events. Create it before the routes use it:
-
-```bash
-kubectl exec -i -n shikanime hermes-agent-0 -- hermes cron create "0 0 1 1 *" \
-  "Handle the GitHub events of this run as your ORCHESTRATION rules say. Without events, reply [SILENT]." \
-  --name github-events --deliver local --continuity
-```
-
-The yearly schedule is only there because a job needs one. Then ask Hermes to
-limit the job to the `kanban` and `no_mcp` toolsets, which the command can't set.
+Each cron job and each GitHub webhook route keeps one conversation, which Hermes
+shortens when it gets long. The events of a route wait for each other, and so do
+all scheduled cron jobs. `reuse_conversation` and `reuse_session` come from a
+patch in the image (`pkgs/hermes-agent-oci-image` in shikanime-labs/machines);
+an image without it ignores them. To start a cron job's conversation over, delete
+`/var/hermes/cron/output/<job>/conversation.json`.
 
 ## Desktop
 
@@ -75,8 +63,10 @@ hands work to the `orchestrator` profile with a card on the Hermes board, which
 runs the coder, designer and reviewer profiles and reports one result.
 `SOUL.md` tells it how to install and update the profiles and the clone of
 `shikanime-labs/skills` they read. Each profile needs its own
-`INFERENCE_API_KEY` in its `.env`, set by hand. Only the list of enabled plugins
-is in `config.yaml`.
+`INFERENCE_API_KEY` in its `.env`, set by hand. A GitHub webhook starts the
+default profile, which decides whether the event needs work and writes the
+request for the orchestrator. Only the list of enabled plugins is in
+`config.yaml`.
 
 The image holds Hermes and its tools, so the pod has no init container. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
