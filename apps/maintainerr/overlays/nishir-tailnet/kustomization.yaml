@@ -11,6 +11,8 @@ patches:
       - op: replace
         path: /spec/parentRefs
         value:
+          - name: apps
+            sectionName: http
           - name: maintainerr
             sectionName: http
     target:
@@ -23,6 +25,8 @@ patches:
       - op: replace
         path: /spec/parentRefs
         value:
+          - name: apps
+            sectionName: https
           - name: maintainerr
             sectionName: https
     target:
@@ -35,10 +39,23 @@ patches:
       - op: replace
         path: /spec/parentRefs
         value:
+          - name: apps
+            sectionName: https
           - name: maintainerr
             sectionName: https
     target:
       name: maintainerr
+      kind: HTTPRoute
+  - patch: |-
+      - op: replace
+        path: /spec/parentRefs
+        value:
+          - name: apps
+            sectionName: https
+          - name: maintainerr
+            sectionName: https
+    target:
+      name: maintainerr-health
       kind: HTTPRoute
 labels:
   - pairs:
