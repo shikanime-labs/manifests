@@ -360,13 +360,13 @@ spec:
         ruleNamespaceSelector: {}
         datasource:
           url: http://vmauth-vmalert-datasource.monitoring-system.svc.cluster.local:8427
+        externalLabels:
+          namespace: monitoring-system
         tolerations:
           - key: shikanime.studio/inference
             operator: Equal
             value: "true"
             effect: NoSchedule
-        externalLabels:
-          namespace: monitoring-system
     vmalertmanager:
       spec:
         configSelector: {}

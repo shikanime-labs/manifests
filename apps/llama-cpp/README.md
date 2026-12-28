@@ -46,7 +46,7 @@ request targeting a model loads it, and requesting another evicts it.
 Preset sections and tuning keys:
 
 - `qwen/qwen3-embedding-4b` → `Qwen3-Embedding-4B-Q6_K`:
-  `embeddings = true`.
+  `embeddings = true`, `cache-ram = 0`.
 
 Route-key rules:
 

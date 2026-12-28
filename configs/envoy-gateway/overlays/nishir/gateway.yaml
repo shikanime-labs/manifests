@@ -7,19 +7,8 @@ spec:
   gatewayClassName: nishir
   listeners:
     - name: http
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchExpressions:
-              - key: kubernetes.io/metadata.name
-                operator: In
-                values:
-                  - longhorn-system
-                  - shikanime
       port: 80
       protocol: HTTP
-    - name: https
       allowedRoutes:
         namespaces:
           from: Selector
@@ -30,6 +19,7 @@ spec:
                 values:
                   - longhorn-system
                   - shikanime
+    - name: https
       port: 443
       protocol: HTTPS
       tls:
@@ -38,3 +28,13 @@ spec:
           - name: studio-shikanime-i
             group: ""
             kind: Secret
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+                  - longhorn-system
+                  - shikanime
