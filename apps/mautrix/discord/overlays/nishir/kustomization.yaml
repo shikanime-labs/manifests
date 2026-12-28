@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 components:
   - ../../../components/monitoring
   - ../../components/postgres
@@ -15,7 +14,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: discord
+        - name: apps
           sectionName: https
     target:
       name: discord
@@ -28,7 +27,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: discord
+        - name: apps
           sectionName: http
     target:
       name: discord-redirect

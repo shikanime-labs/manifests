@@ -17,6 +17,6 @@ the base NetworkPolicy admits from all four -arr apps.
   from the `prowlarr-postgres-app` Secret.
 - `components/tls/` — HTTPS :6969 with a pkcs12 keystore from Secret
   `prowlarr-tls`.
-- `overlays/nishir/` — Certificate (pkcs12 keystore), Gateway, all components,
+- `overlays/nishir/` — Certificate (pkcs12 keystore), all components,
   their Secrets.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.
+- `overlays/nishir-tailnet/` — labels.

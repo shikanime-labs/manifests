@@ -17,6 +17,7 @@ metadata:
   namespace: tailscale-system
 spec:
   type: ingress
+  proxyClass: ingress
   replicas: 2
   tags:
     - tag:ingress

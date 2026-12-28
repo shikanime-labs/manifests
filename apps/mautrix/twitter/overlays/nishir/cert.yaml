@@ -1,22 +1,3 @@
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: studio-shikanime-i-twitter
-  namespace: shikanime
-spec:
-  commonName: twitter.matrix.i.shikanime.studio
-  dnsNames:
-    - twitter.matrix.i.shikanime.studio
-  issuerRef:
-    name: studio-shikanime
-    kind: ClusterIssuer
-  secretName: studio-shikanime-i-twitter
-  usages:
-    - digital signature
-    - key encipherment
-    - server auth
----
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:

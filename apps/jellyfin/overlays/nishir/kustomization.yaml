@@ -2,7 +2,6 @@ resources:
   - ../../base
   - backendtlspolicy.yaml
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/tls
@@ -18,7 +17,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: jellyfin
+        - name: apps
           sectionName: http
     target:
       name: jellyfin
@@ -31,7 +30,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: jellyfin
+        - name: apps
           sectionName: http
     target:
       name: jellyfin-redirect
@@ -44,7 +43,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: jellyfin
+        - name: apps
           sectionName: https
     target:
       name: jellyfin-https

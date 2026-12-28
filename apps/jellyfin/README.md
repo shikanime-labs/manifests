@@ -18,7 +18,7 @@ has non-ASCII characters, and leaves copies behind for a day or two
 - `components/ldap/` — LDAP-Auth plugin config from the `jellyfin-ldap` Secret.
 - `components/tls/` — PKCS12 keystore from the nishir CA, HTTPS :8920, probes
   switch to https.
-- `overlays/nishir/` — Certificate, Gateway, BackendTLSPolicy, all three
+- `overlays/nishir/` — Certificate, BackendTLSPolicy, all three
   components, media volumes (movies, music, shows, sukebe-*, timeline), SOPS
   secrets.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.
+- `overlays/nishir-tailnet/` — labels.

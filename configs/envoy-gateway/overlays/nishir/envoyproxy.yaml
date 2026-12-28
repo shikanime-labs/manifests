@@ -10,6 +10,17 @@ spec:
       envoyDeployment:
         replicas: 2
         pod:
+          affinity:
+            nodeAffinity:
+              # tulvash's network link runs at 100 Mbit/s.
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - preference:
+                    matchExpressions:
+                      - key: kubernetes.io/hostname
+                        operator: NotIn
+                        values:
+                          - tulvash
+                  weight: 100
           topologySpreadConstraints:
             - labelSelector:
                 matchLabels:
@@ -25,6 +36,8 @@ spec:
               memory: 256Mi
             limits:
               memory: 1Gi
+      envoyPDB:
+        minAvailable: 1
       envoyService:
         name: apps
         type: LoadBalancer

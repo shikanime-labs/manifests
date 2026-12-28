@@ -13,9 +13,9 @@ NetworkPolicy admits from prowlarr.
   its callback route.
 - `components/tls/` — HTTPS :6868 with a pkcs12 keystore from Secret
   `lidarr-tls`.
-- `overlays/nishir/` — Certificate, Gateway, all components, settings in the
+- `overlays/nishir/` — Certificate, all components, settings in the
   `lidarr-env` Secret, mounts all of `music-data` once, at `/data`, because
   hardlinks fail across mounts. A remote path mapping turns qBittorrent's
   `/downloads/lidarr/` into `/data/downloads/`. The volume's folders are
   capitalised, with lowercase links beside them, so `/data/music` is `Music/`.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.
+- `overlays/nishir-tailnet/` — labels.

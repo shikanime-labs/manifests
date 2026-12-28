@@ -1,6 +1,5 @@
 resources:
   - ../../base
-  - gateway.yaml
   - httproute.yaml
   - securitypolicy.yaml
 components:
@@ -12,7 +11,8 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: longhorn
+        - name: apps
+          namespace: shikanime
           sectionName: https
       - op: add
         path: /spec/hostnames
@@ -26,7 +26,8 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: longhorn
+        - name: apps
+          namespace: shikanime
           sectionName: http
       - op: add
         path: /spec/hostnames
@@ -40,7 +41,8 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: longhorn
+        - name: apps
+          namespace: shikanime
           sectionName: https
       - op: add
         path: /spec/hostnames

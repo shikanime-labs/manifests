@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/oidc
@@ -15,7 +14,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: maintainerr
+        - name: apps
           sectionName: https
     target:
       name: maintainerr
@@ -28,7 +27,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: maintainerr
+        - name: apps
           sectionName: https
     target:
       name: maintainerr-api
@@ -41,7 +40,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: maintainerr
+        - name: apps
           sectionName: https
     target:
       name: maintainerr-health
@@ -54,7 +53,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: maintainerr
+        - name: apps
           sectionName: http
     target:
       name: maintainerr-redirect

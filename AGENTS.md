@@ -161,6 +161,12 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   transforms (labels, patches) set in `overlays/<cluster>/` apply to every
   overlay flavor of that cluster. Transforms needed on ALL clusters belong in
   base; transforms only for one flavor go in that flavor's overlay.
+- **Shared gateway:** web apps that every member may open attach to the `apps`
+  Gateway (`configs/envoy-gateway/overlays/nishir`) and need no certificate or
+  tailnet hostname. An app that needs extra ports, a narrower audience, access
+  from machines, or Funnel keeps its own Gateway. Never put a Funnel app on
+  `apps`: Tailscale forwards the visitor's Host header, so a stranger could
+  reach every app behind it.
 - **Tailnet hostnames append:** JSON6902 `op: add` on `path: /spec/hostnames/-`
   with a scalar `value:`. Never a list value (appends a nested list) and never
   `op: replace` on `/spec/hostnames` in tailnet overlays.

@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/oidc
@@ -17,7 +16,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: whisparr
+        - name: apps
           sectionName: https
     target:
       name: whisparr
@@ -30,7 +29,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: whisparr
+        - name: apps
           sectionName: https
     target:
       name: whisparr-api
@@ -43,7 +42,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: whisparr
+        - name: apps
           sectionName: https
     target:
       name: whisparr-health
@@ -56,7 +55,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: whisparr
+        - name: apps
           sectionName: http
     target:
       name: whisparr-redirect

@@ -15,7 +15,7 @@ and vmagent.
   vmagent.
 - `components/postgres/` — the database in `honcho-postgres` over TLS, and the
   init containers that migrate its schema and create the embedding indexes.
-- `overlays/nishir/` — Certificate, Gateway, both components, the `honcho-env`
+- `overlays/nishir/` — Certificate, both components, the `honcho-env`
   Secret.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+- `overlays/nishir-tailnet/` — labels, and
   `config.toml`.

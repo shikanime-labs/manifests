@@ -1,22 +1,3 @@
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: studio-shikanime-i-linkedin
-  namespace: shikanime
-spec:
-  commonName: linkedin.matrix.i.shikanime.studio
-  dnsNames:
-    - linkedin.matrix.i.shikanime.studio
-  issuerRef:
-    name: studio-shikanime
-    kind: ClusterIssuer
-  secretName: studio-shikanime-i-linkedin
-  usages:
-    - digital signature
-    - key encipherment
-    - server auth
----
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:

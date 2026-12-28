@@ -1,4 +1,3 @@
----
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
@@ -31,31 +30,3 @@ spec:
         annotations:
           tailscale.com/hostname: inference-gateway
           tailscale.com/tags: "tag:inference"
----
-apiVersion: gateway.envoyproxy.io/v1alpha1
-kind: EnvoyProxy
-metadata:
-  name: llama-cpp
-  namespace: shikanime
-spec:
-  backendTLS:
-    alpnProtocols:
-      - http/1.1
-  provider:
-    type: Kubernetes
-    kubernetes:
-      envoyDeployment:
-        container:
-          resources:
-            requests:
-              cpu: 20m
-              memory: 128Mi
-            limits:
-              memory: 512Mi
-      envoyService:
-        name: llama-cpp
-        type: LoadBalancer
-        loadBalancerClass: tailscale
-        annotations:
-          tailscale.com/hostname: llama-cpp-gateway
-          tailscale.com/tags: "tag:llama-cpp"

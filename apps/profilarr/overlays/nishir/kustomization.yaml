@@ -1,7 +1,5 @@
 resources:
   - ../../base
-  - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/oidc
@@ -15,7 +13,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: profilarr
+        - name: apps
           sectionName: https
     target:
       name: profilarr
@@ -28,7 +26,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: profilarr
+        - name: apps
           sectionName: https
     target:
       name: profilarr-health
@@ -41,7 +39,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: profilarr
+        - name: apps
           sectionName: http
     target:
       name: profilarr-redirect

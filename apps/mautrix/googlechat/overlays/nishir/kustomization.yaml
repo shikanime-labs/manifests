@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
@@ -16,7 +15,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: googlechat
+        - name: apps
           sectionName: https
     target:
       name: googlechat
@@ -29,7 +28,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: googlechat
+        - name: apps
           sectionName: http
     target:
       name: googlechat-redirect

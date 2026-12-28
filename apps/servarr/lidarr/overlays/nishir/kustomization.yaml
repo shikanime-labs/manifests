@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/oidc
@@ -16,7 +15,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: lidarr
+        - name: apps
           sectionName: https
     target:
       name: lidarr
@@ -29,7 +28,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: lidarr
+        - name: apps
           sectionName: https
     target:
       name: lidarr-api
@@ -42,7 +41,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: lidarr
+        - name: apps
           sectionName: https
     target:
       name: lidarr-health
@@ -55,7 +54,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: lidarr
+        - name: apps
           sectionName: http
     target:
       name: lidarr-redirect

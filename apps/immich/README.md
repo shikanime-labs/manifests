@@ -18,9 +18,9 @@ The NetworkPolicy admits vmagent on the metrics port.
 - `components/monitoring/` — scrape and NetworkPolicy for vmagent.
 - `components/postgres/`, `components/valkey/` — the database in
   `immich-postgres` and the queue in `immich-valkey`, both over TLS.
-- `overlays/nishir/` — Certificate, Gateway, all components, `timeline-data`,
+- `overlays/nishir/` — Certificate, all components, `timeline-data`,
   account Secrets, and a pin to kirvesh, which holds the only replica of its
   volume.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+- `overlays/nishir-tailnet/` — labels, and
   `immich-config` from `immich/config.enc.yaml` (external domain, VAAPI, SMTP,
   Authelia sign-in). Its name carries a hash, so a config edit rolls the server.

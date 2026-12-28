@@ -2,8 +2,9 @@
 
 Bazarr (lscr.io/linuxserver/bazarr) manages subtitles for the media stack: it
 downloads subs for the movies and shows libraries and is reachable from prowlarr
-for indexer lookups. Web UI on :6767 (svc `bazarr`) behind its own Envoy
-Gateway; database in `bazarr-postgres`, config on the 512Mi `config` volume.
+for indexer lookups. Web UI on :6767 (svc `bazarr`) behind the shared
+`apps` Gateway; database in `bazarr-postgres`, config on the 512Mi `config`
+volume.
 
 ## Layout
 
@@ -13,6 +14,6 @@ Gateway; database in `bazarr-postgres`, config on the 512Mi `config` volume.
   from the `bazarr` Secret to the config volume at start.
 - `components/postgres/` — the database in `bazarr-postgres` over TLS, login
   from the `bazarr-postgres-app` Secret.
-- `overlays/nishir/` — Certificate, Gateway, `Movies/` of `movies-data` and
+- `overlays/nishir/` — Certificate, `Movies/` of `movies-data` and
   `Shows/` of `shows-data`, the `bazarr` Secret from `bazarr/config.enc.yaml`.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.
+- `overlays/nishir-tailnet/` — labels.

@@ -15,7 +15,7 @@ maintainerr by the NetworkPolicy.
   from the `whisparr-postgres-app` Secret.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `whisparr-tls`.
-- `overlays/nishir/` — Certificate, Gateway, all components, settings in the
+- `overlays/nishir/` — Certificate, all components, settings in the
   `whisparr-env` Secret, mounts `sukebe-videos-data` (`/data/videos` with
   `sukebe-scenes-data` at `/data/videos/Import`) and `downloads-whisparr-data`.
-- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.
+- `overlays/nishir-tailnet/` — labels.

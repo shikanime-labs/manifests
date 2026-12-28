@@ -2,7 +2,6 @@ resources:
   - ../../base
   - backendtlspolicy.yaml
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/postgres
@@ -17,7 +16,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: vaultwarden
+        - name: apps
           sectionName: https
     target:
       name: vaultwarden
@@ -30,7 +29,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: vaultwarden
+        - name: apps
           sectionName: http
     target:
       name: vaultwarden-redirect

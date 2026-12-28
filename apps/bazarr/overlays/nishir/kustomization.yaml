@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/config-sync
@@ -16,7 +15,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: bazarr
+        - name: apps
           sectionName: https
     target:
       name: bazarr
@@ -29,7 +28,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: bazarr
+        - name: apps
           sectionName: http
     target:
       name: bazarr-redirect
