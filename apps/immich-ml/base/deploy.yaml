@@ -19,10 +19,10 @@ spec:
           image: immich-machine-learning
           resources:
             requests:
-              memory: 3584Mi
+              memory: 4352Mi
               cpu: 25m
             limits:
-              memory: 5Gi
+              memory: 6Gi
           env:
             - name: TZ
               value: Europe/Paris
