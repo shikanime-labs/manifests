@@ -4,9 +4,7 @@ metadata:
   name: immich-ml
 spec:
   strategy:
-    rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
+    type: Recreate
   template:
     spec:
       priorityClassName: inference-critical
