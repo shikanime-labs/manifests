@@ -45,6 +45,8 @@ identity_providers:
         redirect_uris:
           - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-studio/callback
           - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-studio/callback
+          - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-labs/callback
+          - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-labs/callback
       - authorization_policy: two_factor
         client_id: gitea-mirror
         client_name: Gitea Mirror
@@ -355,8 +357,8 @@ webauthn:
 sops:
   version: 3.13.3
   encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-  lastmodified: "2026-12-28T04:46:04Z"
-  mac: ENC[AES256_GCM,data:oo2fsgsAJRd3VZ7UfnVRc7U49wyKjSlQX7KFgeqTVpWJly05/TDPMBM16xmu0WK+NpZBWCYzXfKgsx4yQYLX9HOQ/oAm0WacGaB51rIZY/7AikWsGI7U30dnUZBC/9u4RBIoN3/GAQYNE9ZfLWgJoHx+cnGBXj7iQmhdFz3f+uM=,iv:1auB1Yd/JheZGJI3L5sVPQjD9YP1iw9703rFNGYV/l4=,tag:iaLKV1mHx4OGSPoPURLrnw==,type:str]
+  lastmodified: "2026-12-28T14:01:15Z"
+  mac: ENC[AES256_GCM,data:qYV99GrZRzl6ifDWPfivGluUecbEaxXBYPhVbZkStwh0EhmbUAUcc8Irr62CoEFQHT+CTZph6b29A5HH2OtXFBok+axc9VVVMZW1X5BKEjt9BOxrd7nNS/cmnCa5BYdIFBZL7SAqSdIIs6+HIYhGUtyZWEvmhtcXsE0Uu3ixaKQ=,iv:xAhAbdMeZRtPEEBKr0CC6RtaD7BrX+LGhIYNwqjVUQo=,tag:Za+iz/xwcGkw6wOgRPLRDA==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
