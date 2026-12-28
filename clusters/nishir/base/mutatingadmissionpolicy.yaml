@@ -78,10 +78,6 @@ spec:
     - name: tmp
       expression: >-
         variables.containers .filter(c, c.name in variables.rootfs && !c.?volumeMounts.orValue([]).exists(m, m.mountPath == '/tmp')) .map(c, c.name)
-    # A pod's own volume named tmp is left alone.
-    - name: tmpVolume
-      expression: >-
-        object.spec.?volumes.orValue([]).exists(v, v.name == 'tmp') ? 'default-tmp' : 'tmp'
   failurePolicy: Ignore
   reinvocationPolicy: IfNeeded
   mutations:
@@ -92,13 +88,16 @@ spec:
             spec: Object.spec{
               containers: object.spec.containers.filter(c, c.name in variables.tmp).map(c, Object.spec.containers{
                 name: c.name,
-                volumeMounts: [Object.spec.containers.volumeMounts{name: variables.tmpVolume, mountPath: "/tmp"}]
+                volumeMounts: [Object.spec.containers.volumeMounts{name: "tmp", mountPath: "/tmp"}]
               }),
               initContainers: object.spec.?initContainers.orValue([]).filter(c, c.name in variables.tmp).map(c, Object.spec.initContainers{
                 name: c.name,
-                volumeMounts: [Object.spec.initContainers.volumeMounts{name: variables.tmpVolume, mountPath: "/tmp"}]
+                volumeMounts: [Object.spec.initContainers.volumeMounts{name: "tmp", mountPath: "/tmp"}]
               }),
-              volumes: variables.tmp.size() == 0 ? [] : [Object.spec.volumes{name: variables.tmpVolume, emptyDir: Object.spec.volumes.emptyDir{}}]
+              volumes: variables.tmp.size() == 0 || object.spec.?volumes.orValue([]).exists(v, v.name == "tmp") ? [] : [Object.spec.volumes{
+                name: "tmp",
+                emptyDir: Object.spec.volumes.emptyDir{sizeLimit: "64Mi"}
+              }]
             }
           }
     - patchType: ApplyConfiguration
