@@ -50,7 +50,8 @@ the service `hakurei-server` in VictoriaTraces, the metrics `hakurei_*` and
 The server accepts only ID tokens that Authelia issued to the `hakurei` client,
 and doesn't start when it can't load Authelia's keys (`SSO_FAIL_CLOSED`). The
 client is public and uses PKCE. Its redirect URI is
-`http://127.0.0.1:48211/callback`.
+`http://127.0.0.1:48211/callback`. Nobody can sign in until that client is in
+Authelia's configuration, which is encrypted: edit it with `sops` only.
 
 ## Layout
 

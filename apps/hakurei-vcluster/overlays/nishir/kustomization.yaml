@@ -3,6 +3,7 @@ resources:
   - netpol.yaml
 components:
   - ../../components/monitoring
+  - ../../components/otel
 patches:
   - patch: |-
       - op: add

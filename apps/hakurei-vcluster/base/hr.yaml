@@ -66,11 +66,6 @@ spec:
       advanced:
         # Names outside the virtual cluster resolve as for nishir's other pods.
         fallbackHostCluster: true
-      # Names under cluster.local don't, so the collector gets a Service inside.
-      replicateServices:
-        fromHost:
-          - from: monitoring-system/opentelemetry-collector
-            to: hakurei/opentelemetry-collector
     # Draining a nishir node then respects the budgets set inside.
     sync:
       toHost:

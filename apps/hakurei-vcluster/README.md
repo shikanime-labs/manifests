@@ -54,5 +54,6 @@ kubectl --kubeconfig hakurei.kubeconfig --server https://localhost:8443 \
 - `base/` — vCluster and its operator (HelmReleases), HTTPRoute, NetworkPolicy,
   VPA.
 - `components/monitoring/` — the game's alert.
+- `components/otel/` — makes nishir's collector reachable inside.
 - `overlays/nishir/` — `hakurei.i.shikanime.studio` on the shared gateway.
 - `overlays/nishir-tailnet/` — labels.
