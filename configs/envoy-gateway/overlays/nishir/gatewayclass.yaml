@@ -1,11 +1,11 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
-  name: lidarr
+  name: nishir
 spec:
   controllerName: gateway.envoyproxy.io/gatewayclass-controller
   parametersRef:
-    name: lidarr
+    name: nishir
     group: gateway.envoyproxy.io
     kind: EnvoyProxy
     namespace: shikanime

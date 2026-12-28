@@ -149,10 +149,11 @@ controllers installed during bootstrap.
 Most apps follow the same pattern:
 
 - Workload: `Deployment` or `StatefulSet` in `apps/<app>/base/`
-- Network: per-app Envoy Gateway (`GatewayClass` + `EnvoyProxy` + `Gateway`)
-  in the tailnet overlay, with an `HTTPRoute` in `apps/<app>/base/` whose
-  `parentRefs` the overlay patches (example:
-  [jellyfin](apps/jellyfin/overlays/nishir-tailnet))
+- Network: an `HTTPRoute` in `apps/<app>/base/` whose `parentRefs` the overlay
+  points at the shared `nishir` Gateway of `configs/envoy-gateway`. An app keeps
+  its own `GatewayClass`, `EnvoyProxy` and `Gateway` only if it needs extra
+  ports, a narrower audience, access from machines, or Funnel (example:
+  [forgejo](apps/forgejo/overlays/nishir-tailnet))
   - cluster-local internal hosts are prefixed where needed, such as `grafana`
 - Storage: a `PVC` in `apps/<app>/overlays/<cluster>/` (or `*-tailnet/`) bound
   to a Longhorn `PV`

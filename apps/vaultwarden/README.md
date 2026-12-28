@@ -13,6 +13,6 @@ and are lost when it restarts. Change them in `vaultwarden-env` instead.
 
 - `base/` — Deployment, HTTPRoute, PVC, Service, VPA.
 - `components/tls/` — serves HTTPS from the `vaultwarden-tls` certificate.
-- `overlays/nishir/` — certificate, Gateway, BackendTLSPolicy and the
+- `overlays/nishir/` — certificate, BackendTLSPolicy and the
   `vaultwarden-env` and `vaultwarden-rsa-key` Secrets.
-- `overlays/nishir-tailnet/` — Tailscale GatewayClass, EnvoyProxy and hostnames.
+- `overlays/nishir-tailnet/` — labels.

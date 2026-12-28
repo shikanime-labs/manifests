@@ -1,16 +1,17 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: studio-shikanime-i-llama-cpp
+  name: studio-shikanime-i
   namespace: shikanime
 spec:
-  commonName: llama-cpp.i.shikanime.studio
+  commonName: "*.i.shikanime.studio"
   dnsNames:
-    - llama-cpp.i.shikanime.studio
+    - "*.i.shikanime.studio"
+    - "*.matrix.i.shikanime.studio"
   issuerRef:
     name: studio-shikanime
     kind: ClusterIssuer
-  secretName: studio-shikanime-i-llama-cpp
+  secretName: studio-shikanime-i
   usages:
     - digital signature
     - key encipherment

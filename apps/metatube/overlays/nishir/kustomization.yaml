@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/postgres
@@ -15,7 +14,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: metatube
+        - name: nishir
           sectionName: https
     target:
       name: metatube
@@ -28,7 +27,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: metatube
+        - name: nishir
           sectionName: http
     target:
       name: metatube-redirect

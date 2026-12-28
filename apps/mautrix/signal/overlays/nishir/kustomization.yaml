@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 components:
   - ../../components/postgres
 patches:
@@ -14,7 +13,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: signal
+        - name: nishir
           sectionName: https
     target:
       name: signal
@@ -27,7 +26,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: signal
+        - name: nishir
           sectionName: http
     target:
       name: signal-redirect

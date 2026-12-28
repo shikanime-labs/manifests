@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/gpu
@@ -19,7 +18,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: immich
+        - name: nishir
           sectionName: https
     target:
       name: immich
@@ -32,7 +31,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: immich
+        - name: nishir
           sectionName: http
     target:
       name: immich-redirect
