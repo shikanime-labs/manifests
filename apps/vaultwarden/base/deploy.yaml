@@ -58,7 +58,8 @@ spec:
                 - NET_BIND_SERVICE
       volumes:
         - name: data
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 2Gi
         - name: uploads
           persistentVolumeClaim:
             claimName: vaultwarden-uploads

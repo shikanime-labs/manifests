@@ -101,6 +101,13 @@ spec:
         replicaCount: 2
         extraArgs:
           enableTCP6: "true"
+        # Past this, vmagent drops its oldest metrics instead of being evicted.
+        remoteWriteSettings:
+          maxDiskUsagePerURL: 4GiB
+        volumes:
+          - name: persistent-queue-data
+            emptyDir:
+              sizeLimit: 5Gi
     vmalert:
       spec:
         replicaCount: 2

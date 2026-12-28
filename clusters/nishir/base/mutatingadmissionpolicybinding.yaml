@@ -2,6 +2,13 @@
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding
 metadata:
+  name: pod-emptydir-size-limit
+spec:
+  policyName: pod-emptydir-size-limit
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
   name: pod-no-extra-privileges
 spec:
   policyName: pod-no-extra-privileges

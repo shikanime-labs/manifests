@@ -70,6 +70,7 @@ spec:
         - name: run
           emptyDir:
             medium: Memory
+            sizeLimit: 64Mi
   volumeClaimTemplates:
     - metadata:
         name: config
