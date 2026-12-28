@@ -160,7 +160,22 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.header_mutation/backend-name
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+                  mutations:
+                    request_mutations:
+                      - append:
+                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
+                          header:
+                            key: x-backend-name
+                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
               - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/deepseek
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -180,21 +195,6 @@ spec:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
                     inline_string: ""
-              - name: envoy.filters.http.header_mutation/backend-name
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
-                  mutations:
-                    request_mutations:
-                      - append:
-                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
-                          header:
-                            key: x-backend-name
-                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
               - name: envoy.filters.http.upstream_codec
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.upstream_codec.v3.UpstreamCodec
@@ -209,21 +209,6 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
-              - name: envoy.filters.http.lua/format
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/nous
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.lua/openrouter
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
               - name: envoy.filters.http.header_mutation/backend-name
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
@@ -234,7 +219,22 @@ spec:
                           header:
                             key: x-backend-name
                             value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
+              - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/deepseek
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/nous
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/openrouter
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -757,12 +757,27 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.header_mutation/backend-name
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+                  mutations:
+                    request_mutations:
+                      - append:
+                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
+                          header:
+                            key: x-backend-name
+                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
               - name: envoy.filters.http.lua/busy
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/deepseek
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -783,21 +798,6 @@ spec:
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/z-ai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.header_mutation/backend-name
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
-                  mutations:
-                    request_mutations:
-                      - append:
-                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
-                          header:
-                            key: x-backend-name
-                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -816,12 +816,27 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.header_mutation/backend-name
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+                  mutations:
+                    request_mutations:
+                      - append:
+                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
+                          header:
+                            key: x-backend-name
+                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
               - name: envoy.filters.http.lua/busy
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/format
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+                  default_source_code:
+                    inline_string: ""
+              - name: envoy.filters.http.lua/deepseek
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -842,21 +857,6 @@ spec:
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/z-ai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.header_mutation/backend-name
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
-                  mutations:
-                    request_mutations:
-                      - append:
-                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
-                          header:
-                            key: x-backend-name
-                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -875,6 +875,16 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.header_mutation/backend-name
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+                  mutations:
+                    request_mutations:
+                      - append:
+                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
+                          header:
+                            key: x-backend-name
+                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
               - name: envoy.filters.http.lua/format
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
@@ -896,21 +906,6 @@ spec:
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/z-ai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.header_mutation/backend-name
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
-                  mutations:
-                    request_mutations:
-                      - append:
-                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
-                          header:
-                            key: x-backend-name
-                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
@@ -929,6 +924,16 @@ spec:
             explicit_http_config:
               http_protocol_options: {}
             http_filters:
+              - name: envoy.filters.http.header_mutation/backend-name
+                typed_config:
+                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+                  mutations:
+                    request_mutations:
+                      - append:
+                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
+                          header:
+                            key: x-backend-name
+                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
               - name: envoy.filters.http.lua/format
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
@@ -950,21 +955,6 @@ spec:
                   default_source_code:
                     inline_string: ""
               - name: envoy.filters.http.lua/z-ai
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
-                  default_source_code:
-                    inline_string: ""
-              - name: envoy.filters.http.header_mutation/backend-name
-                typed_config:
-                  "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
-                  mutations:
-                    request_mutations:
-                      - append:
-                          append_action: OVERWRITE_IF_EXISTS_OR_ADD
-                          header:
-                            key: x-backend-name
-                            value: "%UPSTREAM_METADATA(aigateway.envoy.io:per_route_rule_backend_name)%"
-              - name: envoy.filters.http.lua/peak
                 typed_config:
                   "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
                   default_source_code:
