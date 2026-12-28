@@ -33,6 +33,10 @@ job:
   faceDetection:
     concurrency: 1
 sops:
+  version: 3.13.3
+  encrypted_regex: ^(clientSecret|from|password|replyTo|username)$
+  lastmodified: "2026-12-28T15:10:54Z"
+  mac: ENC[AES256_GCM,data:19bndDuy4YDFo86vDqZZ54JYw0uySfn5qd1DvbH1/KyibeliF7snq15aKF4FPXn/o1KTR16x+ZJIolYQs6e0lezKPIZtLBXqsbhg4i4s/ODrqS44HSzYEe7e+rMLAunjmcWBmdwR+bwd5PBkvdrULvS0Lc6cCw9cNM6WD0rfe9s=,iv:gbc3VUBPNNHDbujTFs+QnmAzU48hkYUWqM90ySkrYlw=,tag:Bg277z1w/bdea3Ba+L1WfQ==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
@@ -61,7 +65,3 @@ sops:
         ihCiux/0yVfSG2K3D0Oa/T0ovIF2wrfq8Uevy4P67nWrTQvexbkDlA==
         -----END AGE ENCRYPTED FILE-----
       recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p
-  encrypted_regex: ^(clientSecret|from|password|replyTo|username)$
-  lastmodified: "2026-12-28T15:10:54Z"
-  mac: ENC[AES256_GCM,data:19bndDuy4YDFo86vDqZZ54JYw0uySfn5qd1DvbH1/KyibeliF7snq15aKF4FPXn/o1KTR16x+ZJIolYQs6e0lezKPIZtLBXqsbhg4i4s/ODrqS44HSzYEe7e+rMLAunjmcWBmdwR+bwd5PBkvdrULvS0Lc6cCw9cNM6WD0rfe9s=,iv:gbc3VUBPNNHDbujTFs+QnmAzU48hkYUWqM90ySkrYlw=,tag:Bg277z1w/bdea3Ba+L1WfQ==,type:str]
-  version: 3.13.3
