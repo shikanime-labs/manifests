@@ -158,7 +158,7 @@ radarr:
   full_update_day: 6
   full_update_hour: 4
   http_timeout: 60
-  ip: radarr
+  ip: radarr.shikanime.svc.cluster.local
   movies_sync: 60
   only_monitored: false
   port: 9898
@@ -189,7 +189,7 @@ sonarr:
   full_update_day: 6
   full_update_hour: 4
   http_timeout: 60
-  ip: sonarr
+  ip: sonarr.shikanime.svc.cluster.local
   only_monitored: false
   port: 9898
   series_sync: 60
@@ -340,8 +340,8 @@ general:
 sops:
   version: 3.13.1
   encrypted_regex: ^(apikey|api_key|password|token|cookies|passkey|flask_secret_key|encryption_key|hashed_password|anti_captcha_key|gemini_key)$
-  lastmodified: "2026-08-01T11:24:42Z"
-  mac: ENC[AES256_GCM,data:rggbp4KCLvaogwOIALWbdbmH/gEih2nnai2xoLigO03qmcYroNEgY+GbWK5yhNMMGi37T14sQjLWbqoI6k4RWEkCMUmfbpOKIlN7lYnQbnTolrRZ6rWIhA3+YNyh8KFa+ke2EIjTuZ023xGo1DJp0qoMpjcvD8F+/OHOfNC5qgs=,iv:UG1h27j05JKpnvhS1pCH2DQG4BpoYvau/KsTJ4eY1Lg=,tag:svFPURR4bIeKpfJTXk9G4A==,type:str]
+  lastmodified: "2026-12-28T13:13:58Z"
+  mac: ENC[AES256_GCM,data:COmozlJNOWOi/0HQfRZ8e6V0d1ZpJwkPVN2+w769BcAPNVeh4s+FmqWvuSEOWl5GvKmo4XhZ2+mCt1kJ/qzoUF0h5c7SxcMPaer7PFKPchkrwsnZxm1fOEkSWJR7KOXTDFIVkQTq0CRqI7JtfeQMzaThWTMEn/BLIA/envXJbk8=,iv:LX5QYlwXh9Pd7upieJIdReDVf5p0Uk+Q1SgnNi/9T0I=,tag:yZUFmv6x8wJsw4u9mGJCOg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
