@@ -8,3 +8,10 @@ spec:
     vlstorage:
       persistentVolume:
         storageClassName: longhorn-ephemeral
+      podSecurityContext:
+        fsGroupChangePolicy: OnRootMismatch
+      tolerations:
+        - key: shikanime.studio/inference
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
