@@ -20,6 +20,18 @@ on a newer database.
 A new server starts before the old one stops and takes over its battles. Clients
 reconnect to the battle that they were in.
 
+## Losing a machine
+
+Two servers run on different nodes, and each can take over the other's battles.
+The two database instances and the virtual cluster's API are on three different
+nodes, so whichever machine is lost, the rest can carry on:
+
+- **A server's machine:** clients reconnect to the other server in seconds.
+- **The database's machine:** battles pause for one to three minutes, until
+  Kubernetes notices and the second instance takes over. Then they go on.
+- **The virtual cluster's machine:** running games go on, but nothing is
+  replaced or updated until it is back.
+
 ## Switches
 
 The server reads its feature switches from [hakurei-flagd](../hakurei-flagd) and

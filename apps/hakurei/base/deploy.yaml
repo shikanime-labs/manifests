@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: hakurei
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/instance: hakurei
@@ -62,3 +62,11 @@ spec:
         # what the restricted Pod Security level asks for is set here.
         seccompProfile:
           type: RuntimeDefault
+      topologySpreadConstraints:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/instance: hakurei
+              app.kubernetes.io/name: hakurei
+          maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule

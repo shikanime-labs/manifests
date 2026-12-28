@@ -1,0 +1,19 @@
+# Kubernetes takes most of a minute to notice a lost machine. The gateway stops
+# sending players to its server within seconds.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: hakurei
+  namespace: hakurei
+spec:
+  targetRefs:
+    - name: hakurei
+      group: gateway.networking.k8s.io
+      kind: HTTPRoute
+  healthCheck:
+    active:
+      type: TCP
+      interval: 3s
+      timeout: 2s
+      healthyThreshold: 1
+      unhealthyThreshold: 2

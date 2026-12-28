@@ -19,7 +19,9 @@ spec:
     topologyKey: kubernetes.io/hostname
   storage:
     size: 1Gi
-    storageClass: longhorn-scratch
+    # Unlike the other databases, which archive to a bucket, this one is backed
+    # up as a Longhorn volume.
+    storageClass: longhorn-standard
   bootstrap:
     initdb:
       database: hakurei

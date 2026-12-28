@@ -22,6 +22,9 @@ spec:
   targetNamespace: hakurei
   values:
     controlPlane:
+      coredns:
+        deployment:
+          replicas: 2
       statefulSet:
         resources:
           requests:
@@ -43,6 +46,16 @@ spec:
             runAsGroup: 12345
             runAsNonRoot: true
             runAsUser: 12345
+        scheduling:
+          # Losing the machine of this API must not take a database instance with
+          # it: the operator needs the API to promote the other one.
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      cnpg.io/cluster: hakurei
+                  topologyKey: kubernetes.io/hostname
     exportKubeConfig:
       # Only in this release's own namespace: for any other, vCluster needs the
       # right to read every Secret there.
@@ -58,6 +71,11 @@ spec:
         fromHost:
           - from: monitoring-system/opentelemetry-collector
             to: hakurei/opentelemetry-collector
+    # Draining a nishir node then respects the budgets set inside.
+    sync:
+      toHost:
+        podDisruptionBudgets:
+          enabled: true
     telemetry:
       enabled: false
 ---
@@ -99,3 +117,11 @@ spec:
       requests:
         cpu: 25m
         memory: 128Mi
+    replicaCount: 2
+    topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: cloudnative-pg
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
