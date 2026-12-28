@@ -55,6 +55,8 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/gitea
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 49m
@@ -62,6 +64,10 @@ spec:
       securityContext:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
   volumeClaimTemplates:
     - metadata:
         name: data
