@@ -5,6 +5,10 @@ discovery; the Service (ClientIP affinity) fronts :8096. Config lives on the
 32Gi `config` volume, and the NetworkPolicy admits the servarr family (bazarr,
 lidarr, maintainerr, radarr, seerr, sonarr, whisparr) on http.
 
+`/tmp` needs room: Jellyfin copies a photo there before reading it when its path
+has non-ASCII characters, and leaves copies behind for a day or two
+(<https://github.com/jellyfin/jellyfin/issues/18756>).
+
 ## Layout
 
 - `base/` — StatefulSet with an rclone init container that copies the settings,
