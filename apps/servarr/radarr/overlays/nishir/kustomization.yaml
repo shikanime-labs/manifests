@@ -16,7 +16,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: radarr
@@ -29,7 +29,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: radarr-api
@@ -42,7 +42,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: radarr-health
@@ -55,7 +55,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: radarr-redirect

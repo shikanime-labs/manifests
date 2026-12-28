@@ -15,7 +15,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: bazarr
@@ -28,7 +28,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: bazarr-redirect

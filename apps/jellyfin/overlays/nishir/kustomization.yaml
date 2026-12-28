@@ -17,7 +17,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: jellyfin
@@ -30,7 +30,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: jellyfin-redirect
@@ -43,7 +43,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: jellyfin-https

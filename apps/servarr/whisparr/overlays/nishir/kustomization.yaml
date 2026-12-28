@@ -16,7 +16,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: whisparr
@@ -29,7 +29,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: whisparr-api
@@ -42,7 +42,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: whisparr-health
@@ -55,7 +55,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: whisparr-redirect

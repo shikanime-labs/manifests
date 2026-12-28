@@ -3,7 +3,7 @@
 Bazarr (lscr.io/linuxserver/bazarr) manages subtitles for the media stack: it
 downloads subs for the movies and shows libraries and is reachable from prowlarr
 for indexer lookups. Web UI on :6767 (svc `bazarr`) behind the shared
-`apps` Gateway; database in `bazarr-postgres`, config on the 512Mi `config`
+`nishir` Gateway; database in `bazarr-postgres`, config on the 512Mi `config`
 volume.
 
 ## Layout

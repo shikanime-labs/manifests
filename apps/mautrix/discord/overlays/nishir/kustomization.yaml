@@ -14,7 +14,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: discord
@@ -27,7 +27,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: http
     target:
       name: discord-redirect

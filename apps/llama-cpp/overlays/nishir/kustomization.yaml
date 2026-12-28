@@ -34,7 +34,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: apps
+        - name: nishir
           sectionName: https
     target:
       name: llama-cpp
@@ -47,7 +47,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: apps
+          - name: nishir
             sectionName: https
     target:
       name: llama-cpp-api
@@ -60,7 +60,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: apps
+          - name: nishir
             sectionName: http
     target:
       name: llama-cpp-redirect
@@ -73,7 +73,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: apps
+          - name: nishir
             sectionName: https
     target:
       name: llama-cpp-health

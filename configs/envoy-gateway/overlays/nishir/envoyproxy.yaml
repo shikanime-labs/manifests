@@ -1,7 +1,7 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
-  name: apps
+  name: nishir
   namespace: shikanime
 spec:
   provider:
@@ -24,7 +24,7 @@ spec:
           topologySpreadConstraints:
             - labelSelector:
                 matchLabels:
-                  gateway.envoyproxy.io/owning-gateway-name: apps
+                  gateway.envoyproxy.io/owning-gateway-name: nishir
                   gateway.envoyproxy.io/owning-gateway-namespace: shikanime
               maxSkew: 1
               topologyKey: kubernetes.io/hostname
@@ -39,10 +39,10 @@ spec:
       envoyPDB:
         minAvailable: 1
       envoyService:
-        name: apps
+        name: nishir
         type: LoadBalancer
         loadBalancerClass: tailscale
         annotations:
-          tailscale.com/hostname: apps
+          tailscale.com/hostname: nishir-gateway
           tailscale.com/proxy-group: ingress
           tailscale.com/tags: "tag:apps"

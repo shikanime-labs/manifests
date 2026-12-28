@@ -3,7 +3,7 @@
 Seerr (ghcr.io/seerr-team/seerr) is the request front-end for the media stack:
 users request movies and shows that radarr and sonarr then fulfill, and jellyfin
 can reach it for deep links. Web UI on :5055 (svc `seerr`) behind the shared
-`apps` Gateway; database in `seerr-postgres`, config on the 512Mi `config`
+`nishir` Gateway; database in `seerr-postgres`, config on the 512Mi `config`
 volume. Cached images sit in an `emptyDir` and are fetched again after the pod
 is recreated.
 

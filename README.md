@@ -150,7 +150,7 @@ Most apps follow the same pattern:
 
 - Workload: `Deployment` or `StatefulSet` in `apps/<app>/base/`
 - Network: an `HTTPRoute` in `apps/<app>/base/` whose `parentRefs` the overlay
-  points at the shared `apps` Gateway of `configs/envoy-gateway`. An app keeps
+  points at the shared `nishir` Gateway of `configs/envoy-gateway`. An app keeps
   its own `GatewayClass`, `EnvoyProxy` and `Gateway` only if it needs extra
   ports, a narrower audience, access from machines, or Funnel (example:
   [forgejo](apps/forgejo/overlays/nishir-tailnet))

@@ -3,7 +3,7 @@
 Maintainerr (ghcr.io/maintainerr/maintainerr) is the collections manager for the
 media stack: it watches radarr/sonarr libraries and deletes stale items when
 their watch windows expire. Web UI on :6246 (svc `maintainerr`) behind the
-shared `apps` Gateway; data on the 512Mi `config` volume at `/opt/data`.
+shared `nishir` Gateway; data on the 512Mi `config` volume at `/opt/data`.
 
 ## Layout
 

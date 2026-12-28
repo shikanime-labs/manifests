@@ -130,7 +130,7 @@ AI Studio endpoint, and the catch-all to nous/openrouter.
 ## Web UI
 
 The llama.cpp built-in chat UI (same `:9931` port) is exposed through the
-shared `apps` Gateway at `llama-cpp.i.shikanime.studio`, behind authelia OIDC
+shared `nishir` Gateway at `llama-cpp.i.shikanime.studio`, behind authelia OIDC
 (`SecurityPolicy llama-cpp-oidc-client`). Browser
 `/v1` calls are split onto the `llama-cpp-api` HTTPRoute (with the overlay
 setting `LLAMA_ARG_CORS_ORIGINS=https://inference.i.shikanime.studio`) so
