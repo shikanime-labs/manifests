@@ -15,7 +15,7 @@ spec:
               resources:
                 requests:
                   cpu: 100m
-                  memory: 768Mi
+                  memory: 512Mi
               startupProbe:
                 failureThreshold: 12
                 periodSeconds: 10
