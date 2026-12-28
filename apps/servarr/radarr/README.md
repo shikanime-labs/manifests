@@ -3,7 +3,8 @@
 Radarr (lscr.io/linuxserver/radarr) manages the movie library: it queries
 prowlarr for releases and hands them to qbittorrent. Web UI on :7878 (svc
 `radarr`); the TLS component re-exposes it on https :9898, admitted from
-prowlarr, bazarr, seerr, jellyfin, maintainerr and profilarr by the NetworkPolicy.
+prowlarr, bazarr, seerr, jellyfin, maintainerr and profilarr by the
+NetworkPolicy.
 
 ## Layout
 
