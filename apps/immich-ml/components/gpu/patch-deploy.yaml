@@ -3,8 +3,6 @@ kind: Deployment
 metadata:
   name: immich-ml
 spec:
-  strategy:
-    type: Recreate
   template:
     spec:
       priorityClassName: inference-critical
