@@ -7,7 +7,7 @@ lidarr, maintainerr, radarr, seerr, sonarr, whisparr) on http.
 
 `/tmp` needs room: Jellyfin copies a photo there before reading it when its path
 has non-ASCII characters, and leaves copies behind for a day or two
-(https://github.com/jellyfin/jellyfin/issues/18756).
+(<https://github.com/jellyfin/jellyfin/issues/18756>).
 
 ## Layout
 
