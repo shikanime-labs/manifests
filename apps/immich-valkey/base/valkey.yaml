@@ -10,7 +10,8 @@ spec:
   prometheus: true
   replicas: 1
   standalone: true
-  emptyDir: {}
+  emptyDir:
+    sizeLimit: 1Gi
   persistence:
     mode: aof
   servicePassword:
