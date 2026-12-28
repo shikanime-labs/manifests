@@ -12,6 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: immich-ml
+        controlledValues: RequestsOnly
         minAllowed:
           memory: 3584Mi
         maxAllowed:

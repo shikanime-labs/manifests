@@ -21,11 +21,15 @@ spec:
             requests:
               memory: 3584Mi
               cpu: 25m
+            limits:
+              memory: 4Gi
           env:
             - name: TZ
               value: Europe/Paris
             - name: IMMICH_MACHINE_LEARNING_PORT
               value: "3003"
+            - name: MACHINE_LEARNING_REQUEST_THREADS
+              value: "1"
           livenessProbe:
             initialDelaySeconds: 30
             tcpSocket:
