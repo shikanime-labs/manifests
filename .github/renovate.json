@@ -32,8 +32,21 @@
       "/(^|/)infrastructure/.*hr\\.yaml$/"
     ]
   },
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
   "nix": { "enabled": true },
   "packageRules": [
+    {
+      "groupName": "alchemy-effect",
+      "matchPackageNames": [
+        "@alchemy.run/**",
+        "@distilled.cloud/**",
+        "@effect/**",
+        "alchemy",
+        "effect"
+      ]
+    },
     {
       "groupName": "flux-helm-releases",
       "matchDepTypes": ["helm"],
