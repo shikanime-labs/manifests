@@ -41,7 +41,7 @@ transport = "openai"
 model = "qwen/qwen3-embedding-4b"
 
 [embedding.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Deriver settings
@@ -71,7 +71,7 @@ thinking_effort = "low"
 max_output_tokens = 8192
 
 [deriver.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Peer card settings
@@ -95,7 +95,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dialectic.levels.minimal.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.low]
@@ -107,7 +107,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dialectic.levels.low.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.medium]
@@ -118,7 +118,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dialectic.levels.medium.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.high]
@@ -129,7 +129,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dialectic.levels.high.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dialectic.levels.max]
@@ -140,7 +140,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dialectic.levels.max.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Summary settings
@@ -157,7 +157,7 @@ model = "shikanime/flash-auto"
 thinking_effort = "low"
 
 [summary.model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Dream settings
@@ -175,7 +175,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dream.deduction_model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 [dream.induction_model_config]
@@ -183,7 +183,7 @@ transport = "openai"
 model = "shikanime/flash-auto"
 
 [dream.induction_model_config.overrides]
-base_url = "https://inference.i.shikanime.studio/v1"
+base_url = "https://inference.envoy-gateway-system.svc.cluster.local/v1"
 api_key_env = "LLM_INFERENCE_API_KEY"
 
 # Surprisal-based sampling subsystem

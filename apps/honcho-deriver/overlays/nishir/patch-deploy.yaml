@@ -11,6 +11,9 @@ spec:
             name: honcho-deriver
       containers:
         - name: deriver
+          env:
+            - name: SSL_CERT_FILE
+              value: /etc/ssl/certs/ca-certificates.crt
           volumeMounts:
             - name: config
               mountPath: /app/config.toml
