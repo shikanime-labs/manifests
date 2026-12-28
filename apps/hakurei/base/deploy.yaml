@@ -23,21 +23,27 @@ spec:
               cpu: 25m
               memory: 128Mi
           livenessProbe:
+            grpc:
+              port: 50051
             periodSeconds: 10
-            tcpSocket:
-              port: grpc
+            timeoutSeconds: 3
           ports:
             - name: grpc
               containerPort: 50051
           readinessProbe:
-            periodSeconds: 5
-            tcpSocket:
-              port: grpc
+            failureThreshold: 2
+            # Fails while the server can't use its database.
+            grpc:
+              port: 50051
+              service: ready
+            periodSeconds: 3
+            timeoutSeconds: 3
           startupProbe:
-            failureThreshold: 60
-            periodSeconds: 2
-            tcpSocket:
-              port: grpc
+            failureThreshold: 30
+            grpc:
+              port: 50051
+            periodSeconds: 3
+            timeoutSeconds: 3
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
