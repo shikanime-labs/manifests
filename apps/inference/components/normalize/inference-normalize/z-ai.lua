@@ -26,7 +26,7 @@ function envoy_on_request(handle)
 	end
 	local backend = headers:get("x-backend-name") or ""
 	local premium = string.match(headers:get("x-ai-eg-model") or "", ":premium$") ~= nil
-	local refused = string.find(backend, "/z-ai/", 1, true) ~= nil and not premium and is_peak()
+	local refused = string.find(backend, "/z-ai/route/", 1, true) ~= nil and not premium and is_peak()
 	if refused then
 		headers:replace(":method", "GET")
 	end
@@ -41,7 +41,7 @@ function envoy_on_response(handle)
 	end
 	local gateway = metadata:get("io.envoy.ai_gateway")
 	local backend = gateway and gateway["backend_name"] or ""
-	if not string.find(backend, "/z-ai/", 1, true) or tonumber(handle:headers():get(":status")) < 400 then
+	if not string.find(backend, "/z-ai/route/", 1, true) or tonumber(handle:headers():get(":status")) < 400 then
 		return
 	end
 	local body = handle:body()

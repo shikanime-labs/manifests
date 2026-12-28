@@ -19,7 +19,7 @@ function envoy_on_request(handle)
 	end
 	local backend = headers:get("x-backend-name") or ""
 	local premium = string.match(headers:get("x-ai-eg-model") or "", ":premium$") ~= nil
-	local refused = string.find(backend, "/deepseek/", 1, true) ~= nil and not premium and is_peak()
+	local refused = string.find(backend, "/deepseek/route/", 1, true) ~= nil and not premium and is_peak()
 	if refused then
 		headers:replace(":method", "GET")
 	end
