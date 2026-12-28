@@ -30,8 +30,16 @@ Four full sessions may not fit beside the rest: Gufo then shares the memory
 between them, and requests that don't fit wait. Session memory is mapped as it
 is written, so shorter conversations take less.
 
-GPU pages carry no memcg charge, so the 112Gi request is the only thing that
-reserves this memory.
+The kernel doesn't charge GPU pages to Gufo's cgroup, so Kubernetes can't see
+them. The memory request covers only what the cgroup does count: 16Gi, for a
+highest working set of 14.9 GiB (2026-12-26 and 27, both nodes). The GPU held
+another 82 to 85 GiB at that time.
+
+The `shikanime.studio/inference` taint keeps that GPU memory free. Feature
+discovery sets it on the Strix Halo nodes
+(`configs/node-feature-discovery/overlays/nishir/`), and only inference and the
+services every node needs tolerate it. Don't remove the taint without raising
+the request again: the scheduler would fill the nodes on top of Gufo.
 
 ## Storage
 

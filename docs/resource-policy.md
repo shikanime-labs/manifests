@@ -8,7 +8,7 @@ per-workload judgement calls.
 | workload class | template request | VPA |
 |---|---|---|
 | VPA-managed (default) | = `status.recommendation.target` | InPlace, cap 2-4x |
-| GPU / unified-memory | host-side peak + GTT share | memory out of VPA scope |
+| GPU / unified-memory | cgroup working set peak, on a tainted node | memory out of VPA scope |
 | cache / page-cache floor | peak RSS × 1.3 (explicit) | minAllowed = floor |
 
 - **request** is what the scheduler books; it must equal the workload's p90
