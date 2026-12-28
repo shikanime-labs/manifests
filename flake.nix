@@ -160,11 +160,10 @@
               imports = [
                 devlib.devenvModules.alchemy
                 devlib.devenvModules.git
+                devlib.devenvModules.lua
                 devlib.devenvModules.nix
                 devlib.devenvModules.shell
               ];
-
-              languages.lua.enable = true;
 
               packages = [
                 pkgs.age
