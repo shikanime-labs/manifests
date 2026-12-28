@@ -104,6 +104,9 @@ identity_providers:
         client_name: Copyparty
         client_secret: ENC[AES256_GCM,data:fcmdPfvXDc17Aap3GSWoa81UVXdDgRfGlcAmfPjdfN5HNRfNXDUCsTw+URuIWsaD1nYdzb0+BG7NcanP1/doxJJPJGMBOEotvAu+r1LpJdIxTRLBOJrkRK/w5kYMi7YZMtqsx9KxvAeEeIYKKHHSf/+6V/zR8n5p/CxKNq+w/tV2/Zc=,iv:t+6AEBzn9AfPdJIlf85nASghhKAWh8mmpqAb1MQkoUg=,tag:StYYe6kphW7VJIiIutLAbg==,type:str]
         consent_mode: implicit
+        post_logout_redirect_uris:
+          - https://copyparty.i.shikanime.studio/
+          - https://copyparty.i.shikanime.studio/oauth2/logout
         redirect_uris:
           - https://copyparty.i.shikanime.studio/oauth2/callback
         scopes:
@@ -355,8 +358,8 @@ webauthn:
 sops:
   version: 3.13.3
   encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-  lastmodified: "2026-12-28T14:18:46Z"
-  mac: ENC[AES256_GCM,data:a9puDUpw4nnfZcE+Tnz9L4qODgMRsdYUB4dQKBrvRrwUrFb9zpTAoiFOvkEzivPTSBJySl2slpEgrU+eqccPPLzob3uT/2DCuvqNngvoJ0KN2hTtWa6FsIq6ssK1eFS1MV9QtOYtiYjx5NH1GQjZZq93Brl2OeCymMKmUGT0q2Y=,iv:0/UODNR0C6hWcz3wmvxcqWvlnXri5mIFo+v3rxBOaNA=,tag:9zTt3l9+ZepOrMnqRNMNmg==,type:str]
+  lastmodified: "2026-12-28T19:41:56Z"
+  mac: ENC[AES256_GCM,data:BMNYa824MUb4aXsAclcAR3+MlNvri3TwGrneJyg0HqdZNzDreHohVnoE2G4C1wBnO6zcg2vQn5eZyolag1h+PVu3AbGxGM+vgLrw3si7Jv5g9ZVSnqYc23zU0ws3UVcMlsJXOXhTOt9owmVFNAvHkGVK7DfIe8Dtmly2UAy/968=,iv:6Vw9SovkRL8bDSn+dpB+re4HGvpLQi/4xYL1s1WazA8=,tag:1elD2GQfUAXezWY9Py0rog==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

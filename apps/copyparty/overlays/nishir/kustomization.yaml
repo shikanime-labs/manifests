@@ -633,6 +633,7 @@ patches:
         path: /spec/oidc/provider
         value:
           issuer: https://accounts.i.shikanime.studio
+          endSessionEndpoint: https://accounts.i.shikanime.studio/logout
       - op: add
         path: /spec/oidc/redirectURL
         value: https://copyparty.i.shikanime.studio/oauth2/callback
