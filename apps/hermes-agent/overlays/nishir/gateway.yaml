@@ -18,8 +18,7 @@ spec:
           - name: studio-shikanime-i-hermes-agent
             group: ""
             kind: Secret
-    # The Funnel sends no server name, so it only reaches this listener.
-    - name: https-webhook
+    - name: webhook
       port: 443
       protocol: HTTPS
       tls:
