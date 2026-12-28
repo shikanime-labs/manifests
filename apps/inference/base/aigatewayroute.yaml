@@ -470,6 +470,25 @@ spec:
         - name: openrouter
           priority: 5
           modelNameOverride: ~z-ai/glm-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/free-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: openrouter
+          priority: 0
+          modelNameOverride: z-ai/glm-5.3:free
+          bodyMutation:
+            set:
+              - path: models
+                value: '["z-ai/glm-5.3:free", "openrouter/free"]'
+        - name: gufo
+          priority: 1
+          modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
