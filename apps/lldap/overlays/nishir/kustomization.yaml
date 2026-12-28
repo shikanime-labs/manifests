@@ -22,6 +22,19 @@ patches:
     target:
       name: lldap
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - lldap.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: lldap
+          sectionName: http
+    target:
+      name: lldap-redirect
+      kind: HTTPRoute
 secretGenerator:
   - name: lldap-env
     envs:
