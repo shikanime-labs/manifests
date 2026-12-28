@@ -6,6 +6,7 @@ local PAYMENT_CODES = {
 }
 
 -- Z.ai counts double at these hours (UTC), Monday to Friday.
+-- Models ending in ":premium" accept that price.
 local PEAK_HOURS = { [6] = true, [7] = true, [8] = true, [9] = true }
 
 local function is_peak()
@@ -24,7 +25,8 @@ function envoy_on_request(handle)
     headers:replace(":method", "POST")
   end
   local backend = headers:get("x-backend-name") or ""
-  local refused = string.find(backend, "/z-ai/", 1, true) ~= nil and is_peak()
+  local premium = string.match(headers:get("x-ai-eg-model") or "", ":premium$") ~= nil
+  local refused = string.find(backend, "/z-ai/", 1, true) ~= nil and not premium and is_peak()
   if refused then
     headers:replace(":method", "GET")
   end
