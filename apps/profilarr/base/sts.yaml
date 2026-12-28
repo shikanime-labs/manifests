@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: profilarr
+spec:
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: profilarr
+      app.kubernetes.io/name: profilarr
+  serviceName: profilarr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: profilarr
+        app.kubernetes.io/name: profilarr
+    spec:
+      containers:
+        - name: profilarr
+          image: profilarr
+          env:
+            - name: AUTH
+              value: "off"
+            - name: TZ
+              value: Europe/Paris
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 20
+            timeoutSeconds: 5
+          ports:
+            - name: http
+              containerPort: 6868
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 20
+            timeoutSeconds: 5
+          startupProbe:
+            failureThreshold: 360
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 20
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          resources:
+            requests:
+              cpu: 25m
+              memory: 250Mi
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+  volumeClaimTemplates:
+    - metadata:
+        name: config
+      spec:
+        resources:
+          requests:
+            storage: 1Gi
+        storageClassName: longhorn-standard
+        volumeMode: Filesystem
+        accessModes:
+          - ReadWriteOncePod

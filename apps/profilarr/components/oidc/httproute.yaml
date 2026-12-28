@@ -1,0 +1,13 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: profilarr-health
+spec:
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /api/v1/health
+      backendRefs:
+        - name: profilarr
+          port: 6868

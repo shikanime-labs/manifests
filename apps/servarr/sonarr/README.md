@@ -1,15 +1,16 @@
 # sonarr
 
-Sonarr (lscr.io/linuxserver/sonarr) manages the TV show library: it
-queries prowlarr for releases and hands them to qbittorrent. Web UI on :8989
-(svc `sonarr`); the TLS component re-exposes it on https :9898, admitted from
-prowlarr, bazarr, seerr, jellyfin and maintainerr by the NetworkPolicy.
+Sonarr (lscr.io/linuxserver/sonarr) manages the TV show library: it queries
+prowlarr for releases and hands them to qbittorrent. Web UI on :8989 (svc
+`sonarr`); the TLS component re-exposes it on https :9898, admitted from
+prowlarr, bazarr, seerr, jellyfin, maintainerr and profilarr by the
+NetworkPolicy.
 
 ## Layout
 
 - `base/` — StatefulSet (http :8989, `/ping` probes, 4Gi `config` volume),
   Service, HTTPRoutes, NetworkPolicy (prowlarr, bazarr, seerr, jellyfin,
-  maintainerr), VPA.
+  maintainerr, profilarr), VPA.
 - `components/oidc/` — sign-in with Authelia at the gateway (SecurityPolicy) and
   its callback route.
 - `components/postgres/` — the databases in `sonarr-postgres` over TLS, login

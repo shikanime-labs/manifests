@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: profilarr
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: profilarr
+      app.kubernetes.io/name: profilarr
+  policyTypes:
+    - Ingress
+  ingress: []

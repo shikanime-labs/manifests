@@ -1,0 +1,37 @@
+resources:
+  - ../nishir
+  - envoyproxy.yaml
+  - gatewayclass.yaml
+namespace: shikanime
+patches:
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: profilarr-gateway.taila659a.ts.net
+      - op: replace
+        path: /spec/parentRefs
+        value:
+          - name: profilarr
+            sectionName: http
+    target:
+      name: profilarr-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames/-
+        value: profilarr-gateway.taila659a.ts.net
+      - op: replace
+        path: /spec/parentRefs
+        value:
+          - name: profilarr
+            sectionName: https
+    target:
+      name: profilarr
+      kind: HTTPRoute
+labels:
+  - pairs:
+      app.kubernetes.io/component: quality-manager
+      app.kubernetes.io/instance: profilarr
+      app.kubernetes.io/name: profilarr
+      app.kubernetes.io/part-of: nishir-media
+      app.kubernetes.io/version: 2.3.1

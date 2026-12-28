@@ -1,0 +1,13 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: profilarr-oidc-client
+spec:
+  targetRefs:
+    - name: profilarr
+      kind: HTTPRoute
+      group: gateway.networking.k8s.io
+  oidc:
+    clientID: profilarr
+    clientSecret:
+      name: profilarr-oidc-client
