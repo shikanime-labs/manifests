@@ -19,7 +19,7 @@ spec:
           image: immich-machine-learning
           resources:
             requests:
-              memory: 1Gi
+              memory: 3584Mi
               cpu: 25m
           env:
             - name: TZ
