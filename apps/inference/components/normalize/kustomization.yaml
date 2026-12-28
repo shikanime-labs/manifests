@@ -9,6 +9,7 @@ patches:
         value:
           remove:
             - accept-encoding
+            - x-backend-name
     target:
       version: v1beta1
       group: aigateway.envoyproxy.io
@@ -19,6 +20,7 @@ configMapGenerator:
     files:
       - anthropic=inference-normalize/anthropic.lua
       - busy=inference-normalize/busy.lua
+      - deepseek=inference-normalize/deepseek.lua
       - format=inference-normalize/format.lua
       - google=inference-normalize/google.lua
       - mistral=inference-normalize/mistral.lua
@@ -50,6 +52,16 @@ replacements:
           kind: EnvoyPatchPolicy
         fieldPaths:
           - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/busy].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.deepseek
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/deepseek].typed_config.default_source_code.inline_string
   - source:
       name: inference-normalize-lua
       kind: ConfigMap
