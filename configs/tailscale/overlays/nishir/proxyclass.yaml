@@ -5,17 +5,6 @@ metadata:
 spec:
   statefulSet:
     pod:
-      affinity:
-        nodeAffinity:
-          # tulvash's network link runs at 100 Mbit/s.
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - preference:
-                matchExpressions:
-                  - key: kubernetes.io/hostname
-                    operator: NotIn
-                    values:
-                      - tulvash
-              weight: 100
       topologySpreadConstraints:
         - labelSelector:
             matchLabels:
