@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flagd
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: flagd
+      app.kubernetes.io/name: flagd
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: flagd
+        app.kubernetes.io/name: flagd
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: flagd
+          image: flagd
+          args:
+            - start
+            - --uri
+            - file:/etc/flagd/flags.json
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          livenessProbe:
+            periodSeconds: 10
+            httpGet:
+              path: /healthz
+              port: management
+          ports:
+            - name: management
+              containerPort: 8014
+            - name: sync
+              containerPort: 8015
+          readinessProbe:
+            periodSeconds: 5
+            httpGet:
+              path: /readyz
+              port: management
+          # The whole directory: a file mounted by subPath never changes.
+          volumeMounts:
+            - name: flags
+              mountPath: /etc/flagd
+              readOnly: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+      # Kubernetes would otherwise set FLAGD_PORT to the address of the flagd
+      # Service, which flagd reads as its own setting.
+      enableServiceLinks: false
+      # Nishir's admission policies don't reach into the virtual cluster, so
+      # what the restricted Pod Security level asks for is set here.
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: flags
+          configMap:
+            name: flags

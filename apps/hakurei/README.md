@@ -17,9 +17,21 @@ To hold a version, set `digest` in `resourceset.yaml` to that build's digest. Th
 server migrates the database when it starts, so an older build may refuse to run
 on a newer database.
 
-The Deployment has one replica and stops it before starting the next one: two
-servers must never run the same battle. Each deployment therefore disconnects
-players for a few seconds, and the client reconnects to the saved battle.
+A new server starts before the old one stops and takes over its battles. Clients
+reconnect to the battle that they were in.
+
+## Switches
+
+The server reads its feature switches from [hakurei-flagd](../hakurei-flagd) and
+follows changes while it runs.
+
+## Telemetry
+
+The server sends traces and metrics over OTLP to nishir's
+[OpenTelemetry collector](../../infrastructure/opentelemetry-collector). Its logs
+are what the pod prints, which nishir's log agent collects. In Grafana, look for
+the service `hakurei-server` in VictoriaTraces, the metrics `hakurei_*` and
+`gameserver_*` in VictoriaMetrics, and the namespace `hakurei` in VictoriaLogs.
 
 ## Sign-in
 
@@ -31,9 +43,11 @@ client is public and uses PKCE. Its redirect URI is
 ## Layout
 
 - `base/` — Deployment, Service.
+- `components/flagd/` — reads the switches from flagd.
 - `components/oidc/` — requires sign-in.
+- `components/otel/` — sends traces and metrics to the collector.
 - `components/postgres/` — connects to the database.
-- `overlays/nishir/` — the Authelia address and the default scenario.
+- `overlays/nishir/` — the Authelia address.
 
-The hostname, certificate, gateway and network policies live outside the virtual
-cluster, in [hakurei-vcluster](../hakurei-vcluster).
+The hostname, route and network policies live outside the virtual cluster, in
+[hakurei-vcluster](../hakurei-vcluster).

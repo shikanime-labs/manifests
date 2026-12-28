@@ -97,7 +97,9 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - **TLS/trust:** cert-manager issuers/certs + trust-manager `Bundle`
 - **Tailnet ingress:** Tailscale Operator credentials
 - **Storage:** Longhorn settings, storage class, recurring jobs
-- **Observability:** VictoriaMetrics stack + Grafana (exposed over Tailscale)
+- **Observability:** VictoriaMetrics stack + Grafana (exposed over Tailscale);
+  apps send OTLP to `opentelemetry-collector`, which stores traces in
+  VictoriaTraces
 - **VPA:** Every app and operator base includes `vpa.yaml` — the VPA controller
   must be present
 

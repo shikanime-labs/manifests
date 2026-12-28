@@ -2,8 +2,8 @@
 
 [vCluster](https://www.vcluster.com) for the Hakurei game: a Kubernetes API of
 its own that runs its pods on nishir's nodes, all in nishir's `hakurei` namespace.
-It holds [hakurei](../hakurei), [hakurei-postgres](../hakurei-postgres) and their
-own CloudNativePG operator.
+It holds [hakurei](../hakurei), [hakurei-flagd](../hakurei-flagd),
+[hakurei-postgres](../hakurei-postgres) and their own CloudNativePG operator.
 
 It uses the open source image, `vcluster-oss`. The chart's default image and
 custom resource syncing need a license, which is why the operator runs inside
@@ -12,18 +12,24 @@ instead of sharing nishir's.
 ## How Flux deploys into it
 
 vCluster writes a kubeconfig to the `hakurei-kubeconfig` Secret in the `hakurei`
-namespace. The `cloudnative-pg` HelmRelease and the `apps-postgres-hakurei` and
-`apps-hakurei` Kustomizations are in that namespace because Flux reads a
-kubeconfig only from its own namespace. Don't export the Secret to `flux-system`:
-vCluster would then need the right to read everything there, including the SOPS
-key.
+namespace. The `cloudnative-pg` HelmRelease and the `apps-postgres-hakurei`,
+`apps-hakurei-flagd` and `apps-hakurei` Kustomizations are in that namespace
+because Flux reads a kubeconfig only from its own namespace. Don't export the
+Secret to `flux-system`: vCluster would then need the right to read everything
+there, including the SOPS key.
 
 ## What stays outside
 
-The certificate, gateway, HTTPRoute and network policies are ordinary nishir
-resources. The route points at `hakurei-x-hakurei-x-hakurei`, the name that
-vCluster gives the game's Service on nishir. Only Flux reaches the virtual
-cluster's API, and only the gateway reaches the game.
+The HTTPRoute and network policies are ordinary nishir resources. The route
+attaches to the shared `nishir` gateway and points at
+`hakurei-x-hakurei-x-hakurei`, the name that vCluster gives the game's Service on
+nishir. Only Flux reaches the virtual cluster's API, and only the gateway reaches
+the game.
+
+The OpenTelemetry collector is nishir's too. `replicateServices` gives it a
+Service inside, because names under `cluster.local` don't resolve to nishir's
+Services there. For that, vCluster may read Services and Endpoints in all of
+nishir's namespaces, but not change them.
 
 Nishir's admission policies apply to the pods, but after the virtual cluster has
 checked them. Pods in a `restricted` namespace inside must set their own security
@@ -47,5 +53,6 @@ kubectl --kubeconfig hakurei.kubeconfig --server https://localhost:8443 \
 
 - `base/` — vCluster and its operator (HelmReleases), HTTPRoute, NetworkPolicy,
   VPA.
-- `overlays/nishir/` — `hakurei.i.shikanime.studio`, its certificate and gateway.
-- `overlays/nishir-tailnet/` — exposes the gateway on the tailnet only.
+- `components/monitoring/` — the game's alert.
+- `overlays/nishir/` — `hakurei.i.shikanime.studio` on the shared gateway.
+- `overlays/nishir-tailnet/` — labels.

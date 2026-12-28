@@ -53,6 +53,11 @@ spec:
       advanced:
         # Names outside the virtual cluster resolve as for nishir's other pods.
         fallbackHostCluster: true
+      # Names under cluster.local don't, so the collector gets a Service inside.
+      replicateServices:
+        fromHost:
+          - from: monitoring-system/opentelemetry-collector
+            to: hakurei/opentelemetry-collector
     telemetry:
       enabled: false
 ---

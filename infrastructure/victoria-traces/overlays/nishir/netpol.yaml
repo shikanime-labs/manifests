@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: vtraces
+  namespace: monitoring-system
+spec:
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: grafana
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: opentelemetry-collector
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vmagent
+      ports:
+        - port: 10428
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: vtraces
+      app.kubernetes.io/name: vtsingle
+  policyTypes:
+    - Ingress

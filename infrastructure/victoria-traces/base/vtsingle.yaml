@@ -1,0 +1,18 @@
+apiVersion: operator.victoriametrics.com/v1
+kind: VTSingle
+metadata:
+  name: vtraces
+  namespace: monitoring-system
+spec:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 128Mi
+  retentionMaxDiskSpaceUsageBytes: 6GiB
+  retentionPeriod: 7d
+  storage:
+    resources:
+      requests:
+        storage: 8Gi
+    accessModes:
+      - ReadWriteOncePod

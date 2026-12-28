@@ -2,7 +2,9 @@ resources:
   - ../../base
 namespace: hakurei
 components:
+  - ../../components/flagd
   - ../../components/oidc
+  - ../../components/otel
   - ../../components/postgres
 patches:
   - path: patch-deploy.yaml

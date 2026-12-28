@@ -1,8 +1,8 @@
 resources:
   - ../../base
-  - cert.yaml
-  - gateway.yaml
   - netpol.yaml
+components:
+  - ../../components/monitoring
 patches:
   - patch: |-
       - op: add
@@ -12,7 +12,8 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: hakurei
+        - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: hakurei

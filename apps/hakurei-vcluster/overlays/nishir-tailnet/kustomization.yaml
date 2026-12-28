@@ -1,7 +1,5 @@
 resources:
   - ../nishir
-  - envoyproxy.yaml
-  - gatewayclass.yaml
 labels:
   - pairs:
       app.kubernetes.io/component: virtual-cluster

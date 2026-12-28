@@ -376,6 +376,7 @@ spec:
           extraArgs:
             enableTCP6: "true"
             maxLabelsPerTimeseries: "80"
+            opentelemetry.usePrometheusNaming: "true"
         vmselect:
           extraArgs:
             enableTCP6: "true"

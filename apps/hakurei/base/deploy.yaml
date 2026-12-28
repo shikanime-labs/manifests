@@ -8,9 +8,6 @@ spec:
     matchLabels:
       app.kubernetes.io/instance: hakurei
       app.kubernetes.io/name: hakurei
-  # Two servers must never run the same battle, so the old one stops first.
-  strategy:
-    type: Recreate
   template:
     metadata:
       labels:
@@ -46,6 +43,17 @@ spec:
             capabilities:
               drop:
                 - ALL
+          env:
+            # Where the other servers reach this one, for battles it runs.
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: HAKUREI_NODE_URL
+              value: http://$(POD_IP):50051
+      # Kubernetes would otherwise set variables such as FLAGD_PORT, which the
+      # server reads as settings.
+      enableServiceLinks: false
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true

@@ -1,0 +1,8 @@
+resources:
+  - deploy.yaml
+  - svc.yaml
+images:
+  - name: flagd
+    newName: ghcr.io/open-feature/flagd
+    newTag: v0.20.0
+    digest: sha256:be9182385b650dbfed23502de60c3d6f0081cfa982ec0b25b59e82b13e7bcf61

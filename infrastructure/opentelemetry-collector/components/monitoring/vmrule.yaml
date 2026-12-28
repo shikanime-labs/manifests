@@ -1,0 +1,23 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: opentelemetry-collector
+  namespace: monitoring-system
+spec:
+  groups:
+    - name: opentelemetry-collector
+      rules:
+        - alert: OpenTelemetryCollectorDown
+          expr: up{job="opentelemetry-collector"} == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: The OpenTelemetry collector has been down for 5 minutes, so apps lose their traces and metrics
+        - alert: OpenTelemetryCollectorExportFailing
+          expr: sum by (exporter) (increase({__name__=~"otelcol_exporter_send_failed_(metric_points|spans)"}[15m])) > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "The OpenTelemetry collector drops data it can't send with {{ $labels.exporter }}"

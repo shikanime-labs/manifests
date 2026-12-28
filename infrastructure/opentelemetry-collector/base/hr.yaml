@@ -1,0 +1,93 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: opentelemetry-collector
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      version: 0.185.0
+      chart: opentelemetry-collector
+      interval: 1h
+      sourceRef:
+        name: opentelemetry
+        kind: HelmRepository
+        namespace: flux-system
+  interval: 10m
+  releaseName: opentelemetry-collector
+  targetNamespace: monitoring-system
+  values:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 128Mi
+      limits:
+        memory: 512Mi
+    mode: deployment
+    image:
+      repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s
+    serviceAccount:
+      automountServiceAccountToken: false
+    ports:
+      jaeger-compact:
+        enabled: false
+      jaeger-grpc:
+        enabled: false
+      jaeger-thrift:
+        enabled: false
+      metrics:
+        enabled: true
+      zipkin:
+        enabled: false
+    # Replaces the chart's own configuration, which also opens Jaeger and Zipkin.
+    alternateConfig:
+      receivers:
+        otlp:
+          protocols:
+            grpc:
+              endpoint: ${env:MY_POD_IP}:4317
+            http:
+              endpoint: ${env:MY_POD_IP}:4318
+      processors:
+        memory_limiter:
+          check_interval: 5s
+          limit_percentage: 80
+          spike_limit_percentage: 25
+      exporters:
+        otlp_http/metrics:
+          metrics_endpoint: http://vminsert-vmks-victoria-metrics-k8s-stack.monitoring-system.svc.cluster.local:8480/insert/0/opentelemetry/v1/metrics
+          sending_queue:
+            batch: {}
+        otlp_http/traces:
+          traces_endpoint: http://vtsingle-vtraces.monitoring-system.svc.cluster.local:10428/insert/opentelemetry/v1/traces
+          sending_queue:
+            batch: {}
+      extensions:
+        health_check:
+          endpoint: ${env:MY_POD_IP}:13133
+      service:
+        extensions:
+          - health_check
+        pipelines:
+          metrics:
+            exporters:
+              - otlp_http/metrics
+            processors:
+              - memory_limiter
+            receivers:
+              - otlp
+          traces:
+            exporters:
+              - otlp_http/traces
+            processors:
+              - memory_limiter
+            receivers:
+              - otlp
+        telemetry:
+          metrics:
+            readers:
+              - pull:
+                  exporter:
+                    prometheus:
+                      host: ${env:MY_POD_IP}
+                      port: 8888

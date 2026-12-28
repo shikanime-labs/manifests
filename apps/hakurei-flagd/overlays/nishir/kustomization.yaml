@@ -1,0 +1,17 @@
+resources:
+  - ../../base
+namespace: hakurei
+configMapGenerator:
+  - name: flags
+    files:
+      - flags.json
+    # flagd rereads the file when it changes, so a switch restarts nothing.
+    options:
+      disableNameSuffixHash: true
+labels:
+  - pairs:
+      app.kubernetes.io/component: feature-flags
+      app.kubernetes.io/instance: flagd
+      app.kubernetes.io/name: flagd
+      app.kubernetes.io/part-of: hakurei
+      app.kubernetes.io/version: 0.20.0

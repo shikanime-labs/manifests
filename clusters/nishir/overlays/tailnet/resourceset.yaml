@@ -16,6 +16,7 @@ spec:
         dependsOn:
           - name: apps-authelia
             namespace: flux-system
+          - name: apps-hakurei-flagd
           - name: apps-postgres-hakurei
         healthChecks:
           - apiVersion: apps/v1

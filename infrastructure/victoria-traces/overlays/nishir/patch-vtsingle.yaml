@@ -1,0 +1,8 @@
+apiVersion: operator.victoriametrics.com/v1
+kind: VTSingle
+metadata:
+  name: vtraces
+  namespace: monitoring-system
+spec:
+  storage:
+    storageClassName: longhorn-ephemeral
