@@ -5,6 +5,7 @@ resources:
   - gateway.yaml
 namespace: shikanime
 components:
+  - ../../components/github
   - ../../components/monitoring
   - ../../components/postgres
   - ../../components/tls
@@ -46,6 +47,9 @@ patches:
       name: forgejo
       kind: TCPRoute
 secretGenerator:
+  - name: forgejo-github-token
+    envs:
+      - forgejo-github-token/.enc.env
   - name: forgejo-postgres-app
     type: kubernetes.io/basic-auth
     envs:
