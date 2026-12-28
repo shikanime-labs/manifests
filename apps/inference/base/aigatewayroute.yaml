@@ -100,6 +100,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: z-ai/glm-flash-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-flash-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -121,6 +125,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: z-ai/glm-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -309,6 +317,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-flash-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: deepseek/deepseek-flash-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -333,6 +345,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-pro-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: deepseek/deepseek-pro-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -421,6 +437,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/flash-auto
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/flash-auto:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -448,6 +468,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/pro-auto
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/pro-auto:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
