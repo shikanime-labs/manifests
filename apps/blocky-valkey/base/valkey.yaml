@@ -7,10 +7,11 @@ spec:
     requests:
       cpu: 25m
       memory: 64Mi
-  emptyDir: {}
   prometheus: true
   replicas: 1
   standalone: true
+  emptyDir:
+    sizeLimit: 1Gi
   persistence:
     mode: none
   servicePassword:

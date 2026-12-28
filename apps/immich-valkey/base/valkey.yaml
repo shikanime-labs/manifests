@@ -10,6 +10,8 @@ spec:
   prometheus: true
   replicas: 1
   standalone: true
+  emptyDir:
+    sizeLimit: 1Gi
   persistence:
     mode: aof
   servicePassword:
@@ -19,14 +21,6 @@ spec:
     requests:
       cpu: 10m
       memory: 32Mi
-  storage:
-    spec:
-      resources:
-        requests:
-          storage: 1Gi
-      storageClassName: longhorn-scratch
-      accessModes:
-        - ReadWriteOnce
   networkPolicy:
     clients:
       - namespaceSelector:
