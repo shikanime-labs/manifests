@@ -9,6 +9,8 @@ spec:
     secretRef:
       name: sops-age
   deletionPolicy: Orphan
+  dependsOn:
+    - name: config-default
   healthChecks:
     - apiVersion: v1
       kind: Secret

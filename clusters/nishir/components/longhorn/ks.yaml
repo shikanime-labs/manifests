@@ -10,6 +10,8 @@ spec:
     secretRef:
       name: sops-age
   deletionPolicy: Orphan
+  dependsOn:
+    - name: config-default
   interval: 10m
   path: ./infrastructure/longhorn/overlays/nishir-tailnet
   prune: true

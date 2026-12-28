@@ -26,8 +26,8 @@ Hostname split is strict: `overlays/<cluster>/` carries
 
 Base keeps only transport-agnostic rules — typically a default-deny
 ingress unless an intra-app flow exists. Observed
-(clusters/nishir/base/netpol.yaml): a default-deny that allows only the
-`envoy-gateway-system` namespace.
+(configs/default/base/netpol.yaml): a default-deny that allows only
+the `envoy-gateway-system` namespace.
 
 ```yaml
 spec:
