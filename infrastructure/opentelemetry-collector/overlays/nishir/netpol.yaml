@@ -1,4 +1,4 @@
-# The namespaces that may send telemetry.
+# The apps that may send telemetry.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -8,11 +8,11 @@ spec:
   ingress:
     - from:
         - namespaceSelector:
-            matchExpressions:
-              - key: kubernetes.io/metadata.name
-                operator: In
-                values:
-                  - hakurei
+            matchLabels:
+              kubernetes.io/metadata.name: hakurei
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: hakurei
       ports:
         - port: otlp
         - port: otlp-http

@@ -4,6 +4,8 @@ kind: NetworkPolicy
 metadata:
   name: default
   namespace: hakurei
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   podSelector: {}
   policyTypes:

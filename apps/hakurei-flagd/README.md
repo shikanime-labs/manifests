@@ -11,6 +11,10 @@ In `overlays/nishir/flags.json`, set the feature's `defaultVariant` to `off` (or
 back to `on`) and merge. Once Flux has applied it, running servers follow within
 about two minutes, with no restart and no disconnection.
 
+This needs a game build that includes
+[PR 517](https://github.com/shikanime-studio/hakurei/pull/517). Older builds
+ignore flagd.
+
 - `"state": "DISABLED"` does **not** switch a feature off: the server then uses
   its own default, which is on. So does a flag that is missing from the file.
 - The file is public. Never put a player's sign-in subject in a targeting rule.

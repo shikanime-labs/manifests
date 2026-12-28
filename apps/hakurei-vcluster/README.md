@@ -44,7 +44,7 @@ nishir. Check that ConfigMap after such a change.
 ```sh
 kubectl -n hakurei get secret hakurei-kubeconfig -o jsonpath='{.data.config}' |
   base64 -d >hakurei.kubeconfig
-kubectl -n hakurei port-forward svc/hakurei 8443:443
+kubectl -n hakurei port-forward svc/hakurei 8443:443 &
 kubectl --kubeconfig hakurei.kubeconfig --server https://localhost:8443 \
   get pods -A
 ```

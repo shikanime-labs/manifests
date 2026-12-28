@@ -1,10 +1,13 @@
 ---
-# Every pod of the virtual cluster runs in this one namespace.
+# Every pod of the virtual cluster runs in this one namespace. Flux keeps these
+# policies when the manifests go, like the virtual cluster that they protect.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: hakurei
   namespace: hakurei
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   ingress:
     - from:
@@ -18,6 +21,8 @@ kind: NetworkPolicy
 metadata:
   name: hakurei-api
   namespace: hakurei
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   ingress:
     - from:

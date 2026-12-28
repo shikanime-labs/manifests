@@ -6,7 +6,7 @@ traces to [VictoriaTraces](../victoria-traces). Logs don't go through it, becaus
 
 To send telemetry from an app:
 
-1. Add its namespace to `overlays/nishir/netpol.yaml`.
+1. Add its pods to `overlays/nishir/netpol.yaml`.
 2. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to
    `http://opentelemetry-collector.monitoring-system:4318` for HTTP, or port 4317
    for gRPC.
