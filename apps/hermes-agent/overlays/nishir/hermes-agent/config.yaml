@@ -130,6 +130,8 @@ fallback_providers:
     provider: shikanime
   - model: mistralai/mistral-nano-latest
     provider: shikanime
+gateway:
+  loop_watchdog_max_strikes: 7
 kanban:
   orchestrator_profile: orchestrator
 matrix:
