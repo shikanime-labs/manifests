@@ -23,7 +23,7 @@ spec:
         - source: KubernetesMetrics
         - source: Prometheus
           prometheus:
-            url: http://vmselect-vmks-victoria-metrics-k8s-stack.monitoring-system.svc:8481/select/0/prometheus
+            url: http://vmselect-vmks-victoria-metrics-k8s-stack.monitoring-system.svc.cluster.local:8481/select/0/prometheus
       profiles:
         - name: default
           plugins:

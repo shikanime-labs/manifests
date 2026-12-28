@@ -139,20 +139,20 @@ matrix:
     - "@shikanime:matrix.taila659a.ts.net"
 mcp_servers:
   flux:
-    url: https://inference.i.shikanime.studio/mcp/flux
+    url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/flux
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
   github:
-    url: https://inference.i.shikanime.studio/mcp/github
+    url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/github
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
       X-GitHub-Authorization: Bearer ${env:GITHUB_TOKEN}
   grafana:
-    url: https://inference.i.shikanime.studio/mcp/grafana
+    url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/grafana
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
   kubernetes:
-    url: https://inference.i.shikanime.studio/mcp/kubernetes
+    url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/kubernetes
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
 memory:
