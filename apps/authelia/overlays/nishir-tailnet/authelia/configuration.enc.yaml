@@ -353,6 +353,10 @@ webauthn:
   selection_criteria:
     user_verification: required
 sops:
+  version: 3.13.3
+  encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
+  lastmodified: "2026-12-28T04:46:04Z"
+  mac: ENC[AES256_GCM,data:oo2fsgsAJRd3VZ7UfnVRc7U49wyKjSlQX7KFgeqTVpWJly05/TDPMBM16xmu0WK+NpZBWCYzXfKgsx4yQYLX9HOQ/oAm0WacGaB51rIZY/7AikWsGI7U30dnUZBC/9u4RBIoN3/GAQYNE9ZfLWgJoHx+cnGBXj7iQmhdFz3f+uM=,iv:1auB1Yd/JheZGJI3L5sVPQjD9YP1iw9703rFNGYV/l4=,tag:iaLKV1mHx4OGSPoPURLrnw==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
@@ -381,7 +385,3 @@ sops:
         x2IpE69WG+yqBGG+wXdIeiQ0GQVHRBqvm/K1yMsxawAdPM7DjFqK6g==
         -----END AGE ENCRYPTED FILE-----
       recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p
-  encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-  lastmodified: "2026-12-28T04:46:04Z"
-  mac: ENC[AES256_GCM,data:oo2fsgsAJRd3VZ7UfnVRc7U49wyKjSlQX7KFgeqTVpWJly05/TDPMBM16xmu0WK+NpZBWCYzXfKgsx4yQYLX9HOQ/oAm0WacGaB51rIZY/7AikWsGI7U30dnUZBC/9u4RBIoN3/GAQYNE9ZfLWgJoHx+cnGBXj7iQmhdFz3f+uM=,iv:1auB1Yd/JheZGJI3L5sVPQjD9YP1iw9703rFNGYV/l4=,tag:iaLKV1mHx4OGSPoPURLrnw==,type:str]
-  version: 3.13.3
