@@ -27,10 +27,15 @@ oauth:
   storageLabelClaim: ENC[AES256_GCM,data:XSpd/ahE7hTNMDlyMzLv//K/,iv:Xfu+fWvXumegha6PEezUhTe3MfnKOkYyS/+jEJGYJNg=,tag:L9e66Ox5GYUvRJZ6mZVi0A==,type:str]
   storageQuotaClaim: ENC[AES256_GCM,data:gAm2GKjbhwqPc8tW,iv:8whUyai6C0LJA9Jj+HCGDnE7lWbP2gtgffuhee9mWYA=,tag:D4jZ/fQaDMQFWv4QF8xmug==,type:str]
   tokenEndpointAuthMethod: ENC[AES256_GCM,data:fCgvVONoC7J0QaIkWL9+kjYepw==,iv:8XenlJzLkGgMRSt6WXLNm/2QlwPmtrGn1wxot5npGek=,tag:Mk3o8RH2Zu2K+4enqTridQ==,type:str]
+job:
+  smartSearch:
+    concurrency: ENC[AES256_GCM,data:dA==,iv:VCZelx53wRAtwl2JFf511ObpMld5ikBR2oS5J2tHvGQ=,tag:+gAlGYYWvsvaiKBxQ6VM6Q==,type:float]
+  faceDetection:
+    concurrency: ENC[AES256_GCM,data:bQ==,iv:TKZTivHMyV5crOkiwL5TGOvyQfbjRD50bkaYXcWdGnM=,tag:fpKpQUQja5YJ1AdLLUml7w==,type:float]
 sops:
   version: 3.13.3
-  lastmodified: "2026-11-24T22:56:51Z"
-  mac: ENC[AES256_GCM,data:cngjgI8otnmRWGFeMqKJOaPmunbGig9k++Z+AmnuxdrRHGsiIIyK/bbwy+yaWt456t7w8phSl4cCQPwr54C29SmGoQBoZWOVjbNtmqeQRo7r11VIDC/g3tETasabB0hPAIRB50uwbUEp4UwZvvcRe5TaIHq4RA7JcJDpNEgnk7s=,iv:0T921fc7OZTQGJthBibscXWlmrA2ai/uvYqkjqr7zDs=,tag:+9zyMn0spZB551MvNUmKRQ==,type:str]
+  lastmodified: "2026-12-28T14:52:21Z"
+  mac: ENC[AES256_GCM,data:q/bNFUAGKhP3w+bf8KzPS34vW0IzSPo0kooKaAo7UB7Uu3VpCO+YfaUcc7nC10uOi/hsAf73dpBc61Ql6ISUWaSqfUNxG5YNmHy6dRad4/xx5LTcQuWar4tLYfF2BdvgtWsnz4se4iD9OdNCa7SeuflGAvasl70u9pVc1lnu52E=,iv:rqnR5tT36wJDEjOohr7dmuW0FI8y4qHRD/VnjqEYqW0=,tag:fa34luVGz8st9ZsIb3rWNg==,type:str]
   unencrypted_suffix: _unencrypted
   age:
     - enc: |
