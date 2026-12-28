@@ -28,7 +28,6 @@ spec:
       csiStorageCapacityTracking: true
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
-      replicaAutoBalance: best-effort
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {
