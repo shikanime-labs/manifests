@@ -1,3 +1,13 @@
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: hardware-accelerated
+value: 250000000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: Apps that need a GPU (jellyfin, immich-ml, whisper-cpp), ranked above apps that can run on any node and below shikanime-critical.
+---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:

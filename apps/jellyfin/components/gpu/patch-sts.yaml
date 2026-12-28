@@ -5,6 +5,7 @@ metadata:
 spec:
   template:
     spec:
+      priorityClassName: hardware-accelerated
       containers:
         - name: jellyfin
           resources:
