@@ -117,7 +117,7 @@
                           }
                           {
                             path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
-                            encrypted_regex = "^(clientSecret|password)$";
+                            encrypted_regex = "^(clientSecret|from|password|replyTo|username)$";
                             key_groups = keyGroup;
                           }
                           {
