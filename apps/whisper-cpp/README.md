@@ -22,8 +22,8 @@ would be English.
 
 ## Scheduling
 
-The pod has no priority class, so it never evicts another app: without room on
-an UM880 node it stays Pending and the gateway uses Albert.
+The pod runs as `inference-critical`: without room on an UM880 node it can
+evict apps of lower priority. While it is Pending, the gateway uses Albert.
 
 Measured on krensha on 2026-12-26: the model and its buffers sit in the 2 GiB
 of memory set aside for the GPU, outside what Kubernetes hands out. The pod used
