@@ -72,6 +72,30 @@ This repo currently defines these cluster trees:
 - `clusters/nishir/` (overlay: `tailnet`, components: kubevirt, longhorn,
   tailscale, tls, victoriametrics)
 - `clusters/kishar/` (overlay: `tailnet`, components: autoscaler, cert-manager)
+- `clusters/anshar/` (overlay: `local`, components: autoscaler, cert-manager,
+  envoy-gateway, local-path-provisioner)
+
+#### Development cluster
+
+`anshar` is a minimal cluster for development on any machine with Kubernetes
+1.36 or later. It needs no tailnet, Longhorn or decryption key. With Flux
+installed in the cluster:
+
+```bash
+flux create source git flux-system \
+  --url=https://github.com/shikanime-labs/manifests.git \
+  --branch=main
+flux create kustomization anshar \
+  --source=GitRepository/flux-system \
+  --path=./clusters/anshar/overlays/local \
+  --prune=true
+```
+
+- `local-path` is the default storage class. Turn off the local storage that
+  k3s, Rancher Desktop and kind bring, as it uses the same provisioner name.
+- Gateways use the `anshar` class and get a cluster-internal address. Reach one
+  with `kubectl port-forward` on its service in `envoy-gateway-system`.
+- Certificates come from the `anshar` cluster issuer.
 
 ### Cluster Services (Add-ons)
 
