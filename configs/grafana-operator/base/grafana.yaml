@@ -6,6 +6,9 @@ metadata:
   labels:
     dashboards: grafana
 spec:
+  config:
+    analytics:
+      reporting_enabled: "false"
   deployment:
     spec:
       replicas: 2

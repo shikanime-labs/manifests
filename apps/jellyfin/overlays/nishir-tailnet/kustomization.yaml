@@ -1,7 +1,5 @@
 resources:
   - ../nishir
-  - envoyproxy.yaml
-  - gatewayclass.yaml
 namespace: shikanime
 labels:
   - pairs:
@@ -10,40 +8,3 @@ labels:
       app.kubernetes.io/name: jellyfin
       app.kubernetes.io/part-of: nishir-media
       app.kubernetes.io/version: 10.11.11
-patches:
-  - patch: |-
-      - op: add
-        path: /spec/hostnames/-
-        value: jellyfin-gateway.taila659a.ts.net
-      - op: replace
-        path: /spec/parentRefs
-        value:
-          - name: jellyfin
-            sectionName: https
-    target:
-      name: jellyfin-https
-      kind: HTTPRoute
-  - patch: |-
-      - op: add
-        path: /spec/hostnames/-
-        value: jellyfin-gateway.taila659a.ts.net
-      - op: replace
-        path: /spec/parentRefs
-        value:
-          - name: jellyfin
-            sectionName: http
-    target:
-      name: jellyfin-redirect
-      kind: HTTPRoute
-  - patch: |-
-      - op: add
-        path: /spec/hostnames/-
-        value: jellyfin-gateway.taila659a.ts.net
-      - op: replace
-        path: /spec/parentRefs
-        value:
-          - name: jellyfin
-            sectionName: http
-    target:
-      name: jellyfin
-      kind: HTTPRoute

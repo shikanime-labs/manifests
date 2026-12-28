@@ -62,13 +62,20 @@ Nested examples:
 - `configs/<area>/base/` — shared resources (StorageClass, recurring jobs,
   issuers, mutations, machine templates)
 - `configs/<area>/overlays/<cluster>/` — cluster-specific patches
+- `configs/default/` — what is native to Kubernetes and needs no operator:
+  namespaces, shared volumes, priority classes, network and pod policies.
+  `base/` is the foundation of every cluster, `overlays/<cluster>/` adds what is
+  specific to one
 
 Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 `node-feature-discovery`, `tailscale`.
 
 ### `clusters/` (entrypoints)
 
-- `clusters/<cluster>/base/` — Namespaces, shared PVCs, default policies
+- `clusters/<cluster>/base/` — Only Flux resources: `ks.yaml` applies the
+  cluster's `configs/default/` overlay as `config-default`, next to Flux's own
+  instance and alerts where the cluster defines them. A `ks.yaml` entry with no
+  other dependency depends on `config-default`
 - `clusters/<cluster>/components/` — Cluster-wide components (`tls/`,
   `tailscale/`, `longhorn/`, `monitoring/`, `gatekeeper/`, ...)
 - `clusters/<cluster>/overlays/<overlay>/` — Build entrypoints composing base +
@@ -81,6 +88,9 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   gatekeeper, intel-gpu-dra-driver, longhorn, monitoring, kubevirt,
   node-feature-discovery, tailscale, trust-manager
 - `kishar` — overlay: `tailnet`; components: autoscaler, cert-manager
+- `anshar` — overlay: `local`; components: autoscaler, cert-manager,
+  envoy-gateway, local-path-provisioner. Portable development cluster: keep it
+  free of the tailnet, Longhorn, encrypted files and host names
 
 ## Cluster Services
 
@@ -99,7 +109,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 - Storage: STS `volumeClaimTemplates` and `pvc.yaml` carry their
   `storageClassName` (Longhorn classes) directly in base — overlays never
   patch the class. Standalone `pvc.yaml` covers claims shared across
-  workloads (e.g. `syncthing` shared data RWX under `clusters/<cluster>/base`).
+  workloads (e.g. `syncthing` shared data RWX under
+  `configs/default/overlays/<cluster>`).
   Kustomize replaces VCT list entries: an overlay VCT patch must restate
   every field, it does not field-merge with base.
   PVC/PV sizes grow to the next power of two above measured live usage —
@@ -110,9 +121,9 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   — never override `HF_HOME` and never let the cache land on a read-only
   rootfs (the gatekeeper RO-root mutation is fleet-wide) or share a volume
   with model weights.
-- Pod hardening: `clusters/nishir/base/mutatingadmissionpolicy.yaml` changes
-  the Kubernetes defaults for every new pod, so apps and chart values never
-  restate them. A value the pod sets itself wins, and a container that sets
+- Pod hardening: `configs/default/base/mutatingadmissionpolicy.yaml`
+  changes the Kubernetes defaults for every new pod, so apps and chart values
+  never restate them. A value the pod sets itself wins, and a container that sets
   `privileged: true` or `allowPrivilegeEscalation: true` keeps what it has. A
   container that writes outside its volumes and `/tmp` sets
   `readOnlyRootFilesystem: false`; add the app's name to the matching check in
@@ -150,6 +161,12 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   transforms (labels, patches) set in `overlays/<cluster>/` apply to every
   overlay flavor of that cluster. Transforms needed on ALL clusters belong in
   base; transforms only for one flavor go in that flavor's overlay.
+- **Shared gateway:** web apps that every member may open attach to the `nishir`
+  Gateway (`configs/envoy-gateway/overlays/nishir`) and need no certificate or
+  tailnet hostname. An app that needs extra ports, a narrower audience, access
+  from machines, or Funnel keeps its own Gateway. Never put a Funnel app on
+  `nishir`: Tailscale forwards the visitor's Host header, so a stranger could
+  reach every app behind it.
 - **Tailnet hostnames append:** JSON6902 `op: add` on `path: /spec/hostnames/-`
   with a scalar `value:`. Never a list value (appends a nested list) and never
   `op: replace` on `/spec/hostnames` in tailnet overlays.

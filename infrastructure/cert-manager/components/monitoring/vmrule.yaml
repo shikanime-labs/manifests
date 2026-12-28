@@ -1,0 +1,16 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: cert-manager
+  namespace: cert-manager-system
+spec:
+  groups:
+    - name: cert-manager
+      rules:
+        - alert: CertificateRenewalOverdue
+          expr: max by (exported_namespace, name) (time() - certmanager_certificate_renewal_timestamp_seconds) > 6 * 3600
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Certificate {{ $labels.name }} in {{ $labels.exported_namespace }} should have been renewed {{ $value | humanizeDuration }} ago"

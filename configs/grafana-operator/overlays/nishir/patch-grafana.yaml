@@ -30,6 +30,13 @@ spec:
                   path: /api/health
                   port: 3000
                   scheme: HTTP
+              volumeMounts:
+                - name: cluster-ca
+                  mountPath: /etc/ssl/nishir
+                  readOnly: true
+                - name: postgres-tls
+                  mountPath: /etc/ssl/postgres
+                  readOnly: true
               env:
                 - name: GRAFANA_DATABASE_PASSWORD
                   valueFrom:
@@ -51,19 +58,15 @@ spec:
                     secretKeyRef:
                       name: grafana-secret-key
                       key: secret-key
-              volumeMounts:
-                - name: cluster-ca
-                  mountPath: /etc/ssl/nishir
-                  readOnly: true
-                - name: postgres-tls
-                  mountPath: /etc/ssl/postgres
-                  readOnly: true
           securityContext:
             fsGroup: 10001
           volumes:
             - name: cluster-ca
               configMap:
                 name: nishir-cluster-ca
+            - name: grafana-data
+              emptyDir:
+                sizeLimit: 2Gi
             - name: postgres-tls
               secret:
                 secretName: grafana-postgres-tls
@@ -72,9 +75,9 @@ spec:
     auth:
       disable_login_form: "true"
     database:
+      name: grafana
       type: postgres
       host: grafana-rw.shikanime-postgres.svc.cluster.local:5432
-      name: grafana
       user: grafana
       password: ${GRAFANA_DATABASE_PASSWORD}
       ca_cert_path: /etc/ssl/nishir/ca.crt
@@ -95,10 +98,7 @@ spec:
       api_url: https://accounts.i.shikanime.studio/api/oidc/userinfo
       scopes: "openid profile email groups"
       use_pkce: "false"
-      role_attribute_path:
-        "contains(groups[*], 'grafana_admin') && 'Admin' || contains(groups[*],
-        'grafana_editor') && 'Editor' || contains(groups[*], 'grafana_viewer')
-        && 'Viewer' || 'None'"
+      role_attribute_path: "contains(groups[*], 'grafana_admin') && 'Admin' || contains(groups[*], 'grafana_editor') && 'Editor' || contains(groups[*], 'grafana_viewer') && 'Viewer' || 'None'"
       role_attribute_strict: "true"
       allow_sign_up: "true"
     rendering:

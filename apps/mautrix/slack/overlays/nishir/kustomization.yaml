@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 components:
   - ../../components/postgres
 patches:
@@ -14,7 +13,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: slack
+        - name: nishir
           sectionName: https
     target:
       name: slack
@@ -27,7 +26,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: slack
+        - name: nishir
           sectionName: http
     target:
       name: slack-redirect

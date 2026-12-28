@@ -1,0 +1,8 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: shikanime-critical
+value: 500000000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: Cluster-critical user-facing services (authelia SSO, blocky DNS) — preempts regular workloads so authentication and DNS resolution survive node pressure.

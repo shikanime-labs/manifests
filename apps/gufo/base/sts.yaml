@@ -55,14 +55,13 @@ spec:
             - --model=nemochonk-nano-95b-a7b-q4
             - --served-model-name=nemochonk-nano-95b-a7b
             - --sessions=4
-            - --max-pending=0
             - --max-tokens=16384
             - --cache-ram-bytes=17179869184
             - --cache-disk=/home/gufo/.cache/prompt
-            - --cache-disk-bytes=68719476736
+            - --cache-disk-bytes=274877906944
           resources:
             requests:
-              memory: 112Gi
+              memory: 16Gi
               cpu: 1554m
           ports:
             - name: http

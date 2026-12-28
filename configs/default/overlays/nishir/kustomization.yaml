@@ -1,0 +1,9 @@
+resources:
+  - ../../base
+  - netpol.yaml
+  - ns.yaml
+  - priorityclass.yaml
+  - pv.yaml
+  - pvc.yaml
+patches:
+  - path: patch-ns.yaml

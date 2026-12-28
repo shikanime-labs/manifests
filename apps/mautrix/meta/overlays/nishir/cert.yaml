@@ -1,24 +1,6 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: studio-shikanime-i-meta
-  namespace: shikanime
-spec:
-  commonName: meta.matrix.i.shikanime.studio
-  dnsNames:
-    - meta.matrix.i.shikanime.studio
-  issuerRef:
-    name: studio-shikanime
-    kind: ClusterIssuer
-  secretName: studio-shikanime-i-meta
-  usages:
-    - digital signature
-    - key encipherment
-    - server auth
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
   name: mautrix-meta-postgres
   namespace: shikanime
 spec:

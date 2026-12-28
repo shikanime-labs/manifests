@@ -100,6 +100,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: z-ai/glm-flash-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-flash-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -121,6 +125,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: z-ai/glm-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: z-ai/glm-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -309,6 +317,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-flash-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: deepseek/deepseek-flash-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -333,6 +345,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: deepseek/deepseek-pro-latest
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: deepseek/deepseek-pro-latest:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -421,6 +437,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/flash-auto
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/flash-auto:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -448,6 +468,10 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/pro-auto
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/pro-auto:premium
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -470,6 +494,25 @@ spec:
         - name: openrouter
           priority: 5
           modelNameOverride: ~z-ai/glm-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: shikanime/free-auto
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: openrouter
+          priority: 0
+          modelNameOverride: z-ai/glm-5.3:free
+          bodyMutation:
+            set:
+              - path: models
+                value: '["z-ai/glm-5.3:free", "prime-intellect/intellect-4:free", "openrouter/free"]'
+        - name: gufo
+          priority: 1
+          modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -496,3 +539,83 @@ spec:
         - name: openrouter
           priority: 2
           modelNameOverride: ~moonshotai/kimi-pro-latest
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: anthropic
+  namespace: shikanime
+spec:
+  rules:
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-fable-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-fable-5-2
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-fable-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-fable-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-opus-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-opus-5-6
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-opus-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-opus-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-sonnet-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-sonnet-5-6
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-sonnet-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-sonnet-latest
+    - matches:
+        - headers:
+            - name: x-ai-eg-model
+              type: Exact
+              value: anthropic/claude-haiku-latest
+      modelsOwnedBy: Shikanime Labs
+      timeouts:
+        request: 0s
+      backendRefs:
+        - name: anthropic
+          priority: 0
+          modelNameOverride: claude-haiku-5-5
+        - name: nous
+          priority: 1
+          modelNameOverride: ~anthropic/claude-haiku-latest
+        - name: openrouter
+          priority: 2
+          modelNameOverride: ~anthropic/claude-haiku-latest

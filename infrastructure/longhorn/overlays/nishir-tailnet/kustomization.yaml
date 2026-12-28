@@ -1,8 +1,5 @@
 resources:
   - ../nishir
-  - cert.yaml
-  - envoyproxy.yaml
-  - gatewayclass.yaml
 patches:
   - path: patch-hr.yaml
     target:

@@ -1,9 +1,9 @@
 resources:
   - ../../base
   - cert.yaml
+namespace: shikanime-postgres
 configurations:
   - namereference.yaml
-namespace: shikanime-postgres
 secretGenerator:
   - name: vaultwarden-postgres-app
     type: kubernetes.io/basic-auth

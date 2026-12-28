@@ -1,0 +1,22 @@
+apiVersion: nfd.k8s-sigs.io/v1alpha1
+kind: NodeFeatureRule
+metadata:
+  name: strix-halo-inference
+spec:
+  rules:
+    - name: strix-halo-inference
+      taints:
+        - key: shikanime.studio/inference
+          value: "true"
+          effect: NoSchedule
+      matchFeatures:
+        - feature: pci.device
+          matchExpressions:
+            class:
+              op: In
+              value:
+                - "0380"
+            vendor:
+              op: In
+              value:
+                - "1002"

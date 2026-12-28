@@ -10,9 +10,11 @@ appservice.
 
 ## Layout
 
-- `base/` — deploy.yaml, svc.yaml (http :29320, metrics :9100), netpol.yaml,
-  vpa.yaml.
-- `overlays/nishir/` — Certificate, Gateway, database password.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-googlechat`, netpol for tailscale-system,
-  VMServiceScrape on the metrics port.
+- `base/` — Deployment, Service (http :29320, metrics :9100), HTTPRoutes,
+  NetworkPolicy (synapse only), VPA.
+- `components/monitoring/` — scrape and NetworkPolicy for vmagent.
+- `components/postgres/` — the database in `googlechat-postgres` over TLS, login
+  from the `mautrix-googlechat-postgres-app` Secret.
+- `overlays/nishir/` — Certificate, Gateway, database login.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the config, doublepuppet and registration Secret.

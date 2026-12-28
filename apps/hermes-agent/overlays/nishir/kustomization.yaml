@@ -102,6 +102,8 @@ patches:
         value:
           - name: hermes-agent
             sectionName: https
+          - name: hermes-agent
+            sectionName: webhook
     target:
       name: hermes-agent-webhook
       kind: HTTPRoute

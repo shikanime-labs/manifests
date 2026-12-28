@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: lldap
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -29,10 +33,6 @@ spec:
                   key: database
             - name: LLDAP_DATABASE_URL
               value: postgres://$(DB_USER):$(DB_PASSWORD)@lldap-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
       volumes:
         - name: postgres-tls
           secret:

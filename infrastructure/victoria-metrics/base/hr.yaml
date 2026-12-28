@@ -6,7 +6,7 @@ metadata:
 spec:
   chart:
     spec:
-      version: 0.82.0
+      version: 0.84.0
       chart: victoria-metrics-k8s-stack
       interval: 1h
       sourceRef:
@@ -101,6 +101,13 @@ spec:
         replicaCount: 2
         extraArgs:
           enableTCP6: "true"
+        # Past this, vmagent drops its oldest metrics instead of being evicted.
+        remoteWriteSettings:
+          maxDiskUsagePerURL: 4GiB
+        volumes:
+          - name: persistent-queue-data
+            emptyDir:
+              sizeLimit: 5Gi
     vmalert:
       spec:
         replicaCount: 2

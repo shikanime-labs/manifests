@@ -1,8 +1,8 @@
 resources:
   - ../../base
+namespace: shikanime-valkey
 configurations:
   - namereference.yaml
-namespace: shikanime-valkey
 secretGenerator:
   - name: immich-valkey
     envs:

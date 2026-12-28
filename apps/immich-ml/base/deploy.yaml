@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: immich-ml
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich-ml
@@ -19,8 +19,10 @@ spec:
           image: immich-machine-learning
           resources:
             requests:
-              memory: 1Gi
+              memory: 3584Mi
               cpu: 25m
+            limits:
+              memory: 5Gi
           env:
             - name: TZ
               value: Europe/Paris
@@ -55,10 +57,14 @@ spec:
               mountPath: /root/.config/matplotlib
       volumes:
         - name: cache
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 4Gi
         - name: cache-huggingface
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 1Gi
         - name: cache-matplotlib
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi
         - name: config-matplotlib
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi

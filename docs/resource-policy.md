@@ -8,7 +8,7 @@ per-workload judgement calls.
 | workload class | template request | VPA |
 |---|---|---|
 | VPA-managed (default) | = `status.recommendation.target` | InPlace, cap 2-4x |
-| GPU / unified-memory | host-side peak + GTT share | memory out of VPA scope |
+| GPU / unified-memory | cgroup working set peak, on a tainted node | memory out of VPA scope |
 | cache / page-cache floor | peak RSS × 1.3 (explicit) | minAllowed = floor |
 
 - **request** is what the scheduler books; it must equal the workload's p90
@@ -32,6 +32,13 @@ per-workload judgement calls.
   shared memory RSS misses); `maxAllowed` is above the 30-day peak. The
   recommender's own per-pod minimum is 64Mi instead of the default 250Mi, so
   small apps stop over-booking.
+
+## Scratch volumes
+
+Every `emptyDir` has a `sizeLimit`, so that one pod can't fill its node's disk
+or memory. On nishir, a volume that sets none gets 1Gi when its pod is created.
+Set another value where the default doesn't fit: going over the limit evicts
+the pod, or fails the write when the medium is `Memory`.
 
 ## Enforcement
 

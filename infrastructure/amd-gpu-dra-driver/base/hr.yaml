@@ -20,6 +20,11 @@ spec:
     deletionPropagation: foreground
   values:
     kubeletPlugin:
+      tolerations:
+        - key: shikanime.studio/inference
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

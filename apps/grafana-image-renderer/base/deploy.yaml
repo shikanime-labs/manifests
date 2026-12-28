@@ -15,6 +15,10 @@ spec:
       containers:
         - name: renderer
           image: docker.io/grafana/grafana-image-renderer:v5.12.4
+          securityContext:
+            runAsGroup: 10001
+            runAsNonRoot: true
+            runAsUser: 10001
           ports:
             - name: http
               containerPort: 8081
@@ -34,10 +38,7 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-          securityContext:
-            runAsGroup: 10001
-            runAsNonRoot: true
-            runAsUser: 10001
       volumes:
         - name: tmp
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 1Gi

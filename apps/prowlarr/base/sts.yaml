@@ -63,6 +63,8 @@ spec:
               value: Europe/Paris
             - name: PROWLARR__AUTH__METHOD
               value: External
+            - name: PROWLARR__LOG__ANALYTICSENABLED
+              value: "False"
           securityContext:
             capabilities:
               add:
@@ -76,6 +78,7 @@ spec:
         - name: run
           emptyDir:
             medium: Memory
+            sizeLimit: 64Mi
   volumeClaimTemplates:
     - metadata:
         name: config

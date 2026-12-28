@@ -43,8 +43,8 @@ identity_providers:
         client_name: Forgejo
         client_secret: ENC[AES256_GCM,data:MfFaZBIvKZJ27nx8tzs6b0JgL6WsgN+FpLQydS17jiA6ZZjuSq7eEQtwHlMsOLVAJFHwFX8xT6oBEPAuVdAtdUqqUY+IcPCzMEZFgqbq56gNGVnugo9dhlpiivm5LYMpJqotBlRn3QJcpcv4xZwGiWpyRHWthS1mfuJEhwDBFzHE0+w=,iv:RKTTMjWusKUKxMz6vaRfq4CZbfSUeKhvke7Juss9Jkk=,tag:NNVT8blTkeRYZbaE5iwvYQ==,type:str]
         redirect_uris:
-          - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-studio/callback
-          - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-studio/callback
+          - https://forgejo.i.shikanime.studio/user/oauth2/shikanime-labs/callback
+          - https://forgejo-gateway.taila659a.ts.net/user/oauth2/shikanime-labs/callback
       - authorization_policy: two_factor
         client_id: gitea-mirror
         client_name: Gitea Mirror
@@ -271,6 +271,17 @@ identity_providers:
           - refresh_token
         response_types:
           - code
+      - authorization_policy: two_factor
+        client_id: profilarr
+        client_name: Profilarr
+        client_secret: ENC[AES256_GCM,data:QuBPQ9JUzc23Dltcz85ujTWdBQVFAtu8L+1qvx1Dh1ZLgWYWzrp7BPMbB5V/U5IcuX5wYav4fkWa26CGf9WfFrWH0FAZu75UA6lqcinsHC9Usu7pUKRKfUpAHHL2lz2+2d5JwIPW6qNRtjoEpQ+5fuCK25/Np4ZXurLHoHd970zZP7g=,iv:EN+VUupsZ05PLb0V5I1aqTyujRgpzkGqbpGRLOH1paU=,tag:HXi/mlvNZjwGXJtVfpKDLQ==,type:str]
+        redirect_uris:
+          - https://profilarr.i.shikanime.studio/oauth2/callback
+          - https://profilarr-gateway.taila659a.ts.net/oauth2/callback
+        scopes:
+          - openid
+          - profile
+          - email
     hmac_secret: ENC[AES256_GCM,data:UN+PLC/09diMz3H9X2hS0IYBSJ1FSE8qFYeCY2bJ7VUESzUceo69pj3TdR06ebxXUx9GvmgwvQXxTMoy5SHWCg==,iv:hQ6sTyqEZtTSHiuuzUFhwdTbmH4ytZ+6PsCfCweg77c=,tag:ds+f4d0v95KW4qB/o4KizQ==,type:str]
     jwks:
       - key: ENC[AES256_GCM,data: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,iv:2Oe2bibFx0GAH8AfYWBwxdUkLLeZ8r2tSYVIixhHYAU=,tag:pLyR3xXdyV5ZZpPdLQlFwA==,type:str]
@@ -344,8 +355,8 @@ webauthn:
 sops:
   version: 3.13.3
   encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-  lastmodified: "2026-12-23T22:40:03Z"
-  mac: ENC[AES256_GCM,data:z/MF3u6Lb8dzBrBsLW9jNxvPWwmu7Lx6sJWEFEniUEva42qUfNA6zO6pagm7crzaV54lX+RDCOfucWINo4v7I6Ze1W50ZGm4g75XY8/YO/cty9vSOn7RnFDWBMsULh9w/fMkCuCTFOb3ejnPIuMsxqM29/hWL50pi1pbkElagzY=,iv:XgCUuwUZkoFuO9KlAA31+fFxvsVAwXdmse/4DMfgBcE=,tag:UdPZzwuIPTCLlqUbRz/81w==,type:str]
+  lastmodified: "2026-12-28T14:18:46Z"
+  mac: ENC[AES256_GCM,data:a9puDUpw4nnfZcE+Tnz9L4qODgMRsdYUB4dQKBrvRrwUrFb9zpTAoiFOvkEzivPTSBJySl2slpEgrU+eqccPPLzob3uT/2DCuvqNngvoJ0KN2hTtWa6FsIq6ssK1eFS1MV9QtOYtiYjx5NH1GQjZZq93Brl2OeCymMKmUGT0q2Y=,iv:0/UODNR0C6hWcz3wmvxcqWvlnXri5mIFo+v3rxBOaNA=,tag:9zTt3l9+ZepOrMnqRNMNmg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----

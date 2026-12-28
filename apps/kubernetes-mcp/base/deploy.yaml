@@ -17,6 +17,9 @@ spec:
       containers:
         - name: kubernetes-mcp
           image: kubernetes-mcp-server
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
           livenessProbe:
             httpGet:
               path: /healthz
@@ -38,9 +41,6 @@ spec:
             - name: config
               mountPath: /etc/kubernetes-mcp-server
               readOnly: true
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 65532
       serviceAccountName: kubernetes-mcp
       volumes:
         - name: config

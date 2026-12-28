@@ -15,8 +15,9 @@ This repo is organized around Kustomize:
 
 - `apps/` contains application manifests (bases, optional components, and
   per-cluster overlays)
-- `clusters/` contains cluster entrypoints that compose shared cluster bits +
-  app overlays
+- `clusters/` contains cluster entrypoints, made of Flux resources
+- `configs/` contains cluster settings: `configs/default/` for what is native to
+  Kubernetes, `configs/<operator>/` for the rest
 - `bootstraps/` contains cluster bootstrap inputs (controllers/operators
   installation lives here)
 - `skaffold.yaml` provides renderable profiles that point at the cluster overlay
@@ -39,7 +40,9 @@ Each app is typically structured like:
 
 Each cluster typically looks like:
 
-- `clusters/<cluster>/base/`: namespaces, shared PVCs, default policies, etc.
+- `clusters/<cluster>/base/`: the Flux Kustomization of `configs/default/`
+- `configs/default/`: namespaces, shared PVCs, default policies, etc. (`base/`
+  is shared by every cluster, `overlays/<cluster>/` is specific to one)
 - `clusters/<cluster>/components/`: cluster-wide components (e.g. `tls/`,
   `tailscale/`, `longhorn/`)
 - `clusters/<cluster>/overlays/<overlay>/`: build entrypoints that compose
@@ -69,6 +72,30 @@ This repo currently defines these cluster trees:
 - `clusters/nishir/` (overlay: `tailnet`, components: kubevirt, longhorn,
   tailscale, tls, victoriametrics)
 - `clusters/kishar/` (overlay: `tailnet`, components: autoscaler, cert-manager)
+- `clusters/anshar/` (overlay: `local`, components: autoscaler, cert-manager,
+  envoy-gateway, local-path-provisioner)
+
+#### Development cluster
+
+`anshar` is a minimal cluster for development on any machine with Kubernetes
+1.36 or later. It needs no tailnet, Longhorn or decryption key. With Flux
+installed in the cluster:
+
+```bash
+flux create source git flux-system \
+  --url=https://github.com/shikanime-labs/manifests.git \
+  --branch=main
+flux create kustomization anshar \
+  --source=GitRepository/flux-system \
+  --path=./clusters/anshar/overlays/local \
+  --prune=true
+```
+
+- `local-path` is the default storage class. Turn off the local storage that
+  k3s, Rancher Desktop and kind bring, as it uses the same provisioner name.
+- Gateways use the `anshar` class and get a cluster-internal address. Reach one
+  with `kubectl port-forward` on its service in `envoy-gateway-system`.
+- Certificates come from the `anshar` cluster issuer.
 
 ### Cluster Services (Add-ons)
 
@@ -122,10 +149,11 @@ controllers installed during bootstrap.
 Most apps follow the same pattern:
 
 - Workload: `Deployment` or `StatefulSet` in `apps/<app>/base/`
-- Network: per-app Envoy Gateway (`GatewayClass` + `EnvoyProxy` + `Gateway`)
-  in the tailnet overlay, with an `HTTPRoute` in `apps/<app>/base/` whose
-  `parentRefs` the overlay patches (example:
-  [jellyfin](apps/jellyfin/overlays/nishir-tailnet))
+- Network: an `HTTPRoute` in `apps/<app>/base/` whose `parentRefs` the overlay
+  points at the shared `nishir` Gateway of `configs/envoy-gateway`. An app keeps
+  its own `GatewayClass`, `EnvoyProxy` and `Gateway` only if it needs extra
+  ports, a narrower audience, access from machines, or Funnel (example:
+  [forgejo](apps/forgejo/overlays/nishir-tailnet))
   - cluster-local internal hosts are prefixed where needed, such as `grafana`
 - Storage: a `PVC` in `apps/<app>/overlays/<cluster>/` (or `*-tailnet/`) bound
   to a Longhorn `PV`

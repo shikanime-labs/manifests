@@ -69,7 +69,7 @@ name: `sts.yaml`, `deploy.yaml`, `svc.yaml`, `httproute.yaml`,
 
 A base kustomization lists its `resources:` sorted alphabetically,
 optionally carries an `images:` block for tag rewrites, and is otherwise
-minimal. Observed (metatube base, clusters/nishir/base):
+minimal. Observed (metatube base, configs/default/base):
 
 ```yaml
 resources:

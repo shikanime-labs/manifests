@@ -1,7 +1,5 @@
 resources:
   - ../../base
-  - cert.yaml
-  - gateway.yaml
   - gatewayconfig.yaml
   - netpol.yaml
 namespace: shikanime
@@ -36,7 +34,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: llama-cpp
+        - name: nishir
           sectionName: https
     target:
       name: llama-cpp
@@ -49,7 +47,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: llama-cpp
+          - name: nishir
             sectionName: https
     target:
       name: llama-cpp-api
@@ -62,7 +60,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: llama-cpp
+          - name: nishir
             sectionName: http
     target:
       name: llama-cpp-redirect
@@ -75,7 +73,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-          - name: llama-cpp
+          - name: nishir
             sectionName: https
     target:
       name: llama-cpp-health

@@ -1,0 +1,8 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: inference-critical
+value: 1000000000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: Apps that need a GPU (gufo, immich-ml, jellyfin, llama-cpp, whisper-cpp), ranked above general services so they can take their node back from them.

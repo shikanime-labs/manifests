@@ -4,8 +4,6 @@ metadata:
   name: immich
 spec:
   name: immich
-  cluster:
-    name: immich
   extensions:
     - name: cube
     - name: earthdistance
@@ -15,3 +13,5 @@ spec:
     - name: vector
     - name: vchord
   owner: immich
+  cluster:
+    name: immich

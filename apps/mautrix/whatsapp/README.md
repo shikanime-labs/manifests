@@ -9,8 +9,10 @@ appservice.
 
 ## Layout
 
-- `base/` — deploy.yaml, svc.yaml (http :29318), netpol.yaml (synapse only),
-  vpa.yaml.
-- `overlays/nishir/` — Certificate, Gateway, database password.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-whatsapp`, netpol for tailscale-system.
+- `base/` — Deployment, Service (http :29318), HTTPRoutes, NetworkPolicy
+  (synapse only), VPA.
+- `components/postgres/` — the database in `whatsapp-postgres` over TLS, login
+  from the `mautrix-whatsapp-postgres-app` Secret.
+- `overlays/nishir/` — Certificate, Gateway, database login.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the config, doublepuppet and registration Secret.

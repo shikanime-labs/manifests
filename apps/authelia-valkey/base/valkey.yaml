@@ -3,13 +3,30 @@ kind: Valkey
 metadata:
   name: authelia
 spec:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+  prometheus: true
+  replicas: 1
+  standalone: true
+  tls: true
+  emptyDir:
+    sizeLimit: 1Gi
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  persistence:
+    mode: aof
+  servicePassword:
+    name: authelia-valkey
+    key: password
+  tlsClientAuth:
+    mode: Required
   exporterResources:
     requests:
       cpu: 10m
       memory: 32Mi
-  issuerRef:
-    kind: ClusterIssuer
-    name: nishir
   networkPolicy:
     clients:
       - namespaceSelector:
@@ -26,26 +43,3 @@ spec:
         podSelector:
           matchLabels:
             app.kubernetes.io/name: vmagent
-  persistence:
-    mode: aof
-  prometheus: true
-  replicas: 1
-  resources:
-    requests:
-      cpu: 25m
-      memory: 64Mi
-  servicePassword:
-    key: password
-    name: authelia-valkey
-  standalone: true
-  storage:
-    spec:
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: 1Gi
-      storageClassName: longhorn-scratch
-  tls: true
-  tlsClientAuth:
-    mode: Required

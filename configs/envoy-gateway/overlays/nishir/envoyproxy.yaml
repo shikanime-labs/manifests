@@ -1,0 +1,37 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: nishir
+  namespace: shikanime
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyDeployment:
+        replicas: 2
+        pod:
+          topologySpreadConstraints:
+            - labelSelector:
+                matchLabels:
+                  gateway.envoyproxy.io/owning-gateway-name: nishir
+                  gateway.envoyproxy.io/owning-gateway-namespace: shikanime
+              maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
+        container:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      envoyPDB:
+        minAvailable: 1
+      envoyService:
+        name: nishir
+        type: LoadBalancer
+        loadBalancerClass: tailscale
+        annotations:
+          tailscale.com/hostname: nishir-gateway
+          tailscale.com/proxy-group: ingress
+          tailscale.com/tags: "tag:bazarr,tag:honcho,tag:immich,tag:jellyfin,tag:lidarr,tag:llama-cpp,tag:longhorn,tag:maintainerr,tag:metatube,tag:profilarr,tag:prowlarr,tag:radarr,tag:seerr,tag:sonarr,tag:vaultwarden,tag:whisparr"

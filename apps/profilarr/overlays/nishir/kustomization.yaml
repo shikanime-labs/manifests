@@ -1,0 +1,61 @@
+resources:
+  - ../../base
+namespace: shikanime
+components:
+  - ../../components/oidc
+patches:
+  - path: patch-sts.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - profilarr.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          sectionName: https
+    target:
+      name: profilarr
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - profilarr.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          sectionName: https
+    target:
+      name: profilarr-health
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - profilarr.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          sectionName: http
+    target:
+      name: profilarr-redirect
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/oidc/provider
+        value:
+          issuer: https://accounts.i.shikanime.studio
+      - op: add
+        path: /spec/oidc/redirectURL
+        value: https://profilarr.i.shikanime.studio/oauth2/callback
+    target:
+      name: profilarr-oidc-client
+      kind: SecurityPolicy
+secretGenerator:
+  - name: profilarr-oidc-client
+    envs:
+      - profilarr-oidc-client/.enc.env

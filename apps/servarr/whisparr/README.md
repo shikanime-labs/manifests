@@ -1,19 +1,21 @@
 # whisparr
 
-Whisparr (ghcr.io/hotio/whisparr v3-3.1.0.2040) manages the adult library: it
-queries prowlarr for releases and hands them to qbittorrent. Web UI on :6969
-(svc `whisparr`); the TLS component re-exposes it on https :9898, admitted from
-prowlarr only by the NetworkPolicy.
+Whisparr (ghcr.io/hotio/whisparr) manages the adult library: it queries prowlarr
+for releases and hands them to qbittorrent. Web UI on :6969 (svc `whisparr`);
+the TLS component re-exposes it on https :9898, admitted from prowlarr and
+maintainerr by the NetworkPolicy.
 
 ## Layout
 
-- `base/` — StatefulSet (http :6969, `/ping` probes, rclone init container
-  seeding config.xml from the `whisparr` Secret), Service, PVC `whisparr-config`
-  (8Gi), NetworkPolicy (ingress from prowlarr), VPA.
+- `base/` — StatefulSet (http :6969, `/ping` probes, 8Gi `config` volume),
+  Service, HTTPRoutes, NetworkPolicy (prowlarr, maintainerr), VPA.
+- `components/oidc/` — sign-in with Authelia at the gateway (SecurityPolicy) and
+  its callback route.
+- `components/postgres/` — the databases in `whisparr-postgres` over TLS, login
+  from the `whisparr-postgres-app` Secret.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `whisparr-tls`.
-- `overlays/nishir/` — Certificate (nishir ClusterIssuer), config.xml and
-  pkcs12-password SOPS Secrets, mounts `sukebe-videos-data` (`/data/videos` with
+- `overlays/nishir/` — Certificate, all components, settings in the
+  `whisparr-env` Secret, mounts `sukebe-videos-data` (`/data/videos` with
   `sukebe-scenes-data` at `/data/videos/Import`) and `downloads-whisparr-data`.
-- `overlays/nishir-tailnet/` — tailscale Ingress (host `whisparr`), netpol for
-  `tailscale-system`, `nishir-media` labels.
+- `overlays/nishir-tailnet/` — labels.

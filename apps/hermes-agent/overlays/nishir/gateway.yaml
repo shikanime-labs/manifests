@@ -9,6 +9,16 @@ spec:
       port: 80
       protocol: HTTP
     - name: https
+      hostname: "*.i.shikanime.studio"
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: studio-shikanime-i-hermes-agent
+            group: ""
+            kind: Secret
+    - name: webhook
       port: 443
       protocol: HTTPS
       tls:

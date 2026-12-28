@@ -9,8 +9,10 @@ appservice.
 
 ## Layout
 
-- `base/` — deploy.yaml, svc.yaml (http :29328), netpol.yaml (synapse only),
-  vpa.yaml.
-- `overlays/nishir/` — Certificate, Gateway, database password.
-- `overlays/nishir-tailnet/` — config/doublepuppet/registration secretGenerator,
-  tailscale Ingress `matrix-signal`, netpol for tailscale-system.
+- `base/` — Deployment, Service (http :29328), HTTPRoutes, NetworkPolicy
+  (synapse only), VPA.
+- `components/postgres/` — the database in `signal-postgres` over TLS, login
+  from the `mautrix-signal-postgres-app` Secret.
+- `overlays/nishir/` — Certificate, Gateway, database login.
+- `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname, and
+  the config, doublepuppet and registration Secret.

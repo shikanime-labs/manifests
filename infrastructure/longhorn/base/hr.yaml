@@ -28,7 +28,6 @@ spec:
       csiStorageCapacityTracking: true
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
-      replicaAutoBalance: best-effort
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {
@@ -40,11 +39,17 @@ spec:
           "longhorn-liveness-probe": {"requests": {"cpu": "50m", "memory": "32Mi"}},
           "node-driver-registrar": {"requests": {"cpu": "5m", "memory": "32Mi"}}
         }
+      taintToleration: shikanime.studio/inference=true:NoSchedule
     longhornManager:
       resources:
         limits:
           memory: 1Gi
         requests:
           memory: 512Mi
+      tolerations:
+        - key: shikanime.studio/inference
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
     persistence:
       createStorageClass: false

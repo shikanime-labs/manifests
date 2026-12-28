@@ -14,10 +14,30 @@ spec:
         kind: HelmRepository
         namespace: flux-system
   interval: 10m
+  postRenderers:
+    - kustomize:
+        patches:
+          - patch: |
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: intel-gpu-resource-driver-kubelet-plugin
+              spec:
+                template:
+                  spec:
+                    priorityClassName: system-node-critical
+            target:
+              name: intel-gpu-resource-driver-kubelet-plugin
+              version: v1
+              group: apps
+              kind: DaemonSet
   releaseName: intel-gpu-dra-driver
   targetNamespace: intel-system
   values:
     kubeletPlugin:
+      resources:
+        requests:
+          memory: 64Mi
       extraArgs: --manage-binding=false
       healthMonitoring:
         enabled: false
@@ -25,6 +45,3 @@ spec:
         enabled: false
       nodeSelector:
         feature.node.kubernetes.io/pci-0300_8086.present: "true"
-      resources:
-        requests:
-          memory: 64Mi

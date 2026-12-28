@@ -5,6 +5,7 @@ metadata:
 spec:
   template:
     spec:
+      priorityClassName: inference-critical
       containers:
         - name: jellyfin
           resources:

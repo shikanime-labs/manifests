@@ -1,0 +1,11 @@
+apiVersion: operator.victoriametrics.com/v1
+kind: VLAgent
+metadata:
+  name: vlogs
+  namespace: monitoring-system
+spec:
+  tolerations:
+    - key: shikanime.studio/inference
+      operator: Equal
+      value: "true"
+      effect: NoSchedule

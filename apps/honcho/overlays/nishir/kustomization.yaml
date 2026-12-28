@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/monitoring
@@ -16,7 +15,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: honcho
+        - name: nishir
           sectionName: https
     target:
       name: honcho
@@ -29,7 +28,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: honcho
+        - name: nishir
           sectionName: http
     target:
       name: honcho-redirect

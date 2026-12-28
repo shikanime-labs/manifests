@@ -40,6 +40,11 @@ spec:
                 caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
                 serverName: 127.0.0.1
     kube-state-metrics:
+      tolerations:
+        - key: shikanime.studio/inference
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
       rbac:
         extraRules:
           - resources:
@@ -357,6 +362,11 @@ spec:
           url: http://vmauth-vmalert-datasource.monitoring-system.svc.cluster.local:8427
         externalLabels:
           namespace: monitoring-system
+        tolerations:
+          - key: shikanime.studio/inference
+            operator: Equal
+            value: "true"
+            effect: NoSchedule
     vmalertmanager:
       spec:
         configSelector: {}
@@ -376,6 +386,11 @@ spec:
                   requests:
                     storage: 8Gi
                 storageClassName: longhorn-ephemeral
+          tolerations:
+            - key: shikanime.studio/inference
+              operator: Equal
+              value: "true"
+              effect: NoSchedule
         vmstorage:
           resources:
             requests:

@@ -17,7 +17,7 @@ spec:
           secret:
             name: forgejo-tls
             key: ca.crt
-        serverName: forgejo
+        serverName: forgejo.shikanime.svc.cluster.local
   namespaceSelector:
     matchNames:
       - shikanime

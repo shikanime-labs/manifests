@@ -1,0 +1,16 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: hyperspike-valkey
+  namespace: shikanime-valkey
+spec:
+  groups:
+    - name: hyperspike-valkey
+      rules:
+        - alert: ValkeyReplicaDisconnected
+          expr: redis_master_link_up == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Valkey replica {{ $labels.pod }} has lost its primary for 5 minutes"

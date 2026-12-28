@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: radarr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -28,17 +32,9 @@ spec:
                   name: radarr-postgres-app
                   key: username
             - name: RADARR__POSTGRES__LOGDBCONNECTIONSTRING
-              value:
-                Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=radarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
-                Mode=VerifyFull
+              value: Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=radarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
             - name: RADARR__POSTGRES__MAINDBCONNECTIONSTRING
-              value:
-                Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
-                Mode=VerifyFull
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
+              value: Host=radarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
       volumes:
         - name: postgres-tls
           secret:

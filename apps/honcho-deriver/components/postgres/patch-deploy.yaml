@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: deriver
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -29,10 +33,6 @@ spec:
                   key: database
             - name: DB_CONNECTION_URI
               value: postgresql+psycopg://$(DB_USER):$(DB_PASSWORD)@honcho-rw.shikanime-postgres.svc.cluster.local:5432/$(DB_NAME)?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
       securityContext:
         fsGroup: 101
       volumes:

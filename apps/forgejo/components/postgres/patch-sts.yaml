@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: forgejo
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -17,10 +21,6 @@ spec:
                 secretKeyRef:
                   name: forgejo-postgres-app
                   key: password
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
       volumes:
         - name: postgres-tls
           secret:

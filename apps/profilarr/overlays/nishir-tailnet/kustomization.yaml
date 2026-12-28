@@ -1,0 +1,10 @@
+resources:
+  - ../nishir
+namespace: shikanime
+labels:
+  - pairs:
+      app.kubernetes.io/component: quality-manager
+      app.kubernetes.io/instance: profilarr
+      app.kubernetes.io/name: profilarr
+      app.kubernetes.io/part-of: nishir-media
+      app.kubernetes.io/version: 2.3.1

@@ -46,7 +46,7 @@ request targeting a model loads it, and requesting another evicts it.
 Preset sections and tuning keys:
 
 - `qwen/qwen3-embedding-4b` → `Qwen3-Embedding-4B-Q6_K`:
-  `embeddings = true`.
+  `embeddings = true`, `cache-ram = 0`.
 
 Route-key rules:
 
@@ -130,11 +130,8 @@ AI Studio endpoint, and the catch-all to nous/openrouter.
 ## Web UI
 
 The llama.cpp built-in chat UI (same `:9931` port) is exposed through the
-dedicated BYOD `llama-cpp` Gateway (`GatewayClass` + `EnvoyProxy` +
-`Gateway` in `overlays/nishir-tailnet/`, tailscale loadBalancerClass) at
-`llama-cpp.i.shikanime.studio` / `llama-cpp-gateway.taila659a.ts.net`, behind
-authelia OIDC (`SecurityPolicy llama-cpp-oidc-client`) with TLS from the
-`studio-shikanime-i-llama-cpp` Certificate. Browser
+shared `nishir` Gateway at `llama-cpp.i.shikanime.studio`, behind authelia OIDC
+(`SecurityPolicy llama-cpp-oidc-client`). Browser
 `/v1` calls are split onto the `llama-cpp-api` HTTPRoute (with the overlay
 setting `LLAMA_ARG_CORS_ORIGINS=https://inference.i.shikanime.studio`) so
 they get 401 JSON with CORS headers instead of an OIDC redirect.

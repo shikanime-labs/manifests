@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: prowlarr
+          volumeMounts:
+            - name: postgres-tls
+              mountPath: /etc/ssl/postgres
+              readOnly: true
           env:
             - name: PGSSLCERT
               value: /etc/ssl/postgres/tls.crt
@@ -28,17 +32,9 @@ spec:
                   name: prowlarr-postgres-app
                   key: username
             - name: PROWLARR__POSTGRES__LOGDBCONNECTIONSTRING
-              value:
-                Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=prowlarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
-                Mode=VerifyFull
+              value: Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=prowlarr-log;Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
             - name: PROWLARR__POSTGRES__MAINDBCONNECTIONSTRING
-              value:
-                Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL
-                Mode=VerifyFull
-          volumeMounts:
-            - name: postgres-tls
-              mountPath: /etc/ssl/postgres
-              readOnly: true
+              value: Host=prowlarr-rw.shikanime-postgres.svc.cluster.local;Database=$(DB_NAME);Username=$(DB_USER);Password=$(DB_PASSWORD);SSL Mode=VerifyFull
       volumes:
         - name: postgres-tls
           secret:

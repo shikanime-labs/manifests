@@ -1,4 +1,3 @@
----
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -20,24 +19,6 @@ spec:
         key: password
       profile: Modern2023
   secretName: jellyfin-tls
-  usages:
-    - digital signature
-    - key encipherment
-    - server auth
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: studio-shikanime-i-jellyfin
-  namespace: shikanime
-spec:
-  commonName: jellyfin.i.shikanime.studio
-  dnsNames:
-    - jellyfin.i.shikanime.studio
-  issuerRef:
-    name: studio-shikanime
-    kind: ClusterIssuer
-  secretName: studio-shikanime-i-jellyfin
   usages:
     - digital signature
     - key encipherment

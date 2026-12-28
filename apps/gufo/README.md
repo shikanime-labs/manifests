@@ -30,15 +30,28 @@ Four full sessions may not fit beside the rest: Gufo then shares the memory
 between them, and requests that don't fit wait. Session memory is mapped as it
 is written, so shorter conversations take less.
 
-GPU pages carry no memcg charge, so the 112Gi request is the only thing that
-reserves this memory.
+The kernel doesn't charge GPU pages to Gufo's cgroup, so Kubernetes can't see
+them. The memory request covers only what the cgroup does count: 16Gi, for a
+highest working set of 14.9 GiB (2026-12-26 and 27, both nodes). The GPU held
+another 82 to 85 GiB at that time.
+
+The `shikanime.studio/inference` taint keeps that GPU memory free. Feature
+discovery sets it on the Strix Halo nodes
+(`configs/node-feature-discovery/overlays/nishir/`), and only inference and the
+services every node needs tolerate it. Don't remove the taint without raising
+the request again: the scheduler would fill the nodes on top of Gufo.
 
 ## Storage
 
 The first start downloads about 60 GB into the `models` claim, at the revision
 that Gufo pins, and checks every file. The `cache` claim holds the prompt cache
-(64 GiB at most), so a conversation survives a restart. Both are mounted at the
+(256 GiB at most), so a conversation survives a restart. Both are mounted at the
 image user's default paths.
+
+The cache limit is larger than the claim's 128Gi. local-path doesn't enforce
+claim sizes, and a StatefulSet's claim templates can't be changed in place, so
+check the node's free disk space before raising the limit. At 64 GiB, prompts
+already in use filled the cache, and Gufo evicted new ones within seconds.
 
 ## Layout
 
@@ -51,6 +64,8 @@ image user's default paths.
   `HTTPRoute` and `BackendTrafficPolicy` of Gufo's own gateway.
 - `components/monitoring/` — VMServiceScrape on `/metrics` (60s), VMRule and
   vmagent netpol ingress. Its panels are on the Inference dashboard.
+- `components/sort-arguments/` — `EnvoyPatchPolicy` with the Lua filter that keeps
+  tool call arguments in one order, on Gufo's own gateway.
 - `overlays/nishir/` — all components, `Gateway`, gateway netpol.
 - `overlays/nishir-tailnet/` — `EnvoyProxy`, `GatewayClass`, five-key label set.
 
@@ -58,7 +73,8 @@ image user's default paths.
 
 `mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
 openrouter, which serve the same model. `shikanime/flash-auto` and
-`shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash.
+`shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash, and
+`shikanime/free-auto` after the free models of OpenRouter.
 
 Each replica holds its own prompt cache, so Gufo has its own gateway, which
 hashes `x-session-id` over the replicas (`backendtrafficpolicy.yaml`): every
@@ -68,9 +84,16 @@ The inference gateway sees that gateway as one provider. Hashing there instead
 would stop its fallback, because Envoy's hash picks the provider again on every
 retry.
 
-`--max-pending=0` turns Gufo's own queue off: a replica whose 4 sessions are all
-busy answers 429 at once. Gufo's gateway then tries the other replica. When
-both are full it keeps retrying for about 30 seconds, so that a session can free
-up, before the inference gateway goes on to the next provider. After its first
-two tries, a request with `x-session-id` keeps asking the same replica, because
-its hash doesn't change.
+A replica whose 4 sessions are all busy queues up to 16 more requests, Gufo's
+default, then answers 429. A queued request stays on its replica, even when the
+other one frees up first. After a 429, Gufo's gateway tries the other replica.
+When both queues are full it keeps retrying for about 30 seconds, before the
+inference gateway goes on to the next provider. After its first two tries, a
+request with `x-session-id` keeps asking the same replica, because its hash
+doesn't change.
+
+Envoy AI Gateway 1.3.0 converts Anthropic requests to OpenAI's format and writes
+the arguments of past tool calls in random key order, so the prompt changed on
+every turn and Gufo read it again. `components/sort-arguments/` sorts the keys
+of requests that carry `anthropic-version`. Other clients keep their own order,
+which is stable. Drop the component once the AI gateway keeps the order.

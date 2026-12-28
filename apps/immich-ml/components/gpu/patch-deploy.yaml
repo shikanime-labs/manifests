@@ -3,12 +3,9 @@ kind: Deployment
 metadata:
   name: immich-ml
 spec:
-  strategy:
-    rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
   template:
     spec:
+      priorityClassName: inference-critical
       containers:
         - name: immich-ml
           resources:

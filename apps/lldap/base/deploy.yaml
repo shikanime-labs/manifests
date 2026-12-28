@@ -51,4 +51,5 @@ spec:
         fsGroup: 1000
       volumes:
         - name: data
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi

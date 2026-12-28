@@ -1,7 +1,6 @@
 resources:
   - ../../base
   - cert.yaml
-  - gateway.yaml
 namespace: shikanime
 components:
   - ../../components/oidc
@@ -17,7 +16,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: radarr
+        - name: nishir
           sectionName: https
     target:
       name: radarr
@@ -30,7 +29,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: radarr
+        - name: nishir
           sectionName: https
     target:
       name: radarr-api
@@ -43,7 +42,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: radarr
+        - name: nishir
           sectionName: https
     target:
       name: radarr-health
@@ -56,7 +55,7 @@ patches:
       - op: add
         path: /spec/parentRefs
         value:
-        - name: radarr
+        - name: nishir
           sectionName: http
     target:
       name: radarr-redirect
