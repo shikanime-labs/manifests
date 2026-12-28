@@ -268,10 +268,9 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: apps-whisper-cpp
-    - name: infrastructure-amd-gpu-dra-driver
     - name: infrastructure-autoscaler
     - name: infrastructure-cert-manager
+    - name: infrastructure-intel-gpu-dra-driver
     - name: infrastructure-tailscale
     - name: infrastructure-victoria-metrics
   healthChecks:

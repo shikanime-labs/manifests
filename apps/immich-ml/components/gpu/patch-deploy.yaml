@@ -15,8 +15,8 @@ spec:
             claims:
               - name: gpu
           env:
-            - name: HSA_OVERRIDE_GFX_VERSION
-              value: 11.0.2
+            - name: IMMICH_MACHINE_LEARNING_GPU_ACCELERATION
+              value: "true"
       resourceClaims:
         - name: gpu
-          resourceClaimName: whisper-cpp-gpu
+          resourceClaimTemplateName: immich-ml-gpu

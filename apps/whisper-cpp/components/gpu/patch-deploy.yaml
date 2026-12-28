@@ -12,4 +12,4 @@ spec:
               - name: gpu
       resourceClaims:
         - name: gpu
-          resourceClaimName: whisper-cpp-gpu
+          resourceClaimTemplateName: whisper-cpp-gpu
