@@ -9,6 +9,17 @@ spec:
       port: 80
       protocol: HTTP
     - name: https
+      hostname: "*.i.shikanime.studio"
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: studio-shikanime-i-hermes-agent
+            group: ""
+            kind: Secret
+    # The Funnel sends no server name, so it only reaches this listener.
+    - name: https-webhook
       port: 443
       protocol: HTTPS
       tls:
