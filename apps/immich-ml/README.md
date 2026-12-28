@@ -8,7 +8,9 @@ from the immich pod (NetworkPolicy). Model caches are ephemeral emptyDirs
 ## Layout
 
 - `base/` — Deployment, Service, NetworkPolicy, VPA.
-- `overlays/nishir/` — runs on sashina, on the processor. The only Intel GPUs
-  are on the control-plane nodes, which don't have the memory for it: it peaks
-  near 5 GiB when Immich reprocesses the whole library.
+- `components/gpu/` — ROCm on a Radeon 780M, shared with `apps/whisper-cpp`
+  through its `whisper-cpp-gpu` claim, so both run on the same UM880 node. The
+  Intel GPUs are on the control-plane nodes, which don't have the memory for
+  it: it peaks near 5 GiB when Immich reprocesses the whole library.
+- `overlays/nishir/` — GPU component.
 - `overlays/nishir-tailnet/` — `nishir-media` labels.

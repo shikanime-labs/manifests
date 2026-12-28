@@ -34,7 +34,8 @@ some room for long recordings.
 
 - `base/` — Deployment, headless Service, VPA. The init container downloads the
   model into an `emptyDir` each time the pod is created.
-- `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
+- `components/gpu/` — the `whisper-cpp-gpu` claim on a whole GPU through AMD's
+  DRA driver. `apps/immich-ml` shares it, so both run on the same node.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
 - `overlays/nishir/` — UM880 node affinity, gateway netpol.
 - `overlays/nishir-tailnet/` — five-key label set.
