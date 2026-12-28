@@ -247,9 +247,9 @@ platforms:
             - Title: {issue.title}
             - Author: {issue.user.login}
 
-            {issue.body}
-
             Usual request: triage it with `sks-triage`, without implementing it.
+
+            {issue.body}
           toolsets:
             - kanban
         github-mention:
@@ -276,10 +276,10 @@ platforms:
 
             - Link: {comment.html_url}
 
-            {comment.body}
-
             Usual request: do what the comment asks with `sks-triage`, and reply
             to it.
+
+            {comment.body}
           toolsets:
             - kanban
         github-pr:
@@ -317,10 +317,10 @@ platforms:
             - Author: {pull_request.user.login}
             - Head: {pull_request.head.sha}
 
-            {pull_request.body}
-
             Usual request: review this head with `sks-review`, without pushing or
             merging.
+
+            {pull_request.body}
           toolsets:
             - kanban
         github-pr-land:
@@ -357,10 +357,10 @@ platforms:
             - Head: {pull_request.head.sha}
             - Review: {review.html_url}
 
-            {review.body}
-
             Usual request: settle the review and land the pull request with
             `sks-land`.
+
+            {review.body}
           toolsets:
             - kanban
         github-project:
@@ -424,11 +424,11 @@ platforms:
             - Link: {issue.html_url}
             - Title: {issue.title}
 
-            {issue.body}
-
             Usual request: converge the solution with all assignees with
             `sks-issue-refine`, before any development. Implementation needs an
             explicit go-ahead.
+
+            {issue.body}
           toolsets:
             - kanban
 plugins:
