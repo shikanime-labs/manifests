@@ -1,62 +1,67 @@
-externalDomain: ENC[AES256_GCM,data:bqgH5oI/kaJdjuDpbPH32BPS0fMkOAZKUg==,iv:o0Ow/atuhjUyA9eVEOwq2azKp9qYTUOeValHRvQqpxs=,tag:Hm0ZQUfxOqoEpAO2dZxeCw==,type:str]
+externalDomain: immich.i.shikanime.studio
 ffmpeg:
-  accel: ENC[AES256_GCM,data:NIOLqZ8=,iv:Xh7/wTm2q+sDIntyx3hDwyEp6iIQbIEd7iplNHpr6ZI=,tag:YwFrEqk/GxvKf5WBvxd/pw==,type:str]
-  accelDecode: ENC[AES256_GCM,data:Jmp/Kw==,iv:RLbHzsa4VmOD2w8rXdji4cC+vUNdCLbDPyaUQGl+WLc=,tag:WFjg1eA87mbPzmpYJbp1VQ==,type:bool]
+  accel: vaapi
+  accelDecode: true
 notifications:
   smtp:
-    enabled: ENC[AES256_GCM,data:922q3w==,iv:plL9aUiZi5AIZqY6TlTTTZj2NUBwEKRfEXJBJNKOuu0=,tag:VkKNrl5HJXtIqSy3fVcr5w==,type:bool]
-    from: ENC[AES256_GCM,data:fWUNRNY/GMf2Mx7i8n25UC37bKeS,iv:yMTHFw3N4Uzm9Jx+7xJj8FGFViZWZXXa0DxaISNHaAQ=,tag:Slt5S8pHBbSKmgkMtA7D7g==,type:str]
-    replyTo: ENC[AES256_GCM,data:Pl1hRE2i0bMfSLw+LD1KroI0P8iN,iv:aGpSlmEqcdf42te3H6Q5eU1tcQFoSulVxWoHl5GxyFQ=,tag:b6xeNp8g4O6pIK2g6u6fVg==,type:str]
+    enabled: true
+    from: ENC[AES256_GCM,data:I/K2cKxoqRhz+RoNfnpV5vsBW8do,iv:hepxr1d440S2WFC7eXr/0EQ0ObvdPu42KUQmkhmd2T4=,tag:C5KlycR7VAFbivmDM/dosA==,type:str]
+    replyTo: ENC[AES256_GCM,data:HHoO47eAZ/2H+pFwXdAHt0kbbvVI,iv:zb5YmeGtvxB7YKQnEs3VNPxCrQbpMDa4pV9hKanA5fM=,tag:F+GXMEBQHCNFARQx1gHaEA==,type:str]
     transport:
-      host: ENC[AES256_GCM,data:cIjLFhlecm5Cf5TJ9Vg=,iv:aezANoDO33DQ9+BuJAjUcvSAZaLKgYpB1F5s6f7PnqA=,tag:fce6Y+xpb3Nf6Brpllih6Q==,type:str]
-      ignoreCert: ENC[AES256_GCM,data:AR+xc7g=,iv:DX/ekeL8hQeXRb71jF4VBiZvWEI0cUPaulBjaSVH7yM=,tag:GvN5ckoC2toD2XRue0sThA==,type:bool]
-      password: ENC[AES256_GCM,data:wrE4cmCncjRuX/bguR0FkQ==,iv:kkCaQ2weUXbsB7kOPHcQ+4GeJQRWB4aQGv70LVwRAy8=,tag:rBLsG6/TFLP9zDtKPktZsg==,type:str]
-      port: ENC[AES256_GCM,data:XWYH,iv:ewk935UKfDlp+mizoYZ4LM57hOoOA8aSovk/327Mgxg=,tag:Wj2kl4ZuPaMmCj88elZDCQ==,type:int]
-      secure: ENC[AES256_GCM,data:e9jn5Bs=,iv:DFEtgngV6zJBJMcUsJ7NY7ejmRf7ljhFduvbaxIucOs=,tag:HOS/so327AGIqkuoYv49jQ==,type:bool]
-      username: ENC[AES256_GCM,data:SSppsjzZFtjvXX7ayUz5Ecv2UOV6,iv:ardFrq1uGOEUHf5kkrw/BXbROB7dfy3Uu4T890EslA4=,tag:f8LaC28dkjkOLFx/f34HtQ==,type:str]
+      host: smtp.gmail.com
+      ignoreCert: false
+      password: ENC[AES256_GCM,data:LVinOAuMQonw4Q/JtNNqVQ==,iv:VEb5OPoLlfs88TfzPVHGAMVNYDzaAoZOPl4e9VZwo1M=,tag:TjHj1/euzsUTgmnYXsVnLg==,type:str]
+      port: 587
+      secure: false
+      username: ENC[AES256_GCM,data:OScBxDIWF12N5KaH8IDoYqVYfL9g,iv:chHD8Ars2q5ttUKSlybvUGw0bOHexsOUd7UpAIUm7qw=,tag:LFqk1jNcyPzAYmkVmaR2lA==,type:str]
 oauth:
-  autoRegister: ENC[AES256_GCM,data:pQf1wA==,iv:ZrR03zxUAtW5jhdBJOWd+sx7uRbqXIttMVDE9Ze6zlE=,tag:nWe8+SZsSBBBkXJ3YQhGHA==,type:bool]
-  buttonText: ENC[AES256_GCM,data:hzeG81g2NGxdLBknQcsEfw==,iv:BaKU4JvokrVY6qXJ1aNfuC3V/lS8fsORhsv2svSU/SA=,tag:oyV9437mL4assilGn1BgHA==,type:str]
-  clientId: ENC[AES256_GCM,data:W/Ledlo1,iv:JTlallSNFjJmGFeQD63lLo0n0shjBnda61XRXa+lfgY=,tag:/+oejyndv4LJAWsyupvKtg==,type:str]
-  clientSecret: ENC[AES256_GCM,data:l482VQI94yIXtsASGA6f6qn84Z6EsBW/2wTpH5V70uI=,iv:+5GysaaEb7urESleq5VwSEwlJIRIesniFCd/3mAjHag=,tag:QzOZX81TXKiSRTmta/w7tQ==,type:str]
-  enabled: ENC[AES256_GCM,data:JjApSw==,iv:9SoIIPXcajixPictMEYyqqIzHLW63BlkYtEHnTQ1XEY=,tag:8MkcV7NSF0Xp04Dv5DNIXA==,type:bool]
-  issuerUrl: ENC[AES256_GCM,data:/jeDu/iAMJBGq5hxeVY6AMcdiBgX26EVOy0OAg9jBFbw4PA=,iv:RhEe98xFLPfuw71XjbFf+YPQ+Ip2YszUe/3Mrr3GPtk=,tag:x/3pxAIO3khazQot9paoUA==,type:str]
-  profileSigningAlgorithm: ENC[AES256_GCM,data:PMVecA==,iv:Nb0A1KlmqdVIOMGxLLpwv8nGx6zNobErXzVPnjsYrNU=,tag:5z3z+ET4rqabgdeKqGz5WA==,type:str]
-  scope: ENC[AES256_GCM,data:zNW6CLzZ2SvNhDVyHJOZEjhDS5U=,iv:98Ys7J9QDUSHQJLmojgJmoXM+tsbw3DdZmS1BBeom40=,tag:mxjJRbWf2jtTyAbv2uo+vg==,type:str]
-  signingAlgorithm: ENC[AES256_GCM,data:FZEDTtw=,iv:kCfNu61HdO2StmK2BC1b0u0SPFCRiXzHiuSHraEywhU=,tag:8hcS5cQRq5oAg1HZWxJDaQ==,type:str]
-  storageLabelClaim: ENC[AES256_GCM,data:XSpd/ahE7hTNMDlyMzLv//K/,iv:Xfu+fWvXumegha6PEezUhTe3MfnKOkYyS/+jEJGYJNg=,tag:L9e66Ox5GYUvRJZ6mZVi0A==,type:str]
-  storageQuotaClaim: ENC[AES256_GCM,data:gAm2GKjbhwqPc8tW,iv:8whUyai6C0LJA9Jj+HCGDnE7lWbP2gtgffuhee9mWYA=,tag:D4jZ/fQaDMQFWv4QF8xmug==,type:str]
-  tokenEndpointAuthMethod: ENC[AES256_GCM,data:fCgvVONoC7J0QaIkWL9+kjYepw==,iv:8XenlJzLkGgMRSt6WXLNm/2QlwPmtrGn1wxot5npGek=,tag:Mk3o8RH2Zu2K+4enqTridQ==,type:str]
+  autoRegister: true
+  buttonText: Shikanime Labs
+  clientId: immich
+  clientSecret: ENC[AES256_GCM,data:dTEOmkoWUzmtV4WMgytMlXueiw6n/jp3dlaVVoWhO6s=,iv:7WMLph1/5nnY52JdxonlYCiKz83LE4J8qCKse3qv27o=,tag:ReWZtn9c4fH3pLLRvz0t3A==,type:str]
+  enabled: true
+  issuerUrl: https://accounts.i.shikanime.studio
+  profileSigningAlgorithm: none
+  scope: openid email profile
+  signingAlgorithm: RS256
+  storageLabelClaim: preferred_username
+  storageQuotaClaim: immich_quota
+  tokenEndpointAuthMethod: client_secret_basic
+job:
+  smartSearch:
+    concurrency: 1
+  faceDetection:
+    concurrency: 1
 sops:
-  version: 3.13.3
-  lastmodified: "2026-11-24T22:56:51Z"
-  mac: ENC[AES256_GCM,data:cngjgI8otnmRWGFeMqKJOaPmunbGig9k++Z+AmnuxdrRHGsiIIyK/bbwy+yaWt456t7w8phSl4cCQPwr54C29SmGoQBoZWOVjbNtmqeQRo7r11VIDC/g3tETasabB0hPAIRB50uwbUEp4UwZvvcRe5TaIHq4RA7JcJDpNEgnk7s=,iv:0T921fc7OZTQGJthBibscXWlmrA2ai/uvYqkjqr7zDs=,tag:+9zyMn0spZB551MvNUmKRQ==,type:str]
-  unencrypted_suffix: _unencrypted
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAycUFPQ3NRQUFxWUVPQVR1
-        bGE0MlphSG0wN0hNVExweGZCK1BnWGhJc3pNCkRuZlJTejRab2s0ZXBzRlpyMGhO
-        ZGFTUWdNa2F6aE9QUjVhZWdOR0duQ2cKLS0tIERZalRoRzUrMWZlaC9SbmdYV2NM
-        bHk5YXJZdm9EU3dLOVNRM2l6dkxNM2MKdINx7FM4C0+dXQmfcmc0erRWzzMj9Unj
-        zd93vVWIDN2gg8ZPiTHbpOc1QF5sbMd9x9CiRpFfWkHu0Ppbl51BPw==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5azVLempKUUljRktxWEp4
+        c0k3ZDhoZ3RLRElkRXc4a2JlNFEvSlZWN3dvCktVci9QMXp4TUh1Q1dYMVBRUXNs
+        Vm9YQTRzYkpjL292d2JnbDZlZnIzWHcKLS0tIE1VRXJyWUozMXRPNkd2M1AxTFlE
+        dzJrVFcvWXRtd3l0b0wzV0p6QmZLbXcKZH9zUfZyFQMPCNklK33tq2iOTnyxRxG3
+        RiHl1f54LjObngpuW/yTWkkveh4u5lbuPLtoO7xBGwOrqxGYTPg/6Q==
         -----END AGE ENCRYPTED FILE-----
       recipient: age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBWQ0M0aGRFV2FBLzlMOFB2
-        TWhWR3hJSkczcjk4M254WVNFejBVV2pDYVgwClp3c0hCZEdOVUNuVEx3Ylo1Y2ZM
-        QXFJS1dQc0NLTVAxam44bFBIUEdSOG8KLS0tIHprbVJsbGErNWpwaG9WUXc3VVFt
-        b0V3bzFneEVheTJWc2ZGVVA2QkJtR1UKYBhoCZ++sdXTkm05IFw0+KRwAk2X1b7O
-        jOijMSceqTWS1QDj2I6kj/3GiAqE1AjQXXVDxBe6wctYHITjmPd0tw==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBGRTFhRWxvaTFLUlMxaElK
+        NzJWZUYzSDJxaTU0RGY3S21ncVA4eHl0cjFRCmszc3FkSS9yS3UwbkVpUlR3ZWpE
+        dTl2c3NlOUkzbGp4bUpIWk9hUHhmRXMKLS0tIFd5NjlxR1JvVG9vYnlyVEtwRlll
+        T1h2NWwvYlcycjFRUERkWXVKSGxCL28K2fiixT81vWiEyZopw8rYWwbqu0DJS6b/
+        3TfXrXRNcEue0K2Ye3cEykiDpjrRaAsvgJHPNFXYiKNkyUBBZRVxXQ==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBRZS9MVERCcERraS9FSDJr
-        K3owU1dZZk5qOW5QaWQxNkpPZWx2QmF0SzBBCkQ5RmQrd0tiL3VteWhNbHVrY05j
-        czFzcm9XZ1BPYXR4b1ZCcVJUeHBoSncKLS0tIGtUWTZkU1Bvb0NYNU12OERGa2dL
-        ZHFxUkZJRGYwNjVkOVFCYm5BUENyTjQKMUymV0y04XAp68oaiA97e/XZpwqJb+JR
-        AsrbwSdoKFKzeM4umbza0NrpY4JCgj1+Pbzs/Sfd+elZUZ3eqNQw2Q==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBQZGhSR1FSdEVQaXQ5VHFC
+        a080bEJ4bzZsaUd4eldhL3RReE1rek00TWxRCjRmQzZ0R0l2eUVMM21VdlczVnQ3
+        cEZiT0tXZnE1dTJmdHpTUTA3REo2ZjAKLS0tIDJWR2loYkxzQjRieWF1NnAyQkkv
+        d1pINkhDWk9scFJoYUtZdGxFdFVHR28KVX4RtA4J+9zjZ9TGAR37KqB32YBpwVCn
+        ihCiux/0yVfSG2K3D0Oa/T0ovIF2wrfq8Uevy4P67nWrTQvexbkDlA==
         -----END AGE ENCRYPTED FILE-----
       recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p
+  encrypted_regex: ^(clientSecret|from|password|replyTo|username)$
+  lastmodified: "2026-12-28T15:10:54Z"
+  mac: ENC[AES256_GCM,data:19bndDuy4YDFo86vDqZZ54JYw0uySfn5qd1DvbH1/KyibeliF7snq15aKF4FPXn/o1KTR16x+ZJIolYQs6e0lezKPIZtLBXqsbhg4i4s/ODrqS44HSzYEe7e+rMLAunjmcWBmdwR+bwd5PBkvdrULvS0Lc6cCw9cNM6WD0rfe9s=,iv:gbc3VUBPNNHDbujTFs+QnmAzU48hkYUWqM90ySkrYlw=,tag:Bg277z1w/bdea3Ba+L1WfQ==,type:str]
+  version: 3.13.3
