@@ -3,13 +3,13 @@
 Radarr (lscr.io/linuxserver/radarr) manages the movie library: it queries
 prowlarr for releases and hands them to qbittorrent. Web UI on :7878 (svc
 `radarr`); the TLS component re-exposes it on https :9898, admitted from
-prowlarr, bazarr, seerr, jellyfin and maintainerr by the NetworkPolicy.
+prowlarr, bazarr, seerr, jellyfin, maintainerr and profilarr by the NetworkPolicy.
 
 ## Layout
 
 - `base/` — StatefulSet (http :7878, `/ping` probes, 2Gi `config` volume),
   Service, HTTPRoutes, NetworkPolicy (prowlarr, bazarr, seerr, jellyfin,
-  maintainerr), VPA.
+  maintainerr, profilarr), VPA.
 - `components/oidc/` — sign-in with Authelia at the gateway (SecurityPolicy) and
   its callback route.
 - `components/postgres/` — the databases in `radarr-postgres` over TLS, login

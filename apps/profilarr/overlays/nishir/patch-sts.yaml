@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: profilarr
+spec:
+  template:
+    spec:
+      containers:
+        - name: profilarr
+          env:
+            - name: NODE_EXTRA_CA_CERTS
+              value: /etc/ssl/certs/ca-certificates.crt
+            - name: ORIGIN
+              value: https://profilarr.i.shikanime.studio

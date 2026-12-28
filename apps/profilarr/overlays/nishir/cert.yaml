@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: studio-shikanime-i-profilarr
+  namespace: shikanime
+spec:
+  commonName: profilarr.i.shikanime.studio
+  dnsNames:
+    - profilarr.i.shikanime.studio
+  issuerRef:
+    name: studio-shikanime
+    kind: ClusterIssuer
+  secretName: studio-shikanime-i-profilarr
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
