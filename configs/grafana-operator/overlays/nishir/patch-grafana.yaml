@@ -64,6 +64,9 @@ spec:
             - name: cluster-ca
               configMap:
                 name: nishir-cluster-ca
+            - name: grafana-data
+              emptyDir:
+                sizeLimit: 2Gi
             - name: postgres-tls
               secret:
                 secretName: grafana-postgres-tls

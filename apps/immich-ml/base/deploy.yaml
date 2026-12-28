@@ -55,10 +55,14 @@ spec:
               mountPath: /root/.config/matplotlib
       volumes:
         - name: cache
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 4Gi
         - name: cache-huggingface
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 1Gi
         - name: cache-matplotlib
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi
         - name: config-matplotlib
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 128Mi
