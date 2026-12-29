@@ -111,14 +111,22 @@ the port.
            claimName: hakurei-restore
    ```
 
-5. Copy the data into the primary:
+5. Take the data out, then put it into an empty database on the primary. Don't go
+   on to the second block if the first one failed:
+
+   ```sh
+   kubectl -n hakurei exec hakurei-restore -- pg_dump -Fc hakurei >hakurei.dump
+   ```
 
    ```sh
    primary=$(inner -n hakurei get cluster hakurei \
      -o jsonpath='{.status.currentPrimary}')
-   kubectl -n hakurei exec hakurei-restore -- pg_dump -Fc hakurei >hakurei.dump
-   kubectl -n hakurei exec -i "$primary-x-hakurei-x-hakurei" -c postgres -- \
-     pg_restore --clean --if-exists --no-owner --role=hakurei --exit-on-error \
+   on_primary() {
+     kubectl -n hakurei exec -i "$primary-x-hakurei-x-hakurei" -c postgres -- "$@"
+   }
+   on_primary dropdb --force hakurei
+   on_primary createdb --owner=hakurei hakurei
+   on_primary pg_restore --no-owner --role=hakurei --exit-on-error \
      -d hakurei <hakurei.dump
    ```
 
@@ -138,4 +146,5 @@ the port.
 This was rehearsed on 2026-12-28 on a test cluster with Postgres 18, and a
 copy of a running standby's volume in place of step 3. The battle in it went
 on from where the copy was taken. The Flux and Longhorn steps have not been
-tried.
+tried. Emptying the database first was added later, and tried on a single
+Postgres.
