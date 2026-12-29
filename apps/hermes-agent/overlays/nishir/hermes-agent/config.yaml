@@ -129,6 +129,8 @@ fallback_providers:
   - model: shikanime/free-auto
     provider: shikanime
 kanban:
+  auto_decompose: false
+  auto_promote_children: false
   orchestrator_profile: orchestrator
 matrix:
   allowed_rooms:
