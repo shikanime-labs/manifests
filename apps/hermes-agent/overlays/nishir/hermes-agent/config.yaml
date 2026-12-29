@@ -126,9 +126,7 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
-  - model: shikanime/pro-auto
-    provider: shikanime
-  - model: mistralai/mistral-nano-latest
+  - model: shikanime/free-auto
     provider: shikanime
 kanban:
   orchestrator_profile: orchestrator
