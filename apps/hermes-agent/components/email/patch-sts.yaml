@@ -9,7 +9,7 @@ spec:
         - name: hermes-agent
           volumeMounts:
             - name: himalaya
-              mountPath: /var/hermes/home/.config/himalaya
+              mountPath: /var/lib/hermes/home/.config/himalaya
               readOnly: true
           env:
             - name: EMAIL_ADDRESS

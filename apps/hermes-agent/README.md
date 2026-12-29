@@ -13,7 +13,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 ## Layout
 
-- `base/` — StatefulSet with the 64Gi `data` claim on `/var/hermes`, Service,
+- `base/` — StatefulSet with the 64Gi `data` claim on `/var/lib/hermes`, Service,
   NetworkPolicy, ServiceAccount, VPA.
 - `components/` — what the agent can run without:
   - `a2a/`, `api-server/`, `webapp/`, `webhook/` — port, Service entry and
@@ -41,7 +41,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 Hermes starts an Xfce screen when it first uses the browser or computer use, and
 stops it after 30 idle minutes. Watch it or take it over from the Screen pane of
 the webapp, after signing in. The screen has no port of its own. Brave keeps its
-logins in `/var/hermes/bot-desktop/browser-profile`, so whoever can use the
+logins in `/var/lib/hermes/bot-desktop/browser-profile`, so whoever can use the
 webapp can use those accounts.
 
 ## State
@@ -63,8 +63,8 @@ The image holds Hermes and its tools, so the pod has no init container. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
 `hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
 
-`HERMES_HOME` is `/var/hermes`. The commands Hermes runs get
-`/var/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
+`HERMES_HOME` is `/var/lib/hermes`. The commands Hermes runs get
+`/var/lib/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
 mounted in its `.config`. Each profile's `home` is a link to that folder.
 
 A new claim needs `cron`, `logs`, `memories`, `sessions` and `home/.config`
