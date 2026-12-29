@@ -30,7 +30,7 @@ spec:
               memory: 4Gi
           volumeMounts:
             - name: data
-              mountPath: /var/hermes
+              mountPath: /var/lib/hermes
             - name: tmp
               mountPath: /tmp
       priorityClassName: shikanime-critical
