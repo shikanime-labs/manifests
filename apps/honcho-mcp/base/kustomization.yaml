@@ -1,0 +1,9 @@
+resources:
+  - deploy.yaml
+  - netpol.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: honcho-mcp
+    newName: ghcr.io/shikanime-labs/machines/honcho-mcp
+    newTag: v1.0.4-293-g7c4db98a@sha256:95c9c3e3379dcfe28d25702a968fc542a1d30d36417ed2fdb330df81e29e61ca

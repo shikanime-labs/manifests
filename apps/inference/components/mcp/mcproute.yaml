@@ -48,6 +48,23 @@ spec:
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
+  name: honcho
+  namespace: shikanime
+spec:
+  path: /mcp/honcho
+  backendRefs:
+    - name: honcho
+      kind: Backend
+      group: gateway.envoyproxy.io
+      # The gateway checks Authorization for its own key, so clients send their
+      # Honcho token in another header.
+      forwardHeaders:
+        - name: X-Honcho-Authorization
+          backendHeader: Authorization
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
   name: kubernetes
   namespace: shikanime
 spec:
