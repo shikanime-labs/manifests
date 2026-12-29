@@ -126,7 +126,7 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
-  - model: z-ai/glm-latest
+  - model: shikanime/pro-auto
     provider: shikanime
   - model: mistralai/mistral-nano-latest
     provider: shikanime
@@ -161,7 +161,7 @@ moa:
   presets:
     broad:
       aggregator:
-        model: z-ai/glm-latest
+        model: shikanime/pro-auto
         provider: shikanime
       enabled: true
       reference_models:
@@ -175,7 +175,7 @@ moa:
           provider: shikanime
     default:
       aggregator:
-        model: z-ai/glm-latest
+        model: shikanime/pro-auto
         provider: shikanime
       enabled: true
       fanout: user_turn
