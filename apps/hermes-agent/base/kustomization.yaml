@@ -4,6 +4,7 @@ resources:
   - sts.yaml
   - svc.yaml
   - vpa.yaml
+  - rbac.yaml
 images:
   - name: hermes-agent
     newName: ghcr.io/shikanime-labs/machines/hermes-agent
