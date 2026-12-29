@@ -451,18 +451,21 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: mistral-5-flash
-        - name: gufo
-          priority: 2
-          modelNameOverride: nemochonk-nano-95b-a7b
         - name: deepseek
-          priority: 3
+          priority: 2
           modelNameOverride: deepseek-flash
+        - name: albert
+          priority: 3
+          modelNameOverride: deepseek-v4-flash-0731
         - name: nous
           priority: 4
-          modelNameOverride: ~z-ai/glm-flash-latest
+          modelNameOverride: meta/muse-ember-1.1
         - name: openrouter
           priority: 5
-          modelNameOverride: ~z-ai/glm-flash-latest
+          modelNameOverride: meta/muse-ember-1.1
+        - name: gufo
+          priority: 6
+          modelNameOverride: nemochonk-nano-95b-a7b
     - matches:
         - headers:
             - name: x-ai-eg-model
@@ -482,18 +485,18 @@ spec:
         - name: mistral
           priority: 1
           modelNameOverride: mistral-5-flash
-        - name: gufo
-          priority: 2
-          modelNameOverride: nemochonk-nano-95b-a7b
         - name: deepseek
-          priority: 3
+          priority: 2
           modelNameOverride: deepseek-flash
         - name: nous
-          priority: 4
-          modelNameOverride: ~z-ai/glm-latest
+          priority: 3
+          modelNameOverride: ~anthropic/claude-opus-latest
         - name: openrouter
+          priority: 4
+          modelNameOverride: ~anthropic/claude-opus-latest
+        - name: gufo
           priority: 5
-          modelNameOverride: ~z-ai/glm-latest
+          modelNameOverride: nemochonk-nano-95b-a7b
     - matches:
         - headers:
             - name: x-ai-eg-model
