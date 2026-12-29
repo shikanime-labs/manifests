@@ -38,6 +38,17 @@ spec:
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
+  name: honcho
+  namespace: shikanime
+spec:
+  endpoints:
+    - fqdn:
+        hostname: honcho-mcp.shikanime.svc.cluster.local
+        port: 3000
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
   name: kubernetes
   namespace: shikanime
 spec:

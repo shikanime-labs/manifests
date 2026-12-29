@@ -399,6 +399,31 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: apps-honcho-mcp
+  namespace: flux-system
+spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  dependsOn:
+    - name: apps-honcho
+    - name: infrastructure-autoscaler
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: honcho-mcp
+      namespace: shikanime
+  interval: 10m
+  path: ./apps/honcho-mcp/overlays/nishir
+  prune: true
+  sourceRef:
+    name: flux-system
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: apps-jellyfin
   namespace: flux-system
 spec:

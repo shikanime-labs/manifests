@@ -8,6 +8,9 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: hermes-agent
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: honcho-mcp
       ports:
         - port: http
   podSelector:

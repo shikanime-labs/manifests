@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: honcho-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: honcho-mcp
+      app.kubernetes.io/name: honcho-mcp
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: honcho-mcp
+        app.kubernetes.io/name: honcho-mcp
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: honcho-mcp
+          image: honcho-mcp
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+          env:
+            - name: HONCHO_API_URL
+              value: http://honcho.shikanime.svc.cluster.local:8000
+            - name: HONCHO_TIMEOUT_MS
+              value: "300000"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
