@@ -1,6 +1,11 @@
 {
   "$schema": "https://flagd.dev/schema/v0/flags.json",
   "flags": {
+    "blocking": {
+      "defaultVariant": "on",
+      "state": "ENABLED",
+      "variants": { "off": false, "on": true }
+    },
     "boss-counters": {
       "defaultVariant": "on",
       "state": "ENABLED",
@@ -57,6 +62,11 @@
       "variants": { "off": false, "on": true }
     },
     "renaming": {
+      "defaultVariant": "on",
+      "state": "ENABLED",
+      "variants": { "off": false, "on": true }
+    },
+    "reports": {
       "defaultVariant": "on",
       "state": "ENABLED",
       "variants": { "off": false, "on": true }
