@@ -433,13 +433,23 @@ platforms:
             - kanban
 plugins:
   enabled:
+    - advanced-delegation
     - disk-cleanup
+    - google
+    - google-meet
+    - hermes-mobile-app-connector
+    - hermes-security
     - honcho
     - kanban
+    - mcp-serve
+    - memory-wiki
+    - obsidian
     - platforms/a2a-platform
     - platforms/discord
     - platforms/email
     - platforms/matrix
+    - proof-finder
+    - rea
     - security-guidance
 privacy:
   redact_pii: true
