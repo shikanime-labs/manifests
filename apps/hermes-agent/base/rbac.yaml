@@ -1,0 +1,252 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hermes-agent
+rules:
+  - resources:
+      - pods
+      - pods/log
+      - pods/exec
+      - pods/attach
+      - pods/portforward
+      - services
+      - endpoints
+      - namespaces
+      - events
+      - persistentvolumeclaims
+      - persistentvolumes
+      - configmaps
+      - nodes
+    apiGroups:
+      - ""
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - deployments
+      - statefulsets
+      - daemonsets
+      - replicasets
+    apiGroups:
+      - apps
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - jobs
+      - cronjobs
+    apiGroups:
+      - batch
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - horizontalpodautoscalers
+    apiGroups:
+      - autoscaling
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - ingresses
+      - networkpolicies
+    apiGroups:
+      - networking.k8s.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - gateways
+      - httproutes
+      - grpcroutes
+      - clienttrafficpolicies
+    apiGroups:
+      - gateway.networking.k8s.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - kustomizations
+    apiGroups:
+      - kustomize.toolkit.fluxcd.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - helmreleases
+    apiGroups:
+      - helm.toolkit.fluxcd.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - pods
+      - nodes
+    apiGroups:
+      - metrics.k8s.io
+    verbs:
+      - get
+      - list
+  - resources:
+      - virtualmachines
+      - virtualmachineinstances
+    apiGroups:
+      - kubevirt.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - nodes
+      - replicas
+      - volumes
+      - snapshots
+      - backups
+      - engines
+    apiGroups:
+      - longhorn.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - machines
+      - machinesets
+    apiGroups:
+      - cluster.x-k8s.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - gitrepositories
+      - ocirepositories
+      - helmrepositories
+      - buckets
+      - helmcharts
+    apiGroups:
+      - source.toolkit.fluxcd.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - certificates
+      - certificaterequests
+      - issuers
+      - clusterissuers
+    apiGroups:
+      - cert-manager.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - imagerepositories
+      - imagepolicies
+      - imageupdateautomations
+    apiGroups:
+      - image.toolkit.fluxcd.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - servicemonitors
+      - podmonitors
+      - prometheusrules
+    apiGroups:
+      - monitoring.coreos.com
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
+      - externalsecrets
+      - secretstores
+      - clustersecretstores
+    apiGroups:
+      - external-secrets.io
+    verbs:
+      - get
+      - list
+      - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: hermes-agent
+roleRef:
+  name: hermes-agent
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime
+    kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: hermes-agent
+  namespace: shikanime
+rules:
+  - resources:
+      - pods
+      - pods/exec
+      - pods/attach
+      - pods/portforward
+      - pods/eviction
+      - services
+      - services/portforward
+      - configmaps
+      - persistentvolumeclaims
+      - events
+    apiGroups:
+      - ""
+    verbs:
+      - create
+      - delete
+      - update
+      - patch
+  - resources:
+      - deployments/scale
+      - statefulsets/scale
+      - daemonsets/scale
+    apiGroups:
+      - apps
+    verbs:
+      - get
+      - patch
+      - update
+  - resources:
+      - jobs
+      - cronjobs
+    apiGroups:
+      - batch
+    verbs:
+      - create
+      - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent
+  namespace: shikanime
+roleRef:
+  name: hermes-agent
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+subjects:
+  - name: hermes-agent
+    namespace: shikanime
+    kind: ServiceAccount
