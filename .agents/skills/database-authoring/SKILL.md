@@ -16,7 +16,9 @@ metadata:
 
 # Databases
 
-For a lost or damaged database, stop and load `database-recovery`.
+For a lost or damaged Postgres, stop and load `database-recovery`. It does not
+cover Valkey: a Valkey here lives in an `emptyDir`, so a new pod starts empty
+and there is nothing to restore.
 
 Each app has its own database, in its own app directory. Copy an existing one.
 Never write one from memory.

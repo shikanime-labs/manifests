@@ -36,7 +36,7 @@ Take the lowest layer that is broken. What is wrong above it is a consequence.
 | Flux applies nothing, or one app is stuck | `flux-ks-recovery` |
 | A volume does not mount, a disk is fenced | `longhorn-recovery` |
 | A volume is gone, or its data is wrong | `longhorn-recovery`, `references/restore-from-backup.md` |
-| A database is gone, or its data is wrong | `database-recovery` |
+| A Postgres is gone, or its data is wrong | `database-recovery` |
 | Pods are stuck after a network cut | `partition-zombie-recovery` |
 | Certificates are refused everywhere | `cert-ca-rotation-recovery` |
 | A bad merge, with the data intact | revert the commit |
@@ -111,28 +111,47 @@ and new data has to be merged with the old. So hold the apps first.
    `machines`. The servers bring Flux and its key.
 
 4. Wait until every `infrastructure-*` and `config-*` is `Ready`, except those
-   that Git suspends on purpose.
+   that Git suspends on purpose and those that depend on a held app, such as
+   `config-grafana-operator`. `flux get kustomizations -A` names the missing
+   dependency.
 
 5. Wait until Longhorn lists the old backups:
 
    ```bash
-   kubectl -n longhorn-system get backuptargets.longhorn.io,backupvolumes.longhorn.io
+   kubectl -n longhorn-system get backuptargets.longhorn.io
+   kubectl -n longhorn-system get backupvolumes.longhorn.io
    ```
 
-6. Bring the volumes back per `longhorn-recovery`,
-   `references/restore-from-backup.md`, in the order above. Small ones first.
-   A large library can go on for days and must not hold up the rest.
+6. Bring the databases back per `database-recovery`, Replace a lost database.
+   Release a database only in the merge that carries its recovery settings, or
+   it starts empty. Its app stays held. To release, add a second patch below the
+   first one, and make its list longer with each merge:
 
-7. Bring the databases back per `database-recovery`.
+   ```yaml
+     - patch: |-
+         - op: replace
+           path: /spec/suspend
+           value: false
+       target:
+         group: kustomize.toolkit.fluxcd.io
+         kind: Kustomization
+         name: apps-postgres-(lldap|authelia)
+   ```
 
-8. Release apps in the order above by narrowing the `name` of the patch, one
-   group for each merge. `flux resume` alone does not last: `flux-system` sets
-   the suspension again.
+   `flux resume` alone does not last: `flux-system` sets the suspension again.
+
+7. Bring the volumes back per `longhorn-recovery`,
+   `references/restore-from-backup.md`, with its section for a rebuilt cluster,
+   in the order above. Small ones first. A large library can go on for days and
+   must not hold up the rest.
+
+8. Release the apps the same way, in the order above, one group for each merge.
+   Release an app only when its database and its volumes are back.
 
 9. After each group, check that the data is the old data, not a new and empty
    app. Only then go on.
 
-10. Remove the patch. Check that new backups finish.
+10. Remove both patches. Check that new backups finish.
 
 ## Run a restore test
 

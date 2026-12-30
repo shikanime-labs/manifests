@@ -32,7 +32,20 @@ Before you delete an instance, prove that the other one is the primary and
 answers: `kubectl -n <namespace> get cluster <app> -o yaml`, then a real query.
 The status can be green while a copy is stuck.
 
-**Never delete a `Cluster` to fix it.** Its claims go with it.
+**Never delete a `Cluster` to fix it.** Its claims go with it. The one exception
+is Replace a lost database, when no instance is left.
+
+## Read the names first
+
+Both ways below need them. Do not guess them from the name of the app:
+
+- The directory: `spec.path` of the Kustomization `apps-postgres-<app>`, without
+  `overlays/<cluster>`. Some are nested, such as `apps/servarr/radarr-postgres`.
+  It is `<dir>` below.
+- The backup path in use: `serverName` under `plugins` in the live `Cluster`, or
+  in `<dir>/base/cluster.yaml` when it is gone. When it is not set, it is the
+  name of the `Cluster`. It is `<server>` below. After an earlier restore it
+  differs from `<app>`, and `<app>` then holds only old backups.
 
 ## Restore beside the live one
 
@@ -45,8 +58,8 @@ This works for a test and for a deletion by mistake. Ask first.
    kubectl -n <namespace> get backups.postgresql.cnpg.io | grep <app>
    ```
 
-2. Write a new `Cluster` from `apps/<app>-postgres/base/cluster.yaml`, with the
-   same image, `postgresql.parameters` and locale, and these differences:
+2. Write a new `Cluster` from `<dir>/base/cluster.yaml`, with the same image,
+   `postgresql.parameters` and locale, and these differences:
 
    ```yaml
    metadata:
@@ -68,15 +81,15 @@ This works for a test and for a deletion by mistake. Ask first.
            name: barman-cloud.cloudnative-pg.io
            parameters:
              barmanObjectName: cnpg-backups
-             serverName: <app>
+             serverName: <server>
    ```
 
    Leave out `plugins`, `certificates`, `managed` and `bootstrap.initdb`.
    Without `plugins` the copy can't write to the live backups.
 
    Network policies here select a database by its name, so add a copy of
-   `apps/<app>-postgres/base/netpol.yaml` for `<app>-restore`, without the rule
-   that lets the app in. The operator must reach the new pod.
+   `<dir>/base/netpol.yaml` for `<app>-restore`, without the rule that lets the
+   app in. The operator must reach the new pod.
 
 3. Apply it by hand in the namespace of the live one. Git does not need a copy
    that lives for an hour.
@@ -84,10 +97,20 @@ This works for a test and for a deletion by mistake. Ask first.
 4. Wait for `Cluster in healthy state`, then compare with the live one: the list
    of tables, the row count of the important ones, and the newest entry.
 
-5. For a deletion by mistake, copy only the missing rows back, with `pg_dump` of
-   the tables concerned. Ask again before you write to the live database.
+5. Put back only what the mistake touched. Ask again, with the list of rows,
+   before you write to the live database:
 
-6. Delete `<app>-restore` after listing what goes with it.
+   - Deleted rows: insert the rows whose key is missing in the live table.
+   - Changed rows: export the table from both, compare by primary key, and list
+     each row that differs with both values. A difference can also be a valid
+     change made since. Let the maintainer choose the rows. Save their live
+     values, then update them by key in one transaction, and only where the live
+     value is still the one on the list.
+
+6. Clean up. The class keeps volumes, so deleting the copy is not enough. Note
+   the volume of its claim, delete `<app>-restore`, then delete that PV and the
+   Longhorn volume of the same name. Before each deletion, check that the PV's
+   `claimRef` names `<app>-restore-1`.
 
 ## Replace a lost database
 
@@ -98,21 +121,29 @@ The app stays stopped until the end. Ask first, and name what is lost.
 2. Keep what is left of the old volumes. They are set to `Retain`: note their
    names, and delete none.
 
-3. In `apps/<app>-postgres/base/cluster.yaml`, replace `bootstrap.initdb` with
+3. If the `Cluster` object still exists, it has to go: `bootstrap` counts only
+   when a `Cluster` is created. Check that no instance can be saved and that
+   every PV of its claims prints `Retain`. Ask for a yes to this deletion by
+   name, then delete the `Cluster` and wait until its claims are gone. The new
+   one gets new claims and volumes, and the old volumes stay.
+
+4. In `<dir>/base/cluster.yaml`, replace `bootstrap.initdb` with
    `bootstrap.recovery` as above. Keep `database`, `owner` and `secret` there.
    In `namereference.yaml` of the overlay, change the path to
    `spec/bootstrap/recovery/secret/name`, or the login is not found.
 
-4. Give the new one its own backup path: under `plugins`, add
+5. Give the new one its own backup path: under `plugins`, add
    `serverName: <app>-<date>` next to `barmanObjectName`. The old path stays as
-   it is, and the source keeps `serverName: <app>`.
+   it is, and the source keeps `serverName: <server>`.
 
-5. Raise `storage.size` when the log to replay is larger than the free room.
+6. Raise `storage.size` when the log to replay is larger than the free room.
 
-6. Merge, resume `apps-postgres-<app>`, and wait until both instances run. Start
+7. Merge, resume `apps-postgres-<app>` (in a rebuild: release it, see
+   `disaster-recovery`), and wait until both instances run. Start
    an extra backup, and check that it finishes.
 
-7. Check the data. Then resume `apps-<app>`.
+8. Check the data. Then resume `apps-<app>`. In a rebuild it stays held until its
+   volumes are back.
 
 `bootstrap` counts only when a `Cluster` is created, so it can stay as it is
 afterwards. The new `serverName` has to stay.

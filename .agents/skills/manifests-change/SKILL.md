@@ -34,7 +34,7 @@ what Git says. Follow the steps in order. Stop where a step says stop.
 | Change models, providers or the inference gateway | `inference-authoring` |
 | Tune the llama.cpp embedding server | `llama-cpp-authoring` |
 | The cluster or several services are gone, or a restore test | `disaster-recovery` |
-| A database is lost, damaged or must go back in time | `database-recovery` |
+| A Postgres is lost, damaged or must go back in time | `database-recovery` |
 | A merge did not take effect | `flux-ks-recovery` |
 | A volume, mount or node storage fails | `longhorn-recovery` |
 | Pods stuck on an NFS mount | `nishir-nfs-recovery` |
