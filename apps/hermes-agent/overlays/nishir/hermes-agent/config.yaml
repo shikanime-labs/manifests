@@ -315,10 +315,10 @@ platforms:
 
             - Link: {pull_request.html_url}
             - Author: {pull_request.user.login}
-            - Head: {pull_request.head.sha}
+            - Head at the event: {pull_request.head.sha}
 
-            Usual request: review this head with `sks-review`, without pushing or
-            merging.
+            Usual request: review the pull request at its current head with
+            `sks-review`, without pushing or merging.
         github-pr-land:
           batch:
             max_events: 200
