@@ -7,13 +7,13 @@ spec:
   groups:
     - name: cnpg
       rules:
-        - alert: PostgresStandbyNotStreaming
-          expr: cnpg_pg_replication_streaming_replicas == 0 and on (namespace, pod) cnpg_pg_replication_in_recovery == 0
+        - alert: PostgresSyncReplicaMissing
+          expr: cnpg_collector_sync_replicas{value="observed"} < ignoring(value) (cnpg_collector_sync_replicas{value="expected"} > 0)
           for: 15m
           labels:
             severity: critical
           annotations:
-            summary: "{{ $labels.pod }} has had no streaming standby for 15 minutes"
+            summary: "{{ $labels.pod }} has been missing a synchronous replica for 15 minutes"
         - alert: PostgresWALArchivingFailing
           expr: cnpg_pg_stat_archiver_last_failed_time > cnpg_pg_stat_archiver_last_archived_time
           for: 15m

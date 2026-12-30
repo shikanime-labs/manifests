@@ -31,9 +31,6 @@ spec:
       dataDurability: preferred
       method: any
       number: 1
-  probes:
-    readiness:
-      type: streaming
   bootstrap:
     initdb:
       database: synapse

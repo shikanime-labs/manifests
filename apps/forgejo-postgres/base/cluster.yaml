@@ -25,7 +25,7 @@ spec:
     storageClass: longhorn-scratch
   postgresql:
     parameters:
-      max_slot_wal_keep_size: 128MB
+      max_slot_wal_keep_size: 512MB
       max_wal_size: 256MB
       wal_keep_size: 128MB
     pg_hba:
@@ -35,9 +35,6 @@ spec:
       dataDurability: preferred
       method: any
       number: 1
-  probes:
-    readiness:
-      type: streaming
   bootstrap:
     initdb:
       database: forgejo

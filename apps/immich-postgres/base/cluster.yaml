@@ -23,9 +23,6 @@ spec:
   storage:
     size: 4Gi
     storageClass: longhorn-scratch
-  probes:
-    readiness:
-      type: streaming
   bootstrap:
     initdb:
       database: immich
