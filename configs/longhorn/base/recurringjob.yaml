@@ -15,32 +15,6 @@ spec:
 apiVersion: longhorn.io/v1beta2
 kind: RecurringJob
 metadata:
-  name: transient-backup
-  namespace: longhorn-system
-spec:
-  task: backup
-  concurrency: 1
-  cron: 0 4 * * *
-  retain: 1
-  groups:
-    - transient
----
-apiVersion: longhorn.io/v1beta2
-kind: RecurringJob
-metadata:
-  name: daily-backup
-  namespace: longhorn-system
-spec:
-  task: backup
-  concurrency: 1
-  cron: 0 7 * * *
-  retain: 7
-  groups:
-    - standard
----
-apiVersion: longhorn.io/v1beta2
-kind: RecurringJob
-metadata:
   name: daily-capacity-backup
   namespace: longhorn-system
 spec:
@@ -54,7 +28,33 @@ spec:
 apiVersion: longhorn.io/v1beta2
 kind: RecurringJob
 metadata:
-  name: weekly-backup
+  name: daily-standard-backup
+  namespace: longhorn-system
+spec:
+  task: backup
+  concurrency: 1
+  cron: 0 7 * * *
+  retain: 7
+  groups:
+    - standard
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-transient-backup
+  namespace: longhorn-system
+spec:
+  task: backup
+  concurrency: 1
+  cron: 0 4 * * *
+  retain: 1
+  groups:
+    - transient
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: weekly-capacity-backup
   namespace: longhorn-system
 spec:
   task: backup
@@ -63,6 +63,18 @@ spec:
   retain: 4
   groups:
     - capacity
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: weekly-standard-backup
+  namespace: longhorn-system
+spec:
+  task: backup
+  concurrency: 1
+  cron: 0 13 * * 0
+  retain: 4
+  groups:
     - standard
 ---
 apiVersion: longhorn.io/v1beta2
