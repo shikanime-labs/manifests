@@ -186,6 +186,24 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: nishir-mesh-egress-proxy
+  namespace: tailscale-system
+  labels:
+    app.kubernetes.io/part-of: tailscale-egress
+  annotations:
+    tailscale.com/tailnet-fqdn: nishir-mesh.taila659a.ts.net
+    tailscale.com/proxy-group: egress
+spec:
+  type: ExternalName
+  externalName: nishir-mesh.taila659a.ts.net
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: sashina-egress-proxy
   namespace: tailscale-system
   labels:

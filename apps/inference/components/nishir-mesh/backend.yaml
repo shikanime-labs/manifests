@@ -1,0 +1,10 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: nishir-mesh
+  namespace: shikanime-automata
+spec:
+  endpoints:
+    - fqdn:
+        hostname: nishir-mesh.taila659a.ts.net
+        port: 80

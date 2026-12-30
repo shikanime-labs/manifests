@@ -466,6 +466,9 @@ spec:
         - name: gufo
           priority: 6
           modelNameOverride: nemochonk-nano-95b-a7b
+        - name: nishir-mesh
+          priority: 7
+          modelNameOverride: qwen/qwen4-35b-a3b
     - matches:
         - headers:
             - name: x-ai-eg-model

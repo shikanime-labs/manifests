@@ -1,0 +1,12 @@
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: nishir-mesh
+  namespace: shikanime-automata
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: nishir-mesh
+    kind: Backend
+    group: gateway.envoyproxy.io
