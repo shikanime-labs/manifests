@@ -10,8 +10,8 @@ spec:
   requestBuffer:
     limit: 50Mi
   retry:
-    numRetries: 6
-    numAttemptsPerPriority: 1
+    numRetries: 13
+    numAttemptsPerPriority: 2
     retryOn:
       triggers:
         - gateway-error
