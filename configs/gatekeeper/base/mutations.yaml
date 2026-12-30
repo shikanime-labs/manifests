@@ -13,7 +13,7 @@ spec:
           - Ingress
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -40,7 +40,7 @@ spec:
           - ServiceAccount
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -70,7 +70,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -100,7 +100,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -130,7 +130,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -162,7 +162,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -194,7 +194,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -226,7 +226,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -260,7 +260,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -295,7 +295,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
@@ -327,7 +327,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -361,7 +361,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -395,7 +395,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
-      - shikanime-ai
+      - shikanime-automata
     scope: Namespaced
   parameters:
     assign:
