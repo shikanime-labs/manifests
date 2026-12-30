@@ -91,6 +91,7 @@ spec:
     auth.generic_oauth:
       name: Shikanime Labs
       enabled: "true"
+      auth_style: InHeader
       client_id: grafana
       client_secret: ${GRAFANA_OIDC_SECRET}
       auth_url: https://accounts.i.shikanime.studio/api/oidc/authorization
