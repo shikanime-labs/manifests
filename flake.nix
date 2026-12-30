@@ -83,7 +83,11 @@
                     let
                       # Workstations (Included in all environments)
                       nixtar = "age1x9v4ps90txy9mk4392uya93tyzx40te4dvns4chg5s6q8mfy03ns74jpay";
-                      workstations = [ nixtar ];
+                      telsha = "age17q5ljstyzkvqtejwfnyf5jvqduars2yauw7vtgu5fcf54tm2jf0sspvt3c";
+                      workstations = [
+                        nixtar
+                        telsha
+                      ];
 
                       # Overlays mapping definition
                       overlays = [
