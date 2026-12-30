@@ -131,6 +131,7 @@ configMapGenerator:
     files:
       - hermes-agent/SOUL.md
       - hermes-agent/config.yaml
+      - hermes-agent/review-card.py
 secretGenerator:
   - name: hermes-agent
     envs:
