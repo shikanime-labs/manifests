@@ -23,8 +23,8 @@ configMapGenerator:
       - deepseek=inference-normalize/deepseek.lua
       - format=inference-normalize/format.lua
       - google=inference-normalize/google.lua
+      - mesh=inference-normalize/mesh.lua
       - mistral=inference-normalize/mistral.lua
-      - nishir-mesh=inference-normalize/nishir-mesh.lua
       - nous=inference-normalize/nous.lua
       - openai=inference-normalize/openai.lua
       - openrouter=inference-normalize/openrouter.lua
@@ -86,6 +86,16 @@ replacements:
   - source:
       name: inference-normalize-lua
       kind: ConfigMap
+      fieldPath: data.mesh
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/mesh].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
       fieldPath: data.mistral
     targets:
       - select:
@@ -93,16 +103,6 @@ replacements:
           kind: EnvoyPatchPolicy
         fieldPaths:
           - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/mistral].typed_config.default_source_code.inline_string
-  - source:
-      name: inference-normalize-lua
-      kind: ConfigMap
-      fieldPath: data.nishir-mesh
-    targets:
-      - select:
-          name: inference-normalize
-          kind: EnvoyPatchPolicy
-        fieldPaths:
-          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/nishir-mesh].typed_config.default_source_code.inline_string
   - source:
       name: inference-normalize-lua
       kind: ConfigMap

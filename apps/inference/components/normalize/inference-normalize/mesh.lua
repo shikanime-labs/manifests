@@ -2,7 +2,7 @@
 function envoy_on_response(handle)
 	local metadata = handle:streamInfo():dynamicMetadata():get("io.envoy.ai_gateway")
 	local backend = metadata and metadata["backend_name"] or ""
-	if not string.find(backend, "/nishir-mesh/route/", 1, true) or handle:headers():get(":status") ~= "400" then
+	if not string.find(backend, "/mesh/route/", 1, true) or handle:headers():get(":status") ~= "400" then
 		return
 	end
 	local body = handle:body()

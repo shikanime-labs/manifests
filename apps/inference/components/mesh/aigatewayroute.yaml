@@ -1,7 +1,7 @@
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
 metadata:
-  name: nishir-mesh
+  name: mesh
   namespace: shikanime-automata
 spec:
   rules:
@@ -14,7 +14,7 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: nishir-mesh
+        - name: mesh
           priority: 0
           modelNameOverride: qwen/qwen4-35b-a3b
         - name: gufo
@@ -29,7 +29,7 @@ spec:
       timeouts:
         request: 0s
       backendRefs:
-        - name: nishir-mesh
+        - name: mesh
           priority: 0
           modelNameOverride: qwen/qwen4-35b-a3b
         - name: nous

@@ -1,11 +1,11 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
-  name: nishir-mesh
+  name: mesh
   namespace: shikanime-automata
 spec:
   targetRefs:
-    - name: nishir-mesh
+    - name: mesh
       group: gateway.networking.k8s.io
       kind: HTTPRoute
   mergeType: StrategicMerge
