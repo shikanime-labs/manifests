@@ -8,15 +8,19 @@ per-workload judgement calls.
 | workload class | template request | VPA |
 |---|---|---|
 | VPA-managed (default) | = `status.recommendation.target` | InPlace, cap 2-4x |
-| GPU / unified-memory | cgroup working set peak, on a tainted node | memory out of VPA scope |
+| GPU / unified-memory | cgroup working set peak on a tainted node, plus GPU memory elsewhere | memory out of VPA scope |
 | cache / page-cache floor | peak RSS × 1.3 (explicit) | minAllowed = floor |
 
 - **request** is what the scheduler books; it must equal the workload's p90
   measured usage (VPA `status.recommendation.target`).
-- **limits do not exist** on this fleet, apart from Envoy proxies (512Mi, 2Gi
-  for inference), Jellyfin (2Gi, because it shares a node with etcd) and what
-  charts set themselves — a limit only ever throttles; bursts draw from spare
-  node capacity.
+- **limits do not exist** on this fleet, apart from Envoy proxies (512Mi, 1Gi
+  for the shared gateway, 2Gi for inference), Jellyfin (2Gi, because it shares a
+  node with etcd), Immich's machine learning (6Gi), Immich's server (12Gi,
+  because its 17 GiB peaks evicted other pods) and what charts set themselves —
+  a limit only ever throttles; bursts draw from spare node capacity.
+- **the pods of a node share its allocatable memory**: the kubelet evicts once
+  their working sets add up to more, even when the node itself still has free
+  memory. It starts with pods that use more than they request.
 - **efficiency** is `usage / request`. Healthy band 40-85%. Under 30% is
   over-requested; over 100% is fine only when the container has no limit.
 - **drift** is `request / VPA target`. 0.8-2.0× is in-band. Over 2× for two

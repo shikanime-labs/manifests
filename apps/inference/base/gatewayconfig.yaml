@@ -11,6 +11,10 @@ spec:
   # rejected, so a concrete env entry is the minimal valid form.
   extProc:
     kubernetes:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 192Mi
       env:
         - name: LOG_LEVEL
           value: info
