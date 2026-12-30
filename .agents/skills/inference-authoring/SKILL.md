@@ -1,5 +1,5 @@
 ---
-name: inference-gateway
+name: inference-authoring
 description: Use when adding or changing a model, a provider, a router alias, a Lua filter or a GPU server behind the inference gateway of this repo.
 version: 0.1.0
 author: Automata
@@ -9,8 +9,8 @@ metadata:
   hermes:
     tags: [envoy-ai-gateway, inference, llm, lua, gpu, nishir]
     related_skills:
-      - llama-cpp-model-tuning
-      - sops-secrets-authoring
+      - llama-cpp-authoring
+      - secrets-authoring
       - exposure-authoring
 ---
 
@@ -68,6 +68,23 @@ index after it, and filters then run on the wrong providers. Add new rules at
 the end of their route, or renumber all patches of that route. Compare the two
 files by eye before you commit.
 
+## Add an MCP server
+
+Clients reach every MCP server through this gateway at `/mcp/<name>`.
+
+1. Deploy the server as its own app. Copy `apps/honcho-mcp` for one without a
+   login or `apps/grafana-mcp` for one with a token. Pin the image by version
+   and digest. Get both from the registry, or stop and ask: never commit a
+   placeholder.
+2. Add a `Backend` in `components/mcp/backend.yaml` with the full cluster name
+   and port.
+3. Add an `MCPRoute` in `components/mcp/mcproute.yaml`. `path` is what clients
+   call, and the `path` of the `backendRef` is what the server answers on.
+4. Allow the gateway in the network policy of the server, and the server in
+   the network policy of the app it talks to.
+5. Add the Flux Kustomization in `clusters/<cluster>/overlays/tailnet/ks.yaml`.
+   It depends on the app that the server talks to.
+
 ## Keep these settings
 
 - `timeouts.request: 0s` on every rule. Without it the gateway cuts long
@@ -107,6 +124,15 @@ costs money: use one short prompt.
 
 A short outage of inference is acceptable. A change that also touches storage
 or a database is not covered by that.
+
+## Pitfalls
+
+- **A bare request can answer 000 or 404 while the gateway works.** Always send
+  a real path, a key and a model name.
+- **A wrong model name at one provider hides behind the fallback.** The answer
+  still comes, from the next provider. Read the access log.
+- **A new provider needs its key before its route.** Otherwise each request
+  first fails there.
 
 ## Verification
 

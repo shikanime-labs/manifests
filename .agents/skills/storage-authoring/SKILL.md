@@ -1,5 +1,5 @@
 ---
-name: storage-changes
+name: storage-authoring
 description: Use when adding, growing or moving a volume, picking a storage class, or changing Longhorn classes, backup jobs or settings on a healthy cluster.
 version: 0.1.0
 author: Automata
@@ -58,7 +58,19 @@ Take a snapshot or a backup before any change to data. Check that it finished.
    `workload-migration`.
 4. Grow the claim, never the PV first.
 
-A volume can't shrink.
+## Shrink a volume
+
+A volume can't shrink. The way is a new, smaller volume and a copy:
+
+1. Measure the use, as above. When the asked size leaves less than a third
+   free, say so.
+2. Check that a backup of the old volume finished today.
+3. Ask for a yes that names the app, how long it stops, and the new size.
+4. Declare a new claim with a new name. Never edit the size of the old one.
+5. Stop the app, mount both claims in one temporary pod, and copy with
+   `rsync -aHAX --numeric-ids`. Compare file counts and sizes.
+6. Point the app at the new claim and start it. Check its data.
+7. Keep the old claim for at least a week. Deleting it is a second question.
 
 ## Change a storage class
 

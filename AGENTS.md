@@ -7,14 +7,18 @@ managed via FluxCD and structured around Kustomize.
 
 ## Skills
 
-Step-by-step procedures live in `.agents/skills/`, one directory each. Start
-any change with `.agents/skills/manifest-change/SKILL.md`: it lists the checks,
-what to ask first, and which skill to load for each task. `.claude/skills`
-points there for Claude Code.
+Procedures live in `.agents/skills/<name>/SKILL.md`. Before any change, read
+`.agents/skills/manifests-change/SKILL.md`. It says which other skill to read, what
+to check, and what to ask first. Open the files yourself when your tool does
+not list them.
 
-This file describes the repository. A lesson about how to work in it goes into
-the matching skill, and a workflow that applies to every repository goes into
-`shikanime-labs/skills`.
+The last word of a name says what the skill is for: `change` is the start of
+every change, `authoring` writes or edits something, `migration` moves it,
+`rollout` delivers it, and `recovery` repairs it.
+
+Workflows that are the same in every repository, such as commits, pull requests
+and reviews, live in `shikanime-labs/skills`. A lesson about this repository
+goes into the matching skill here, in the same pull request.
 
 ## Top-Level Layout
 

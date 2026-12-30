@@ -43,7 +43,7 @@ Envoy Gateway→authelia 503; EG OIDC discovery 503 → SecurityPolicy
 Restart the smaller side of an old↔new mTLS pair first; old↔old pairs keep
 working, old↔new pairs break. Do not restart the whole fleet blindly.
 
-## Prevention
+## Pitfalls
 
 Keep `duration: 87600h` and `rotationPolicy: Never` on the CA. Never delete the
 Secret `nishir-ca`. To issue a certificate again, delete its Secret or run

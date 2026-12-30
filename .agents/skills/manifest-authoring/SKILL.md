@@ -18,10 +18,10 @@ metadata:
       - shikanime-labs
       - manifests-repo
     related_skills:
-      - manifest-change
+      - manifests-change
       - overlay-authoring
-      - sops-secrets-authoring
-      - vpa-memory-floor-audit
+      - secrets-authoring
+      - resource-authoring
       - workload-migration
 platforms:
   - linux
@@ -48,8 +48,8 @@ deep dives live in `references/` behind explicit load pointers.
 - Verifying a tree builds before shipping.
 
 Don't use for sops-encrypted secret files — that is
-`sops-secrets-authoring`. Don't use for commit style — that is
-`sks-commit`. New here? Start with `manifest-change`.
+`secrets-authoring`. Don't use for commit style — that is
+`sks-commit`. New here? Start with `manifests-change`.
 
 ## Load Pointers
 
@@ -117,7 +117,7 @@ Don't use for sops-encrypted secret files — that is
   `discord-webhook/.enc.env`), wired into Flux `secretGenerator` entries
   by the cluster overlay. Decrypted outputs are derived by stripping
   `.enc.` — never commit them; change the encrypted source instead.
-  How to edit them: `sops-secrets-authoring`.
+  How to edit them: `secrets-authoring`.
 
 ## Don't Add (YAGNI)
 
@@ -187,7 +187,7 @@ git diff --stat origin/main
   `Co-authored-by: Automata` trailers, `gitlint` CC1 enforces
   `Signed-off-by`.
 - `sks-dev` — worktree, branch, push and landing.
-- `sops-secrets-authoring` — edit the `*.enc.*` secret files this
+- `secrets-authoring` — edit the `*.enc.*` secret files this
   manifest references.
 - `sks-review` — reviewer lens that enforces YAGNI and the repo
   conventions on the PR.

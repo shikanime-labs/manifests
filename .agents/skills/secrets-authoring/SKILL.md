@@ -1,5 +1,5 @@
 ---
-name: sops-secrets-authoring
+name: secrets-authoring
 description: Use when adding, editing, or removing SOPS-encrypted secrets (*.enc.*) in this repo.
 version: 0.3.0
 author: Shikanime Deva, Hermes Agent
@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [sops, age, secrets, encryption, nishir]
-    related_skills: [manifest-change, overlay-authoring, flux-ks-recovery]
+    related_skills: [manifests-change, overlay-authoring, flux-ks-recovery]
 ---
 
 # SOPS Secrets Authoring
@@ -85,7 +85,7 @@ typically carry workstation + one key per consuming cluster. Do not
 introduce a recipient-set change in an edit PR — round-trip on the file
 with its own recipients.
 
-## Field-Level Contract Specifics
+## Pitfalls
 
 - Check the per-app `encrypted_regex` in `flake.nix` BEFORE assuming
   which keys are ciphertext. A new `.enc.*` file needs its regex entry

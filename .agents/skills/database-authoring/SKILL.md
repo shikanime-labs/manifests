@@ -9,8 +9,8 @@ metadata:
   hermes:
     tags: [postgres, cnpg, valkey, hyperspike, database, nishir]
     related_skills:
-      - sops-secrets-authoring
-      - storage-changes
+      - secrets-authoring
+      - storage-authoring
       - workload-migration
 ---
 

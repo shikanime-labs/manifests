@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kustomize, kubernetes, gitops, overlays, nishir]
-    related_skills: [manifest-change, flux-ks-recovery, workload-migration]
+    related_skills: [manifests-change, flux-ks-recovery, workload-migration]
 ---
 
 # Overlay Authoring
@@ -94,13 +94,13 @@ entries in the overlay owning the exposure path:
 ## Storage and sizing
 
 - VPA: every app base carries `vpa.yaml`. Floors/caps decisions:
-  `vpa-memory-floor-audit`.
+  `resource-authoring`.
 - PVC/PV sizes grow to the next power of two above measured live usage —
   verify with `df`/`du` in-cluster before sizing an expansion; never
   speculative multiples.
 - Storage class changes on a live claim and PVC-to-VCT conversions are
   migrations: `workload-migration`. Changes to a class or a backup job:
-  `storage-changes`.
+  `storage-authoring`.
 
 ## New app recipe
 
@@ -125,7 +125,9 @@ Worked pattern (each new app follows it):
 7. Render battery before shipping: every touched overlay + the cluster
    aggregate + `skaffold` profiles (`nishir-tailnet`).
 
-## No dangling files
+## Pitfalls
+
+### No dangling files
 
 Every file must be referenced by its kustomization (`path:` / `files:` /
 `envs:` / inline). After deleting a resource, grep the kustomization — an

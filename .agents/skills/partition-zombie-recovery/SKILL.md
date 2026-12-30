@@ -103,3 +103,8 @@ python3 .agents/skills/partition-zombie-recovery/scripts/sweep.py \
   cosmetic — leave it; judge the cron by fresh slots only.
 - Dead-slot `Error` pods while the app was down are expected churn —
   judge the cron by a fresh slot only.
+
+## Verification
+
+`scripts/sweep.py` exits 0, the share answers from a pod that uses it, and a
+fresh run of each CronJob completes.

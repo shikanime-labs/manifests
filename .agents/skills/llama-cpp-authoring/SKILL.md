@@ -1,5 +1,5 @@
 ---
-name: llama-cpp-model-tuning
+name: llama-cpp-authoring
 description: Use when changing the model, preset or speed settings of the llama.cpp embedding server in apps/llama-cpp.
 version: 0.2.0
 author: Shikanime Deva, Hermes Agent
@@ -9,15 +9,15 @@ metadata:
   hermes:
     tags: [llama-cpp, embeddings, tuning, inference, nishir]
     related_skills:
-      - inference-gateway
-      - storage-changes
+      - inference-authoring
+      - storage-authoring
 ---
 
 # llama.cpp Model and Tuning
 
 `apps/llama-cpp` runs one `llama-server` in router mode on one node, with one
 whole GPU, and serves `qwen/qwen3-embedding-4b`. Chat models run elsewhere:
-see `inference-gateway`. Read `apps/llama-cpp/README.md` first.
+see `inference-authoring`. Read `apps/llama-cpp/README.md` first.
 
 ## Change the model
 

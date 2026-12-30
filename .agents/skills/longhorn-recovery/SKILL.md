@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, longhorn, xfs, storage, recovery, nishir]
-    related_skills: [storage-changes, partition-zombie-recovery, nishir-nfs-recovery]
+    related_skills: [storage-authoring, partition-zombie-recovery, nishir-nfs-recovery]
 ---
 
 # Longhorn Recovery

@@ -1,5 +1,5 @@
 ---
-name: manifest-change
+name: manifests-change
 description: Use when starting any change in this repo, before editing. Gives the steps, the checks, what to ask first, and which skill to load.
 version: 0.1.0
 author: Automata
@@ -19,20 +19,20 @@ metadata:
 A merge to `main` changes the live cluster within ten minutes: Flux applies
 what Git says. Follow the steps in order. Stop where a step says stop.
 
-## 1. Load the skill for the job
+## 1. Find the skill or the file
 
 | The task | Load |
 | --- | --- |
 | Add an app, or edit its Kubernetes objects | `manifest-authoring`, `overlay-authoring` |
-| Add or edit an encrypted file | `sops-secrets-authoring` |
+| Add or edit an encrypted file | `secrets-authoring` |
 | Add, move or change a Postgres or Valkey | `database-authoring` |
 | Give an app a web address, open a network path, add sign-in | `exposure-authoring` |
-| Change a request, a limit or a VPA | `vpa-memory-floor-audit` |
-| Change volumes, storage classes or backup jobs | `storage-changes` |
+| Change a request, a limit or a VPA | `resource-authoring` |
+| Change volumes, storage classes or backup jobs | `storage-authoring` |
 | Rename an app, change its kind, namespace or volume | `workload-migration` |
 | Add an alert, a scrape or a dashboard | `monitoring-authoring` |
-| Change models, providers or the inference gateway | `inference-gateway` |
-| Tune the llama.cpp embedding server | `llama-cpp-model-tuning` |
+| Change models, providers or the inference gateway | `inference-authoring` |
+| Tune the llama.cpp embedding server | `llama-cpp-authoring` |
 | A merge did not take effect | `flux-ks-recovery` |
 | A volume, mount or node storage fails | `longhorn-recovery` |
 | Pods stuck on an NFS mount | `nishir-nfs-recovery` |
@@ -57,6 +57,10 @@ grep -rn "<name>" apps configs clusters infrastructure --include='*.yaml'
 - Good models: `apps/metatube` and `apps/metatube-postgres` (web app with a
   database), `apps/maintainerr` (volume and sign-in), `apps/whisper-cpp` (GPU).
 - Check that nobody already has an open PR on the same files.
+- The objects may already be there. When Git declares what the task asks for
+  and it still doesn't work, the cause is a setting inside the app, often in an
+  encrypted file. You can read the names of its keys, not their values. Name
+  the key that you suspect and ask for its value or for the change.
 
 ## 3. Edit
 
@@ -94,7 +98,7 @@ git status --short
 `nix fmt` must leave only your files changed. A component does not build
 alone: build the overlay that uses it.
 
-## 5. Say what restarts
+## 5. Say what it affects
 
 A change to a pod template restarts the app. So does a new value in a
 generated Secret or ConfigMap, because its name carries a hash. Before the
@@ -118,6 +122,9 @@ Do not do any of these without a clear yes from the maintainer in this task:
 - Edit a live object by hand, or suspend Flux.
 - Loosen a network policy, a Pod Security label, a privilege or a sign-in.
 - Remove something that looks unused. It may be kept on purpose.
+
+When the request breaks a rule here, such as a size that is not a power of
+two, say so in one line and follow the request: the rule is a default.
 
 Put the risk and the way back in the question. A yes covers only what you
 named.

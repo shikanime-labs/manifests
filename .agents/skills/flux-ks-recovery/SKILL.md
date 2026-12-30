@@ -62,7 +62,7 @@ before re-debugging the fix.
 | `fatal ... startup checks` + LDAP/SMTP/DNS timeouts | config PARSED; egress/DNS broken | test DNS/egress from a probe pod; check CoreDNS `forward` per-node resolvers |
 | `dependency not up to date` forever | a `dependsOn` dependency has `suspend: true` | unsuspend or restructure; a suspended KS never advances `lastAppliedRevision` |
 | HelmRelease `stalled`, no more retries | it used up its upgrade tries | fix the values, then `flux reconcile helmrelease <name> -n flux-system --reset` |
-| dry-run `Invalid` on a StorageClass | its parameters can't change | `storage-changes`, Change a storage class |
+| dry-run `Invalid` on a StorageClass | its parameters can't change | `storage-authoring`, Change a storage class |
 | dry-run `Invalid` on an STS VCT/immutable field | git drifts from live (VCT size, storage class) | see `workload-migration`; never revert git to match live |
 
 ## Pitfalls

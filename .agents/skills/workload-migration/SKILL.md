@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, statefulset, deployment, flux, migration, nishir]
-    related_skills: [manifest-change, flux-ks-recovery, storage-changes, overlay-authoring]
+    related_skills: [manifests-change, flux-ks-recovery, storage-authoring, overlay-authoring]
 ---
 
 # Workload Migration
@@ -54,7 +54,7 @@ flux resume kustomization apps-<app>
 - To move an object from one Kustomization to another, first set
   `kustomize.toolkit.fluxcd.io/prune: disabled` on it, or the old one deletes
   it.
-- To another namespace: move the volume per `storage-changes`, update every
+- To another namespace: move the volume per `storage-authoring`, update every
   caller's address, network policies and certificate names, and create the
   same Secrets in the new namespace. Remove an own gateway before the new one
   starts, because its Service has a fixed name.
@@ -87,7 +87,17 @@ flux resume kustomization apps-<app>
   FailedScheduling. Defer the affinity and open an issue for the labeling;
   never write it speculatively.
 
-## Render gate
+## Pitfalls
+
+- Netpol is enforced cross-app: renamed pods lose peer grants that select on
+  old labels even though nothing else "references" them.
+- Parallel actors land fixes on main mid-migration — `git fetch origin`,
+  re-read the files at `origin/main` and list the open PRs before opening
+  yours.
+- For HelmRelease/operator-owned workloads, `kustomize build` proves only
+  the HR patch; verify at the helm layer (`helm template` coalesced values).
+
+## Verification
 
 `kustomize build` every touched base + overlay; assert zero references to
 dropped names; every container volumeMount resolves to a `volumes:` entry or
@@ -98,13 +108,3 @@ exits 0, so CI never catches it. Overlay VCT patches restate every field
 Then land via the normal PR flow; after merge, gate on
 `flux get kustomization` Ready AND `lastAppliedRevision` = merge SHA, then
 re-measure on production.
-
-## Pitfalls
-
-- Netpol is enforced cross-app: renamed pods lose peer grants that select on
-  old labels even though nothing else "references" them.
-- Parallel actors land fixes on main mid-migration — `git fetch origin`,
-  re-read the files at `origin/main` and list the open PRs before opening
-  yours.
-- For HelmRelease/operator-owned workloads, `kustomize build` proves only
-  the HR patch; verify at the helm layer (`helm template` coalesced values).

@@ -46,7 +46,7 @@ Exact layouts observed in the repo:
   it carries a VMRule + VMProbe, not an HTTPRoute).
 - inference base: `aigatewayroute.yaml`, `backend.yaml`,
   `aiservicebackend.yaml` and the policies, without a workload. See
-  `inference-gateway`.
+  `inference-authoring`.
 - llama-cpp, gufo, whisper-cpp: the workload in base, and the gateway's
   `backend.yaml` and `aiservicebackend.yaml` in `components/inference`.
 

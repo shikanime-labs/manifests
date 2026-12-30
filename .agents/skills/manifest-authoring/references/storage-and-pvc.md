@@ -28,7 +28,7 @@ speculative multiples. Verify with `df`/`du` in-cluster before sizing an
 expansion.
 
 Which class to use, and how to grow or move a live volume:
-`storage-changes`.
+`storage-authoring`.
 
 ## Patch Semantics
 

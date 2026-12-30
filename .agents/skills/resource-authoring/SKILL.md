@@ -1,5 +1,5 @@
 ---
-name: vpa-memory-floor-audit
+name: resource-authoring
 description: Use when setting or auditing a memory request, a limit or the VPA bounds of an app, or when pods are evicted or killed for memory.
 version: 0.2.0
 author: Shikanime Deva, Hermes Agent
@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, vpa, memory, oom, audit, nishir]
-    related_skills: [manifest-change]
+    related_skills: [manifests-change]
 ---
 
 # Memory Requests, Limits and VPA Bounds
@@ -62,7 +62,8 @@ the wrong skill.
      40Gi+.
    - **No action** — restarts stale or exit-code-1 app errors; a floor cannot
      fix an app bug. Say so and move on.
-4. **Land through the standard flow** — issue first (acceptance = the live
+4. **Land through the standard flow** — issue first for a fleet-wide audit,
+   none for one app (acceptance = the live
    `kubectl get vpa` jsonpath checks plus `flux get kustomization` Ready), one
    branch off fresh `origin/main`, `resourcePolicy.containerPolicies` block
    per app VPA under `apps/<app>/base/`, kustomize-render gate, PR. Floors are
