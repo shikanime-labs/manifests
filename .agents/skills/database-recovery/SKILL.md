@@ -107,10 +107,19 @@ This works for a test and for a deletion by mistake. Ask first.
      values, then update them by key in one transaction, and only where the live
      value is still the one on the list.
 
-6. Clean up. The class keeps volumes, so deleting the copy is not enough. Note
-   the volume of its claim, delete `<app>-restore`, then delete that PV and the
-   Longhorn volume of the same name. Before each deletion, check that the PV's
-   `claimRef` names `<app>-restore-1`.
+6. Clean up. The class keeps volumes, so deleting the copy is not enough. Write
+   the names down first, because the PV is gone before the last step:
+
+   ```bash
+   kubectl get pv -o custom-columns=\
+   PV:.metadata.name,CLAIM:.spec.claimRef.name,\
+   NS:.spec.claimRef.namespace,VOLUME:.spec.csi.volumeHandle \
+     | grep -E ' <app>-restore-[0-9]+ '
+   ```
+
+   Show the list and ask. Then delete `<app>-restore`, the PV on the list, and
+   the Longhorn volume in its `VOLUME` column, in that order. Delete nothing
+   that is not on the list.
 
 ## Replace a lost database
 
