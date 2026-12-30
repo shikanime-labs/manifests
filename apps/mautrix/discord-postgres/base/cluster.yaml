@@ -53,3 +53,6 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: cnpg-backups
+  probes:
+    readiness:
+      type: streaming
