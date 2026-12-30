@@ -121,7 +121,7 @@ spec:
                   source: Prometheus
                   prometheus:
                     query: |
-                      sum by (instance) (rate(container_cpu_usage_seconds_total{container!="",container!="POD"}[5m])) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="cpu"}, "instance", "$1", "node", "(.*)"))
+                      clamp_max(sum by (instance) (rate(container_cpu_usage_seconds_total{container!="",container!="POD",metrics_path="/metrics/cadvisor"}[5m])) / on (instance) group_left() max by (instance) (label_replace(kube_node_status_allocatable{resource="cpu"}, "instance", "$1", "node", "(.*)")), 1)
                 targetThresholds:
                   MetricResource: 40
                 thresholds:
