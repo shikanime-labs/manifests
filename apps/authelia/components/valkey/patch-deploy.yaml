@@ -13,7 +13,7 @@ spec:
               readOnly: true
           env:
             - name: AUTHELIA_SESSION_REDIS_HOST
-              value: authelia.shikanime-valkey.svc.cluster.local
+              value: authelia.shikanime-identity-valkey.svc.cluster.local
             - name: AUTHELIA_SESSION_REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -26,7 +26,7 @@ spec:
             - name: AUTHELIA_SESSION_REDIS_TLS_PRIVATE_KEY_FILE
               value: /etc/ssl/valkey/tls.key
             - name: AUTHELIA_SESSION_REDIS_TLS_SERVER_NAME
-              value: authelia.shikanime-valkey.svc.cluster.local
+              value: authelia.shikanime-identity-valkey.svc.cluster.local
             - name: AUTHELIA_SESSION_REDIS_USERNAME
               value: default
       volumes:

@@ -27,8 +27,10 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 ## Access
 
-- Cluster: the `hermes-agent` ServiceAccount holds the `automata` roles from
-  `configs/tailscale/overlays/nishir/rbac.yaml`.
+- Cluster: the `hermes-agent` ServiceAccount reads the cluster, except secrets.
+  It creates and enters pods in `shikanime-automata`. In the other `shikanime`
+  namespaces it can only restart and scale apps
+  (`configs/default/overlays/nishir/rbac.yaml`).
 - Voice: the inference gateway transcribes (`openai/whisper-large-latest`, see
   `apps/whisper-cpp`). If it fails, Whisper runs in the pod on the CPU, as does
   Piper.

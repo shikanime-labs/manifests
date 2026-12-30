@@ -3,7 +3,7 @@ resources:
   - envoyproxy.yaml
   - gatewayclass.yaml
   - tcproute.yaml
-namespace: shikanime
+namespace: shikanime-identity
 patches:
   - patch: |-
       - op: add

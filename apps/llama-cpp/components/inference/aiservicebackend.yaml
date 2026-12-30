@@ -2,7 +2,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: llama-cpp
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI

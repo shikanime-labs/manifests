@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: inference
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   backendTLS:
     alpnProtocols:

@@ -11,7 +11,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
   name: inference-apikey
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   targetRefs:
     - name: inference

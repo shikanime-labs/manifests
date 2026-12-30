@@ -2,7 +2,7 @@ resources:
   - ../nishir
   - envoyproxy.yaml
   - gatewayclass.yaml
-namespace: shikanime
+namespace: shikanime-chat
 labels:
   - pairs:
       app.kubernetes.io/component: communication

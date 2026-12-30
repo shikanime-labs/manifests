@@ -1,10 +1,10 @@
 # authelia-valkey
 
-Valkey for Authelia's sessions, in the `shikanime-valkey` namespace, managed by
-the Hyperspike operator: one primary and one replica, with cluster mode off.
-Authelia connects to the `authelia` Service, which always leads to the primary.
-It accepts only TLS, with a client certificate from the nishir CA, and requires
-the password in the `authelia-valkey` Secret.
+Valkey for Authelia's sessions, in the `shikanime-identity-valkey` namespace,
+managed by the Hyperspike operator: one primary and one replica, with cluster
+mode off. Authelia connects to the `authelia` Service, which always leads to the
+primary. It accepts only TLS, with a client certificate from the nishir CA, and
+requires the password in the `authelia-valkey` Secret.
 
 A planned stop, such as a node drain, hands over to the replica without losing
 sessions. When the primary is lost, the operator promotes the replica. Only the

@@ -5,7 +5,10 @@ metadata:
 spec:
   ingress:
     - from:
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-forge
+          podSelector:
             matchLabels:
               app.kubernetes.io/name: forgejo
       ports:

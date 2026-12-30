@@ -1,7 +1,7 @@
 resources:
   - ../../base
   - cert.yaml
-namespace: shikanime
+namespace: shikanime-media
 components:
   - ../../components/oidc
   - ../../components/tls
@@ -16,6 +16,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: lidarr
@@ -29,6 +30,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: lidarr-api
@@ -42,6 +44,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: lidarr-health
@@ -55,6 +58,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: lidarr-redirect

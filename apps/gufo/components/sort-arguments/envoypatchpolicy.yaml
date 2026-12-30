@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyPatchPolicy
 metadata:
   name: gufo-sort-arguments
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   type: JSONPatch
   targetRef:
@@ -10,7 +10,7 @@ spec:
     group: gateway.networking.k8s.io
     kind: Gateway
   jsonPatches:
-    - name: shikanime/gufo/http
+    - name: shikanime-automata/gufo/http
       type: type.googleapis.com/envoy.config.listener.v3.Listener
       operation:
         op: add

@@ -2,7 +2,7 @@ resources:
   - ../../base
   - gatewayconfig.yaml
   - netpol.yaml
-namespace: shikanime
+namespace: shikanime-automata
 components:
   - ../../components/gpu
   - ../../components/inference
@@ -35,6 +35,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: llama-cpp
@@ -48,6 +49,7 @@ patches:
         path: /spec/parentRefs
         value:
           - name: nishir
+            namespace: shikanime
             sectionName: https
     target:
       name: llama-cpp-api
@@ -61,6 +63,7 @@ patches:
         path: /spec/parentRefs
         value:
           - name: nishir
+            namespace: shikanime
             sectionName: http
     target:
       name: llama-cpp-redirect
@@ -74,6 +77,7 @@ patches:
         path: /spec/parentRefs
         value:
           - name: nishir
+            namespace: shikanime
             sectionName: https
     target:
       name: llama-cpp-health

@@ -3,7 +3,7 @@ resources:
   - envoyproxy.yaml
   - gatewayclass.yaml
   - netpol.yaml
-namespace: shikanime
+namespace: shikanime-media
 labels:
   - pairs:
       app.kubernetes.io/component: backup

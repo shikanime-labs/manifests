@@ -1,7 +1,7 @@
 resources:
   - ../../base
   - cert.yaml
-namespace: shikanime
+namespace: shikanime-media
 components:
   - ../../components/postgres
 patches:
@@ -15,6 +15,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: metatube
@@ -28,6 +29,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: metatube-redirect

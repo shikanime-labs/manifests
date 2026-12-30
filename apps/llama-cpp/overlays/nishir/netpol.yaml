@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: llama-cpp-gateway
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   ingress:
     - from:

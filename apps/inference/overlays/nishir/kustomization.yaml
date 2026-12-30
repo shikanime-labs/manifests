@@ -3,7 +3,7 @@ resources:
   - backendtlspolicy.yaml
   - cert.yaml
   - gateway.yaml
-namespace: shikanime
+namespace: shikanime-automata
 components:
   - ../../components/api-key
   - ../../components/mcp
@@ -11,27 +11,27 @@ components:
   - ../../components/normalize
 secretGenerator:
   - name: z-ai-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - z-ai-key/.enc.env
   - name: nous-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - nous-key/.enc.env
   - name: openrouter-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - openrouter-key/.enc.env
   - name: mistral-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - mistral-key/.enc.env
   - name: deepseek-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - deepseek-key/.enc.env
   - name: inference-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - inference-key/.enc.env
     options:
@@ -39,27 +39,27 @@ secretGenerator:
       # suffix orphans the live SecurityPolicy reference on every key edit.
       disableNameSuffixHash: true
   - name: google-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - google-key/.enc.env
   - name: openai-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - openai-key/.enc.env
   - name: meta-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - meta-key/.enc.env
   - name: nvidia-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - nvidia-key/.enc.env
   - name: albert-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - albert-key/.enc.env
   - name: anthropic-key
-    namespace: shikanime
+    namespace: shikanime-automata
     envs:
       - anthropic-key/.enc.env
 patches:

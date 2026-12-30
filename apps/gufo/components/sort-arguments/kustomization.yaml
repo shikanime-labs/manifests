@@ -4,7 +4,7 @@ resources:
   - envoypatchpolicy.yaml
 configMapGenerator:
   - name: gufo-sort-arguments-lua
-    namespace: shikanime
+    namespace: shikanime-automata
     files:
       - sort=gufo-sort-arguments/sort.lua
     options:

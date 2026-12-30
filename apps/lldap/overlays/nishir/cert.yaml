@@ -8,7 +8,9 @@ spec:
   dnsNames:
     - lldap
     - lldap.shikanime
+    - lldap.shikanime-identity
     - lldap.shikanime.svc.cluster.local
+    - lldap.shikanime-identity.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -22,7 +24,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: studio-shikanime-i-lldap
-  namespace: shikanime
+  namespace: shikanime-identity
 spec:
   commonName: lldap.i.shikanime.studio
   dnsNames:
@@ -40,7 +42,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: lldap-postgres
-  namespace: shikanime
+  namespace: shikanime-identity
 spec:
   commonName: lldap
   issuerRef:

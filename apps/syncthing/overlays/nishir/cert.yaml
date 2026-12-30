@@ -7,8 +7,8 @@ spec:
   commonName: syncthing
   dnsNames:
     - syncthing
-    - syncthing.shikanime
-    - syncthing.shikanime.svc.cluster.local
+    - syncthing.shikanime-media
+    - syncthing.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -22,7 +22,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: studio-shikanime-i-syncthing
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   commonName: syncthing.i.shikanime.studio
   dnsNames:
