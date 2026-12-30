@@ -8,34 +8,23 @@ spec:
     - name: cnpg
       rules:
         - alert: PostgresStandbyNotStreaming
-          expr:
-            cnpg_pg_replication_streaming_replicas == 0 and on (namespace, pod)
-            cnpg_pg_replication_in_recovery == 0
+          expr: cnpg_pg_replication_streaming_replicas == 0 and on (namespace, pod) cnpg_pg_replication_in_recovery == 0
           for: 15m
           labels:
             severity: critical
           annotations:
-            summary:
-              "{{ $labels.pod }} has had no streaming standby for 15 minutes"
+            summary: "{{ $labels.pod }} has had no streaming standby for 15 minutes"
         - alert: PostgresWALArchivingFailing
-          expr:
-            cnpg_pg_stat_archiver_last_failed_time >
-            cnpg_pg_stat_archiver_last_archived_time
+          expr: cnpg_pg_stat_archiver_last_failed_time > cnpg_pg_stat_archiver_last_archived_time
           for: 15m
           labels:
             severity: critical
           annotations:
-            summary:
-              "{{ $labels.pod }} has failed to archive transaction logs for 15
-              minutes"
+            summary: "{{ $labels.pod }} has failed to archive transaction logs for 15 minutes"
         - alert: PostgresWALGrowing
-          expr:
-            cnpg_collector_pg_wal{value="count"} > ignoring(value) 2 *
-            cnpg_collector_pg_wal{value="max"}
+          expr: cnpg_collector_pg_wal{value="count"} > ignoring(value) 2 * cnpg_collector_pg_wal{value="max"}
           for: 15m
           labels:
             severity: warning
           annotations:
-            summary:
-              "{{ $labels.pod }} has kept over twice its max_wal_size of
-              transaction logs for 15 minutes"
+            summary: "{{ $labels.pod }} has kept over twice its max_wal_size of transaction logs for 15 minutes"
