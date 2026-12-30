@@ -12,7 +12,9 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: immich
+        controlledValues: RequestsOnly
         minAllowed:
           memory: 4Gi
         maxAllowed:
+          cpu: "2"
           memory: 6Gi

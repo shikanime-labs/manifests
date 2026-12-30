@@ -13,6 +13,11 @@ spec:
           - Ingress
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -39,6 +44,11 @@ spec:
           - ServiceAccount
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -68,6 +78,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -97,6 +112,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -126,6 +146,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -157,6 +182,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -188,6 +218,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -219,6 +254,18 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-automata-postgres
+      - shikanime-chat
+      - shikanime-chat-postgres
+      - shikanime-forge
+      - shikanime-forge-postgres
+      - shikanime-identity
+      - shikanime-identity-postgres
+      - shikanime-identity-valkey
+      - shikanime-media
+      - shikanime-media-postgres
+      - shikanime-media-valkey
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -252,6 +299,18 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-automata-postgres
+      - shikanime-chat
+      - shikanime-chat-postgres
+      - shikanime-forge
+      - shikanime-forge-postgres
+      - shikanime-identity
+      - shikanime-identity-postgres
+      - shikanime-identity-valkey
+      - shikanime-media
+      - shikanime-media-postgres
+      - shikanime-media-valkey
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -286,6 +345,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -317,6 +381,18 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-automata-postgres
+      - shikanime-chat
+      - shikanime-chat-postgres
+      - shikanime-forge
+      - shikanime-forge-postgres
+      - shikanime-identity
+      - shikanime-identity-postgres
+      - shikanime-identity-valkey
+      - shikanime-media
+      - shikanime-media-postgres
+      - shikanime-media-valkey
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -350,6 +426,18 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-automata-postgres
+      - shikanime-chat
+      - shikanime-chat-postgres
+      - shikanime-forge
+      - shikanime-forge-postgres
+      - shikanime-identity
+      - shikanime-identity-postgres
+      - shikanime-identity-valkey
+      - shikanime-media
+      - shikanime-media-postgres
+      - shikanime-media-valkey
       - shikanime-postgres
       - shikanime-valkey
     scope: Namespaced
@@ -383,6 +471,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:

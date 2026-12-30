@@ -2,12 +2,13 @@ resources:
   - ../../base
   - backendtlspolicy.yaml
   - cert.yaml
-namespace: shikanime
+namespace: shikanime-identity
 components:
   - ../../components/postgres
   - ../../components/tls
 patches:
   - path: patch-deploy.yaml
+  - path: patch-pvc.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
@@ -17,6 +18,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: vaultwarden
@@ -30,6 +32,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: vaultwarden-redirect

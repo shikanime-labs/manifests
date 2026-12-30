@@ -9,7 +9,7 @@ spec:
         - name: hermes-agent
           volumeMounts:
             - name: gh
-              mountPath: /var/hermes/home/.config/gh
+              mountPath: /var/lib/hermes/home/.config/gh
               readOnly: true
       volumes:
         - name: gh

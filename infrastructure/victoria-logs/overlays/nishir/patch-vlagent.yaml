@@ -4,6 +4,10 @@ metadata:
   name: vlogs
   namespace: monitoring-system
 spec:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
   tolerations:
     - key: shikanime.studio/inference
       operator: Equal

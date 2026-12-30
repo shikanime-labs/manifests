@@ -14,6 +14,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: slack
@@ -27,6 +28,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: slack-redirect

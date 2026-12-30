@@ -1,7 +1,7 @@
 resources:
   - ../../base
   - cert.yaml
-namespace: shikanime
+namespace: shikanime-media
 components:
   - ../../components/oidc
 patches:
@@ -15,6 +15,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: maintainerr
@@ -28,6 +29,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: maintainerr-api
@@ -41,6 +43,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: maintainerr-health
@@ -54,6 +57,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: maintainerr-redirect

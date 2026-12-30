@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: syncthing
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   provider:
     type: Kubernetes
@@ -12,7 +12,7 @@ spec:
           resources:
             requests:
               cpu: 20m
-              memory: 128Mi
+              memory: 64Mi
             limits:
               memory: 512Mi
       envoyService:

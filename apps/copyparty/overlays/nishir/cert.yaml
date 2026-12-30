@@ -9,8 +9,8 @@ spec:
   commonName: copyparty
   dnsNames:
     - copyparty
-    - copyparty.shikanime
-    - copyparty.shikanime.svc.cluster.local
+    - copyparty.shikanime-media
+    - copyparty.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -24,7 +24,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: studio-shikanime-i-copyparty
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   commonName: copyparty.i.shikanime.studio
   dnsNames:

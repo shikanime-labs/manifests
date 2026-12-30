@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo-runner
+      app.kubernetes.io/name: forgejo-runner
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: forgejo-runner
+        app.kubernetes.io/name: forgejo-runner
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      hostUsers: false
+      initContainers:
+        - name: docker
+          image: docker
+          restartPolicy: Always
+          args:
+            - dockerd
+            - --group=1000
+            - --host=unix:///run/forgejo-runner/docker.sock
+          env:
+            - name: DOCKER_HOST
+              value: unix:///run/forgejo-runner/docker.sock
+          resources:
+            limits:
+              memory: 4Gi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          volumeMounts:
+            - name: docker
+              mountPath: /var/lib/docker
+            - name: docker-run
+              mountPath: /run
+            - name: docker-tmp
+              mountPath: /tmp
+            - name: run
+              mountPath: /run/forgejo-runner
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              add:
+                - NET_ADMIN
+                - SYS_ADMIN
+            procMount: Unmasked
+            readOnlyRootFilesystem: true
+            seccompProfile:
+              type: Localhost
+              localhostProfile: docker.json
+          startupProbe:
+            exec:
+              command:
+                - docker
+                - version
+            failureThreshold: 30
+      containers:
+        - name: forgejo-runner
+          image: forgejo-runner
+          command:
+            - forgejo-runner
+            - daemon
+            - --config
+            - /etc/forgejo-runner/config.yaml
+          securityContext:
+            runAsGroup: 1000
+            runAsNonRoot: true
+            runAsUser: 1000
+          env:
+            - name: DOCKER_HOST
+              value: unix:///run/forgejo-runner/docker.sock
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: run
+              mountPath: /run/forgejo-runner
+            - name: tmp
+              mountPath: /tmp
+      priorityClassName: forgejo-runner
+      runtimeClassName: docker
+      terminationGracePeriodSeconds: 300
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 4Gi
+        - name: docker
+          emptyDir:
+            sizeLimit: 20Gi
+        - name: docker-run
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: docker-tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: run
+          emptyDir:
+            sizeLimit: 1Mi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi

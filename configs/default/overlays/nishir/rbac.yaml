@@ -1,0 +1,98 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: hermes-agent-restart
+rules:
+  - resources:
+      - pods
+    apiGroups:
+      - ""
+    verbs:
+      - delete
+  - resources:
+      - pods/eviction
+    apiGroups:
+      - ""
+    verbs:
+      - create
+  - resources:
+      - deployments/scale
+      - statefulsets/scale
+      - daemonsets/scale
+    apiGroups:
+      - apps
+    verbs:
+      - get
+      - patch
+      - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent-restart
+  namespace: shikanime
+roleRef:
+  name: hermes-agent-restart
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime-automata
+    kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent-restart
+  namespace: shikanime-chat
+roleRef:
+  name: hermes-agent-restart
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime-automata
+    kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent-restart
+  namespace: shikanime-forge
+roleRef:
+  name: hermes-agent-restart
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime-automata
+    kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent-restart
+  namespace: shikanime-identity
+roleRef:
+  name: hermes-agent-restart
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime-automata
+    kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hermes-agent-restart
+  namespace: shikanime-media
+roleRef:
+  name: hermes-agent-restart
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+subjects:
+  - name: hermes-agent
+    namespace: shikanime-automata
+    kind: ServiceAccount

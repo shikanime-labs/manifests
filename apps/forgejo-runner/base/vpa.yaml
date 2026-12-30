@@ -1,0 +1,24 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: forgejo-runner
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: forgejo-runner
+  updatePolicy:
+    updateMode: InPlace
+  resourcePolicy:
+    containerPolicies:
+      - containerName: docker
+        controlledValues: RequestsOnly
+        minAllowed:
+          memory: 256Mi
+        maxAllowed:
+          memory: 2Gi
+      - containerName: forgejo-runner
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 512Mi

@@ -31,7 +31,7 @@ spec:
     clients:
       - namespaceSelector:
           matchLabels:
-            kubernetes.io/metadata.name: shikanime
+            kubernetes.io/metadata.name: shikanime-identity
         podSelector:
           matchLabels:
             app.kubernetes.io/instance: authelia

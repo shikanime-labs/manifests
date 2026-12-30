@@ -3,7 +3,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
   name: flux
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   path: /mcp/flux
   backendRefs:
@@ -19,7 +19,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
   name: github
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   path: /mcp/github
   backendRefs:
@@ -37,7 +37,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
   name: grafana
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   path: /mcp/grafana
   backendRefs:
@@ -48,8 +48,25 @@ spec:
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
+  name: honcho
+  namespace: shikanime-automata
+spec:
+  path: /mcp/honcho
+  backendRefs:
+    - name: honcho
+      kind: Backend
+      group: gateway.envoyproxy.io
+      # The gateway checks Authorization for its own key, so clients send their
+      # Honcho token in another header.
+      forwardHeaders:
+        - name: X-Honcho-Authorization
+          backendHeader: Authorization
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
   name: kubernetes
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   path: /mcp/kubernetes
   backendRefs:
@@ -61,7 +78,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: MCPRoute
 metadata:
   name: z-ai
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   path: /mcp/z-ai
   backendRefs:
@@ -73,7 +90,7 @@ spec:
         apiKey:
           secretRef:
             name: z-ai-key
-            namespace: shikanime
+            namespace: shikanime-automata
     - name: z-ai-web-search-prime
       kind: Backend
       group: gateway.envoyproxy.io
@@ -82,7 +99,7 @@ spec:
         apiKey:
           secretRef:
             name: z-ai-key
-            namespace: shikanime
+            namespace: shikanime-automata
     - name: z-ai-zread
       kind: Backend
       group: gateway.envoyproxy.io
@@ -91,4 +108,4 @@ spec:
         apiKey:
           secretRef:
             name: z-ai-key
-            namespace: shikanime
+            namespace: shikanime-automata

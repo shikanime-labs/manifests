@@ -1,0 +1,216 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: authelia
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: authelia.shikanime-identity.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bazarr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: bazarr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forgejo
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: forgejo.shikanime-forge.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: honcho
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: honcho.shikanime-automata.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: immich-ml
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: immich-ml.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jellyfin
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: jellyfin.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lidarr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: lidarr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lldap
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: lldap.shikanime-identity.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-discord
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-discord.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-googlechat
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-googlechat.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-linkedin
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-linkedin.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-meta
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-meta.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-signal
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-signal.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-slack
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-slack.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-twitter
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-twitter.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mautrix-whatsapp
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: mautrix-whatsapp.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prowlarr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: prowlarr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qbittorrent
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: qbittorrent.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: radarr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: radarr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seerr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: seerr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonarr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: sonarr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: synapse
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: synapse.shikanime-chat.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: whisparr
+  namespace: shikanime
+spec:
+  type: ExternalName
+  externalName: whisparr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: immich
+  namespace: shikanime-valkey
+spec:
+  type: ExternalName
+  externalName: immich.shikanime-media-valkey.svc.cluster.local

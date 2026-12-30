@@ -28,12 +28,16 @@ spec:
               value: 243783539+yorha-operator@users.noreply.github.com
             - name: GIT_COMMITTER_NAME
               value: YoRHa Operator
+            - name: HERMES_HOME
+              value: /var/lib/hermes
+            - name: HOME
+              value: /var/lib/hermes
             - name: MATRIX_DEVICE_ID
               value: AUTOMATA6O
             - name: MATRIX_HOME_ROOM
               value: "!QUaAaCBlSIBcYyOyLb:matrix.taila659a.ts.net"
             - name: MATRIX_HOMESERVER
-              value: https://synapse.shikanime.svc.cluster.local:8448
+              value: https://synapse.shikanime-chat.svc.cluster.local:8448
             - name: SSL_CERT_FILE
               value: /etc/ssl/certs/ca-certificates.crt
           securityContext:
@@ -42,10 +46,10 @@ spec:
               localhostProfile: browser.json
           volumeMounts:
             - name: config
-              mountPath: /var/hermes/SOUL.md
+              mountPath: /var/lib/hermes/SOUL.md
               subPath: SOUL.md
             - name: config
-              mountPath: /var/hermes/config.yaml
+              mountPath: /var/lib/hermes/config.yaml
               subPath: config.yaml
           envFrom:
             - secretRef:

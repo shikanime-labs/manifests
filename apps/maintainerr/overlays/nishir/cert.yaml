@@ -6,8 +6,8 @@ spec:
   commonName: maintainerr
   dnsNames:
     - maintainerr
-    - maintainerr.shikanime
-    - maintainerr.shikanime.svc.cluster.local
+    - maintainerr.shikanime-media
+    - maintainerr.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer

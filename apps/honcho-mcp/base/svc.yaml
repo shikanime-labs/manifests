@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: honcho-mcp
+  labels:
+    app.kubernetes.io/instance: honcho-mcp
+    app.kubernetes.io/name: honcho-mcp
+spec:
+  ports:
+    - name: http
+      appProtocol: http
+      port: 3000
+      targetPort: http
+  selector:
+    app.kubernetes.io/instance: honcho-mcp
+    app.kubernetes.io/name: honcho-mcp

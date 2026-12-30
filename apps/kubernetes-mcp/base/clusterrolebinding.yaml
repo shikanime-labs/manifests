@@ -9,7 +9,7 @@ roleRef:
   kind: ClusterRole
 subjects:
   - name: kubernetes-mcp
-    namespace: shikanime
+    namespace: shikanime-automata
     kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -22,5 +22,5 @@ roleRef:
   kind: ClusterRole
 subjects:
   - name: kubernetes-mcp
-    namespace: shikanime
+    namespace: shikanime-automata
     kind: ServiceAccount

@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vaultwarden-uploads
+spec:
+  volumeName: pvc-143a5555-08cb-409d-9679-0d900a291535

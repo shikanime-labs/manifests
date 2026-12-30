@@ -67,7 +67,7 @@ a2a_agents:
       - build-x86
       - k8s-node
 agent:
-  reasoning_effort: max
+  reasoning_effort: medium
 auxiliary:
   vision:
     model: shikanime/flash-auto
@@ -106,6 +106,10 @@ bot_peers:
 browser:
   executable_path: /bin/brave
   headed: true
+compression:
+  threshold_tokens: 100000
+cron:
+  max_parallel_jobs: 2
 curator:
   consolidate: true
   prune_builtins: true
@@ -114,6 +118,10 @@ dashboard:
     self_hosted:
       client_id: hermes-agent
       issuer: https://accounts.i.shikanime.studio
+delegation:
+  compression_threshold_tokens: 60000
+  max_concurrent_children: 2
+  max_iterations: 30
 discord:
   approval_mentions: true
   missed_message_backfill:
@@ -126,11 +134,13 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
-  - model: z-ai/glm-latest
-    provider: shikanime
-  - model: mistralai/mistral-nano-latest
+  - model: shikanime/free-auto
     provider: shikanime
 kanban:
+  auto_decompose: false
+  auto_promote_children: false
+  max_in_progress: 3
+  max_in_progress_per_profile: 2
   orchestrator_profile: orchestrator
 matrix:
   allowed_rooms:
@@ -161,7 +171,7 @@ moa:
   presets:
     broad:
       aggregator:
-        model: z-ai/glm-latest
+        model: shikanime/pro-auto
         provider: shikanime
       enabled: true
       reference_models:
@@ -175,7 +185,7 @@ moa:
           provider: shikanime
     default:
       aggregator:
-        model: z-ai/glm-latest
+        model: shikanime/pro-auto
         provider: shikanime
       enabled: true
       fanout: user_turn
@@ -222,11 +232,11 @@ platforms:
       rate_limit: 120
       routes:
         github-issue:
-          coalesce:
-            key: issue.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issues
           filters:
@@ -244,19 +254,15 @@ platforms:
             Issue {action} by {sender.login} in {repository.full_name}.
 
             - Link: {issue.html_url}
-            - Title: {issue.title}
             - Author: {issue.user.login}
-            - Text: {issue.body}
 
             Usual request: triage it with `sks-triage`, without implementing it.
-          toolsets:
-            - kanban
         github-mention:
-          coalesce:
-            key: repository.full_name
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issue_comment
             - pull_request_review_comment
@@ -274,18 +280,15 @@ platforms:
             Comment {action} by {sender.login} in {repository.full_name}.
 
             - Link: {comment.html_url}
-            - Text: {comment.body}
 
             Usual request: do what the comment asks with `sks-triage`, and reply
             to it.
-          toolsets:
-            - kanban
         github-pr:
-          coalesce:
-            key: pull_request.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - pull_request
           filters:
@@ -311,21 +314,17 @@ platforms:
             Pull request {action} by {sender.login} in {repository.full_name}.
 
             - Link: {pull_request.html_url}
-            - Title: {pull_request.title}
             - Author: {pull_request.user.login}
             - Head: {pull_request.head.sha}
-            - Text: {pull_request.body}
 
             Usual request: review this head with `sks-review`, without pushing or
             merging.
-          toolsets:
-            - kanban
         github-pr-land:
-          coalesce:
-            key: pull_request.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - pull_request_review
           filters:
@@ -350,21 +349,17 @@ platforms:
             Review {review.state} by {sender.login} in {repository.full_name}.
 
             - Pull request: {pull_request.html_url}
-            - Title: {pull_request.title}
             - Head: {pull_request.head.sha}
             - Review: {review.html_url}
-            - Text: {review.body}
 
             Usual request: settle the review and land the pull request with
             `sks-land`.
-          toolsets:
-            - kanban
         github-project:
-          coalesce:
-            key: repository.full_name
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - projects_v2_item
           filters:
@@ -392,14 +387,12 @@ platforms:
             repository{name, owner{login}}). Land the PR if it is small and
             fastlane-eligible; anything bigger stays a reviewed PR. Never write to
             the project board.
-          toolsets:
-            - kanban
         github-refine:
-          coalesce:
-            key: issue.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issues
           filters:
@@ -418,23 +411,28 @@ platforms:
             {repository.full_name}.
 
             - Link: {issue.html_url}
-            - Title: {issue.title}
-            - Text: {issue.body}
 
-            Usual request: converge the solution with all assignees with
-            `sks-issue-refine`, before any development. Implementation needs an
+            Usual request: refine the issue to convergence with all assignees
+            with `sks-issue`, before any development. Implementation needs an
             explicit go-ahead.
-          toolsets:
-            - kanban
 plugins:
   enabled:
+    - advanced-delegation
     - disk-cleanup
+    - google
+    - google-meet
+    - hermes-mobile-app-connector
+    - hermes-security
     - honcho
     - kanban
+    - mcp-serve
+    - obsidian
     - platforms/a2a-platform
     - platforms/discord
     - platforms/email
     - platforms/matrix
+    - proof-finder
+    - rea
     - security-guidance
 privacy:
   redact_pii: true

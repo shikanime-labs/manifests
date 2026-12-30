@@ -7,7 +7,9 @@ spec:
   dnsNames:
     - jellyfin
     - jellyfin.shikanime
+    - jellyfin.shikanime-media
     - jellyfin.shikanime.svc.cluster.local
+    - jellyfin.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer

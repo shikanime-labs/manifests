@@ -80,7 +80,7 @@ The image carries no gfx1103 (Radeon 780M) kernels, so
 ## Envoy AI Gateway
 
 `base/` carries the Envoy AI Gateway objects. `Backend llama-cpp` points
-at the router Service (`llama-cpp.shikanime.svc.cluster.local:9931`).
+at the router Service (`llama-cpp.shikanime-automata.svc.cluster.local:9931`).
 `AIGatewayRoute default` maps each route key to that backend at
 `priority: 0` and fails over to `nous` / `openrouter`; route timeouts are
 `0s` on the AIGatewayRoute and `600s` on the HTTPRoutes (long
