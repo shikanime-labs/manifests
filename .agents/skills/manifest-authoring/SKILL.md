@@ -4,7 +4,7 @@ description: >-
   Use when authoring or editing Kubernetes manifests in a shikanime repo:
   one-kind-per-file naming, sorted resources lists, base/overlays shape, labels,
   pod-port probes, YAGNI on new abstractions.
-version: 0.2.0
+version: 0.3.0
 author: Hermes Agent
 license: Apache-2.0
 metadata:
@@ -18,9 +18,10 @@ metadata:
       - shikanime-labs
       - manifests-repo
     related_skills:
+      - manifests-change
       - overlay-authoring
-      - sops-secrets-authoring
-      - vpa-memory-floor-audit
+      - secrets-authoring
+      - resource-authoring
       - workload-migration
 platforms:
   - linux
@@ -41,21 +42,19 @@ deep dives live in `references/` behind explicit load pointers.
 - Adding or editing a workload, Service, route, PVC, VPA, netpol,
   HelmRelease, namespace, or kustomization in `shikanime-labs/manifests`.
 - Deciding where a new resource lives: `apps/`, `clusters/`,
-  `infrastructure/`, `configs/`, or `bootstraps/`.
+  `infrastructure/` or `configs/`.
 - Choosing between a base file, an overlay patch, a component, or a new
   tree.
 - Verifying a tree builds before shipping.
 
-Don't use for: editing the Nix that *generates* manifests — that is
-`sks-edit-nix`. Don't use for sops-encrypted secret files — that is
-`sops-secrets-authoring`. Don't use for commit style — that is
-`sks-commit`.
+Don't use for sops-encrypted secret files — that is
+`secrets-authoring`. Don't use for commit style — that is
+`sks-commit`. New here? Start with `manifests-change`.
 
 ## Load Pointers
 
 - Read `references/repo-map.md` when deciding which tree a resource
-  belongs to, or when touching `infrastructure/`, `configs/`, or
-  `bootstraps/`.
+  belongs to, or when touching `infrastructure/` or `configs/`.
 - Read `references/app-shapes.md` when creating a new app tree or
   matching an existing app's base layout, or when writing a base
   `kustomization.yaml`.
@@ -74,9 +73,17 @@ Don't use for: editing the Nix that *generates* manifests — that is
   `helmrepo.yaml`, `vmrule.yaml`, …). The inference apps are the one
   documented exception (several Envoy AI Gateway CRDs describe one
   model endpoint).
-- `kustomization.yaml` `resources:` lists are written sorted. Never
-  hand-edit generated kustomization YAML to fix sorting — fix the
-  generating source and re-render.
+- `kustomization.yaml` `resources:` lists and Flux `dependsOn` lists are
+  written sorted. Several resources of one kind are separate documents in
+  one file. References between objects go by name: name every port, and
+  refer to the name.
+- Do not restate what the cluster adds to every pod. Security defaults and
+  the size of an unset `emptyDir` come from
+  `configs/default/base/mutatingadmissionpolicy.yaml`. An app that needs
+  another value sets it itself, and its name goes in the matching check of
+  `configs/gatekeeper/base/constraints.yaml`.
+- Use a Deployment unless the app needs its own volume. A pod that must not
+  run twice gets `replicas: 1` and `strategy: Recreate`.
 - Base is flavor-agnostic: transforms every cluster shares go in base;
   per-cluster or per-flavor deltas go in the overlay that owns that
   flavor.
@@ -110,8 +117,7 @@ Don't use for: editing the Nix that *generates* manifests — that is
   `discord-webhook/.enc.env`), wired into Flux `secretGenerator` entries
   by the cluster overlay. Decrypted outputs are derived by stripping
   `.enc.` — never commit them; change the encrypted source instead.
-  The decrypt-edit-encrypt and recipient mechanics are owned by
-  `sks-edit-sops-secrets`.
+  How to edit them: `secrets-authoring`.
 
 ## Don't Add (YAGNI)
 
@@ -132,9 +138,9 @@ Don't use for: editing the Nix that *generates* manifests — that is
 - Kustomize v5 patch semantics (single-doc JSON6902 patch files,
   add-as-replace, list-append behavior, strategic-merge vs JSON6902
   routing, VCT list replacement) and Flux reconcile mechanics:
-  `sks-edit-kubernetes-manifests`.
+  `sks-edit` `references/kubernetes-manifests.md`.
 - sops envelope mechanics (decrypt-edit-encrypt, recipients, store
-  formats): `sks-edit-sops-secrets`.
+  formats): `sks-edit` `references/sops-secrets.md`.
 
 ## Verification
 
@@ -156,7 +162,7 @@ grep -A3 'livenessProbe\|readinessProbe' apps/<app>/base/sts.yaml
 grep -E 'op: (add|replace)' apps/<app>/overlays/*-tailnet/*.yaml
 
 # staged diff is only the yaml you intended
-jj diff --git | grep -E '^diff --git a/.*\.yaml'
+git diff --stat origin/main
 ```
 
 ## Pitfalls
@@ -166,9 +172,9 @@ jj diff --git | grep -E '^diff --git a/.*\.yaml'
   while silently dropping fields in the composed tree.
 - **VCT list entries are replaced, not merged.** An overlay patch must
   restate the whole entry; a partial patch drops fields silently.
-- **A live object with no manifest in this repo is drift.** Delete it;
-  never build on it. Flux reverts a live `kubectl patch` at the next
-  reconcile (suspend the Kustomization only for interim relief).
+- **A live object with no manifest in this repo is drift.** Never build
+  on it, and ask before deleting it. Flux reverts a live `kubectl patch` at
+  the next reconcile (suspend the Kustomization only for interim relief).
 - **One overlay building is not the composited tree building.** Verify
   the build entrypoint
   (`clusters/<cluster>/overlays/<overlay>/kustomization.yaml`) when the
@@ -180,9 +186,8 @@ jj diff --git | grep -E '^diff --git a/.*\.yaml'
   title, no conventional prefix, `Signed-off-by:` +
   `Co-authored-by: Automata` trailers, `gitlint` CC1 enforces
   `Signed-off-by`.
-- `sks-dev` — worktree / branch / push / landing; `nix fmt` caveat for the
-  repo's markdown wrapping, and `kustomize build` as the verification gate.
-- `sops-secrets-authoring` — edit the `*.enc.*` secret files this
+- `sks-dev` — worktree, branch, push and landing.
+- `secrets-authoring` — edit the `*.enc.*` secret files this
   manifest references.
 - `sks-review` — reviewer lens that enforces YAGNI and the repo
   conventions on the PR.

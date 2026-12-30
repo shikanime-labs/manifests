@@ -1,17 +1,30 @@
 ---
 name: longhorn-recovery
 description: Use when any Longhorn volume or node storage fails on the fleet.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, longhorn, xfs, storage, recovery, nishir]
-    related_skills: [k8s-node-offline-diagnosis, k8s-volume-expansion]
+    related_skills: [storage-authoring, partition-zombie-recovery, nishir-nfs-recovery]
 ---
 
 # Longhorn Recovery
+
+## Before you touch anything
+
+1. Say which volume, which node and what still works. A read is always safe.
+2. When a pod says that a volume has no filesystem, or offers to format it,
+   scale its app to 0 at once. The storage driver may format what it can't
+   read.
+3. Never delete a replica, an engine or a volume that may be the last good
+   copy. Count the copies first:
+   `kubectl -n longhorn-system get replicas.longhorn.io | grep <volume>`.
+4. Copy the data before a repair whenever a read still works.
+5. Ask before `xfs_repair -L`, before deleting any Longhorn object, and before
+   rebooting a node.
 
 Three distinct failure modes share this skill. Triage first — the recovery
 levers differ and the wrong one destroys access or the API server.
@@ -30,7 +43,7 @@ levers differ and the wrong one destroys access or the API server.
 
 Decision rule: the failure is per-volume (mount refusal) → XFS recovery;
 node-wide (scheduling block) → disk-fence reboot. A bare `exit status 32` with
-a healthy share-manager pod is NOT XFS — see Gotchas before escalating.
+a healthy share-manager pod is NOT XFS — see Pitfalls before escalating.
 
 ## Procedure
 
@@ -50,6 +63,10 @@ a healthy share-manager pod is NOT XFS — see Gotchas before escalating.
 - `Scheduled=False` / `tags not fulfilled` after repair is a storage-topology
   gap (missing disk tag, e.g. `nearline`) — fix the tag in GitOps, never drop
   replica count to hide it.
+- A strict-local volume that refuses to detach with `replica should be 1 for
+  strict-local volume` has an empty extra replica. Set `replicaAutoBalance:
+  disabled` on the volume. Delete only the replica object that has no node, no
+  disk and no `healthyAt`.
 - `kubectl delete node` on a fenced node drops its Longhorn membership —
   reboot instead, and never loop reboots on a disk that stays fenced.
 - ENOSPC on a PVC: expand the claim (`allowVolumeExpansion`), verify

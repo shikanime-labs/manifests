@@ -1,7 +1,7 @@
 ---
 name: flux-ks-recovery
 description: Use when a Flux Kustomization or HelmRelease stops rolling out, or a reconcile or health check fails in this fleet.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
@@ -61,6 +61,8 @@ before re-debugging the fix.
 | `fatal ... errors loading the configuration` | bad config, still on old revision | fix config |
 | `fatal ... startup checks` + LDAP/SMTP/DNS timeouts | config PARSED; egress/DNS broken | test DNS/egress from a probe pod; check CoreDNS `forward` per-node resolvers |
 | `dependency not up to date` forever | a `dependsOn` dependency has `suspend: true` | unsuspend or restructure; a suspended KS never advances `lastAppliedRevision` |
+| HelmRelease `stalled`, no more retries | it used up its upgrade tries | fix the values, then `flux reconcile helmrelease <name> -n flux-system --reset` |
+| dry-run `Invalid` on a StorageClass | its parameters can't change | `storage-authoring`, Change a storage class |
 | dry-run `Invalid` on an STS VCT/immutable field | git drifts from live (VCT size, storage class) | see `workload-migration`; never revert git to match live |
 
 ## Pitfalls
@@ -76,9 +78,9 @@ before re-debugging the fix.
   new revision has NOT been attempted yet — do not debug its content until
   Flux actually tries it.
 - Parallel actors mutate live state between your reads. Before
-  implementing: `jj git fetch`, re-read the exact file at `main@origin`, and
-  `gh pr list` for racing branches — a sibling unit may have landed the same
-  fix (or shifted the VCT you just measured).
+  implementing: `git fetch origin`, re-read the exact file at `origin/main`,
+  and list the open PRs for racing branches — a sibling unit may have landed
+  the same fix (or shifted the VCT you just measured).
 - In-cluster Service URLs in CRs (VLAgent remoteWrite, vmalert datasources):
   verify the Service port from `kubectl get svc` before writing the URL —
   kustomize build and server dry-run prove shape only, never connectivity.

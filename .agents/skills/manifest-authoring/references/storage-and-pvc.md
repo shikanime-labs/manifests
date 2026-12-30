@@ -6,17 +6,17 @@ when adding or patching a PVC, a VCT, or a storage-class reference.
 ## Class And Sizing Rules
 
 PVCs and volumeClaimTemplates carry their `storageClassName` directly
-in base — overlays never patch the class. Observed (metatube `sts.yaml`
+in base — overlays never patch the class. Observed (maintainerr `sts.yaml`
 volumeClaimTemplates):
 
 ```yaml
 volumeClaimTemplates:
   - metadata:
-      name: data
+      name: config
     spec:
       resources:
         requests:
-          storage: 512Mi
+          storage: 1Gi
       storageClassName: longhorn-standard
       volumeMode: Filesystem
       accessModes:
@@ -26,6 +26,9 @@ volumeClaimTemplates:
 Sizes grow to the next power of two above measured live usage, never
 speculative multiples. Verify with `df`/`du` in-cluster before sizing an
 expansion.
+
+Which class to use, and how to grow or move a live volume:
+`storage-authoring`.
 
 ## Patch Semantics
 

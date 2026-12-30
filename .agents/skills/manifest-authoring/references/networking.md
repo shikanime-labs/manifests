@@ -5,14 +5,13 @@ file when touching HTTPRoutes, tailnet hostnames, or netpols.
 
 ## Routes And The Tailnet Overlay
 
-Ingress is an `HTTPRoute` in `apps/<app>/base/` whose `parentRefs` the
-overlay patches. The tailnet overlay adds the per-hostname route and
-the `GatewayClass`/`EnvoyProxy`/`Gateway` infrastructure lives in the
-tailnet overlay tree, not in the app base. Observed pattern: an app base
-carries `httproute.yaml`; the `nishir-tailnet` overlay patches
-`parentRefs` and adds hostnames.
+Ingress is an `HTTPRoute` in `apps/<app>/base/`, without hostname or
+parent. The `nishir` overlay adds both. Most web apps attach to the shared
+`nishir` gateway and need nothing more. Which gateway to use, sign-in,
+timeouts and rules between namespaces: `exposure-authoring`.
 
-Tailnet overlays append hostnames with a JSON6902 `op: add` on
+An app with its own gateway can also have a tailnet hostname. Tailnet
+overlays append hostnames with a JSON6902 `op: add` on
 `/spec/hostnames/-` with a scalar `value:`. Never pass a list value
 (that appends a nested list) and never use `op: replace` on
 `/spec/hostnames` in tailnet overlays.
@@ -25,9 +24,9 @@ Hostname split is strict: `overlays/<cluster>/` carries
 ## NetworkPolicy Placement
 
 Base keeps only transport-agnostic rules — typically a default-deny
-ingress unless an intra-app flow exists. Observed
-(configs/default/base/netpol.yaml): a default-deny that allows only
-the `envoy-gateway-system` namespace.
+ingress unless an intra-app flow exists. Each `shikanime-*` namespace
+already refuses everything except the gateways, in
+`configs/default/overlays/nishir/netpol.yaml`:
 
 ```yaml
 spec:
