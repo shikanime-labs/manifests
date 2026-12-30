@@ -16,6 +16,8 @@ metadata:
 
 # Databases
 
+For a lost or damaged database, stop and load `database-recovery`.
+
 Each app has its own database, in its own app directory. Copy an existing one.
 Never write one from memory.
 

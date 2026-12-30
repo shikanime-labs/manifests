@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, longhorn, xfs, storage, recovery, nishir]
-    related_skills: [storage-authoring, partition-zombie-recovery, nishir-nfs-recovery]
+    related_skills: [storage-authoring, partition-zombie-recovery, nishir-nfs-recovery, disaster-recovery]
 ---
 
 # Longhorn Recovery
@@ -26,7 +26,7 @@ metadata:
 5. Ask before `xfs_repair -L`, before deleting any Longhorn object, and before
    rebooting a node.
 
-Three distinct failure modes share this skill. Triage first — the recovery
+Four distinct failure modes share this skill. Triage first — the recovery
 levers differ and the wrong one destroys access or the API server.
 
 ## Triage
@@ -36,10 +36,12 @@ levers differ and the wrong one destroys access or the API server.
 | Pod `ContainerCreating`, mount exit 32 | dirty XFS log   |
 | + share-manager pod crash-looping     | dirty XFS (RWX) |
 | Node `NotReady` / `SCHEDULABLE=False` | disk fence      |
+| Volume gone, or its data is wrong     | restore         |
 
 - dirty XFS log → `references/xfs-recovery.md`
 - dirty XFS (RWX) → `references/rwx-xfs-recovery.md`
 - disk fence → `references/disk-unschedulable-reboot.md`
+- restore → `references/restore-from-backup.md`
 
 Decision rule: the failure is per-volume (mount refusal) → XFS recovery;
 node-wide (scheduling block) → disk-fence reboot. A bare `exit status 32` with
