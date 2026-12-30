@@ -1,14 +1,14 @@
 ---
 name: workload-migration
 description: Use when renaming, migrating, or replacing a workload (Deployment or StatefulSet) in this repo.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubernetes, statefulset, deployment, flux, migration, nishir]
-    related_skills: [flux-ks-recovery, overlay-authoring]
+    related_skills: [manifest-change, flux-ks-recovery, storage-changes, overlay-authoring]
 ---
 
 # Workload Migration
@@ -33,6 +33,31 @@ A rename/migration touches ALL of these — grep each, in the repo and out:
 5. External refs: `clusters/` ks entries, other apps' netpols/env, and
    fleet repos (machines) pointing at the old name.
 6. AGENTS.md nested-example lists if the app appears in one.
+
+## Change the kind without running twice
+
+Flux creates the new object before it removes the old one, so both run at the
+same time. For an app that must run once, ask first, then:
+
+```bash
+flux suspend kustomization apps-<app>      # not kubectl patch: it is undone
+# merge the PR, wait until the Git source shows the new commit
+kubectl -n <namespace> scale statefulset/<app> --replicas=0
+kubectl -n <namespace> wait --for=delete pod -l app.kubernetes.io/name=<app>
+flux resume kustomization apps-<app>
+```
+
+- A suspended Kustomization blocks everything that depends on it. Resume it
+  the same day.
+- Before merging a change of `ks.yaml`, check that `flux-system` itself is
+  not suspended. The change would be applied by halves.
+- To move an object from one Kustomization to another, first set
+  `kustomize.toolkit.fluxcd.io/prune: disabled` on it, or the old one deletes
+  it.
+- To another namespace: move the volume per `storage-changes`, update every
+  caller's address, network policies and certificate names, and create the
+  same Secrets in the new namespace. Remove an own gateway before the new one
+  starts, because its Service has a fixed name.
 
 ## Live-cluster side
 
@@ -76,11 +101,10 @@ re-measure on production.
 
 ## Pitfalls
 
-- Rename files with plain `mv` in a jj workspace — no `.git`, `git mv`
-  fatals.
 - Netpol is enforced cross-app: renamed pods lose peer grants that select on
   old labels even though nothing else "references" them.
-- Parallel actors land fixes on main mid-migration — `jj git fetch` +
-  re-read at `main@origin` + `gh pr list` before opening the PR.
+- Parallel actors land fixes on main mid-migration — `git fetch origin`,
+  re-read the files at `origin/main` and list the open PRs before opening
+  yours.
 - For HelmRelease/operator-owned workloads, `kustomize build` proves only
   the HR patch; verify at the helm layer (`helm template` coalesced values).

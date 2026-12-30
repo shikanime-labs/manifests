@@ -1,9 +1,8 @@
 # Repo Map
 
-The repo separates concerns into five top-level trees plus a sixth
-bootstrap tree. Read this file when deciding which tree a new resource
-belongs to, or when touching `infrastructure/`, `configs/`, or
-`bootstraps/`.
+The repo separates concerns into four top-level trees. Read this file when
+deciding which tree a new resource belongs to, or when touching
+`infrastructure/` or `configs/`.
 
 ## Trees
 
@@ -21,7 +20,7 @@ belongs to, or when touching `infrastructure/`, `configs/`, or
 | `infrastructure/<operator>/`  | Per-operator platform deployments, mostly Flux `HelmRelease` + `helmrepo.yaml`; some carry base `ns.yaml`, `vpa.yaml`, and a `components/monitoring/` block. |
 | `configs/<area>/`             | Global, operator-dependent config NOT tied to a single app (storage classes, issuers, mutations, machine templates). |
 | `configs/default/`            | Kubernetes-native resources: namespaces, shared PVCs, default policies. `base/` is shared by every cluster, `overlays/<cluster>/` is specific to one. |
-| `bootstraps/<cluster>/`       | Out-of-band controller/operator installation (Flux `HelmChart` resources). The Kustomize overlays assume these already exist. |
+| `alchemy.run.ts`              | Cloud resources outside the clusters, such as buckets. Deployed by hand. |
 
 ## Placement Rules
 
@@ -41,8 +40,8 @@ cases:
   envoy) → `infrastructure/<operator>/`.
 - **Global config not app-tied** (storage class, recurring jobs,
   issuers, machine templates) → `configs/<area>/`.
-- **Bootstrap controller install** (the operator the overlays assume
-  exists) → `bootstraps/<cluster>/`.
+- **Cloud resource** (bucket, DNS zone setting) → `alchemy.run.ts`, the
+  only Alchemy file. Merging does not deploy it: the maintainer does.
 
 ## Infrastructure Operators
 
@@ -55,7 +54,7 @@ trees: `cert-manager`, `longhorn`, `gatekeeper`, `envoy-gateway`,
 
 A multi-chart operator merges its charts into one multi-doc `hr.yaml`
 and deploys into a matching `<operator>-system` namespace via
-`targetNamespace` (e.g. `infrastructure/envoy/` →
+`targetNamespace` (e.g. `infrastructure/envoy-gateway/` →
 `envoy-gateway-system`).
 
 KubeVirt is the documented exception: it has no official Helm chart, so
@@ -72,13 +71,7 @@ Standard.
 
 `configs/<area>/` holds shared resources that are not tied to a single
 app: storage classes, issuers, mutations, machine templates, recurring
-jobs. Observed: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
-`node-feature-discovery`, `tailscale`. Structure mirrors the app shape:
+jobs. Observed: `cert-manager`, `cnpg`, `gatekeeper`, `longhorn`,
+`tailscale`, `victoria-metrics`. Structure mirrors the app shape:
 `base/` for shared resources, `overlays/<cluster>/` for cluster-specific
 patches.
-
-## Bootstraps
-
-`bootstraps/<cluster>/` holds `HelmChart` resources that install the
-controllers and operators the Kustomize overlays assume already exist.
-The overlays do not install these — they assume them.

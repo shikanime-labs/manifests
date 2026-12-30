@@ -1,14 +1,14 @@
 ---
 name: sops-secrets-authoring
 description: Use when adding, editing, or removing SOPS-encrypted secrets (*.enc.*) in this repo.
-version: 0.2.0
+version: 0.3.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [sops, age, secrets, encryption, nishir]
-    related_skills: [overlay-authoring, flux-ks-recovery]
+    related_skills: [manifest-change, overlay-authoring, flux-ks-recovery]
 ---
 
 # SOPS Secrets Authoring
@@ -23,7 +23,8 @@ failures live here.
 
 The generic decrypt-edit-encrypt flow, re-encryption guards, and
 store-format rules are owned by the catalog skill
-`sks-edit-sops-secrets` — load it before touching a `.enc.*` file.
+`sks-edit`, `references/sops-secrets.md` — load it before touching a
+`.enc.*` file.
 Repo-specific notes on top of it:
 
 - `.enc.env` files are **dotenv**, not YAML (the
@@ -35,15 +36,26 @@ Repo-specific notes on top of it:
   # "cannot unmarshal !!str ... into map[string]interface{}"
   ```
 
-- The repo has no `.sops.yaml` — creation rules come from the per-app
-  `encrypted_regex` in `flake.nix`. sops 3.13+ rejects bare `--age`
-  flags (`no matching creation rules found`), so re-encryption needs a
-  scratch rules file explicitly; `creation_rules.path_regex` matches
-  the INPUT path being encrypted, so a `/tmp` plaintext never matches a
-  repo path rule — use a throwaway rule `path_regex: ".*"` carrying the
-  file's real `encrypted_regex` and full recipient set. Only the
-  ciphertext installs. `age:` list entries must be bare recipient
-  strings; `{recipient: ...}` maps fail (`expected string in list`).
+- The repo has no `.sops.yaml` — the dev shell writes the rules of
+  `flake.nix` to a file and sets `SOPS_CONFIG` to it. Run `sops` inside
+  `nix develop` or direnv, and it finds the right rule by path. When it
+  prints `no matching creation rules found`, you are outside the shell, or
+  the path matches no rule.
+
+- A file in a format that sops does not know (XML, TOML, PEM) is encrypted
+  whole and named `<name>.<ext>.enc.json`. Map it back in
+  `secretGenerator`: `<name>.<ext>=<dir>/<name>.<ext>.enc.json`.
+
+- To change one value and leave the layout alone, use
+  `sops set <file> '["<key>"]' '"<value>"'`.
+
+- To encrypt text that is not at its final path, sops 3.13+ needs a scratch
+  rules file: it rejects bare `--age` flags, and
+  `creation_rules.path_regex` matches the INPUT path being encrypted, so a
+  `/tmp` plaintext never matches a repo path rule — use a throwaway rule
+  `path_regex: ".*"` carrying the file's real `encrypted_regex` and full
+  recipient set. Only the ciphertext installs. `age:` list entries must
+  be bare recipient strings; `{recipient: ...}` maps fail (`expected string in list`).
 
 - Encrypt capturing STDOUT programmatically. Never `>` redirect into
   the target — a failed sops run truncates it to zero bytes
@@ -84,10 +96,12 @@ with its own recipients.
   config), and any CR field pointing at the generated Secret's key.
 - Never commit decrypted output; never print a whole decrypted file
   (line ranges and grep counts only).
-- **`nix fmt` corrupts `.enc.yaml`** — treefmt reformats it as ordinary
-  YAML and breaks the sops MAC (`MAC mismatch` on decrypt). Scope
-  `nix fmt` to changed dirs and keep encrypted files out; if hit,
-  restore the staged pre-format copy and re-verify decrypt.
+- **`nix fmt` may re-indent `.enc.yaml`.** The file stays readable: the
+  formatter changes the layout, never the order of keys. Never sort the keys
+  of an encrypted file by hand or with a tool: that breaks the MAC, and
+  Flux can't read the file any more. After formatting, check that each
+  changed file still decrypts, and throw the output away:
+  `sops -d <file> >/dev/null && echo ok`.
 - `nix eval` / flake builds read the GIT tree — stage edited files
   before any eval assertion.
 - Encrypting rewrites every value (fresh nonce/MAC): a one-block

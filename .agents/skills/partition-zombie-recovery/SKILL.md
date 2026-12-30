@@ -1,7 +1,7 @@
 ---
 name: partition-zombie-recovery
-description: Recover pods and Longhorn shares wedged by a node partition.
-version: 0.2.0
+description: Use when pods or Longhorn shares stay stuck after a node was cut off from the network.
+version: 0.2.1
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]

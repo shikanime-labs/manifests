@@ -24,8 +24,9 @@ like `env/-`, keyed lists without merge keys, and hostname appends.
 The generic patch semantics — JSON6902 patch files are single ops-list
 docs, `add` on an existing member acts as replace (RFC 6902), list
 `add` appends, VCT list entries are replaced not merged — are owned by
-the catalog skill `sks-edit-kubernetes-manifests`; load it before
-writing non-trivial patches. The repo-specific consequences:
+the catalog skill `sks-edit`,
+`references/kubernetes-manifests.md`; load it before writing non-trivial
+patches. The repo-specific consequences:
 
 - Tailnet overlays append hostnames with a JSON6902 `op: add` on
   `/spec/hostnames/-` with a scalar `value:`. Never pass a list value

@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kubevirt, flux, health-check, virtualmachine, nishir]
-    related_skills: [comin-fleet-deploy]
+    related_skills: [flux-ks-recovery]
 ---
 
 # KubeVirt RestartRequired Stalls Flux Health

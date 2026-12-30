@@ -1,14 +1,14 @@
 ---
 name: overlay-authoring
 description: Use when authoring or editing kustomization overlays, apps, or components in this repo.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [kustomize, kubernetes, gitops, overlays, nishir]
-    related_skills: [flux-ks-recovery, workload-migration]
+    related_skills: [manifest-change, flux-ks-recovery, workload-migration]
 ---
 
 # Overlay Authoring
@@ -46,9 +46,12 @@ Generic Kustomize v5 patch semantics — single-doc JSON6902 patch files,
 add-as-replace, strategic-merge vs JSON6902 routing, VCT list
 replacement (a partial patch silently drops fields and `kubectl
 kustomize` still exits 0), the probe-port component rule — are owned by
-the catalog skill `sks-edit-kubernetes-manifests`; load it before
-writing patches. Repo-specific additions:
+the catalog skill `sks-edit`, `references/kubernetes-manifests.md`; load it
+before writing patches. Repo-specific additions:
 
+- Keep the name suffix hash on generated Secrets and ConfigMaps: it restarts
+  the app when the content changes. When a custom resource must refer to one,
+  add a `namereference.yaml` for its field. Never switch the hash off.
 - Removing `disableNameSuffixHash` from a secretGenerator changes every
   rendered generated name — check nothing references the plain name.
 
@@ -70,6 +73,8 @@ writing patches. Repo-specific additions:
   terminal overlay the Flux path targets.
 
 ## Netpol placement
+
+Rules between namespaces: `exposure-authoring`.
 
 Base keeps transport-agnostic rules only (deny-all ingress unless an
 intra-app flow exists). Exposure rules are appended by inline JSON6902
@@ -93,8 +98,9 @@ entries in the overlay owning the exposure path:
 - PVC/PV sizes grow to the next power of two above measured live usage —
   verify with `df`/`du` in-cluster before sizing an expansion; never
   speculative multiples.
-- Storage class changes and PVC-to-VCT conversions are migrations:
-  `workload-migration`.
+- Storage class changes on a live claim and PVC-to-VCT conversions are
+  migrations: `workload-migration`. Changes to a class or a backup job:
+  `storage-changes`.
 
 ## New app recipe
 
@@ -108,8 +114,15 @@ Worked pattern (each new app follows it):
 3. Overlays per cluster flavor; tailnet flavors build on
    `resources: [- ../<cluster>]`.
 4. Wire the Flux KS (`clusters/<cluster>/overlays/<overlay>/ks.yaml`) with
-   health checks matching the REAL workload kind.
-5. Render battery before shipping: every touched overlay + the cluster
+   health checks matching the REAL workload kind, and a sorted `dependsOn`:
+   its own database, the apps it calls, and the operators whose objects it
+   uses.
+5. Choose the namespace by use: `shikanime-media`, `shikanime-automata`,
+   `shikanime-forge`, `shikanime-identity`, `shikanime-chat`. Do not add an
+   app to `shikanime`. When none fits, ask.
+6. Add the web address per `exposure-authoring`, the database per
+   `database-authoring`, the alerts per `monitoring-authoring`.
+7. Render battery before shipping: every touched overlay + the cluster
    aggregate + `skaffold` profiles (`nishir-tailnet`).
 
 ## No dangling files
@@ -122,11 +135,12 @@ unreferenced file is dead weight, and CI treefmt still formats it.
 
 ```bash
 # fleet sweep: every kustomization renders
-find apps infrastructure configs clusters -name kustomization.yaml | \
-  while read -r k; do kustomize build "$(dirname "$k")" >/dev/null || \
-  echo "FAIL $(dirname "$k")"; done
-# scoped format — NEVER a whole-tree `nix fmt` (~64 unrelated files dirty)
-nix fmt apps/<app>
+find apps infrastructure configs clusters -name kustomization.yaml \
+  -not -path '*/components/*' | while read -r k; do
+    kustomize build "$(dirname "$k")" >/dev/null || echo "FAIL $k"
+  done
+# the tree is format-clean: a run changes only your files
+nix fmt
 git status --short   # restore anything outside your change-set
 ```
 

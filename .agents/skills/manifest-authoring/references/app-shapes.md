@@ -35,25 +35,22 @@ Exact layouts observed in the repo:
   forgejo): one of `httproute.yaml` or `httproutes.yaml`, optional
   `netpol.yaml`, workload (`sts.yaml` or `deploy.yaml`), `svc.yaml`,
   `vpa.yaml`, optionally `tcproute.yaml` / `udproute.yaml` / `pvc.yaml`.
+- An app with a database: its base names no database. The connection is in
+  `components/postgres` or `components/valkey`, and the database is its own
+  app, `apps/<app>-postgres`. See `database-authoring`.
+- A GPU app: the claim and the priority class are in `components/gpu`.
 - qbittorrent base: `httproute.yaml`, `netpol.yaml`, `pvc.yaml`,
   `svc.yaml`, `vpa.yaml`.
 - blackbox base: `blackbox-config` dir, `deploy.yaml`, `netpol.yaml`,
   `svc.yaml`, `vmprobe.yaml`, `vmrule.yaml`, `vpa.yaml` (probing app, so
   it carries a VMRule + VMProbe, not an HTTPRoute).
-- inference / llama-cpp-rpc-head / llama-cpp base:
-  `aiservicebackend.yaml`, `backend.yaml`, optional
-  `backendsecuritypolicy.yaml`, `httproute.yaml`, optional
-  `httproutefilter.yaml`, optional `llama-cpp-models-preset` (a
-  ConfigMap-style preset, not a workload kind), workload (`sts.yaml` or
-  `deploy.yaml`), `svc.yaml`, optional
-  `vmrule.yaml` + `vmservicescrape.yaml` (the head node ships
-  monitoring; the worker does not).
+- inference base: `aigatewayroute.yaml`, `backend.yaml`,
+  `aiservicebackend.yaml` and the policies, without a workload. See
+  `inference-gateway`.
+- llama-cpp, gufo, whisper-cpp: the workload in base, and the gateway's
+  `backend.yaml` and `aiservicebackend.yaml` in `components/inference`.
 
-The inference apps are the one place the "one workload kind per file"
-norm bends: Envoy AI Gateway apps carry several CRDs in base
-(`AIServiceBackend`, `Backend`, `HTTPRoute`, `HTTPRouteFilter`,
-`BackendSecurityPolicy`) because those CRDs together describe one
-logical model endpoint. When in doubt, follow the existing app in the
+When in doubt, follow the existing app in the
 same class rather than invent a new split.
 
 ## File Naming
@@ -69,19 +66,19 @@ name: `sts.yaml`, `deploy.yaml`, `svc.yaml`, `httproute.yaml`,
 
 A base kustomization lists its `resources:` sorted alphabetically,
 optionally carries an `images:` block for tag rewrites, and is otherwise
-minimal. Observed (metatube base, configs/default/base):
+minimal. Observed (metatube base):
 
 ```yaml
 resources:
+  - deploy.yaml
   - httproute.yaml
   - netpol.yaml
-  - sts.yaml
   - svc.yaml
   - vpa.yaml
 images:
   - name: metatube
     newName: ghcr.io/metatube-community/metatube-server
-    newTag: 1.4.0@sha256:04d58879b76624e180cfdb24cde042b657189eabd3bd4cba851f1d56f7a5be82
+    newTag: <version>@sha256:<digest>
 ```
 
 Write `resources:` in sorted order. Do not write unsorted and promise to
