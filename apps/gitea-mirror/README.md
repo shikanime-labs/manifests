@@ -1,7 +1,7 @@
 # gitea-mirror
 
 Auto-mirror of GitHub orgs/repos into Forgejo: a single-replica StatefulSet
-polling `GITEA_URL` (forgejo.shikanime-vcs.svc.cluster.local) into the
+polling `GITEA_URL` (forgejo.shikanime-forge.svc.cluster.local) into the
 `infinity-blackmirror` organization, with `AUTO_MIRROR_REPOS`,
 `MIRROR_ISSUES`/`LABELS`/`MILESTONES`/`PULL_REQUESTS`/`RELEASES`/`WIKI` and
 friends enabled. Serves a small web UI on :80 (pod port 4321) and stores state

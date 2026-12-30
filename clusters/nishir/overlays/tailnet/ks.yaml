@@ -198,7 +198,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: forgejo
-      namespace: shikanime-vcs
+      namespace: shikanime-forge
   interval: 10m
   path: ./apps/forgejo/overlays/nishir-tailnet
   prune: true
@@ -225,7 +225,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: gitea-mirror
-      namespace: shikanime-vcs
+      namespace: shikanime-forge
   interval: 10m
   path: ./apps/gitea-mirror/overlays/nishir-tailnet
   prune: true

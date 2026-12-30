@@ -17,10 +17,10 @@ spec:
           secret:
             name: forgejo-tls
             key: ca.crt
-        serverName: forgejo.shikanime-vcs.svc.cluster.local
+        serverName: forgejo.shikanime-forge.svc.cluster.local
   namespaceSelector:
     matchNames:
-      - shikanime-vcs
+      - shikanime-forge
   selector:
     matchLabels:
       app.kubernetes.io/instance: forgejo

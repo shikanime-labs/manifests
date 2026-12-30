@@ -27,14 +27,14 @@ secretGenerator:
     envs:
       - discord-webhook/.enc.env
   - name: discord-webhook
+    namespace: shikanime-forge
+    envs:
+      - discord-webhook/.enc.env
+  - name: discord-webhook
     namespace: shikanime-identity
     envs:
       - discord-webhook/.enc.env
   - name: discord-webhook
     namespace: shikanime-media
-    envs:
-      - discord-webhook/.enc.env
-  - name: discord-webhook
-    namespace: shikanime-vcs
     envs:
       - discord-webhook/.enc.env
