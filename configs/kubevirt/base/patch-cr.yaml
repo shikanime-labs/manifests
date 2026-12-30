@@ -8,3 +8,41 @@ spec:
     developerConfiguration:
       featureGates:
         - EnableVirtioFsConfigVolumes
+  customizeComponents:
+    patches:
+      - type: strategic
+        resourceType: Deployment
+        resourceName: virt-api
+        patch: |-
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: virt-api
+                    resources:
+                      requests:
+                        memory: 320Mi
+      - type: strategic
+        resourceType: Deployment
+        resourceName: virt-exportproxy
+        patch: |-
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: exportproxy
+                    resources:
+                      requests:
+                        memory: 64Mi
+      - type: strategic
+        resourceType: DaemonSet
+        resourceName: virt-handler
+        patch: |-
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: virt-handler
+                    resources:
+                      requests:
+                        memory: 192Mi

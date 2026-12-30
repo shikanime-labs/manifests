@@ -15,7 +15,7 @@ spec:
     containerPolicies:
       - containerName: kube-state-metrics
         minAllowed:
-          memory: 256Mi
+          memory: 896Mi
         maxAllowed:
           cpu: 400m
           memory: 2Gi
