@@ -46,8 +46,16 @@ Repo-specific notes on top of it:
   whole and named `<name>.<ext>.enc.json`. Map it back in
   `secretGenerator`: `<name>.<ext>=<dir>/<name>.<ext>.enc.json`.
 
-- To change one value and leave the layout alone, use
-  `sops set <file> '["<key>"]' '"<value>"'`.
+- To change one value and leave the layout alone, pipe it to `sops`:
+
+  ```bash
+  jq -Rs . < /path/to/value | sops set --value-stdin <file> '["<key>"]'
+  ```
+
+  Never write the value on the command line. Other users of the computer, the
+  shell history and the transcript can keep it. Remove the last newline of the
+  value first if the app does not expect one, and delete the plain file
+  afterwards.
 
 - To encrypt text that is not at its final path, sops 3.13+ needs a scratch
   rules file: it rejects bare `--age` flags, and
