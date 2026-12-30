@@ -1,3 +1,4 @@
+---
 apiVersion: fluxcd.controlplane.io/v1
 kind: ResourceSetInputProvider
 metadata:
@@ -7,6 +8,20 @@ metadata:
     fluxcd.controlplane.io/reconcileEvery: 5m
 spec:
   url: oci://ghcr.io/shikanime-studio/hakurei/hakurei-server
+  type: OCIArtifactTag
+  filter:
+    includeTag: ^latest$
+    limit: 1
+---
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSetInputProvider
+metadata:
+  name: hakurei-downloads
+  namespace: flux-system
+  annotations:
+    fluxcd.controlplane.io/reconcileEvery: 5m
+spec:
+  url: oci://ghcr.io/shikanime-studio/hakurei/hakurei-downloads
   type: OCIArtifactTag
   filter:
     includeTag: ^latest$

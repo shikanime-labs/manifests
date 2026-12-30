@@ -1,5 +1,7 @@
-# Writes the apps-hakurei Kustomization with the digest that the image's latest
-# tag has now, so every new build of the game's main branch is deployed.
+---
+# These write the apps-hakurei and apps-hakurei-downloads Kustomizations with the
+# digest that each image's latest tag has now, so every new build of the game's
+# main branch is deployed.
 apiVersion: fluxcd.controlplane.io/v1
 kind: ResourceSet
 metadata:
@@ -39,4 +41,45 @@ spec:
           namespace: flux-system
   inputsFrom:
     - name: hakurei
+      kind: ResourceSetInputProvider
+---
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: hakurei-downloads
+  namespace: flux-system
+spec:
+  resources:
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      metadata:
+        name: apps-hakurei-downloads
+        namespace: hakurei
+      spec:
+        dependsOn:
+          - name: apps-authelia
+            namespace: flux-system
+          # It makes the namespace inside the virtual cluster.
+          - name: apps-postgres-hakurei
+        healthChecks:
+          - apiVersion: apps/v1
+            kind: Deployment
+            name: hakurei-downloads
+            namespace: hakurei
+        images:
+          - name: ghcr.io/shikanime-studio/hakurei/hakurei-downloads
+            digest: << inputs.digest | quote >>
+        interval: 10m
+        kubeConfig:
+          secretRef:
+            name: hakurei-kubeconfig
+            key: config
+        path: ./apps/hakurei-downloads/overlays/nishir
+        prune: true
+        sourceRef:
+          name: flux-system
+          kind: GitRepository
+          namespace: flux-system
+  inputsFrom:
+    - name: hakurei-downloads
       kind: ResourceSetInputProvider

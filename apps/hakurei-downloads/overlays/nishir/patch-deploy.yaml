@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hakurei-downloads
+spec:
+  template:
+    spec:
+      containers:
+        - name: hakurei-downloads
+          env:
+            - name: HAKUREI_SERVER
+              value: https://hakurei.i.shikanime.studio
+            - name: SSO_ISSUER_URL
+              value: https://accounts.i.shikanime.studio

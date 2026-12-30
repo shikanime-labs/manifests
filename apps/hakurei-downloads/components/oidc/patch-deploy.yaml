@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hakurei-downloads
+spec:
+  template:
+    spec:
+      containers:
+        - name: hakurei-downloads
+          env:
+            - name: SSO_CLIENT_ID
+              value: hakurei
+            # With offline_access, players don't sign in again each time that
+            # their token ends.
+            - name: SSO_SCOPES
+              value: openid profile email offline_access

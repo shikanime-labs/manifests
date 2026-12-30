@@ -19,3 +19,17 @@ patches:
     target:
       name: hakurei
       kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei-downloads.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          namespace: shikanime
+          sectionName: https
+    target:
+      name: hakurei-downloads
+      kind: HTTPRoute

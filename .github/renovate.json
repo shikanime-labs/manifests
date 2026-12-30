@@ -67,9 +67,12 @@
       "matchPackageNames": ["/^dock\\.mau\\.dev\\/mautrix\\//"]
     },
     {
-      "description": "Flux deploys the current digest of hakurei's latest tag by itself (clusters/nishir/overlays/tailnet/resourceset.yaml).",
+      "description": "Flux deploys the current digest of hakurei's latest tags by itself (clusters/nishir/overlays/tailnet/resourceset.yaml).",
       "enabled": false,
-      "matchPackageNames": ["ghcr.io/shikanime-studio/hakurei/hakurei-server"]
+      "matchPackageNames": [
+        "ghcr.io/shikanime-studio/hakurei/hakurei-downloads",
+        "ghcr.io/shikanime-studio/hakurei/hakurei-server"
+      ]
     },
     {
       "allowedVersions": "!/_linux_/",

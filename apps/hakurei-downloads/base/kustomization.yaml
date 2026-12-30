@@ -1,0 +1,7 @@
+resources:
+  - deploy.yaml
+  - svc.yaml
+images:
+  - name: hakurei-downloads
+    newName: ghcr.io/shikanime-studio/hakurei/hakurei-downloads
+    newTag: latest

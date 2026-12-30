@@ -2,8 +2,9 @@
 
 [vCluster](https://www.vcluster.com) for the Hakurei game: a Kubernetes API of
 its own that runs its pods on nishir's nodes, all in nishir's `hakurei` namespace.
-It holds [hakurei](../hakurei), [hakurei-flagd](../hakurei-flagd),
-[hakurei-postgres](../hakurei-postgres) and their own CloudNativePG operator.
+It holds [hakurei](../hakurei), [hakurei-downloads](../hakurei-downloads),
+[hakurei-flagd](../hakurei-flagd), [hakurei-postgres](../hakurei-postgres) and
+their own CloudNativePG operator.
 
 It uses the open source image, `vcluster-oss`. The chart's default image and
 custom resource syncing need a license, which is why the operator runs inside
@@ -11,20 +12,21 @@ instead of sharing nishir's.
 
 ## How Flux deploys into it
 
-vCluster writes a kubeconfig to the `hakurei-kubeconfig` Secret in the `hakurei`
-namespace. The `cloudnative-pg` HelmRelease and the `apps-postgres-hakurei`,
-`apps-hakurei-flagd` and `apps-hakurei` Kustomizations are in that namespace
-because Flux reads a kubeconfig only from its own namespace. Don't export the
-Secret to `flux-system`: vCluster would then need the right to read everything
-there, including the SOPS key.
+vCluster writes a kubeconfig to the `hakurei-kubeconfig` Secret in the
+`hakurei` namespace. The `cloudnative-pg` HelmRelease and the
+`apps-postgres-hakurei`, `apps-hakurei-flagd`, `apps-hakurei` and
+`apps-hakurei-downloads` Kustomizations are in that namespace because Flux
+reads a kubeconfig only from its own namespace. Don't export the Secret to
+`flux-system`: vCluster would then need the right to read everything there,
+including the SOPS key.
 
 ## What stays outside
 
-The HTTPRoute and network policies are ordinary nishir resources. The route
-attaches to the shared `nishir` gateway and points at
-`hakurei-x-hakurei-x-hakurei`, the name that vCluster gives the game's Service on
-nishir. Only Flux reaches the virtual cluster's API, and only the gateway reaches
-the game.
+The HTTPRoutes and network policies are ordinary nishir resources. The routes
+attach to the shared `nishir` gateway and point at `hakurei-x-hakurei-x-hakurei`
+and `hakurei-downloads-x-hakurei-x-hakurei`, the names that vCluster gives those
+Services on nishir. Only Flux reaches the virtual cluster's API, and only the
+gateway reaches the game and the download server.
 
 The OpenTelemetry collector is nishir's too. `replicateServices` gives it a
 Service inside, because names under `cluster.local` don't resolve to nishir's
@@ -51,9 +53,9 @@ kubectl --kubeconfig hakurei.kubeconfig --server https://localhost:8443 \
 
 ## Layout
 
-- `base/` — vCluster and its operator (HelmReleases), HTTPRoute, NetworkPolicy,
+- `base/` — vCluster and its operator (HelmReleases), HTTPRoutes, NetworkPolicy,
   VPA.
 - `components/monitoring/` — the game's alert.
 - `components/otel/` — makes nishir's collector reachable inside.
-- `overlays/nishir/` — `hakurei.i.shikanime.studio` on the shared gateway.
+- `overlays/nishir/` — the two hostnames on the shared gateway.
 - `overlays/nishir-tailnet/` — labels.
