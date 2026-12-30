@@ -1,0 +1,15 @@
+runner:
+  labels:
+    - docker:docker://node:22-bookworm
+    - nixos-latest:docker://nixos/nix
+  shutdown_timeout: 4m
+server:
+  connections:
+    codeberg:
+      url: https://codeberg.org
+      token_url: file:/etc/forgejo-runner/tokens/codeberg
+      uuid: 2386bbfc-04e5-4d87-9251-d08c67ab86fc
+    forgejo:
+      url: https://forgejo.i.shikanime.studio
+      token_url: file:/etc/forgejo-runner/tokens/forgejo
+      uuid: 5cc9b69c-45d8-4bb2-a472-f3eb5e04f859

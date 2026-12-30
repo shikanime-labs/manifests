@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: forgejo-runner-forgejo
+spec:
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: envoy-gateway-system
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: forgejo
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo-runner
+      app.kubernetes.io/name: forgejo-runner
+  policyTypes:
+    - Egress

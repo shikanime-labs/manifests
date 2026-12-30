@@ -1,0 +1,11 @@
+resources:
+  - deploy.yaml
+  - netpol.yaml
+  - vpa.yaml
+images:
+  - name: docker
+    newName: docker.io/library/docker
+    newTag: 29.10.2-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
+  - name: forgejo-runner
+    newName: data.forgejo.org/forgejo/runner
+    newTag: 13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015

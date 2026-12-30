@@ -1,0 +1,14 @@
+resources:
+  - ../../base
+  - netpol.yaml
+namespace: shikanime-forge-runner
+patches:
+  - path: patch-deploy.yaml
+configMapGenerator:
+  - name: forgejo-runner
+    files:
+      - forgejo-runner/config.yaml
+secretGenerator:
+  - name: forgejo-runner-tokens
+    envs:
+      - forgejo-runner-tokens/.enc.env
