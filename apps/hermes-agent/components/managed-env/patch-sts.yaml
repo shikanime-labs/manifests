@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: managed-env
+          image: hermes-agent
+          command:
+            - python3
+          args:
+            - /scripts/seed-env.py
+            - /var/lib/hermes
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/hermes
+            - name: managed-env
+              mountPath: /scripts
+              readOnly: true
+          env:
+            - name: A2A_OWN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent
+                  key: A2A_OWN_TOKEN
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent
+                  key: GITHUB_TOKEN
+            - name: INFERENCE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent
+                  key: INFERENCE_API_KEY
+      volumes:
+        - name: managed-env
+          configMap:
+            name: hermes-agent-managed-env

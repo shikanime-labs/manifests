@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - path: patch-sts.yaml
+images:
+  - name: hermes-agent
+    newName: ghcr.io/shikanime-labs/machines/hermes-agent
+    newTag: v1.0.4-284-ga83c762d@sha256:772cf61e84cd360ae4bcb224411a1defa5603fc840dfe37dd00a3253ddc4bd87
+configMapGenerator:
+  - name: hermes-agent-managed-env
+    files:
+      - seed-env.py

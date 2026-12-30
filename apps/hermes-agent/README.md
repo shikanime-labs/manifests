@@ -20,6 +20,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
     HTTPRoutes of each server. `api-server/` also holds the health probes.
   - `browser/` — shared memory for Brave.
   - `email/`, `github/` — accounts, from secrets the overlay generates.
+  - `managed-env/` — writes shared credentials into the `.env` files.
   - `matrix/` — encrypted rooms on `synapse`.
 - `overlays/nishir/` — certificate, Gateway, hostnames, settings
   (`hermes-agent/`) and the account secrets.
@@ -53,13 +54,16 @@ The default profile loads no catalog skill. It keeps the main conversation and
 hands work to the `orchestrator` profile with a card on the Hermes board, which
 runs the coder, designer and reviewer profiles and reports one result.
 `SOUL.md` tells it how to install and update the profiles and the clone of
-`shikanime-labs/skills` they read. Each profile needs its own
-`INFERENCE_API_KEY` in its `.env`, set by hand. A GitHub webhook starts the
-default profile, which decides whether the event needs work and writes the
-request for the orchestrator. Only the list of enabled plugins is in
-`config.yaml`.
+`shikanime-labs/skills` they read. At each start,
+an init container writes `GITHUB_TOKEN`, `A2A_OWN_TOKEN` and
+`INFERENCE_API_KEY` from `.enc.env` into the `.env` of Hermes and of each
+profile, because MCP servers only read credentials from there. A profile
+made later gets them at the next start, or at once when it is cloned from an
+existing one. A GitHub webhook starts the default profile, which decides whether
+the event needs work and writes the request for the orchestrator. Only the list
+of enabled plugins is in `config.yaml`.
 
-The image holds Hermes and its tools, so the pod has no init container. Hermes
+The image holds Hermes and its tools, and the init container uses it too. Hermes
 hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
 `hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
 
