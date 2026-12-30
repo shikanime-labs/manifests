@@ -1,6 +1,5 @@
 {
   description = "Kubernetes manifests for self-hosted applications";
-
   inputs = {
     devenv = {
       inputs = {
@@ -10,7 +9,6 @@
       };
       url = "github:cachix/devenv";
     };
-
     devlib = {
       inputs = {
         devenv.follows = "devenv";
@@ -21,25 +19,20 @@
       };
       url = "github:shikanime-labs/devlib";
     };
-
     flake-parts = {
       inputs.nixpkgs-lib.follows = "nixpkgs";
       url = "github:hercules-ci/flake-parts";
     };
-
     git-hooks = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:cachix/git-hooks.nix";
     };
-
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-
     treefmt-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:numtide/treefmt-nix";
     };
   };
-
   nixConfig = {
     extra-substituters = [
       "https://cachix.cachix.org"
@@ -54,7 +47,6 @@
       "shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0="
     ];
   };
-
   outputs =
     inputs@{
       devenv,
@@ -71,7 +63,6 @@
         git-hooks.flakeModule
         treefmt-nix.flakeModule
       ];
-
       perSystem = { lib, pkgs, ... }: with lib;
         {
           devenv = {
@@ -92,8 +83,8 @@
                       # Overlays mapping definition
                       overlays = [
                         {
-                          name = "nishir";
                           keys = [ "age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p" ];
+                          name = "nishir";
                         }
                       ];
 
@@ -105,52 +96,52 @@
                         in
                         [
                           {
-                            path_regex = "apps/bazarr/overlays/${env.name}(.*)?/bazarr/config\\.enc\\.yaml";
                             encrypted_regex = "^(apikey|api_key|password|token|cookies|passkey|flask_secret_key|encryption_key|hashed_password|anti_captcha_key|gemini_key)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/bazarr/overlays/${env.name}(.*)?/bazarr/config\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/authelia/overlays/${env.name}(.*)?/authelia/configuration\\.enc\\.yaml";
                             encrypted_regex = "^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/authelia/overlays/${env.name}(.*)?/authelia/configuration\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/hermes-agent/overlays/${env.name}(.*)?/hermes-agent/hosts\\.enc\\.yaml";
                             encrypted_regex = "^(oauth_token)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/hermes-agent/overlays/${env.name}(.*)?/hermes-agent/hosts\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
                             encrypted_regex = "^(clientSecret|from|password|replyTo|username)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/immich/overlays/${env.name}(.*)?/immich/config\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/forgejo/overlays/${env.name}(.*)?/forgejo/app\\.enc\\.ini";
                             encrypted_regex = "^(PASSWD|SECRET_KEY|INTERNAL_TOKEN|LFS_JWT_SECRET|JWT_SECRET|PASSWORD)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/forgejo/overlays/${env.name}(.*)?/forgejo/app\\.enc\\.ini";
                           }
                           {
-                            path_regex = "apps/synapse/overlays/${env.name}(.*)?/synapse/homeserver\\.enc\\.yaml";
                             encrypted_regex = "^(registration_shared_secret|form_secret|macaroon_secret_key|client_secret)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/synapse/overlays/${env.name}(.*)?/synapse/homeserver\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/mautrix/.+/overlays/${env.name}(.*)?/matrix-.+/config\\.enc\\.yaml";
                             encrypted_regex = "^(avatar_proxy_key|as_token|hs_token|pickle_key|server_key|shared_secret|signing_key|login_shared_secret_map|secrets)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/mautrix/.+/overlays/${env.name}(.*)?/matrix-.+/config\\.enc\\.yaml";
                           }
                           {
-                            path_regex = "apps/mautrix/.+/overlays/${env.name}(.*)?/matrix-.+/(registration|doublepuppet)\\.enc\\.yaml";
                             encrypted_regex = "^(as_token|hs_token)$";
                             key_groups = keyGroup;
+                            path_regex = "apps/mautrix/.+/overlays/${env.name}(.*)?/matrix-.+/(registration|doublepuppet)\\.enc\\.yaml";
                           }
                           {
+                            key_groups = keyGroup;
                             path_regex = "(apps|configs|infrastructure)/.+/overlays/${env.name}(.*)?/.*\\.enc(\\..*)?";
-                            key_groups = keyGroup;
                           }
                           {
-                            path_regex = "clusters/${env.name}/overlays/.+/.*\\.enc(\\..*)?";
                             key_groups = keyGroup;
+                            path_regex = "clusters/${env.name}/overlays/.+/.*\\.enc(\\..*)?";
                           }
                         ];
                     in
@@ -168,7 +159,6 @@
                 devlib.devenvModules.nix
                 devlib.devenvModules.shell
               ];
-
               packages = [
                 pkgs.age
                 pkgs.caddy
@@ -189,21 +179,17 @@
                 pkgs.skaffold
                 pkgs.victorialogs
               ];
-
-              tasks = {
-                "manifests:kubeconform" = {
-                  before = [ "devenv:enterTest" ];
-                  exec = ''
-                    for file in "$@"; do
-                      ${pkgs.kustomize}/bin/kustomize build "$(dirname "$file")" | \
-                        ${pkgs.kubeconform}/bin/kubeconform \
-                          -exit-on-error \
-                          -strict
-                    done
-                  '';
-                };
+              tasks."manifests:kubeconform" = {
+                before = [ "devenv:enterTest" ];
+                exec = ''
+                  for file in "$@"; do
+                    ${pkgs.kustomize}/bin/kustomize build "$(dirname "$file")" | \
+                      ${pkgs.kubeconform}/bin/kubeconform \
+                        -exit-on-error \
+                        -strict
+                  done
+                '';
               };
-
               treefmt.config.settings = {
                 formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
                 global.excludes = [ "*.excalidraw" ];
@@ -211,7 +197,6 @@
             };
           };
         };
-
       systems = [
         "x86_64-linux"
         "aarch64-linux"
