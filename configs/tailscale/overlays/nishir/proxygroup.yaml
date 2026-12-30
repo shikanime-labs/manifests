@@ -6,6 +6,7 @@ metadata:
   namespace: tailscale-system
 spec:
   type: egress
+  proxyClass: default
   replicas: 2
   tags:
     - tag:egress
