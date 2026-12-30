@@ -36,8 +36,20 @@ spec:
   cron: 0 7 * * *
   retain: 7
   groups:
-    - capacity
     - standard
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-capacity-backup
+  namespace: longhorn-system
+spec:
+  task: backup
+  concurrency: 1
+  cron: 0 7 * * *
+  retain: 7
+  groups:
+    - capacity
 ---
 apiVersion: longhorn.io/v1beta2
 kind: RecurringJob
