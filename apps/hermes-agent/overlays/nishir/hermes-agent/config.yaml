@@ -108,6 +108,8 @@ browser:
   headed: true
 compression:
   threshold_tokens: 100000
+cron:
+  max_parallel_jobs: 2
 curator:
   consolidate: true
   prune_builtins: true
@@ -231,7 +233,7 @@ platforms:
       routes:
         github-issue:
           coalesce:
-            key: issue.number
+            key: "{repository.full_name}#{issue.number}"
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
@@ -262,7 +264,7 @@ platforms:
             - kanban
         github-mention:
           coalesce:
-            key: repository.full_name
+            key: "{repository.full_name}#{comment.id}"
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
@@ -292,7 +294,7 @@ platforms:
             - kanban
         github-pr:
           coalesce:
-            key: pull_request.number
+            key: "{repository.full_name}#{pull_request.number}"
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
@@ -333,7 +335,7 @@ platforms:
             - kanban
         github-pr-land:
           coalesce:
-            key: pull_request.number
+            key: "{repository.full_name}#{pull_request.number}"
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
@@ -373,7 +375,7 @@ platforms:
             - kanban
         github-project:
           coalesce:
-            key: repository.full_name
+            key: projects_v2_item.id
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
@@ -408,7 +410,7 @@ platforms:
             - kanban
         github-refine:
           coalesce:
-            key: issue.number
+            key: "{repository.full_name}#{issue.number}"
             max_wait_seconds: 300
             window_seconds: 30
           deliver: log
