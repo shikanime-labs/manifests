@@ -39,6 +39,10 @@ spec:
           volumeMounts:
             - name: docker
               mountPath: /var/lib/docker
+            - name: docker-run
+              mountPath: /run
+            - name: docker-tmp
+              mountPath: /tmp
             - name: run
               mountPath: /run/forgejo-runner
           securityContext:
@@ -48,7 +52,7 @@ spec:
                 - NET_ADMIN
                 - SYS_ADMIN
             procMount: Unmasked
-            readOnlyRootFilesystem: false
+            readOnlyRootFilesystem: true
             seccompProfile:
               type: Localhost
               localhostProfile: docker.json
@@ -94,6 +98,12 @@ spec:
         - name: docker
           emptyDir:
             sizeLimit: 20Gi
+        - name: docker-run
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: docker-tmp
+          emptyDir:
+            sizeLimit: 64Mi
         - name: run
           emptyDir:
             sizeLimit: 1Mi
