@@ -1,0 +1,17 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: cloudflared
+  namespace: cloudflared-system
+spec:
+  groups:
+    - name: cloudflared
+      interval: 30s
+      rules:
+        - alert: CloudflaredDisconnected
+          expr: absent(cloudflared_tunnel_ha_connections > 0)
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Public shikanime.studio addresses are down: no tunnel connection to Cloudflare"

@@ -167,6 +167,10 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
   from machines, or Funnel keeps its own Gateway. Never put a Funnel app on
   `nishir`: Tailscale forwards the visitor's Host header, so a stranger could
   reach every app behind it.
+- **Public gateway:** everything on the `public` Gateway of
+  `infrastructure/cloudflared` is open to the internet. Attach only an
+  `HTTPRoute` of its own with one-level hostnames (`<app>.shikanime.studio`),
+  never a route that also carries `*.i.shikanime.studio`.
 - **Tailnet hostnames append:** JSON6902 `op: add` on `path: /spec/hostnames/-`
   with a scalar `value:`. Never a list value (appends a nested list) and never
   `op: replace` on `/spec/hostnames` in tailnet overlays.

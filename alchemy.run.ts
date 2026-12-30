@@ -1,6 +1,7 @@
 import * as Alchemy from "alchemy";
 import { adopt, Unowned } from "alchemy/AdoptPolicy";
 import { isResolved } from "alchemy/Diff";
+import * as Output from "alchemy/Output";
 import * as Provider from "alchemy/Provider";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import { Resource } from "alchemy/Resource";
@@ -98,7 +99,6 @@ const HetznerBucketProvider = () =>
     }),
   });
 
-// Cloudflare only stores the stack's state.
 export default Alchemy.Stack(
   "manifests",
   {
@@ -115,6 +115,38 @@ export default Alchemy.Stack(
       name: "shikanime-studio-nishir-longhorn-backups-e9750005",
       location: "fsn1",
     }).pipe(adopt(), RemovalPolicy.retain());
+
+    const { accountId } = yield* yield* Cloudflare.CloudflareEnvironment;
+
+    const zone = yield* Cloudflare.Zone.findZoneByName({
+      accountId,
+      name: "shikanime.studio",
+    }).pipe(Effect.orDie);
+    if (!zone) return yield* Effect.die("No Cloudflare zone shikanime.studio");
+
+    const tunnel = yield* Cloudflare.Tunnel.Tunnel("nishir-tunnel", {
+      name: "nishir",
+      ingress: [
+        {
+          hostname: "*.shikanime.studio",
+          service: "https://public.envoy-gateway-system.svc.cluster.local",
+          originRequest: {
+            caPool: "/etc/ssl/nishir/ca.crt",
+            originServerName: "public.envoy-gateway-system.svc.cluster.local",
+          },
+        },
+        { service: "http_status:404" },
+      ],
+    });
+
+    // Existing names win over the wildcard.
+    yield* Cloudflare.DNS.Record("nishir-tunnel-wildcard", {
+      zoneId: zone.id,
+      name: "*.shikanime.studio",
+      type: "CNAME",
+      content: Output.interpolate`${tunnel.tunnelId}.cfargotunnel.com`,
+      proxied: true,
+    });
 
     return {
       cnpgBackups: {

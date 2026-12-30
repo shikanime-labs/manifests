@@ -155,6 +155,11 @@ Most apps follow the same pattern:
   ports, a narrower audience, access from machines, or Funnel (example:
   [forgejo](apps/forgejo/overlays/nishir-tailnet))
   - cluster-local internal hosts are prefixed where needed, such as `grafana`
+  - to open an app to the internet at `<app>.shikanime.studio`, add a second
+    `HTTPRoute` on the `public` Gateway of
+    [cloudflared](infrastructure/cloudflared), and allow the app's namespace in
+    that Gateway's `allowedRoutes`. Cloudflare reads the traffic, caps uploads
+    at 100 MB on its free plan and restricts video
 - Storage: a `PVC` in `apps/<app>/overlays/<cluster>/` (or `*-tailnet/`) bound
   to a Longhorn `PV`
 - Secrets/config: stored as `*.enc.*` and fed into `secretGenerator` (see

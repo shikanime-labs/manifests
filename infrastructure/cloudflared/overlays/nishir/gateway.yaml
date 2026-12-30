@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: public
+  namespace: cloudflared-system
+  annotations:
+    # external-dns skips CNAME targets, so it doesn't publish the cluster IP
+    external-dns.alpha.kubernetes.io/target: public.shikanime.studio
+spec:
+  gatewayClassName: public
+  listeners:
+    - name: https
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: public-tls
+            group: ""
+            kind: Secret

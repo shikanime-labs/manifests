@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: public-tls
+  namespace: cloudflared-system
+spec:
+  commonName: public
+  dnsNames:
+    - public.envoy-gateway-system
+    - public.envoy-gateway-system.svc.cluster.local
+  issuerRef:
+    name: nishir
+    kind: ClusterIssuer
+  secretName: public-tls
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth

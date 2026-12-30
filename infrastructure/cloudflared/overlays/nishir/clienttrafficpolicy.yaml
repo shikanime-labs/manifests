@@ -1,0 +1,18 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: ClientTrafficPolicy
+metadata:
+  name: public
+  namespace: cloudflared-system
+spec:
+  targetRefs:
+    - name: public
+      group: gateway.networking.k8s.io
+      kind: Gateway
+  clientIPDetection:
+    customHeader:
+      name: CF-Connecting-IP
+  headers:
+    lateResponseHeaders:
+      add:
+        - name: Strict-Transport-Security
+          value: max-age=31536000
