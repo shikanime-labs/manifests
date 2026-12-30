@@ -10,7 +10,7 @@ spec:
   requestBuffer:
     limit: 50Mi
   retry:
-    numRetries: 7
+    numRetries: 6
     numAttemptsPerPriority: 1
     retryOn:
       triggers:
