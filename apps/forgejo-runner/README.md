@@ -9,8 +9,8 @@ runs without `privileged`, but needs:
 - `SYS_ADMIN` and `NET_ADMIN`, which count only inside the pod
 - an unmasked `/proc`
 - the `docker.json` seccomp profile and the `docker` containerd runtime, which
-  lets the pod manage its own cgroups. Both come from `docker.nix` in
-  shikanime-labs/machines, on kirvesh and tulvash only.
+  lets the pod manage its own cgroups. Both come from `nishir.nix` in
+  shikanime-labs/machines.
 
 The runner container has none of these. Jobs see neither its tokens nor the
 Docker socket, and reach only DNS, the internet and Forgejo's gateway. The pod's
