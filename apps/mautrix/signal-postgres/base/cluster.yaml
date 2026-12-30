@@ -35,6 +35,9 @@ spec:
       dataDurability: preferred
       method: any
       number: 1
+  probes:
+    readiness:
+      type: streaming
   bootstrap:
     initdb:
       database: mautrix-signal
@@ -53,6 +56,3 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: cnpg-backups
-  probes:
-    readiness:
-      type: streaming
