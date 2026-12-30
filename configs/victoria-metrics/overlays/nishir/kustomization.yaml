@@ -6,6 +6,10 @@ resources:
 configurations:
   - namereference.yaml
 secretGenerator:
+  - name: discord-critical-webhook
+    namespace: monitoring-system
+    envs:
+      - discord-critical-webhook/.enc.env
   - name: discord-webhook
     namespace: monitoring-system
     envs:

@@ -12,12 +12,23 @@ spec:
     group_wait: 30s
     group_interval: 4h
     repeat_interval: 4h
+    routes:
+      - receiver: discord-critical
+        matchers:
+          - severity="critical"
+        group_interval: 5m
   receivers:
     - name: discord
       discord_configs:
         - send_resolved: true
           webhook_url_secret:
             name: discord-webhook
+            key: webhook-url
+    - name: discord-critical
+      discord_configs:
+        - send_resolved: true
+          webhook_url_secret:
+            name: discord-critical-webhook
             key: webhook-url
 ---
 apiVersion: operator.victoriametrics.com/v1beta1
