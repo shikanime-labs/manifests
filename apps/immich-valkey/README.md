@@ -1,6 +1,6 @@
 # immich-valkey
 
-Valkey for Immich's job queues, in the `shikanime-valkey` namespace, managed by
+Valkey for Immich's job queues, in the `shikanime-media-valkey` namespace, managed by
 the Hyperspike operator: one primary and one replica, with cluster mode off.
 Immich connects to the `immich` Service, which always leads to the primary,
 with the password in the `immich-valkey` Secret. `apps/immich` has its own

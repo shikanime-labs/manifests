@@ -205,3 +205,12 @@ metadata:
 spec:
   type: ExternalName
   externalName: whisparr.shikanime-media.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: immich
+  namespace: shikanime-valkey
+spec:
+  type: ExternalName
+  externalName: immich.shikanime-media-valkey.svc.cluster.local

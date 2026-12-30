@@ -170,7 +170,7 @@ spec:
     - apiVersion: hyperspike.io/v1
       kind: Valkey
       name: authelia
-      namespace: shikanime-valkey
+      namespace: shikanime-identity-valkey
   interval: 10m
   path: ./apps/authelia-valkey/overlays/nishir
   prune: true
@@ -249,7 +249,7 @@ spec:
     - apiVersion: hyperspike.io/v1
       kind: Valkey
       name: immich
-      namespace: shikanime-valkey
+      namespace: shikanime-media-valkey
   interval: 10m
   path: ./apps/immich-valkey/overlays/nishir
   prune: true
