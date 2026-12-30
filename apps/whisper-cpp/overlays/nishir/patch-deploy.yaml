@@ -14,3 +14,7 @@ spec:
                     operator: In
                     values:
                       - "true"
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - kirvesh

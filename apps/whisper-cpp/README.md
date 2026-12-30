@@ -2,7 +2,8 @@
 
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp) transcribing speech with
 Whisper large-v3-turbo (`ggml-large-v3-turbo-q5_0.bin`, 547 MiB) on the Radeon
-780M of an UM880 node (tulvash, krensha or kirvesh), through Vulkan.
+780M of an UM880 node (tulvash or krensha), through Vulkan. It stays off
+kirvesh, whose only GPU belongs to Immich.
 
 ## Routing
 
@@ -36,7 +37,7 @@ some room for long recordings.
   model into an `emptyDir` each time the pod is created.
 - `components/gpu/` — a claim on a whole GPU through AMD's DRA driver.
 - `components/inference/` — Envoy `Backend` and `AIServiceBackend`.
-- `overlays/nishir/` — UM880 node affinity, gateway netpol.
+- `overlays/nishir/` — UM880 node affinity without kirvesh, gateway netpol.
 - `overlays/nishir-tailnet/` — five-key label set.
 
 The server has no metrics endpoint, so it ships no scrape or alert of its own.
