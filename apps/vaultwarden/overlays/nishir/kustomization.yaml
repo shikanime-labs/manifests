@@ -8,6 +8,7 @@ components:
   - ../../components/tls
 patches:
   - path: patch-deploy.yaml
+  - path: patch-pvc.yaml
   - patch: |-
       - op: add
         path: /spec/hostnames
