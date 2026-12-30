@@ -6,8 +6,8 @@ spec:
   commonName: kubernetes-mcp
   dnsNames:
     - kubernetes-mcp
-    - kubernetes-mcp.shikanime
-    - kubernetes-mcp.shikanime.svc.cluster.local
+    - kubernetes-mcp.shikanime-ai
+    - kubernetes-mcp.shikanime-ai.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer

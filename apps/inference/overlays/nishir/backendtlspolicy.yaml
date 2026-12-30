@@ -27,7 +27,7 @@ spec:
       group: gateway.envoyproxy.io
       kind: Backend
   validation:
-    hostname: kubernetes-mcp.shikanime.svc.cluster.local
+    hostname: kubernetes-mcp.shikanime-ai.svc.cluster.local
     caCertificateRefs:
       - name: nishir-cluster-ca
         group: ""

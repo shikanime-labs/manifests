@@ -20,6 +20,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-ai
     scope: Namespaced
   parameters:
     assign:
@@ -52,6 +53,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-ai
     scope: Namespaced
   parameters:
     assign:
@@ -81,6 +83,7 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-ai
     scope: Namespaced
   parameters:
     assign:
@@ -119,6 +122,7 @@ spec:
             - gufo
     namespaces:
       - shikanime
+      - shikanime-ai
     scope: Namespaced
   parameters:
     assign:

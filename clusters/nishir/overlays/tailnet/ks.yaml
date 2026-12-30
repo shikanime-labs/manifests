@@ -492,7 +492,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: kubernetes-mcp
-      namespace: shikanime
+      namespace: shikanime-ai
   interval: 10m
   path: ./apps/kubernetes-mcp/overlays/nishir
   prune: true
