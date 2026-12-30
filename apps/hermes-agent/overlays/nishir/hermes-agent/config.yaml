@@ -108,6 +108,8 @@ browser:
   headed: true
 compression:
   threshold_tokens: 100000
+cron:
+  max_parallel_jobs: 2
 curator:
   consolidate: true
   prune_builtins: true
@@ -230,11 +232,11 @@ platforms:
       rate_limit: 120
       routes:
         github-issue:
-          coalesce:
-            key: issue.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issues
           filters:
@@ -252,20 +254,15 @@ platforms:
             Issue {action} by {sender.login} in {repository.full_name}.
 
             - Link: {issue.html_url}
-            - Title: {issue.title}
             - Author: {issue.user.login}
 
             Usual request: triage it with `sks-triage`, without implementing it.
-
-            {issue.body}
-          toolsets:
-            - kanban
         github-mention:
-          coalesce:
-            key: repository.full_name
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issue_comment
             - pull_request_review_comment
@@ -286,16 +283,12 @@ platforms:
 
             Usual request: do what the comment asks with `sks-triage`, and reply
             to it.
-
-            {comment.body}
-          toolsets:
-            - kanban
         github-pr:
-          coalesce:
-            key: pull_request.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - pull_request
           filters:
@@ -321,22 +314,17 @@ platforms:
             Pull request {action} by {sender.login} in {repository.full_name}.
 
             - Link: {pull_request.html_url}
-            - Title: {pull_request.title}
             - Author: {pull_request.user.login}
             - Head: {pull_request.head.sha}
 
             Usual request: review this head with `sks-review`, without pushing or
             merging.
-
-            {pull_request.body}
-          toolsets:
-            - kanban
         github-pr-land:
-          coalesce:
-            key: pull_request.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - pull_request_review
           filters:
@@ -361,22 +349,17 @@ platforms:
             Review {review.state} by {sender.login} in {repository.full_name}.
 
             - Pull request: {pull_request.html_url}
-            - Title: {pull_request.title}
             - Head: {pull_request.head.sha}
             - Review: {review.html_url}
 
             Usual request: settle the review and land the pull request with
             `sks-land`.
-
-            {review.body}
-          toolsets:
-            - kanban
         github-project:
-          coalesce:
-            key: repository.full_name
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - projects_v2_item
           filters:
@@ -404,14 +387,12 @@ platforms:
             repository{name, owner{login}}). Land the PR if it is small and
             fastlane-eligible; anything bigger stays a reviewed PR. Never write to
             the project board.
-          toolsets:
-            - kanban
         github-refine:
-          coalesce:
-            key: issue.number
+          batch:
+            max_events: 200
             max_wait_seconds: 300
             window_seconds: 30
-          deliver: log
+          cron_job: github-events
           events:
             - issues
           filters:
@@ -430,15 +411,10 @@ platforms:
             {repository.full_name}.
 
             - Link: {issue.html_url}
-            - Title: {issue.title}
 
             Usual request: refine the issue to convergence with all assignees
             with `sks-issue`, before any development. Implementation needs an
             explicit go-ahead.
-
-            {issue.body}
-          toolsets:
-            - kanban
 plugins:
   enabled:
     - advanced-delegation

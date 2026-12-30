@@ -176,14 +176,12 @@ jj diff --git | grep -E '^diff --git a/.*\.yaml'
 
 ## See Also
 
-- `sks-delegate` — isolate this unit in a fresh jj workspace before
-  editing.
 - `sks-commit` — commit style for manifests: plain-text capitalized
   title, no conventional prefix, `Signed-off-by:` +
   `Co-authored-by: Automata` trailers, `gitlint` CC1 enforces
   `Signed-off-by`.
-- `sks-dev` — branch / push / landing; `nix fmt` caveat for the repo's
-  markdown wrapping, and `kustomize build` as the verification gate.
+- `sks-dev` — worktree / branch / push / landing; `nix fmt` caveat for the
+  repo's markdown wrapping, and `kustomize build` as the verification gate.
 - `sops-secrets-authoring` — edit the `*.enc.*` secret files this
   manifest references.
 - `sks-review` — reviewer lens that enforces YAGNI and the repo
