@@ -17,6 +17,10 @@ spec:
   releaseName: descheduler
   targetNamespace: descheduler-system
   values:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
     deschedulerPolicy:
       maxNoOfPodsToEvictPerNamespace: 4
       metricsProviders:

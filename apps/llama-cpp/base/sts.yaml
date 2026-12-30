@@ -41,7 +41,7 @@ spec:
             - llama-server
           resources:
             requests:
-              memory: 10Gi
+              memory: 9Gi
               cpu: 63m
           ports:
             - name: http
