@@ -31,9 +31,9 @@ spec:
               Half of the requests to {{ $labels.pod }} wait over 2 minutes for a session. Demand exceeds its GPU; check who sends it and which other providers refuse.
         - alert: GufoRefusingRequests
           expr: |
-            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime/gufo/rule/0",envoy_response_code="429"}[15m]))
+            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime-automata/gufo/rule/0",envoy_response_code="429"}[15m]))
             /
-            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime/gufo/rule/0"}[15m]))
+            sum(rate(envoy_cluster_upstream_rq{envoy_cluster_name="httproute/shikanime-automata/gufo/rule/0"}[15m]))
             > 0.5
           for: 15m
           labels:

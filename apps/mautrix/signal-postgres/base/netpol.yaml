@@ -7,7 +7,7 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: shikanime
+              kubernetes.io/metadata.name: shikanime-chat
           podSelector:
             matchLabels:
               app.kubernetes.io/instance: mautrix-signal

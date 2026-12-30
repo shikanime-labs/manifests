@@ -8,7 +8,9 @@ spec:
   dnsNames:
     - forgejo
     - forgejo.shikanime
+    - forgejo.shikanime-forge
     - forgejo.shikanime.svc.cluster.local
+    - forgejo.shikanime-forge.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -22,7 +24,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: studio-shikanime-i-forgejo
-  namespace: shikanime
+  namespace: shikanime-forge
 spec:
   commonName: forgejo.i.shikanime.studio
   dnsNames:
@@ -40,7 +42,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: forgejo-postgres
-  namespace: shikanime
+  namespace: shikanime-forge
 spec:
   commonName: forgejo
   issuerRef:

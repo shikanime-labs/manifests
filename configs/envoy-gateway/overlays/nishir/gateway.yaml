@@ -18,7 +18,11 @@ spec:
                 operator: In
                 values:
                   - longhorn-system
-                  - shikanime
+                  - shikanime-automata
+                  - shikanime-chat
+                  - shikanime-forge
+                  - shikanime-identity
+                  - shikanime-media
     - name: https
       port: 443
       protocol: HTTPS
@@ -37,4 +41,8 @@ spec:
                 operator: In
                 values:
                   - longhorn-system
-                  - shikanime
+                  - shikanime-automata
+                  - shikanime-chat
+                  - shikanime-forge
+                  - shikanime-identity
+                  - shikanime-media

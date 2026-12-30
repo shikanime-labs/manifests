@@ -20,6 +20,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -52,6 +57,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -81,6 +91,11 @@ spec:
           - Pod
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:
@@ -119,6 +134,11 @@ spec:
             - gufo
     namespaces:
       - shikanime
+      - shikanime-automata
+      - shikanime-chat
+      - shikanime-forge
+      - shikanime-identity
+      - shikanime-media
     scope: Namespaced
   parameters:
     assign:

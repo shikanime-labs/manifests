@@ -25,7 +25,7 @@ spec:
     clients:
       - namespaceSelector:
           matchLabels:
-            kubernetes.io/metadata.name: shikanime
+            kubernetes.io/metadata.name: shikanime-media
         podSelector:
           matchLabels:
             app.kubernetes.io/instance: immich

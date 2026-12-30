@@ -8,7 +8,9 @@ spec:
   dnsNames:
     - prowlarr
     - prowlarr.shikanime
+    - prowlarr.shikanime-media
     - prowlarr.shikanime.svc.cluster.local
+    - prowlarr.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -29,7 +31,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: prowlarr-postgres
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   commonName: prowlarr
   issuerRef:

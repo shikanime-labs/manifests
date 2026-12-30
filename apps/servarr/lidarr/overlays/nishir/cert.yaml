@@ -7,7 +7,9 @@ spec:
   dnsNames:
     - lidarr
     - lidarr.shikanime
+    - lidarr.shikanime-media
     - lidarr.shikanime.svc.cluster.local
+    - lidarr.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer

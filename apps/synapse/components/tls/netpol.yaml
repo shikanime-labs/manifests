@@ -5,7 +5,10 @@ metadata:
 spec:
   ingress:
     - from:
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-automata
+          podSelector:
             matchLabels:
               app.kubernetes.io/name: hermes-agent
         - podSelector:

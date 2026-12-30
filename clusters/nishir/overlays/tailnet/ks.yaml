@@ -18,7 +18,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: bazarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/bazarr/overlays/nishir-tailnet
   prune: true
@@ -116,7 +116,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: copyparty
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/copyparty/overlays/nishir-tailnet
   prune: true
@@ -146,7 +146,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: authelia
-      namespace: shikanime
+      namespace: shikanime-identity
   interval: 10m
   path: ./apps/authelia/overlays/nishir-tailnet
   prune: true
@@ -170,7 +170,7 @@ spec:
     - apiVersion: hyperspike.io/v1
       kind: Valkey
       name: authelia
-      namespace: shikanime-valkey
+      namespace: shikanime-identity-valkey
   interval: 10m
   path: ./apps/authelia-valkey/overlays/nishir
   prune: true
@@ -198,7 +198,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: forgejo
-      namespace: shikanime
+      namespace: shikanime-forge
   interval: 10m
   path: ./apps/forgejo/overlays/nishir-tailnet
   prune: true
@@ -250,7 +250,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: gitea-mirror
-      namespace: shikanime
+      namespace: shikanime-forge
   interval: 10m
   path: ./apps/gitea-mirror/overlays/nishir-tailnet
   prune: true
@@ -274,7 +274,7 @@ spec:
     - apiVersion: hyperspike.io/v1
       kind: Valkey
       name: immich
-      namespace: shikanime-valkey
+      namespace: shikanime-media-valkey
   interval: 10m
   path: ./apps/immich-valkey/overlays/nishir
   prune: true
@@ -302,7 +302,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: immich-ml
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/immich-ml/overlays/nishir-tailnet
   prune: true
@@ -333,7 +333,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: immich
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/immich/overlays/nishir-tailnet
   prune: true
@@ -361,7 +361,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: hermes-agent
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/hermes-agent/overlays/nishir-tailnet
   prune: true
@@ -388,7 +388,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: honcho
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/honcho/overlays/nishir-tailnet
   prune: true
@@ -413,7 +413,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: honcho-deriver
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/honcho-deriver/overlays/nishir-tailnet
   prune: true
@@ -438,7 +438,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: honcho-mcp
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/honcho-mcp/overlays/nishir
   prune: true
@@ -466,7 +466,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: jellyfin
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/jellyfin/overlays/nishir-tailnet
   prune: true
@@ -492,7 +492,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: lidarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/servarr/lidarr/overlays/nishir-tailnet
   prune: true
@@ -517,7 +517,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: kubernetes-mcp
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/kubernetes-mcp/overlays/nishir
   prune: true
@@ -544,7 +544,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: lldap
-      namespace: shikanime
+      namespace: shikanime-identity
   interval: 10m
   path: ./apps/lldap/overlays/nishir-tailnet
   prune: true
@@ -572,7 +572,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-discord
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/discord/overlays/nishir-tailnet
   prune: true
@@ -600,7 +600,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-googlechat
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/googlechat/overlays/nishir-tailnet
   prune: true
@@ -628,7 +628,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-linkedin
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/linkedin/overlays/nishir-tailnet
   prune: true
@@ -656,7 +656,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-meta
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/meta/overlays/nishir-tailnet
   prune: true
@@ -684,7 +684,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-signal
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/signal/overlays/nishir-tailnet
   prune: true
@@ -712,7 +712,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-slack
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/slack/overlays/nishir-tailnet
   prune: true
@@ -740,7 +740,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-twitter
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/twitter/overlays/nishir-tailnet
   prune: true
@@ -768,7 +768,7 @@ spec:
     - apiVersion: v1
       kind: Service
       name: mautrix-whatsapp
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/mautrix/whatsapp/overlays/nishir-tailnet
   prune: true
@@ -795,7 +795,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: metatube
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/metatube/overlays/nishir-tailnet
   prune: true
@@ -1419,7 +1419,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: profilarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/profilarr/overlays/nishir-tailnet
   prune: true
@@ -1446,7 +1446,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: prowlarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/prowlarr/overlays/nishir-tailnet
   prune: true
@@ -1472,7 +1472,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: qbittorrent
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/qbittorrent/overlays/nishir-tailnet
   prune: true
@@ -1496,7 +1496,7 @@ spec:
     - apiVersion: batch/v1
       kind: CronJob
       name: qbittorrent-cleanup
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/qbittorrent-cleanup/overlays/nishir-tailnet
   prune: true
@@ -1523,7 +1523,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: radarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/servarr/radarr/overlays/nishir-tailnet
   prune: true
@@ -1549,7 +1549,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: maintainerr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/maintainerr/overlays/nishir-tailnet
   prune: true
@@ -1576,7 +1576,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: seerr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/seerr/overlays/nishir-tailnet
   prune: true
@@ -1603,7 +1603,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: sonarr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/servarr/sonarr/overlays/nishir-tailnet
   prune: true
@@ -1632,7 +1632,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: synapse
-      namespace: shikanime
+      namespace: shikanime-chat
   interval: 10m
   path: ./apps/synapse/overlays/nishir-tailnet
   prune: true
@@ -1657,7 +1657,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: syncthing
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/syncthing/overlays/nishir-tailnet
   prune: true
@@ -1684,7 +1684,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: vaultwarden
-      namespace: shikanime
+      namespace: shikanime-identity
   interval: 10m
   path: ./apps/vaultwarden/overlays/nishir-tailnet
   prune: true
@@ -1711,7 +1711,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: whisparr
-      namespace: shikanime
+      namespace: shikanime-media
   interval: 10m
   path: ./apps/servarr/whisparr/overlays/nishir-tailnet
   prune: true
@@ -1738,7 +1738,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: llama-cpp
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/llama-cpp/overlays/nishir-tailnet
   prune: true
@@ -1764,7 +1764,7 @@ spec:
     - apiVersion: gateway.networking.k8s.io/v1
       kind: Gateway
       name: inference
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/inference/overlays/nishir-tailnet
   prune: true
@@ -1785,7 +1785,7 @@ spec:
     - apiVersion: apps/v1
       kind: StatefulSet
       name: gufo
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/gufo/overlays/nishir-tailnet
   prune: true
@@ -1805,7 +1805,7 @@ spec:
     - apiVersion: apps/v1
       kind: Deployment
       name: whisper-cpp
-      namespace: shikanime
+      namespace: shikanime-automata
   interval: 10m
   path: ./apps/whisper-cpp/overlays/nishir-tailnet
   prune: true

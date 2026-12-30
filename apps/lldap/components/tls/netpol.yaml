@@ -8,10 +8,16 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: authelia
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-media
+          podSelector:
             matchLabels:
               app.kubernetes.io/name: jellyfin
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: shikanime-media
+          podSelector:
             matchLabels:
               app.kubernetes.io/name: syncthing
       ports:

@@ -8,7 +8,7 @@ spec:
   interval: 60s
   module: http_2xx
   vmProberSpec:
-    url: http://blackbox.shikanime.svc.cluster.local:9115
+    url: http://blackbox.monitoring-system.svc.cluster.local:9115
   targets:
     staticConfig:
       relabelingConfigs:
@@ -68,7 +68,7 @@ spec:
     hostname:
       - placeholder
   vmProberSpec:
-    url: http://blackbox.shikanime.svc.cluster.local:9115
+    url: http://blackbox.monitoring-system.svc.cluster.local:9115
   targets:
     staticConfig:
       relabelingConfigs:
@@ -100,7 +100,7 @@ spec:
   interval: 60s
   module: dns_blocky
   vmProberSpec:
-    url: http://blackbox.shikanime.svc.cluster.local:9115
+    url: http://blackbox.monitoring-system.svc.cluster.local:9115
   targets:
     staticConfig:
       relabelingConfigs:
@@ -121,7 +121,7 @@ spec:
   interval: 60s
   module: dns_tailnet
   vmProberSpec:
-    url: http://blackbox.shikanime.svc.cluster.local:9115
+    url: http://blackbox.monitoring-system.svc.cluster.local:9115
   targets:
     staticConfig:
       relabelingConfigs:

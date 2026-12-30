@@ -1,6 +1,6 @@
 resources:
   - ../../base
-namespace: shikanime
+namespace: shikanime-media
 components:
   - ../../components/oidc
 patches:
@@ -14,6 +14,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: profilarr
@@ -27,6 +28,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: profilarr-health
@@ -40,6 +42,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: profilarr-redirect

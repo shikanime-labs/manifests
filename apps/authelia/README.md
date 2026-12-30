@@ -12,7 +12,7 @@ Valkey (`apps/authelia-valkey`).
 OIDC clients are migrated 1:1 from dex (forgejo, gitea-mirror, synapse,
 hermes-agent, vaultwarden, immich, copyparty); client secrets are stored as
 PBKDF2-SHA512 digests. The LDAP backend is lldap
-(`lldap.shikanime.svc.cluster.local:6360`).
+(`lldap.shikanime-identity.svc.cluster.local:6360`).
 
 Exposed at `accounts.i.shikanime.studio` and `accounts.taila659a.ts.net`
 via the per-app BYOD Envoy gateway (same pattern as lldap/dex). NOTE: when
