@@ -12,5 +12,7 @@ spec:
   resourcePolicy:
     containerPolicies:
       - containerName: forgejo
+        minAllowed:
+          memory: 3Gi
         maxAllowed:
           memory: 3Gi
