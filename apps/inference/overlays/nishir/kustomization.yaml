@@ -7,8 +7,8 @@ namespace: shikanime-automata
 components:
   - ../../components/api-key
   - ../../components/mcp
-  - ../../components/monitoring
   - ../../components/mesh
+  - ../../components/monitoring
   - ../../components/normalize
 secretGenerator:
   - name: z-ai-key
