@@ -11,6 +11,7 @@ spec:
   mergeType: StrategicMerge
   retry:
     numRetries: 2
+    numAttemptsPerPriority: 1
   timeout:
     tcp:
       connectTimeout: 2s
