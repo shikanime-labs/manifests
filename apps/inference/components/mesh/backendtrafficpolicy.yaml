@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: mesh
+  namespace: shikanime-automata
+spec:
+  targetRefs:
+    - name: mesh
+      group: gateway.networking.k8s.io
+      kind: HTTPRoute
+  mergeType: StrategicMerge
+  retry:
+    numRetries: 2
+    numAttemptsPerPriority: 1
+  timeout:
+    tcp:
+      connectTimeout: 2s
