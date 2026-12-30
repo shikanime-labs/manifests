@@ -5,10 +5,25 @@ managed via FluxCD and structured around Kustomize.
 
 **Language:** YAML
 
+## Skills
+
+Procedures live in `.agents/skills/<name>/SKILL.md`. Before any change, read
+`.agents/skills/manifests-change/SKILL.md`. It says which other skill to read, what
+to check, and what to ask first. Open the files yourself when your tool does
+not list them.
+
+The last word of a name says what the skill is for: `change` is the start of
+every change, `authoring` writes or edits something, `migration` moves it,
+`rollout` delivers it, and `recovery` repairs it.
+
+Workflows that are the same in every repository, such as commits, pull requests
+and reviews, live in `shikanime-labs/skills`. A lesson about this repository
+goes into the matching skill here, in the same pull request.
+
 ## Top-Level Layout
 
 The repository separates **what runs an app** from **what the platform
-provides** from **how operators are installed**. Conventions:
+provides**. Conventions:
 
 - The root-level directories are the **domain split**. Within each tree, every
   resource manifest is named `<short-kube-resource-name>.yaml` (e.g. `sts.yaml`,
@@ -28,8 +43,6 @@ provides** from **how operators are installed**. Conventions:
   `pnpm alchemy deploy`, not by Flux.
 - `clusters/` — Cluster entrypoints that compose cluster base + components +
   selected app overlays.
-- `bootstraps/` — Out-of-band controller/operator installation (Flux `HelmChart`
-  resources). The Kustomize overlays assume these already exist.
 - `skaffold.yaml` — Renderable profiles pointing at cluster overlay entrypoints.
 
 ### `apps/` (application workloads)
@@ -104,8 +117,8 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 ## App Pattern
 
 - Workload: `Deployment` or `StatefulSet` in `apps/<app>/base/`
-- Network: `Service` + `Ingress` in base; tailnet overlays set
-  `ingressClassName: tailscale` + Tailscale annotations
+- Network: `Service` + `HTTPRoute` in base; the cluster overlay sets the
+  hostname and the parent Gateway
 - Storage: STS `volumeClaimTemplates` and `pvc.yaml` carry their
   `storageClassName` (Longhorn classes) directly in base — overlays never
   patch the class. Standalone `pvc.yaml` covers claims shared across
@@ -204,13 +217,14 @@ Examples: `cert-manager`, `cluster-api`, `gatekeeper`, `longhorn`,
 
 ## Inference apps
 
-- `apps/llama-cpp/<name>/` — Envoy AI Gateway `AIGatewayRoute` workloads. One
-  logical model per route rule, each mapped to provider-native model ids via
-  `modelNameOverride`. Local llama-cpp floors at `priority: 0` (drain unlimited
-  local capacity first), remote providers at higher priorities. Exposed over
-  Tailscale BYOD L4 (`loadBalancerClass: tailscale` on the EnvoyProxy) to
-  preserve mTLS client certs end-to-end. Control plane under
-  `infrastructure/envoy/` installing into `envoy-gateway-system`.
+- `apps/inference/` — The Envoy AI Gateway: models, order of providers, keys and
+  the Lua filters of each provider. One logical model per route rule, mapped to
+  provider-native ids via `modelNameOverride`.
+- `apps/gufo/` (chat), `apps/llama-cpp/` (embeddings) and `apps/whisper-cpp/`
+  (speech) — Local GPU servers. Each brings its own backend in
+  `components/inference/`.
+- Control plane: `infrastructure/envoy-ai-gateway/` and
+  `infrastructure/envoy-gateway/`.
 
 ## Secrets
 
@@ -245,9 +259,9 @@ files.
   `Co-authored-by: Automata <automata@shikanime.studio>` (gitlint CC1 rejects
   commits without Signed-off-by)
 - Keep Markdown lines wrapped at 80 columns and run `nix fmt` (treefmt) on the
-  whole tree: the tree is format-clean and a run is a no-op. Re-encrypt a
-  `.enc.yaml` with `sops` after the formatter re-indents it, otherwise its MAC
-  no longer verifies. The `gitlint` commit-msg hook enforces the title style
+  whole tree: the tree is format-clean and a run is a no-op. The formatter may
+  re-indent a `.enc.yaml`, which still decrypts afterwards. Never sort its keys:
+  that breaks its MAC. The `gitlint` commit-msg hook enforces the title style
   locally.
 
 ## PR Workflow
@@ -261,8 +275,8 @@ files.
   the PR is merged and reset local main to `origin/main` afterwards.
 - The fix is the commit: Flux reverts a live `kubectl patch` at the next
   reconcile (suspend the Kustomization only for interim relief). A running
-  object with no manifest in this repo is drift — delete it, never build on
-  it.
+  object with no manifest in this repo is drift — never build on it, and ask
+  before deleting it.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
   review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.

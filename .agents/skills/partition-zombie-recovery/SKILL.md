@@ -1,7 +1,7 @@
 ---
 name: partition-zombie-recovery
-description: Recover pods and Longhorn shares wedged by a node partition.
-version: 0.2.0
+description: Use when pods or Longhorn shares stay stuck after a node was cut off from the network.
+version: 0.2.1
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
@@ -103,3 +103,8 @@ python3 .agents/skills/partition-zombie-recovery/scripts/sweep.py \
   cosmetic — leave it; judge the cron by fresh slots only.
 - Dead-slot `Error` pods while the app was down are expected churn —
   judge the cron by a fresh slot only.
+
+## Verification
+
+`scripts/sweep.py` exits 0, the share answers from a pod that uses it, and a
+fresh run of each CronJob completes.
