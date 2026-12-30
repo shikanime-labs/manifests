@@ -1,28 +1,30 @@
 # forgejo-runner
 
-Runs Actions jobs for Forgejo and Codeberg, each job in its own pod.
+Runs Actions jobs for Forgejo and Codeberg, with Docker's official image beside
+the runner to start each job's containers.
 
-The runner has no container engine. It hands each job to
-[runner-k8s-plugin](https://git.erwanleboucher.dev/eleboucher/runner-k8s-plugin),
-a sidecar that creates a Kubernetes Job in this namespace and runs the steps in
-it. The runner's plugin protocol is experimental, so update both images
-together.
+The pod has its own user namespace, so its root is nobody on the node. Docker
+runs without `privileged`, but needs:
 
-Job pods run as root in their own user namespace, which is nobody on the node.
-They get no Kubernetes token, and reach only DNS, the internet and Forgejo's
-gateway. Their priority is below every app, so a busy node evicts them first.
+- `SYS_ADMIN` and `NET_ADMIN`, which count only inside the pod
+- an unmasked `/proc`
+- the `docker.json` seccomp profile and the `docker` containerd runtime, which
+  lets the pod manage its own cgroups. Both come from `docker.nix` in
+  shikanime-labs/machines, on kirvesh and tulvash only.
+
+The runner container has none of these. Jobs see neither its tokens nor the
+Docker socket, and reach only DNS, the internet and Forgejo's gateway. The pod's
+priority is below every app, so a busy node evicts it first.
 
 ## Labels
 
 - `docker`: `node:22-bookworm`
 - `nixos-latest`: `nixos/nix`
 
-A workflow can pick another image with `container:`. Images can't be built with
-Docker in a job, and `actions/cache` is off.
+A workflow can pick another image with `container:`.
 
 ## Layout
 
-- `base/` — Deployment, ServiceAccount and its Role, NetworkPolicies, VPA, and
-  the pod of each label in `forgejo-runner-podspecs/`.
-- `overlays/nishir/` — the runner's settings and tokens, and the way to
-  Forgejo.
+- `base/` — Deployment, NetworkPolicy and VPA.
+- `overlays/nishir/` — the runner's settings and tokens, its nodes, and the way
+  to Forgejo.

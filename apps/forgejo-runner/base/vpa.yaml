@@ -11,6 +11,12 @@ spec:
     updateMode: InPlace
   resourcePolicy:
     containerPolicies:
+      - containerName: docker
+        controlledValues: RequestsOnly
+        minAllowed:
+          memory: 256Mi
+        maxAllowed:
+          memory: 2Gi
       - containerName: forgejo-runner
         minAllowed:
           memory: 64Mi

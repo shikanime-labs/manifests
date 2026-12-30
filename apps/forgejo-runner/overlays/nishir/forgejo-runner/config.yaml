@@ -1,25 +1,7 @@
-cache:
-  enabled: false
-container:
-  workdir_parent: shared/workdir
-host:
-  workdir_parent: /data/act
-plugins:
-  k8s:
-    address: unix:///run/forgejo-runner/k8s-plugin.sock
-    options:
-      resources: |
-        limits:
-          memory: 1Gi
-        requests:
-          cpu: 50m
-          memory: 128Mi
-      namespace: shikanime-forge-runner
-      poll_timeout: 1h
 runner:
   labels:
-    - docker:k8s:///etc/forgejo-runner/podspecs/node.yaml
-    - nixos-latest:k8s:///etc/forgejo-runner/podspecs/nix.yaml
+    - docker:docker://node:22-bookworm
+    - nixos-latest:docker://nixos/nix
   shutdown_timeout: 4m
 server:
   connections:

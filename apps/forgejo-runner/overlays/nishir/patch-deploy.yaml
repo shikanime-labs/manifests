@@ -5,6 +5,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - kirvesh
+                      - tulvash
       containers:
         - name: forgejo-runner
           volumeMounts:
@@ -21,5 +31,4 @@ spec:
             name: forgejo-runner
         - name: tokens
           secret:
-            defaultMode: 0440
             secretName: forgejo-runner-tokens

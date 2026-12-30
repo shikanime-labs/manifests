@@ -2,11 +2,11 @@
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
-  name: forgejo-runner-jobs
+  name: forgejo-runner
 value: -1000
 preemptionPolicy: Never
 globalDefault: false
-description: Forgejo Actions jobs, ranked below every app so that a busy node evicts them first.
+description: Forgejo Actions runner and its jobs, ranked below every app so that a busy node evicts them first.
 ---
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
