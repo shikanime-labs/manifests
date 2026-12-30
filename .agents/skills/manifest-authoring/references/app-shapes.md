@@ -43,9 +43,9 @@ Exact layouts observed in the repo:
 - inference / llama-cpp-rpc-head / llama-cpp base:
   `aiservicebackend.yaml`, `backend.yaml`, optional
   `backendsecuritypolicy.yaml`, `httproute.yaml`, optional
-  `httproutefilter.yaml`, optional `llama-cpp-models-preset` +
-  `llama-cpp-prefetch` (these are ConfigMap-style presets, not workload
-  kinds), workload (`sts.yaml` or `deploy.yaml`), `svc.yaml`, optional
+  `httproutefilter.yaml`, optional `llama-cpp-models-preset` (a
+  ConfigMap-style preset, not a workload kind), workload (`sts.yaml` or
+  `deploy.yaml`), `svc.yaml`, optional
   `vmrule.yaml` + `vmservicescrape.yaml` (the head node ships
   monitoring; the worker does not).
 
