@@ -159,6 +159,11 @@ mcp_servers:
     url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/grafana
     headers:
       Authorization: Bearer ${env:INFERENCE_API_KEY}
+  honcho:
+    url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/honcho
+    headers:
+      Authorization: Bearer ${env:INFERENCE_API_KEY}
+      X-Honcho-Authorization: Bearer none
   kubernetes:
     url: https://inference.envoy-gateway-system.svc.cluster.local/mcp/kubernetes
     headers:
