@@ -51,9 +51,6 @@ spec:
             - name: config
               mountPath: /var/lib/hermes/config.yaml
               subPath: config.yaml
-            - name: config
-              mountPath: /var/lib/hermes/scripts/review-card.py
-              subPath: review-card.py
           envFrom:
             - secretRef:
                 name: hermes-agent
