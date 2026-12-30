@@ -60,10 +60,14 @@ grep -rn "<name>" apps configs clusters infrastructure --include='*.yaml'
 - The objects may already be there. When Git declares what the task asks for
   and it still doesn't work, the cause is a setting inside the app, often in an
   encrypted file. You can read the names of its keys, not their values. Name
-  the key that you suspect and ask for its value or for the change.
+  the keys that you suspect and ask for their values or for the change.
 
 ## 3. Edit
 
+- Never change a line of an encrypted file (`*.enc.*`) with an editor, not even
+  a readable one: its checksum breaks and the app can't start. Load
+  `secrets-authoring`. Without the key, stop and give the exact change to the
+  maintainer.
 - One subject per PR. The point must fit in one sentence.
 - No comments that repeat the YAML. Put the reason in the commit message.
 - Keep an upstream default unless something justifies the difference, and say

@@ -79,7 +79,8 @@ Clients reach every MCP server through this gateway at `/mcp/<name>`.
 2. Add a `Backend` in `components/mcp/backend.yaml` with the full cluster name
    and port.
 3. Add an `MCPRoute` in `components/mcp/mcproute.yaml`. `path` is what clients
-   call, and the `path` of the `backendRef` is what the server answers on.
+   call. Set `path` on the `backendRef` only when the server doesn't answer on
+   `/mcp`.
 4. Allow the gateway in the network policy of the server, and the server in
    the network policy of the app it talks to.
 5. Add the Flux Kustomization in `clusters/<cluster>/overlays/tailnet/ks.yaml`.
