@@ -124,13 +124,17 @@ the port.
    on_primary() {
      kubectl -n hakurei exec -i "$primary-x-hakurei-x-hakurei" -c postgres -- "$@"
    }
-   on_primary dropdb --force hakurei
-   on_primary createdb --owner=hakurei hakurei
-   on_primary pg_restore --no-owner --role=hakurei --exit-on-error \
-     -d hakurei <hakurei.dump
+   on_primary dropdb --if-exists --force hakurei &&
+     on_primary createdb --owner=hakurei hakurei &&
+     on_primary pg_restore --no-owner --role=hakurei --exit-on-error \
+       -d hakurei <hakurei.dump &&
+     echo restored
    ```
 
-6. Start the game again, then remove what the restore needed:
+   If it doesn't end with `restored`, keep the game stopped, fix the cause and run
+   the second block again.
+
+6. Once it is restored, start the game again, then remove what the restore needed:
 
    ```sh
    inner -n hakurei scale deploy/hakurei --replicas=2
