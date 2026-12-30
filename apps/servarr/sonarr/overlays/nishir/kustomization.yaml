@@ -1,7 +1,7 @@
 resources:
   - ../../base
   - cert.yaml
-namespace: shikanime
+namespace: shikanime-media
 components:
   - ../../components/oidc
   - ../../components/postgres
@@ -17,6 +17,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: sonarr
@@ -30,6 +31,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: sonarr-api
@@ -43,6 +45,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: https
     target:
       name: sonarr-health
@@ -56,6 +59,7 @@ patches:
         path: /spec/parentRefs
         value:
         - name: nishir
+          namespace: shikanime
           sectionName: http
     target:
       name: sonarr-redirect

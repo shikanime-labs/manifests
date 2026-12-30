@@ -13,7 +13,7 @@ spec:
       scrapeTimeout: 30s
   namespaceSelector:
     matchNames:
-      - shikanime
+      - shikanime-media
   selector:
     matchLabels:
       app.kubernetes.io/instance: immich

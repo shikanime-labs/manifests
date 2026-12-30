@@ -16,7 +16,7 @@ patches:
       kind: AIServiceBackend
 configMapGenerator:
   - name: inference-normalize-lua
-    namespace: shikanime
+    namespace: shikanime-automata
     files:
       - anthropic=inference-normalize/anthropic.lua
       - busy=inference-normalize/busy.lua

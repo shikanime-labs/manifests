@@ -2,14 +2,14 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: qbittorrent
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   targetRefs:
     - name: qbittorrent
       group: ""
       kind: Service
   validation:
-    hostname: qbittorrent.shikanime.svc.cluster.local
+    hostname: qbittorrent.shikanime-media.svc.cluster.local
     caCertificateRefs:
       - name: nishir-cluster-ca
         group: ""

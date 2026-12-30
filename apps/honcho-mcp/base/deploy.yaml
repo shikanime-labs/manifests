@@ -23,7 +23,7 @@ spec:
             runAsUser: 65532
           env:
             - name: HONCHO_API_URL
-              value: http://honcho.shikanime.svc.cluster.local:8000
+              value: http://honcho.shikanime-automata.svc.cluster.local:8000
             - name: HONCHO_TIMEOUT_MS
               value: "300000"
           livenessProbe:

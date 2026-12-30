@@ -3,7 +3,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: nous
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -16,7 +16,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: openrouter
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -30,7 +30,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: z-ai
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -44,7 +44,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: mistral
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -57,7 +57,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: deepseek
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -70,7 +70,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: google
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -84,7 +84,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: openai
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -97,7 +97,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: meta
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -110,7 +110,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: nvidia
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -123,7 +123,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: albert
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI
@@ -136,7 +136,7 @@ apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend
 metadata:
   name: anthropic
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   schema:
     name: OpenAI

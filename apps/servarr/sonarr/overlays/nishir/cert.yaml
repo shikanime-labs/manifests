@@ -8,7 +8,9 @@ spec:
   dnsNames:
     - sonarr
     - sonarr.shikanime
+    - sonarr.shikanime-media
     - sonarr.shikanime.svc.cluster.local
+    - sonarr.shikanime-media.svc.cluster.local
   issuerRef:
     name: nishir
     kind: ClusterIssuer
@@ -29,7 +31,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: sonarr-postgres
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   commonName: sonarr
   issuerRef:

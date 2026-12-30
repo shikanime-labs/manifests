@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: llama-cpp
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   selector:
     app.kubernetes.io/instance: llama-cpp
@@ -19,7 +19,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: llama-cpp-headless
-  namespace: shikanime
+  namespace: shikanime-automata
   labels:
     app.kubernetes.io/component: inference
     app.kubernetes.io/instance: llama-cpp

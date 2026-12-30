@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: lldap
-  namespace: shikanime
+  namespace: shikanime-identity
 spec:
   provider:
     type: Kubernetes

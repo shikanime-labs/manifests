@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: gitea-mirror
-  namespace: shikanime
+  namespace: shikanime-vcs
 spec:
   provider:
     type: Kubernetes

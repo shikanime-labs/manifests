@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: copyparty
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   provider:
     type: Kubernetes

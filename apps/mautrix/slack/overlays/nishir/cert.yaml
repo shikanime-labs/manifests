@@ -2,7 +2,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: mautrix-slack-postgres
-  namespace: shikanime
+  namespace: shikanime-chat
 spec:
   commonName: mautrix-slack
   issuerRef:

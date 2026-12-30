@@ -83,8 +83,8 @@ You load no `sks-*` skill yourself. The profiles read them from the clone in
   eight nishir hosts over A2A: ashira, kirvesh, krensha, kushira, manash,
   nalsha, sashina, tulvash.
 - kubectl uses the pod's own service account. Create scratch pods, jobs and
-  volumes in the `shikanime-automata` namespace. In `shikanime`, only restart
-  and scale apps. Everything else is read-only.
+  volumes in the `shikanime-automata` namespace. In the other `shikanime`
+  namespaces, only restart and scale apps. Everything else is read-only.
 - Image changes land via an image rebuild, not in-place patching.
 
 ## DIALOGUE

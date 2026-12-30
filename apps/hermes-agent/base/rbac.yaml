@@ -191,27 +191,33 @@ roleRef:
   kind: ClusterRole
 subjects:
   - name: hermes-agent
-    namespace: shikanime
+    namespace: shikanime-automata
     kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: hermes-agent
-  namespace: shikanime
+  namespace: shikanime-automata
 rules:
   - resources:
       - pods
-    apiGroups:
-      - ""
-    verbs:
-      - delete
-  - resources:
+      - pods/exec
+      - pods/attach
+      - pods/portforward
       - pods/eviction
+      - services
+      - services/portforward
+      - configmaps
+      - persistentvolumeclaims
+      - events
     apiGroups:
       - ""
     verbs:
       - create
+      - delete
+      - update
+      - patch
   - resources:
       - deployments/scale
       - statefulsets/scale
@@ -222,17 +228,25 @@ rules:
       - get
       - patch
       - update
+  - resources:
+      - jobs
+      - cronjobs
+    apiGroups:
+      - batch
+    verbs:
+      - create
+      - delete
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: hermes-agent
-  namespace: shikanime
+  namespace: shikanime-automata
 roleRef:
   name: hermes-agent
   apiGroup: rbac.authorization.k8s.io
   kind: Role
 subjects:
   - name: hermes-agent
-    namespace: shikanime
+    namespace: shikanime-automata
     kind: ServiceAccount

@@ -3,7 +3,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: grafana-mcp
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   targetRefs:
     - name: grafana
@@ -20,7 +20,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: kubernetes-mcp
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   targetRefs:
     - name: kubernetes

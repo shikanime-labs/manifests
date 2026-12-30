@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
   name: hermes-agent
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   provider:
     type: Kubernetes

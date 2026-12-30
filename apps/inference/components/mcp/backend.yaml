@@ -3,7 +3,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: flux
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -14,7 +14,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: github
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -28,7 +28,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: grafana
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -39,18 +39,18 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: honcho
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
-        hostname: honcho-mcp.shikanime.svc.cluster.local
+        hostname: honcho-mcp.shikanime-automata.svc.cluster.local
         port: 3000
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: kubernetes
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -61,7 +61,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: z-ai-web-reader
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -75,7 +75,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: z-ai-web-search-prime
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -89,7 +89,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: z-ai-zread
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:

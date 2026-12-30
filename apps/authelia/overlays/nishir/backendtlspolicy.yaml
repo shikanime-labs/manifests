@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: authelia
-  namespace: shikanime
+  namespace: shikanime-identity
 spec:
   targetRefs:
     - name: authelia
@@ -10,7 +10,7 @@ spec:
       kind: Service
       sectionName: https
   validation:
-    hostname: authelia.shikanime.svc.cluster.local
+    hostname: authelia.shikanime-identity.svc.cluster.local
     caCertificateRefs:
       - name: nishir-cluster-ca
         group: ""

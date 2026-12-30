@@ -3,7 +3,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: nous
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -17,7 +17,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: openrouter
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -31,7 +31,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: z-ai
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -45,7 +45,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: mistral
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -59,7 +59,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: deepseek
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -73,7 +73,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: google
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -87,7 +87,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: openai
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -101,7 +101,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: meta
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -115,7 +115,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: nvidia
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -129,7 +129,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: albert
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:
@@ -143,7 +143,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: Backend
 metadata:
   name: anthropic
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   endpoints:
     - fqdn:

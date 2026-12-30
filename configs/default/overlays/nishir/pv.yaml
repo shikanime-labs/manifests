@@ -10,7 +10,7 @@ spec:
     storage: 64Gi
   claimRef:
     name: archives-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -30,7 +30,7 @@ spec:
     storage: 512Gi
   claimRef:
     name: downloads-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -50,7 +50,7 @@ spec:
     storage: 256Gi
   claimRef:
     name: downloads-whisparr-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -70,7 +70,7 @@ spec:
     storage: 32Gi
   claimRef:
     name: games-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -90,7 +90,7 @@ spec:
     storage: 16Gi
   claimRef:
     name: hermes-agent-profiles-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -110,7 +110,7 @@ spec:
     storage: 2Gi
   claimRef:
     name: hermes-agent-skills-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -130,7 +130,7 @@ spec:
     storage: 256Gi
   claimRef:
     name: movies-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -150,7 +150,7 @@ spec:
     storage: 64Gi
   claimRef:
     name: music-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -170,7 +170,7 @@ spec:
     storage: 512Gi
   claimRef:
     name: shows-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -190,7 +190,7 @@ spec:
     storage: 128Gi
   claimRef:
     name: staging-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -210,7 +210,7 @@ spec:
     storage: 1Ti
   claimRef:
     name: sukebe-doujins-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -230,7 +230,7 @@ spec:
     storage: 128Gi
   claimRef:
     name: sukebe-games-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -250,7 +250,7 @@ spec:
     storage: 2Ti
   claimRef:
     name: sukebe-scenes-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -270,7 +270,7 @@ spec:
     storage: 512Gi
   claimRef:
     name: sukebe-shows-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -290,7 +290,7 @@ spec:
     storage: 1Ti
   claimRef:
     name: sukebe-videos-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -310,7 +310,7 @@ spec:
     storage: 2Ti
   claimRef:
     name: sync-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs
@@ -330,7 +330,7 @@ spec:
     storage: 2Ti
   claimRef:
     name: timeline-data
-    namespace: shikanime
+    namespace: shikanime-media
   csi:
     driver: driver.longhorn.io
     fsType: xfs

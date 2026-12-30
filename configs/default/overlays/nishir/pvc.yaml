@@ -3,7 +3,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: archives-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -18,7 +18,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: downloads-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -33,7 +33,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: downloads-whisparr-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -48,7 +48,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: games-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -63,7 +63,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: movies-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -78,7 +78,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: music-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -93,7 +93,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: shows-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -108,7 +108,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: staging-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -123,7 +123,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sukebe-doujins-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -138,7 +138,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sukebe-games-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -153,7 +153,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sukebe-scenes-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -168,7 +168,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sukebe-shows-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -183,7 +183,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sukebe-videos-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -198,7 +198,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sync-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -213,7 +213,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: timeline-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -228,7 +228,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: hermes-agent-profiles-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:
@@ -243,7 +243,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: hermes-agent-skills-data
-  namespace: shikanime
+  namespace: shikanime-media
 spec:
   resources:
     requests:

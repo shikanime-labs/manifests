@@ -2,7 +2,7 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
   name: gufo
-  namespace: shikanime
+  namespace: shikanime-automata
 spec:
   targetRefs:
     - name: gufo

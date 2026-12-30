@@ -2,7 +2,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: BackendTLSPolicy
 metadata:
   name: forgejo
-  namespace: shikanime
+  namespace: shikanime-vcs
 spec:
   targetRefs:
     - name: forgejo
@@ -10,7 +10,7 @@ spec:
       kind: Service
       sectionName: https
   validation:
-    hostname: forgejo.shikanime.svc.cluster.local
+    hostname: forgejo.shikanime-vcs.svc.cluster.local
     caCertificateRefs:
       - name: nishir-cluster-ca
         group: ""
