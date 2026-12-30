@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo-runner
+spec:
+  template:
+    spec:
+      containers:
+        - name: forgejo-runner
+          volumeMounts:
+            - name: config
+              mountPath: /etc/forgejo-runner/config.yaml
+              readOnly: true
+              subPath: config.yaml
+            - name: tokens
+              mountPath: /etc/forgejo-runner/tokens
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: forgejo-runner
+        - name: tokens
+          secret:
+            defaultMode: 0440
+            secretName: forgejo-runner-tokens

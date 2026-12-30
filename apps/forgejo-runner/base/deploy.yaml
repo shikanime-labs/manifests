@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo-runner
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo-runner
+      app.kubernetes.io/name: forgejo-runner
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: forgejo-runner
+        app.kubernetes.io/name: forgejo-runner
+    spec:
+      automountServiceAccountToken: true
+      initContainers:
+        - name: k8s-plugin
+          image: runner-k8s-plugin
+          restartPolicy: Always
+          args:
+            - --listen
+            - unix:///run/forgejo-runner/k8s-plugin.sock
+          resources:
+            requests:
+              cpu: 5m
+              memory: 64Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              readOnly: true
+            - name: plugin
+              mountPath: /run/forgejo-runner
+            - name: podspecs
+              mountPath: /etc/forgejo-runner/podspecs
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      containers:
+        - name: forgejo-runner
+          image: forgejo-runner
+          command:
+            - forgejo-runner
+            - daemon
+            - --config
+            - /etc/forgejo-runner/config.yaml
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: plugin
+              mountPath: /run/forgejo-runner
+            - name: tmp
+              mountPath: /tmp
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      serviceAccountName: forgejo-runner
+      terminationGracePeriodSeconds: 300
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 4Gi
+        - name: plugin
+          emptyDir:
+            sizeLimit: 1Mi
+        - name: podspecs
+          configMap:
+            name: forgejo-runner-podspecs
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
