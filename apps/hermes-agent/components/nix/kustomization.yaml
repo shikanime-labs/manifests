@@ -4,6 +4,11 @@ resources:
   - pvc.yaml
 patches:
   - path: patch-sts.yaml
+configMapGenerator:
+  - name: hermes-agent-nix
+    namespace: shikanime-automata
+    files:
+      - hermes-agent-nix/nix.conf
 replacements:
   - source:
       name: hermes-agent

@@ -30,8 +30,16 @@ spec:
         - name: nix-seed
           image: hermes-agent
           command:
-            - nix-store-seed
-            - /mnt
+            - bash
+            - -ec
+            - |
+              roots=/mnt/nix/var/nix/gcroots/image
+              rm -rf "$roots"
+              mkdir -p "$roots"
+              ln -s -t "$roots" /nix/store/*
+              exec nix copy --all --no-check-sigs \
+                --extra-experimental-features read-only-local-store \
+                --from 'local?read-only=true' --to 'local?root=/mnt'
           resources:
             requests:
               cpu: 500m
@@ -39,6 +47,8 @@ spec:
           volumeMounts:
             - name: nix
               mountPath: /mnt/nix
+            - name: nix-config
+              mountPath: /etc/nix
             - name: tmp
               mountPath: /tmp
       containers:
@@ -46,7 +56,12 @@ spec:
           volumeMounts:
             - name: nix
               mountPath: /nix
+            - name: nix-config
+              mountPath: /etc/nix
       volumes:
         - name: nix
           persistentVolumeClaim:
             claimName: hermes-agent-nix
+        - name: nix-config
+          configMap:
+            name: hermes-agent-nix

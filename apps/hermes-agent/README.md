@@ -93,7 +93,8 @@ Hermes itself runs from it. At each start, `nix-owner` gives the claim to 65532
 and `nix-seed` copies what the image has and the claim lacks. The first start
 copies everything (8.4 GB). Both use the image of the main container, because
 `/nix` must hold the paths that image expects. Nix deletes unused paths when
-less than 8 GiB is free, but never those of the current image.
+less than 8 GiB is free, but never those of the current image. Its settings are
+in `components/nix/hermes-agent-nix/nix.conf`.
 
 Builds run without a sandbox: the seccomp profile of the pod forbids mounts. A
 build can read what Hermes can read.
