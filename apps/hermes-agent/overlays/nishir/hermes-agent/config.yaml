@@ -67,7 +67,9 @@ a2a_agents:
       - build-x86
       - k8s-node
 agent:
+  cron_drain_timeout: 120
   reasoning_effort: medium
+  restart_drain_timeout: 120
 bot_desktop:
   auto_start: true
 bot_peers:

@@ -39,6 +39,8 @@ spec:
         runAsNonRoot: true
         runAsUser: 65532
       serviceAccountName: hermes-agent
+      # Longer than Hermes's own drain timeouts, which start on SIGTERM.
+      terminationGracePeriodSeconds: 180
       volumes:
         - name: tmp
           emptyDir:
