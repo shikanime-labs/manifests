@@ -39,6 +39,8 @@ spec:
         runAsNonRoot: true
         runAsUser: 65532
       serviceAccountName: hermes-agent
+      # Hermes waits up to 30 s for running work before it shuts down.
+      terminationGracePeriodSeconds: 60
       volumes:
         - name: tmp
           emptyDir:
