@@ -13,7 +13,7 @@ providers, not by llama.cpp.
 
 - `base/` — StatefulSet (one replica, 64Gi `local-path`
   VCT `cache-huggingface`), Service, Envoy `Backend`/`AIServiceBackend`,
-  HTTPRoutes, VPA, preset + prefetch ConfigMap generators.
+  HTTPRoutes, VPA, preset ConfigMap generator.
 - `components/gpu/` — the GPU claim and the ROCm version override.
 - `components/monitoring/` — VMServiceScrape on `/metrics` for embedding,
   at the stack default cadence.
@@ -25,9 +25,8 @@ providers, not by llama.cpp.
 ## Model loading (prefetch init container)
 
 An init container (`model-prefetch`, `ghcr.io/shikanime-labs/machines/
-huggingface` image) runs `llama-cpp-prefetch/entrypoint.sh`: one
-`hf download` per preset model, in parallel with per-PID error
-propagation, into flat `/models/<Model>-<Quant>/` directories on the
+huggingface` image) runs `hf download` for the preset model, into a flat
+`/models/<Model>-<Quant>/` directory on the
 64Gi `local-path` VCT `cache-huggingface` (~2x the
 ~33 GiB of prefetched models). The
 volume is mounted a
@@ -38,7 +37,7 @@ filesystem is read-only. The serving container mounts the same PVC at
 
 The preset (ConfigMap `llama-cpp-models-preset`, mounted at
 `/etc/llama-cpp/preset`) maps route keys to local `model =` paths. The
-preset refs must stay 1:1 with the prefetch script's
+preset refs must stay 1:1 with the init container's
 `--include`/`--local-dir` pairs; review enforces this. The router serves
 one resident model (`LLAMA_ARG_MODELS_MAX=1`, autoload on): the first
 request targeting a model loads it, and requesting another evicts it.

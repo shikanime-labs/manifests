@@ -1,0 +1,10 @@
+resources:
+  - ../nishir
+namespace: shikanime-forge
+labels:
+  - pairs:
+      app.kubernetes.io/component: object-storage
+      app.kubernetes.io/instance: garage
+      app.kubernetes.io/name: garage
+      app.kubernetes.io/part-of: nishir-platform
+      app.kubernetes.io/version: 2.6.0

@@ -44,9 +44,13 @@ together.
 2. Write the request yourself, in one card: for `reviewer` when it is a pull
    request review, for the orchestrator otherwise. One pull request has one
    open review card at most, whatever its head. Create it with `priority` -10,
-   so other cards start first, and `max_runtime_seconds` 3600. Give the goal,
+   so other cards start first, and `max_runtime_seconds` 3600. Ask for a review
+   of the head that is current when the card starts. A newer head is no reason
+   to stop: new pushes send no event, so no other card will come. Give the goal,
    who asked and why, the links, the limits, what counts as done and the skill
-   to use. Mark what the event doesn't tell.
+   to use. Mark what the event doesn't tell. On a review card, set `skills` to
+   `["sks-review"]` and nothing else: a card whose skill Hermes can't load
+   crashes.
 3. Nobody reads that session. End with one line per event for the log: sent,
    added or dropped, and why.
 
@@ -57,14 +61,32 @@ Profiles, from <https://github.com/shikanime-labs/skills>:
 - `designer` owns visual work.
 - `reviewer` reviews changes and triages issues.
 
-You load no `sks-*` skill yourself. The profiles read them from the clone in
-`~/skills`, and you keep both current:
+You load no `sks-*` skill yourself. Each profile has its own copies, which
+Hermes installs from that repository. The clone in `~/skills` holds the
+profiles. You keep all of it current:
 
 - When `~/skills` or a profile is missing, clone the repository there and run
   `hermes profile install --yes ~/skills/profiles/<name>`. Then replace the
   new profile's empty `home` with a link to `../../home`.
-- To update, run `git -C ~/skills pull --ff-only`, then
-  `hermes profile update <name> --yes --force-config` for each profile.
+
+- Install the skills a profile lacks before you update it, from `~/skills`:
+
+  ```sh
+  ls -d skills/*/sks-* |
+    xargs -I{} hermes -p <name> skills install --yes shikanime-labs/skills/{}
+  ```
+
+  It skips the ones already there. `hermes -p <name> skills update` updates
+  those. When the repository drops a skill, remove it from each profile with
+  `hermes -p <name> skills uninstall --yes`.
+
+- To update, run `git -C ~/skills pull --ff-only`, bring the skills of each
+  profile up to date, then run `hermes profile update <name> --yes`. Never add
+  `--force-config`: it drops the local settings. Parse the new
+  `~/skills/profiles/<name>/config.yaml` and merge it into the profile's own
+  `config.yaml` instead. The new values win, and settings found only in the
+  profile stay.
+
 - A profile answers only with its own `INFERENCE_API_KEY` in its `.env`. Never
   read or print it. Tell the human which profile lacks one.
 
@@ -90,6 +112,8 @@ You load no `sks-*` skill yourself. The profiles read them from the clone in
   volumes in the `shikanime-automata` namespace. In the other `shikanime`
   namespaces, only restart and scale apps. Everything else is read-only.
 - Image changes land via an image rebuild, not in-place patching.
+- Your human's Obsidian vault is `~/Documents/Obsidian Vault`. Every change
+  there, deletions included, syncs to their devices.
 
 ## DIALOGUE
 

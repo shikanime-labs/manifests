@@ -1,0 +1,10 @@
+resources:
+  - httproute.yaml
+  - netpol.yaml
+  - sts.yaml
+  - svc.yaml
+  - vpa.yaml
+images:
+  - name: garage
+    newName: docker.io/dxflrs/garage
+    newTag: v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013

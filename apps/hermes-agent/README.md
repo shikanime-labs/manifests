@@ -54,8 +54,8 @@ including sessions, memory, the vault, Matrix keys, cron jobs and skills.
 The default profile loads no catalog skill. It keeps the main conversation and
 hands work to the `orchestrator` profile with a card on the Hermes board, which
 runs the coder, designer and reviewer profiles and reports one result.
-`SOUL.md` tells it how to install and update the profiles and the clone of
-`shikanime-labs/skills` they read. Each profile needs its own
+`SOUL.md` tells it how to install and update the profiles and their skills from
+`shikanime-labs/skills`. Each profile needs its own
 `INFERENCE_API_KEY` in its `.env`, set by hand. A GitHub webhook starts the
 default profile, which decides whether the event needs work and writes the
 request for the orchestrator. Only the list of enabled plugins is in
@@ -73,6 +73,14 @@ A new claim needs `cron`, `logs`, `memories`, `sessions` and `home/.config`
 before the first start: `HERMES_MANAGED` stops Hermes from creating the first
 four, and Kubernetes would create the last one as root. They and the claim's
 own folder must belong to 65532, or Hermes refuses its control socket.
+It also needs `home/Documents/Obsidian Vault`, owned by 65532, for the mount
+below.
+
+The Obsidian vault, which Syncthing sends to the other devices, is mounted there
+from the folder `Obsidian` of the volume `obsidian-data`, because Longhorn
+resets the permissions of a volume's root. Syncthing runs as 1000 and Hermes as
+65532, so they share group 1000: both run with umask 002, the vault's folders
+are setgid and group-writable, and Syncthing ignores permissions in that folder.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.

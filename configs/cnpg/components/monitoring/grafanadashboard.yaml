@@ -6,13 +6,8 @@ metadata:
   labels:
     app.kubernetes.io/part-of: dashboards
 spec:
-  url: https://raw.githubusercontent.com/cloudnative-pg/grafana-dashboards/cluster-v0.0.6/charts/cluster/grafana-dashboard.json
+  url: https://raw.githubusercontent.com/shikanime-labs/dashboards/v0.4.56/dashboards/cnpg.json
   allowCrossNamespaceImport: true
-  datasources:
-    - datasourceName: __expr__
-      inputName: DS_EXPRESSION
-    - datasourceName: VictoriaMetrics
-      inputName: DS_PROMETHEUS
   instanceSelector:
     matchLabels:
       dashboards: grafana

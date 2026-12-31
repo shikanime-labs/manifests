@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: garage
+spec:
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: garage
+      app.kubernetes.io/name: garage
+  serviceName: garage
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: garage
+        app.kubernetes.io/name: garage
+    spec:
+      containers:
+        - name: garage
+          image: garage
+          command:
+            - /garage
+          args:
+            - server
+            - --single-node
+            - --default-bucket
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: admin
+            timeoutSeconds: 5
+          ports:
+            - name: s3
+              containerPort: 3900
+            - name: admin
+              containerPort: 3903
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: admin
+            timeoutSeconds: 5
+          startupProbe:
+            failureThreshold: 60
+            httpGet:
+              path: /health
+              port: admin
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/garage.toml
+              subPath: garage.toml
+            - name: data
+              mountPath: /var/lib/garage
+          resources:
+            requests:
+              cpu: 25m
+              memory: 128Mi
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      volumes:
+        - name: config
+          configMap:
+            name: garage
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        resources:
+          requests:
+            storage: 128Gi
+        storageClassName: longhorn-ephemeral
+        volumeMode: Filesystem
+        accessModes:
+          - ReadWriteOncePod

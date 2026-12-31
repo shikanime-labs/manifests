@@ -1,27 +1,31 @@
 ---
 name: cert-ca-rotation-recovery
 description: Use when mTLS peers fail after a cert-manager CA renewal.
-version: 0.1.0
+version: 0.2.0
 author: Shikanime Deva, Hermes Agent
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [cert-manager, ca-rotation, mtls, envoy, recovery, nishir]
-    related_skills: [envoy-gateway-oidc]
+    related_skills: [exposure-authoring]
 ---
 
 # cert-manager CA Rotation Recovery
 
-When the `nishir` self-signed CA Certificate renews (`nishir-ca`,
-`CN=cluster.local`, `configs/cert-manager/overlays/nishir/cert.yaml`),
-already-issued workload certificates are NOT re-issued — cert-manager renews a
+The `nishir` CA (`nishir-ca`, `CN=cluster.local`,
+`configs/cert-manager/overlays/nishir/cert.yaml`) lasts ten years and keeps its
+private key when it renews (`rotationPolicy: Never`), so a renewal alone breaks
+nothing. Check that first. This page applies when the key itself changed: the
+Secret was deleted, or the policy was edited.
+
+Already-issued workload certificates are NOT re-issued — cert-manager renews a
 leaf only near its own expiry. Every pod validating an mTLS peer against the
 new CA (propagated fleet-wide within minutes by the trust-manager Bundle
 `nishir-ca-certificates.crt`) fails `certificate signed by unknown authority`
 while the peer still serves the old-CA cert.
 
-Observed blast radius (2026-09-05): authelia→lldap `ldaps://` crash-loop;
+Observed blast radius: authelia→lldap `ldaps://` crash-loop;
 Envoy Gateway→authelia 503; EG OIDC discovery 503 → SecurityPolicy
 `Accepted=False/Invalid` → auth filters dropped → raw `Jwt is missing` 401s.
 
@@ -39,15 +43,11 @@ Envoy Gateway→authelia 503; EG OIDC discovery 503 → SecurityPolicy
 Restart the smaller side of an old↔new mTLS pair first; old↔old pairs keep
 working, old↔new pairs break. Do not restart the whole fleet blindly.
 
-## Prevention (pick one)
+## Pitfalls
 
-1. **Long CA duration (recommended).** `spec.duration: 87600h` +
-   `spec.renewBefore: 720h` on the CA Certificate. A CA that never rotates
-   cannot break the fleet; the trust bundle IS the CA.
-2. Fleet re-issue automation (Kyverno rule / cron) — the real trigger is
-   deleting the secrets or `cmctl renew`; annotating certificates is NOT one.
-3. Service-mesh mTLS (Linkerd/Istio) — heavyweight, only for growing mTLS
-   sprawl.
+Keep `duration: 87600h` and `rotationPolicy: Never` on the CA. Never delete the
+Secret `nishir-ca`. To issue a certificate again, delete its Secret or run
+`cmctl renew`: an annotation does nothing.
 
 ## Verification
 

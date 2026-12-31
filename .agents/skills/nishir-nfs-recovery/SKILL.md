@@ -33,8 +33,8 @@ and cleared after the kubelet restart.
 
 ## Procedure
 
-SSH as **root** — `ssh root@<consumer-node>.taila659a.ts.net` (bare hostname
-denied by tailnet policy; the `nishir` user lacks passwordless sudo).
+SSH as **root** — `ssh root@<consumer-node>.taila659a.ts.net` (the bare
+hostname is refused). Ask before the restart in step 3.
 
 1. Verify before acting: ShareManager CR `.status.endpoint` (authoritative even
    when `volume.status.endpoint` is empty), share-manager pod health, a dry
@@ -42,8 +42,9 @@ denied by tailnet policy; the `nishir` user lacks passwordless sudo).
    NPO wedge. Stale mounts show an old ClusterIP in `mount` output.
 2. Lazy-unmount every stale mount on the consumer node: `umount -l
    <old-cluster-ip>:/<vol>`. Leave dead-pod subpath dirs for kubelet GC.
-3. Restart kubelet via `systemctl restart rke2-server` (RKE2 supervisor owns
-   kubelet; never kill the kubelet process directly). Quorum note: safe on a
+3. Restart kubelet via `systemctl restart rke2-server`, or `rke2-agent` on a
+   worker (the RKE2 supervisor owns kubelet; never kill the kubelet process
+   directly). Quorum note: safe on a
    control-plane node with ≥3 control-plane nodes.
 4. Recreate the stuck pods (`kubectl -n <ns> delete pod <pod>`) — creating in
    place does NOT clear the wedge.

@@ -23,6 +23,7 @@ configMapGenerator:
       - deepseek=inference-normalize/deepseek.lua
       - format=inference-normalize/format.lua
       - google=inference-normalize/google.lua
+      - mesh=inference-normalize/mesh.lua
       - mistral=inference-normalize/mistral.lua
       - nous=inference-normalize/nous.lua
       - openai=inference-normalize/openai.lua
@@ -82,6 +83,16 @@ replacements:
           kind: EnvoyPatchPolicy
         fieldPaths:
           - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/google].typed_config.default_source_code.inline_string
+  - source:
+      name: inference-normalize-lua
+      kind: ConfigMap
+      fieldPath: data.mesh
+    targets:
+      - select:
+          name: inference-normalize
+          kind: EnvoyPatchPolicy
+        fieldPaths:
+          - spec.jsonPatches.*.operation.value.envoy\.extensions\.upstreams\.http\.v3\.HttpProtocolOptions.http_filters.[name=envoy.filters.http.lua/mesh].typed_config.default_source_code.inline_string
   - source:
       name: inference-normalize-lua
       kind: ConfigMap

@@ -92,6 +92,21 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
+  name: obsidian-data
+  namespace: shikanime-media
+spec:
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: longhorn-standard
+  volumeMode: Filesystem
+  volumeName: obsidian-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
   name: shows-data
   namespace: shikanime-media
 spec:
@@ -251,5 +266,20 @@ spec:
   volumeMode: Filesystem
   volumeName: hermes-agent-skills-data
   storageClassName: longhorn-transient
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: obsidian-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: longhorn-standard
+  volumeMode: Filesystem
+  volumeName: hermes-agent-obsidian-data
   accessModes:
     - ReadWriteMany

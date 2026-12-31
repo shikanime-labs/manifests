@@ -122,6 +122,26 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+  name: hermes-agent-obsidian-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 2Gi
+  claimRef:
+    name: obsidian-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: obsidian-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-standard
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
   name: movies-data
 spec:
   accessModes:
@@ -157,6 +177,26 @@ spec:
     volumeHandle: music-data
   persistentVolumeReclaimPolicy: Retain
   storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: obsidian-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 2Gi
+  claimRef:
+    name: obsidian-data
+    namespace: shikanime-media
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: obsidian-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-standard
   volumeMode: Filesystem
 ---
 apiVersion: v1

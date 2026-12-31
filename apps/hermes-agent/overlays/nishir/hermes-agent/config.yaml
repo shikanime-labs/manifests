@@ -68,10 +68,6 @@ a2a_agents:
       - k8s-node
 agent:
   reasoning_effort: medium
-auxiliary:
-  vision:
-    model: shikanime/flash-auto
-    provider: shikanime
 bot_desktop:
   auto_start: true
 bot_peers:
@@ -134,6 +130,8 @@ display:
   show_cost: true
   streaming: true
 fallback_providers:
+  - model: shikanime/mesh-auto
+    provider: shikanime
   - model: shikanime/free-auto
     provider: shikanime
 kanban:
@@ -315,10 +313,10 @@ platforms:
 
             - Link: {pull_request.html_url}
             - Author: {pull_request.user.login}
-            - Head: {pull_request.head.sha}
+            - Head at the event: {pull_request.head.sha}
 
-            Usual request: review this head with `sks-review`, without pushing or
-            merging.
+            Usual request: review the pull request at its current head with
+            `sks-review`, without pushing or merging.
         github-pr-land:
           batch:
             max_events: 200
@@ -441,6 +439,11 @@ providers:
     api: https://inference.i.shikanime.studio/v1
     default_model: shikanime/flash-auto
     key_env: INFERENCE_API_KEY
+    models:
+      shikanime/flash-auto:
+        supports_vision: true
+      shikanime/pro-auto:
+        supports_vision: true
     session_affinity_header: x-session-id
     transport: chat_completions
 sessions:

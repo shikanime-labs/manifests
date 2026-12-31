@@ -5,14 +5,18 @@ permissions:
   workflow_call:
     secrets:
       OPERATOR_PRIVATE_KEY:
-        required: true
+        required: false
   workflow_dispatch: {}
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ (github.event_name == 'merge_group' || github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     steps:
       - id: createGithubAppToken
+        if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -31,8 +35,12 @@ jobs:
   build-workspace:
     name: Build (Workspace)
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ (github.event_name == 'merge_group' || github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
+      deployment: false
     steps:
       - id: createGithubAppToken
+        if: ${{ github.event_name != 'pull_request' }}
         continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
