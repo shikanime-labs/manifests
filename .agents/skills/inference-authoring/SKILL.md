@@ -40,6 +40,8 @@ The local servers are `apps/gufo` (chat), `apps/llama-cpp` (embeddings) and
 - `shikanime/pro-auto`: hard work only.
 - `shikanime/free-auto`: free models only.
 - `<vendor>/<model>-latest`: one model family. Use it only for a stated reason.
+- A `:vision` suffix on a router keeps only models that accept images. Hermes uses
+  these names. Check the image input of a model before you add it to one.
 - A `:premium` suffix keeps a provider that is skipped at its expensive hours.
 
 The order of providers in the routers is the maintainer's choice. Ask before
