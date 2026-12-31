@@ -104,7 +104,7 @@ come from `BackendSecurityPolicy` objects bound to the generated
 ### GLM (Z.ai)
 
 GLM rides the OpenAI-compatible endpoint only; see the request shape
-below with `x-ai-eg-model: z-ai/<model>`. The `z-ai` `AIServiceBackend`
+below with `x-ai-eg-model: z-ai/glm-latest`. The `z-ai` `AIServiceBackend`
 reaches Z.ai on the coding-plan path. The Anthropic path
 `/anthropic/v1/messages` is not routed to Z.ai and falls through to
 the catch-all route.
@@ -120,10 +120,10 @@ Body: { "model": "<provider/model>", "messages": [...] }
 Served locally: `qwen/qwen3-embedding-4b`. The remaining routes go to remote
 providers, except `mistralai/mistral-nano-latest`, which goes to `apps/gufo`
 first, with the `shikanime/flash-auto` and `shikanime/pro-auto` aliases falling
-back there after Z.ai and Mistral, then to DeepSeek, `z-ai/*` to the Z.ai
-coding-plan endpoint, `mistralai/*` to Mistral, `deepseek/*` to DeepSeek,
-`openai/*` to OpenAI, `google/*` to the AI Studio endpoint, and the catch-all to
-nous/openrouter.
+back there after Z.ai and Mistral, then to DeepSeek, `z-ai/glm-latest` and
+`z-ai/glm-flash-latest` to the Z.ai coding-plan endpoint, `mistralai/*` to
+Mistral, `deepseek/*` to DeepSeek, `openai/*` to OpenAI, `google/*` to the AI
+Studio endpoint, and the catch-all to nous/openrouter.
 
 ## Web UI
 
