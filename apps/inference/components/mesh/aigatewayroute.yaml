@@ -10,10 +10,6 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/mesh-auto
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: shikanime/mesh-auto:vision
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s

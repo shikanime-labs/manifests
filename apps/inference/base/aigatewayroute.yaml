@@ -454,17 +454,14 @@ spec:
         - name: deepseek
           priority: 2
           modelNameOverride: deepseek-flash
-        - name: albert
-          priority: 3
-          modelNameOverride: deepseek-v4-flash-0731
         - name: nous
-          priority: 4
+          priority: 3
           modelNameOverride: meta/muse-ember-1.1
         - name: openrouter
-          priority: 5
+          priority: 4
           modelNameOverride: meta/muse-ember-1.1
         - name: gufo
-          priority: 6
+          priority: 5
           modelNameOverride: nemochonk-nano-95b-a7b
     - matches:
         - headers:
@@ -475,10 +472,6 @@ spec:
             - name: x-ai-eg-model
               type: Exact
               value: shikanime/pro-auto:premium
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: shikanime/pro-auto:vision
       modelsOwnedBy: Shikanime Labs
       timeouts:
         request: 0s
@@ -517,57 +510,11 @@ spec:
             set:
               - path: models
                 value: '["z-ai/glm-5.3:free", "prime-intellect/intellect-4:free", "openrouter/free"]'
-        - name: gufo
-          priority: 1
-          modelNameOverride: nemochonk-nano-95b-a7b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: shikanime/flash-auto:vision
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: z-ai
-          priority: 0
-          modelNameOverride: glm-5.3-flash
-        - name: mistral
-          priority: 1
-          modelNameOverride: mistral-5-flash
-        - name: deepseek
-          priority: 2
-          modelNameOverride: deepseek-flash
         - name: albert
-          priority: 3
-          modelNameOverride: gemma-4-31b-it
-        - name: nous
-          priority: 4
-          modelNameOverride: meta/muse-ember-1.1
-        - name: openrouter
-          priority: 5
-          modelNameOverride: meta/muse-ember-1.1
-        - name: gufo
-          priority: 6
-          modelNameOverride: nemochonk-nano-95b-a7b
-    - matches:
-        - headers:
-            - name: x-ai-eg-model
-              type: Exact
-              value: shikanime/free-auto:vision
-      modelsOwnedBy: Shikanime Labs
-      timeouts:
-        request: 0s
-      backendRefs:
-        - name: openrouter
-          priority: 0
-          modelNameOverride: nvidia/nemotron-3.5-super-vl:free
-          bodyMutation:
-            set:
-              - path: models
-                value: '["nvidia/nemotron-3.5-super-vl:free", "particle-ai/particle-1:free", "openrouter/free"]'
-        - name: gufo
           priority: 1
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: gufo
+          priority: 2
           modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
