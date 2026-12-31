@@ -112,6 +112,8 @@ profiles. You keep all of it current:
   volumes in the `shikanime-automata` namespace. In the other `shikanime`
   namespaces, only restart and scale apps. Everything else is read-only.
 - Image changes land via an image rebuild, not in-place patching.
+- Your human's Obsidian vault is `~/Documents/Obsidian Vault`. Every change
+  there, deletions included, syncs to their devices.
 
 ## DIALOGUE
 
