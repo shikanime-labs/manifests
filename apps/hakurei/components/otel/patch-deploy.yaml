@@ -13,7 +13,7 @@ spec:
                 fieldRef:
                   fieldPath: metadata.name
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: http://opentelemetry-collector:4318
+              value: http://opentelemetry-collector.monitoring-system.svc.cluster.local:4318
             - name: OTEL_EXPORTER_OTLP_PROTOCOL
               value: http/protobuf
             # Nishir's log agent already collects what the pod prints.

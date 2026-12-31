@@ -1,7 +1,11 @@
 resources:
+  - backendtrafficpolicy.yaml
   - deploy.yaml
+  - httproute.yaml
+  - netpol.yaml
   - pdb.yaml
   - svc.yaml
+  - vpa.yaml
 images:
   - name: hakurei
     newName: ghcr.io/shikanime-studio/hakurei/hakurei-server

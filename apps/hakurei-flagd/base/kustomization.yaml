@@ -1,6 +1,8 @@
 resources:
   - deploy.yaml
+  - netpol.yaml
   - svc.yaml
+  - vpa.yaml
 images:
   - name: flagd
     newName: ghcr.io/open-feature/flagd

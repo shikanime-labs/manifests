@@ -3,11 +3,26 @@ resources:
 namespace: hakurei
 components:
   - ../../components/flagd
+  - ../../components/monitoring
   - ../../components/oidc
   - ../../components/otel
   - ../../components/postgres
 patches:
   - path: patch-deploy.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          namespace: shikanime
+          sectionName: https
+    target:
+      name: hakurei
+      kind: HTTPRoute
 labels:
   - pairs:
       app.kubernetes.io/component: game-server

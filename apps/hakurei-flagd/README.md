@@ -2,8 +2,7 @@
 
 [flagd](https://flagd.dev) for [hakurei](../hakurei): the switches that turn the
 game's features on and off through [OpenFeature](https://openfeature.dev). It
-runs in the `hakurei` namespace of the virtual cluster
-[hakurei-vcluster](../hakurei-vcluster).
+runs in the `hakurei` namespace, and only the game server reaches it.
 
 ## Switch a feature
 
@@ -27,5 +26,5 @@ exits and retries until flagd answers.
 
 ## Layout
 
-- `base/` — Deployment, Service.
+- `base/` — Deployment, Service, NetworkPolicy, VPA.
 - `overlays/nishir/` — `flags.json`.

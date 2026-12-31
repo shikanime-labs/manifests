@@ -44,11 +44,6 @@ spec:
               port: 50051
             periodSeconds: 3
             timeoutSeconds: 3
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
           env:
             # Where the other servers reach this one, for battles it runs.
             - name: POD_IP
@@ -64,10 +59,6 @@ spec:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
-        # Nishir's admission policies don't reach into the virtual cluster, so
-        # what the restricted Pod Security level asks for is set here.
-        seccompProfile:
-          type: RuntimeDefault
       topologySpreadConstraints:
         - labelSelector:
             matchLabels:

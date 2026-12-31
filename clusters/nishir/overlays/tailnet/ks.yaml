@@ -372,53 +372,18 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: apps-hakurei-flagd
-  namespace: hakurei
+  namespace: flux-system
 spec:
   dependsOn:
-    - name: apps-postgres-hakurei
+    - name: config-default
+    - name: infrastructure-autoscaler
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
       name: flagd
       namespace: hakurei
   interval: 10m
-  kubeConfig:
-    secretRef:
-      name: hakurei-kubeconfig
-      key: config
   path: ./apps/hakurei-flagd/overlays/nishir
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
-    namespace: flux-system
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: apps-hakurei-vcluster
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: config-envoy-gateway
-    - name: config-longhorn
-    - name: infrastructure-autoscaler
-    - name: infrastructure-cnpg
-  healthChecks:
-    - apiVersion: helm.toolkit.fluxcd.io/v2
-      kind: HelmRelease
-      name: hakurei-vcluster
-      namespace: flux-system
-    - apiVersion: helm.toolkit.fluxcd.io/v2
-      kind: HelmRelease
-      name: cloudnative-pg
-      namespace: hakurei
-  interval: 10m
-  path: ./apps/hakurei-vcluster/overlays/nishir-tailnet
   prune: true
   sourceRef:
     name: flux-system
@@ -994,27 +959,27 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: apps-postgres-hakurei
-  namespace: hakurei
+  namespace: flux-system
 spec:
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
-    - name: apps-hakurei-vcluster
-      namespace: flux-system
+    - name: config-cnpg
+    - name: config-longhorn
+    - name: infrastructure-victoria-metrics
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
       name: hakurei
       namespace: hakurei
   interval: 10m
-  kubeConfig:
-    secretRef:
-      name: hakurei-kubeconfig
-      key: config
   path: ./apps/hakurei-postgres/overlays/nishir
   prune: true
   sourceRef:
     name: flux-system
     kind: GitRepository
-    namespace: flux-system
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization

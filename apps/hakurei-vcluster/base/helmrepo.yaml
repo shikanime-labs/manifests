@@ -1,8 +1,0 @@
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: vcluster
-  namespace: flux-system
-spec:
-  url: https://charts.loft.sh
-  interval: 1h

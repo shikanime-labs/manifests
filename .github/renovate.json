@@ -16,7 +16,6 @@
   "extends": ["config:best-practices", "security:openssf-scorecard"],
   "flux": {
     "managerFilePatterns": [
-      "/(^|/)apps/.*hr\\.yaml$/",
       "/(^|/)apps/.*kustomization\\.yaml$/",
       "/(^|/)clusters/.*kustomization\\.yaml$/",
       "/(^|/)infrastructure/.*hr\\.yaml$/"

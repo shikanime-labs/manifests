@@ -1,9 +1,11 @@
 # hakurei
 
 Game server of [Hakurei](https://github.com/shikanime-studio/hakurei), a gRPC
-service on :50051. It runs in the `hakurei` namespace of its own virtual cluster,
-[hakurei-vcluster](../hakurei-vcluster), next to its database,
-[hakurei-postgres](../hakurei-postgres).
+service on :50051, at `https://hakurei.i.shikanime.studio` on the shared `nishir`
+Gateway. Everything of the game is in the `hakurei` namespace: this server, its
+database [hakurei-postgres](../hakurei-postgres), its switches
+[hakurei-flagd](../hakurei-flagd) and its download server
+[hakurei-downloads](../hakurei-downloads).
 
 ## Continuous deployment
 
@@ -23,14 +25,12 @@ reconnect to the battle that they were in.
 ## Losing a machine
 
 Two servers run on different nodes, and each can take over the other's battles.
-The two database instances and the virtual cluster's API are on three different
-nodes, so whichever machine is lost, the rest can carry on:
+The two database instances are on different nodes too, so whichever machine is
+lost, the rest can carry on:
 
 - **A server's machine:** clients reconnect to the other server in seconds.
 - **The database's machine:** battles pause for one to three minutes, until
   Kubernetes notices and the second instance takes over. Then they go on.
-- **The virtual cluster's machine:** running games go on, but nothing is
-  replaced or updated until it is back.
 
 ## Switches
 
@@ -55,12 +55,11 @@ Authelia's configuration, which is encrypted: edit it with `sops` only.
 
 ## Layout
 
-- `base/` — Deployment, Service.
+- `base/` — Deployment, PodDisruptionBudget, Service, HTTPRoute,
+  BackendTrafficPolicy, NetworkPolicy, VPA.
 - `components/flagd/` — reads the switches from flagd.
+- `components/monitoring/` — the alert for a database that can't be used.
 - `components/oidc/` — requires sign-in.
 - `components/otel/` — sends traces and metrics to the collector.
 - `components/postgres/` — connects to the database.
-- `overlays/nishir/` — the Authelia address.
-
-The hostname, route and network policies live outside the virtual cluster, in
-[hakurei-vcluster](../hakurei-vcluster).
+- `overlays/nishir/` — the Authelia address and the hostname.

@@ -45,23 +45,13 @@ spec:
             - name: flags
               mountPath: /etc/flagd
               readOnly: true
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
       # Kubernetes would otherwise set FLAGD_PORT to the address of the flagd
       # Service, which flagd reads as its own setting.
       enableServiceLinks: false
-      # Nishir's admission policies don't reach into the virtual cluster, so
-      # what the restricted Pod Security level asks for is set here.
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
-        seccompProfile:
-          type: RuntimeDefault
       volumes:
         - name: flags
           configMap:

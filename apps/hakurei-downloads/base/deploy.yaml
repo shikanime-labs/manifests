@@ -34,18 +34,8 @@ spec:
             httpGet:
               path: /healthz
               port: http
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-            readOnlyRootFilesystem: true
       enableServiceLinks: false
-      # Nishir's admission policies don't reach into the virtual cluster, so
-      # what the restricted Pod Security level asks for is set here.
       securityContext:
         runAsGroup: 65532
         runAsNonRoot: true
         runAsUser: 65532
-        seccompProfile:
-          type: RuntimeDefault

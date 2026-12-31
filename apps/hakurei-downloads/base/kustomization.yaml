@@ -1,6 +1,9 @@
 resources:
   - deploy.yaml
+  - httproute.yaml
+  - netpol.yaml
   - svc.yaml
+  - vpa.yaml
 images:
   - name: hakurei-downloads
     newName: ghcr.io/shikanime-studio/hakurei/hakurei-downloads

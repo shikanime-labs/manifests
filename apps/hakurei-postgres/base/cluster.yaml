@@ -19,9 +19,10 @@ spec:
     topologyKey: kubernetes.io/hostname
   storage:
     size: 1Gi
-    # Unlike the other databases, which archive to a bucket, this one is backed
-    # up as a Longhorn volume.
-    storageClass: longhorn-standard
+    storageClass: longhorn-scratch
+  replicationSlots:
+    highAvailability:
+      enabled: false
   bootstrap:
     initdb:
       database: hakurei
@@ -30,7 +31,6 @@ spec:
       owner: hakurei
   postgresql:
     parameters:
-      max_slot_wal_keep_size: 128MB
       max_wal_size: 256MB
       wal_keep_size: 128MB
     synchronous:
@@ -42,3 +42,8 @@ spec:
       disabledDefaultServices:
         - r
         - ro
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cnpg-backups

@@ -1,19 +1,18 @@
 apiVersion: autoscaling.k8s.io/v1
 kind: VerticalPodAutoscaler
 metadata:
-  name: hakurei
-  namespace: hakurei
+  name: flagd
 spec:
   targetRef:
     apiVersion: apps/v1
-    kind: StatefulSet
-    name: hakurei
+    kind: Deployment
+    name: flagd
   updatePolicy:
-    updateMode: InPlace
+    updateMode: InPlaceOrRecreate
   resourcePolicy:
     containerPolicies:
-      - containerName: syncer
+      - containerName: flagd
         minAllowed:
-          memory: 512Mi
+          memory: 64Mi
         maxAllowed:
-          memory: 2Gi
+          memory: 256Mi
