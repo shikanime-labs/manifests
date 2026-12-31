@@ -2,7 +2,7 @@
 
 S3 storage for the Nix cache (dxflrs/garage): one pod that creates its own
 layout, key and `nix-cache` bucket at first start. S3 answers on
-`garage.i.shikanime.studio`, path-style only, in region `garage`.
+`garage.i.shikanime.studio`, path-style only, in region `nishir`.
 
 There is one copy of the data and no backup: everything in it can be built
 again. An app whose data can't be lost needs a cluster of three nodes first,
@@ -13,9 +13,8 @@ The admin API and its web interface (port 3903) are not published. Use
 
 ## Layout
 
-- `base/` — StatefulSet, Service, HTTPRoutes, NetworkPolicy, VPA and
-  `garage/garage.toml`.
+- `base/` — StatefulSet, Service, HTTPRoutes, NetworkPolicy and VPA.
 - `components/monitoring/` — metrics scrape and alert.
-- `overlays/nishir/` — hostname, bucket name, and the `garage-env` Secret: the
-  RPC secret and the key of the bucket.
+- `overlays/nishir/` — hostname, bucket name, `garage/garage.toml`, and the
+  `garage-env` Secret: the RPC secret and the key of the bucket.
 - `overlays/nishir-tailnet/` — labels.
