@@ -1,0 +1,77 @@
+---
+# These write the apps-hakurei and apps-hakurei-downloads Kustomizations with the
+# digest that each image's latest tag has now, so every new build of the game's
+# main branch is deployed.
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: hakurei
+  namespace: flux-system
+spec:
+  resources:
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      metadata:
+        name: apps-hakurei
+        namespace: flux-system
+      spec:
+        dependsOn:
+          - name: apps-authelia
+          - name: apps-hakurei-flagd
+          - name: apps-postgres-hakurei
+          - name: config-envoy-gateway
+          - name: infrastructure-autoscaler
+          - name: infrastructure-opentelemetry-collector
+          - name: infrastructure-victoria-metrics
+        healthChecks:
+          - apiVersion: apps/v1
+            kind: Deployment
+            name: hakurei
+            namespace: hakurei
+        images:
+          - name: ghcr.io/shikanime-studio/hakurei/hakurei-server
+            digest: << inputs.digest | quote >>
+        interval: 10m
+        path: ./apps/hakurei/overlays/nishir
+        prune: true
+        sourceRef:
+          name: flux-system
+          kind: GitRepository
+  inputsFrom:
+    - name: hakurei
+      kind: ResourceSetInputProvider
+---
+apiVersion: fluxcd.controlplane.io/v1
+kind: ResourceSet
+metadata:
+  name: hakurei-downloads
+  namespace: flux-system
+spec:
+  resources:
+    - apiVersion: kustomize.toolkit.fluxcd.io/v1
+      kind: Kustomization
+      metadata:
+        name: apps-hakurei-downloads
+        namespace: flux-system
+      spec:
+        dependsOn:
+          - name: apps-authelia
+          - name: config-envoy-gateway
+          - name: infrastructure-autoscaler
+        healthChecks:
+          - apiVersion: apps/v1
+            kind: Deployment
+            name: hakurei-downloads
+            namespace: hakurei
+        images:
+          - name: ghcr.io/shikanime-studio/hakurei/hakurei-downloads
+            digest: << inputs.digest | quote >>
+        interval: 10m
+        path: ./apps/hakurei-downloads/overlays/nishir
+        prune: true
+        sourceRef:
+          name: flux-system
+          kind: GitRepository
+  inputsFrom:
+    - name: hakurei-downloads
+      kind: ResourceSetInputProvider

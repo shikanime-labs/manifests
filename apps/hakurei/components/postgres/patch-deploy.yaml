@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hakurei
+spec:
+  template:
+    spec:
+      containers:
+        - name: hakurei
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: hakurei-app
+                  key: uri

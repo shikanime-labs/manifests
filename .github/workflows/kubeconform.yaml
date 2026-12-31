@@ -57,9 +57,13 @@ jobs:
           if [ -z "$dirs" ]; then
             dirs="clusters/nishir/overlays/tailnet clusters/shana/overlays/tailnet"
           fi
+          # GitHub limits how often schemas can be downloaded, so each one is
+          # downloaded once.
+          cache=$(mktemp -d)
           for d in $(printf '%s\n' $dirs | sort -u); do
             nix run nixpkgs#kustomize -- build "$d" | \
               nix run nixpkgs#kubeconform -- \
+                -cache "$cache" \
                 -exit-on-error \
                 -strict \
                 -ignore-missing-schemas \

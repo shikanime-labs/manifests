@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hakurei-downloads
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: hakurei-downloads
+      app.kubernetes.io/name: hakurei-downloads
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: hakurei-downloads
+        app.kubernetes.io/name: hakurei-downloads
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: hakurei-downloads
+          image: hakurei-downloads
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+          livenessProbe:
+            periodSeconds: 10
+            httpGet:
+              path: /healthz
+              port: http
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            periodSeconds: 5
+            httpGet:
+              path: /healthz
+              port: http
+      enableServiceLinks: false
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532

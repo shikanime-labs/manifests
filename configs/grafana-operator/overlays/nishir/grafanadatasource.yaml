@@ -1,0 +1,16 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: victoriatraces
+  namespace: monitoring-system
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  datasource:
+    name: VictoriaTraces
+    url: http://vtsingle-vtraces.monitoring-system.svc.cluster.local:10428/select/jaeger
+    type: jaeger
+    uid: VictoriaTraces
+    access: proxy
+    isDefault: false

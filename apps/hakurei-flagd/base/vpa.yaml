@@ -1,0 +1,18 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: flagd
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: flagd
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: flagd
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 256Mi

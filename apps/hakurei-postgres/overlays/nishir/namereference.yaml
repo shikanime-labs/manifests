@@ -1,0 +1,9 @@
+nameReference:
+  - kind: Secret
+    fieldSpecs:
+      - kind: ObjectStore
+        group: barmancloud.cnpg.io
+        path: spec/configuration/s3Credentials/accessKeyId/name
+      - kind: ObjectStore
+        group: barmancloud.cnpg.io
+        path: spec/configuration/s3Credentials/secretAccessKey/name

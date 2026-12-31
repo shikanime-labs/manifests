@@ -1,0 +1,42 @@
+resources:
+  - ../../base
+namespace: hakurei
+components:
+  - ../../components/oidc
+patches:
+  - path: patch-deploy.yaml
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei-downloads.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          namespace: shikanime
+          sectionName: https
+    target:
+      name: hakurei-downloads
+      kind: HTTPRoute
+  - patch: |-
+      - op: add
+        path: /spec/hostnames
+        value:
+        - hakurei-downloads.i.shikanime.studio
+      - op: add
+        path: /spec/parentRefs
+        value:
+        - name: nishir
+          namespace: shikanime
+          sectionName: http
+    target:
+      name: hakurei-downloads-redirect
+      kind: HTTPRoute
+labels:
+  - pairs:
+      app.kubernetes.io/component: download-server
+      app.kubernetes.io/instance: hakurei-downloads
+      app.kubernetes.io/name: hakurei-downloads
+      app.kubernetes.io/part-of: hakurei
+      app.kubernetes.io/version: latest

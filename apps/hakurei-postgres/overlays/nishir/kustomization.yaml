@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+  - ../../../../configs/cnpg/base
+namespace: hakurei
+components:
+  - ../../components/monitoring
+configurations:
+  - namereference.yaml
+secretGenerator:
+  - name: cnpg-backups
+    envs:
+      - cnpg-backups/.enc.env
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: hakurei

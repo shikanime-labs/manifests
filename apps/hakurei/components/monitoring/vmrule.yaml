@@ -1,0 +1,17 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: hakurei
+spec:
+  groups:
+    - name: hakurei
+      rules:
+        - alert: HakureiStorageErrors
+          expr: sum(increase(gameserver_storage_errors_total{service_name="hakurei-server"}[15m])) > 0
+          for: 0m
+          labels:
+            # Nishir routes an alert to Discord by its namespace.
+            namespace: hakurei
+            severity: warning
+          annotations:
+            summary: Hakurei could not save or load a battle {{ $value | humanize }} times in 15 minutes

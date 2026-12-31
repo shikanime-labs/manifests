@@ -17,6 +17,7 @@ spec:
               - key: kubernetes.io/metadata.name
                 operator: In
                 values:
+                  - hakurei
                   - longhorn-system
                   - shikanime-automata
                   - shikanime-chat
@@ -40,6 +41,7 @@ spec:
               - key: kubernetes.io/metadata.name
                 operator: In
                 values:
+                  - hakurei
                   - longhorn-system
                   - shikanime-automata
                   - shikanime-chat

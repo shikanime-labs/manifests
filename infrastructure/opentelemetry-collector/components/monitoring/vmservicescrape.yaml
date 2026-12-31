@@ -1,0 +1,21 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: opentelemetry-collector
+  namespace: monitoring-system
+  labels:
+    app.kubernetes.io/name: opentelemetry-collector
+    app.kubernetes.io/part-of: opentelemetry-collector
+spec:
+  endpoints:
+    - interval: 60s
+      path: /metrics
+      port: metrics
+      scrapeTimeout: 30s
+  namespaceSelector:
+    matchNames:
+      - monitoring-system
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: opentelemetry-collector
+      app.kubernetes.io/name: opentelemetry-collector

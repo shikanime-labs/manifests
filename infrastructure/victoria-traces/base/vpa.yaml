@@ -1,0 +1,19 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: vtsingle-vtraces
+  namespace: monitoring-system
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vtsingle-vtraces
+  updatePolicy:
+    updateMode: InPlaceOrRecreate
+  resourcePolicy:
+    containerPolicies:
+      - containerName: vtsingle
+        minAllowed:
+          memory: 64Mi
+        maxAllowed:
+          memory: 1Gi
