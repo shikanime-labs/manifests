@@ -5,63 +5,12 @@ metadata:
 spec:
   template:
     spec:
-      initContainers:
-        - name: nix-owner
-          image: hermes-agent
-          command:
-            - chown
-            - 65532:65532
-            - /mnt/nix
-          resources:
-            requests:
-              cpu: 10m
-              memory: 64Mi
-          securityContext:
-            capabilities:
-              add:
-                - CHOWN
-              drop:
-                - ALL
-            runAsNonRoot: false
-            runAsUser: 0
-          volumeMounts:
-            - name: nix
-              mountPath: /mnt/nix
-        - name: nix-seed
-          image: hermes-agent
-          command:
-            - bash
-            - -ec
-            - |
-              roots=/mnt/nix/var/nix/gcroots/image
-              rm -rf "$roots"
-              mkdir -p "$roots"
-              ln -s -t "$roots" /nix/store/*
-              exec nix copy --all --no-check-sigs \
-                --extra-experimental-features read-only-local-store \
-                --from 'local?read-only=true' --to 'local?root=/mnt'
-          resources:
-            requests:
-              cpu: 500m
-              memory: 512Mi
-          volumeMounts:
-            - name: nix
-              mountPath: /mnt/nix
-            - name: nix-config
-              mountPath: /etc/nix
-            - name: tmp
-              mountPath: /tmp
       containers:
         - name: hermes-agent
           volumeMounts:
-            - name: nix
-              mountPath: /nix
             - name: nix-config
               mountPath: /etc/nix
       volumes:
-        - name: nix
-          persistentVolumeClaim:
-            claimName: hermes-agent-nix
         - name: nix-config
           configMap:
             name: hermes-agent-nix
