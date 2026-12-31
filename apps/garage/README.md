@@ -14,7 +14,7 @@ The admin API and its web interface (port 3903) are not published. Use
 ## Layout
 
 - `base/` — StatefulSet, Service, HTTPRoutes, NetworkPolicy, VPA and
-  `garage.toml`.
+  `garage/garage.toml`.
 - `components/monitoring/` — metrics scrape and alert.
 - `overlays/nishir/` — hostname, bucket name, and the `garage-env` Secret: the
   RPC secret and the key of the bucket.
