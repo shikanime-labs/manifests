@@ -74,7 +74,7 @@ already in use filled the cache, and Gufo evicted new ones within seconds.
 `mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
 openrouter, which serve the same model. `shikanime/flash-auto` and
 `shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash,
-`shikanime/free-auto` after the free models of OpenRouter, and
+`shikanime/free-auto` after the free models of OpenRouter and Albert, and
 `shikanime/mesh-auto` after the mesh workstations.
 
 Each replica holds its own prompt cache, so Gufo has its own gateway, which

@@ -454,17 +454,14 @@ spec:
         - name: deepseek
           priority: 2
           modelNameOverride: deepseek-flash
-        - name: albert
-          priority: 3
-          modelNameOverride: deepseek-v4-flash-0731
         - name: nous
-          priority: 4
+          priority: 3
           modelNameOverride: meta/muse-ember-1.1
         - name: openrouter
-          priority: 5
+          priority: 4
           modelNameOverride: meta/muse-ember-1.1
         - name: gufo
-          priority: 6
+          priority: 5
           modelNameOverride: nemochonk-nano-95b-a7b
     - matches:
         - headers:
@@ -513,8 +510,11 @@ spec:
             set:
               - path: models
                 value: '["z-ai/glm-5.3:free", "prime-intellect/intellect-4:free", "openrouter/free"]'
-        - name: gufo
+        - name: albert
           priority: 1
+          modelNameOverride: deepseek-v4-flash-0731
+        - name: gufo
+          priority: 2
           modelNameOverride: nemochonk-nano-95b-a7b
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
