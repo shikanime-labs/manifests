@@ -89,10 +89,10 @@ clients on one Matrix device break its encryption.
 ## Nix
 
 The store in the image belongs to 65532, so Hermes can build and download into
-`/nix`. That goes to the container's own disk, and a restart starts again from
-the image. Nix deletes unused paths when the server has less than 100 GiB free,
-but never those of the image. Its settings are in
-`components/nix/hermes-agent-nix/nix.conf`.
+`/nix`. That goes to the container's own disk, so the root filesystem is not
+read-only here, and a restart starts again from the image. Nix deletes unused
+paths when the server has less than 100 GiB free, but never those of the image.
+Its settings are in `components/nix/hermes-agent-nix/nix.conf`.
 
 Builds run without a sandbox: the seccomp profile of the pod forbids mounts. A
 build can read what Hermes can read.

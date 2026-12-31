@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: hermes-agent
+          # Nix writes to /nix. The cluster makes it read-only otherwise.
+          securityContext:
+            readOnlyRootFilesystem: false
           volumeMounts:
             - name: nix-config
               mountPath: /etc/nix
