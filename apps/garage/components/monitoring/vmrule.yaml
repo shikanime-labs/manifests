@@ -1,0 +1,15 @@
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: garage
+spec:
+  groups:
+    - name: garage
+      rules:
+        - alert: GarageDown
+          expr: up{job="garage"} == 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Garage has been down for 10 minutes
