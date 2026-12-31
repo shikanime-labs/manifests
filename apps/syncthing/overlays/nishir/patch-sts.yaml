@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: syncthing
+          env:
+            - name: UMASK
+              value: "002"
           volumeMounts:
             - name: archives-data
               mountPath: /var/syncthing/Archives
@@ -20,6 +23,9 @@ spec:
             - name: music-data
               mountPath: /var/syncthing/Music
               subPath: Music
+            - name: obsidian-data
+              mountPath: /var/syncthing/Obsidian
+              subPath: Obsidian
             - name: shows-data
               mountPath: /var/syncthing/Shows
               subPath: Shows
@@ -59,6 +65,9 @@ spec:
         - name: music-data
           persistentVolumeClaim:
             claimName: music-data
+        - name: obsidian-data
+          persistentVolumeClaim:
+            claimName: obsidian-data
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data

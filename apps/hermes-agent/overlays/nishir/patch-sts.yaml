@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: hermes-agent
+          command:
+            - bash
+            - -c
+            - umask 002 && exec hermes gateway
           env:
             - name: A2A_AGENT_NAME
               value: automata
@@ -51,10 +55,19 @@ spec:
             - name: config
               mountPath: /var/lib/hermes/config.yaml
               subPath: config.yaml
+            - name: obsidian-data
+              mountPath: /var/lib/hermes/home/Documents/Obsidian Vault
+              subPath: Obsidian
           envFrom:
             - secretRef:
                 name: hermes-agent
+      securityContext:
+        supplementalGroups:
+          - 1000
       volumes:
         - name: config
           configMap:
             name: hermes-agent
+        - name: obsidian-data
+          persistentVolumeClaim:
+            claimName: obsidian-data
