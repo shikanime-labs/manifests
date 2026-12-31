@@ -12,7 +12,7 @@ spec:
 ---
 # Also absent from the SecurityPolicy targetRefs: Authelia sends an account that
 # is not an administrator back with access_denied, which the SSO gate would show
-# as a bare "OAuth flow failed.".
+# as a bare "OAuth flow failed.". Signing out first avoids a redirect loop.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -28,11 +28,14 @@ spec:
             - name: error
               value: access_denied
       filters:
-        - type: ExtensionRef
-          extensionRef:
-            name: longhorn-denied
-            group: gateway.envoyproxy.io
-            kind: HTTPRouteFilter
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: accounts.i.shikanime.studio
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /logout?rd=https://longhorn.i.shikanime.studio/
+            statusCode: 302
 ---
 # Deliberately absent from the longhorn-oidc-client SecurityPolicy targetRefs:
 # the blackbox probe must reach the UI's own /healthz (200 unauthenticated), not

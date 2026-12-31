@@ -114,9 +114,6 @@ the gateways and from what a policy allows. To open a path:
 - Rolling Authelia can make Envoy refuse the `SecurityPolicy` objects for a
   while, and apps then answer 500. Check them all afterwards:
   `kubectl get securitypolicies -A`.
-- Envoy reads `%` in the body of an `HTTPRouteFilter` as a formatting command
-  and refuses the whole route configuration of the gateway. Write none, not
-  even in an escaped address.
 - The tailnet policy is in `shikanime-labs/tailnet`, not here.
 
 ## Verification
