@@ -47,11 +47,15 @@ the service `hakurei-server` in VictoriaTraces, the metrics `hakurei_*` and
 
 ## Sign-in
 
-The server accepts only ID tokens that Authelia issued to the `hakurei` client,
-and doesn't start when it can't load Authelia's keys (`SSO_FAIL_CLOSED`). The
-client is public and uses PKCE. Its redirect URI is
-`http://127.0.0.1:48211/callback`. Nobody can sign in until that client is in
-Authelia's configuration, which is encrypted: edit it with `sops` only.
+Players use their Shikanime Studio account, from
+[Accounts](https://github.com/shikanime-studio/websites/tree/main/apps/accounts)
+at `accounts.shikanime.studio`, and not nishir's Authelia. The server accepts
+only ID tokens that Accounts issued to the `hakurei` client, and doesn't start
+when it can't load the keys of Accounts (`SSO_FAIL_CLOSED`).
+
+The client is public and uses PKCE. Its redirect URI is
+`http://127.0.0.1:48211/callback`. Nobody can sign in until it is registered in
+Accounts, with `apps/accounts/scripts/register-client.mjs --public` there.
 
 ## Layout
 
@@ -62,4 +66,4 @@ Authelia's configuration, which is encrypted: edit it with `sops` only.
 - `components/oidc/` — requires sign-in.
 - `components/otel/` — sends traces and metrics to the collector.
 - `components/postgres/` — connects to the database.
-- `overlays/nishir/` — the Authelia address and the hostname.
+- `overlays/nishir/` — the address of Accounts and the hostname.
