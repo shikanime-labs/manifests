@@ -33,6 +33,10 @@ patches:
     target:
       name: garage-redirect
       kind: HTTPRoute
+configMapGenerator:
+  - name: garage
+    files:
+      - garage/garage.toml
 secretGenerator:
   - name: garage-env
     envs:

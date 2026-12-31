@@ -4,10 +4,6 @@ resources:
   - sts.yaml
   - svc.yaml
   - vpa.yaml
-configMapGenerator:
-  - name: garage
-    files:
-      - garage/garage.toml
 images:
   - name: garage
     newName: docker.io/dxflrs/garage
