@@ -17,7 +17,7 @@ jobs:
       OPERATOR_PRIVATE_KEY: ${{ secrets.OPERATOR_PRIVATE_KEY }}
     uses: $/.github/workflows/nix.yaml
     with:
-      cachix-name: shikanime
+      cachix-name: shikanime-labs
   skaffold:
     if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' }}
     permissions:
@@ -56,5 +56,5 @@ jobs:
       CACHIX_AUTH_TOKEN:
         required: false
       OPERATOR_PRIVATE_KEY:
-        required: true
+        required: false
   workflow_dispatch: {}
