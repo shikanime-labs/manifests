@@ -5,6 +5,147 @@ managed via FluxCD and structured around Kustomize.
 
 **Language:** YAML
 
+## Start here
+
+A merge to `main` changes the live cluster within ten minutes: Flux applies what
+Git says. There is no test cluster in between.
+
+1. Start from the newest `main`:
+
+   ```sh
+   git fetch origin
+   git switch -c fix/<short-name> origin/main
+   ```
+
+   The name starts with `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`,
+   `build/`, `perf/` or `chore/`, in small letters. GitHub refuses others.
+   Without a network, start from what you have, and name that commit.
+
+2. Get the tools with `direnv allow`, once, or with
+   `nix develop --accept-flake-config --no-pure-eval`. When one tool is still
+   missing, borrow it: `nix shell nixpkgs#<tool> -c <command>`.
+
+3. Read `.agents/skills/manifests-change/SKILL.md`. It names the other
+   skill for your task, and the traps. Open the files yourself: not every tool
+   lists them.
+
+4. Look before you write. Search the name with `git grep -n "<name>"`, read the
+   whole file, then the closest file that does the same job, and copy its shape.
+
+5. Change only what the task asks for. One pull request has one subject.
+
+6. Run [Check](#check). Then read your own `git diff` once more.
+
+7. Open the pull request, and stop there. A person decides on the merge.
+
+**When you are not sure:**
+
+- Never make up a name, an option, a version or a path. Look it up in this
+  repository or in the documentation of the tool. If you can't find it, say so.
+- The same check fails twice for the same reason: stop. Report the command, its
+  last lines and what you tried.
+- The files don't look as the task or this file says: trust the files, and say
+  what differs.
+- Write only what you ran and saw. "Not checked" is a good answer.
+
+## Find the file
+
+| To change | Look in |
+| --- | --- |
+| an app, for every cluster | `apps/<app>/base/` |
+| a part that the app can run without | `apps/<app>/components/<feature>/` |
+| an app on one cluster: address, secret, node | `apps/<app>/overlays/<cluster>/` |
+| its address on the tailnet | `apps/<app>/overlays/<cluster>-tailnet/` |
+| an operator, such as Longhorn | `infrastructure/<operator>/` |
+| settings of an operator, storage classes | `configs/<operator>/` |
+| namespaces, shared volumes, pod defaults | `configs/default/` |
+| what a cluster runs | `clusters/<cluster>/` |
+| cloud resources, such as backup buckets | `alchemy.run.ts` |
+
+One file holds one kind, named after its short name: `deploy.yaml`, `svc.yaml`,
+`netpol.yaml`. Each file is listed in the `kustomization.yaml` beside it, sorted.
+Good apps to copy: `apps/metatube` with `apps/metatube-postgres` (web app and
+database), `apps/maintainerr` (volume and sign-in), `apps/whisper-cpp` (GPU).
+
+## Check
+
+Compare what the cluster gets, before and after:
+
+```sh
+git worktree add --detach /tmp/manifests-main origin/main
+kustomize build /tmp/manifests-main/apps/<app>/overlays/<overlay> >/tmp/before.yaml
+kustomize build apps/<app>/overlays/<overlay> >/tmp/after.yaml
+diff /tmp/before.yaml /tmp/after.yaml
+git worktree remove /tmp/manifests-main
+```
+
+Every line of the diff must be one that you wanted. For a refactor there is none.
+Then build everything, and format:
+
+```sh
+find apps infrastructure configs clusters -name kustomization.yaml \
+  -not -path '*/components/*' | while read -r k; do
+  kustomize build "$(dirname "$k")" >/dev/null || echo "FAIL $k"
+done
+nix fmt
+git status --short
+```
+
+- No line may say `FAIL`, and `git status` shows only your files.
+- A component doesn't build alone. Build an overlay that uses it.
+- A new address of an app with sign-in also needs its callback in the encrypted
+  settings of Authelia. Say so, and ask the maintainer for it.
+- A changed pod template restarts the app, and so does a changed secret or
+  config file. Say in the pull request which apps restart.
+
+## Commit and pull request
+
+```text
+Say what changes, capitalized, at most 72 characters
+
+Why it was needed, and what someone would not see in the diff. Lines of at
+most 80 characters.
+
+Related: https://github.com/shikanime-labs/manifests/pull/12
+```
+
+- Commit with `git commit -s`. It adds the `Signed-off-by` line, and the Git
+  hook refuses a commit without it. No `feat:` or `fix:` before the title. An
+  agent adds one `Co-authored-by` line below it, with its own name, and what else
+  its tool asks for.
+- A hook refuses the commit: fix what it names. Never use `--no-verify`.
+- Push with `git push -u origin HEAD`, then `gh pr create --base main`. The
+  title is the commit's. The body says why, what changes, what restarts or moves
+  when it's merged, and which checks you ran.
+- A draft skips nearly all checks. Mark it ready before you trust a green result.
+- `main` needs green checks and goes through the merge queue. No approval is
+  needed, but a person says yes to each merge.
+- A bot never answers comments. When you review its pull request, give the verdict
+  at once: approve a clean one, and fix or close a broken one.
+- Write whole addresses after `Related:`, not `#12`.
+
+## Ask first
+
+Do none of these without a clear yes in this task:
+
+- Merge, push to `main`, force-push to a branch that isn't yours, or go around a
+  required check.
+- Delete data, or something that only looks unused. It may be kept on purpose.
+- Delete a volume, a claim, a backup, a database or an account.
+- Restart or move a database, the sign-in service, DNS or storage.
+- Change a live object by hand, or suspend Flux. Flux undoes such a change anyway:
+  the fix is a commit.
+- Loosen a network policy, a Pod Security label, a privilege or a sign-in.
+
+## Never
+
+- Commit a secret, or print one, not even a part of it.
+- Edit a line of an `*.enc.*` file with an editor, not even a readable one. Its
+  checksum breaks, and the app can't start. Without the key, stop and give the
+  exact change to the maintainer.
+- Sort the keys of an encrypted file. That breaks it in the same way.
+- Write a value that only repeats the default of a chart or an app.
+
 ## Skills
 
 Procedures live in `.agents/skills/<name>/SKILL.md`. Before any change, read
@@ -235,7 +376,7 @@ files.
   matched keys are ciphertext, the rest of the file stays plaintext.
 - Encrypted files use the `*.enc.*` naming pattern (e.g. `.enc.env`,
   `config.enc.yaml`), including leading-dot files such as
-  `apps/lldap/overlays/nishir/lldap/.enc.env`.
+  `apps/lldap/overlays/nishir/lldap-env/.enc.env`.
 - Files in a format SOPS does not support (XML, TOML, PEM, ...) are encrypted
   whole and named `<name>.<ext>.enc.json` (e.g. `LDAP-Auth.xml.enc.json`). Map
   them to the original name in `secretGenerator`
@@ -250,41 +391,12 @@ files.
   `flux-system`).
 - Never commit decrypted outputs — change the encrypted source instead.
 
-## Commit Style
+## Learn more
 
-- Plain-text capitalized title, no conventional-commit prefix
-- Body with labels: `Design:`, `Related:`, `Closes #`
-- Every commit carries trailers:
-  `Signed-off-by: Shikanime Deva <william.phetsinorath@shikanime.studio>` and
-  `Co-authored-by: Automata <automata@shikanime.studio>` (gitlint CC1 rejects
-  commits without Signed-off-by)
-- Keep Markdown lines wrapped at 80 columns and run `nix fmt` (treefmt) on the
-  whole tree: the tree is format-clean and a run is a no-op. The formatter may
-  re-indent a `.enc.yaml`, which still decrypts afterwards. Never sort its keys:
-  that breaks its MAC. The `gitlint` commit-msg hook enforces the title style
-  locally.
-
-## PR Workflow
-
-- Branch fresh off latest `origin/main`; rebase before submitting.
-- Verify with `kustomize build` before shipping (fleet sweep: build every
-  directory containing a `kustomization.yaml`).
-- `main` requires the merge queue: after approval and green checks, arm the PR
-  with `gh pr merge N --match-head-commit <head sha>`; the queue runs
-  `Integration` on the batch and squash-merges. Read the mergeCommit oid once
-  the PR is merged and reset local main to `origin/main` afterwards.
-- The fix is the commit: Flux reverts a live `kubectl patch` at the next
-  reconcile (suspend the Kustomization only for interim relief). A running
-  object with no manifest in this repo is drift — never build on it, and ask
-  before deleting it.
-- Bot PRs: the reviewer takes the lead — the bot author never acts on
-  review comments, so apply the verdict at review time (approve and arm clean PRs,
-  fix or close broken ones) instead of commenting and waiting.
-
-## Environment
-
-This repository ships a `.envrc` for direnv. Run `direnv allow` once after
-cloning; direnv then loads the Nix flake dev shell automatically on every
-directory change (`.envrc` runs
-`use flake . --accept-flake-config --no-pure-eval`). Without direnv, enter
-the same shell manually with `nix develop`.
+- [Resource policy](docs/resource-policy.md): requests, limits and VPA
+- [Alerting](docs/fleet-alerting.md): how alerts are written and sent
+- [Development lifecycle](https://docs.shikanime.studio/contributing/lifecycle):
+  from an idea to what runs
+- [Checks](https://docs.shikanime.studio/contributing/ci): what GitHub runs, and
+  when
+- [Fix a failed check](https://docs.shikanime.studio/contributing/fix-a-failed-check)
