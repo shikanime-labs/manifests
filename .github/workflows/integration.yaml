@@ -52,9 +52,4 @@ jobs:
       - synchronize
       - ready_for_review
   workflow_call:
-    secrets:
-      CACHIX_AUTH_TOKEN:
-        required: false
-      OPERATOR_PRIVATE_KEY:
-        required: false
   workflow_dispatch: {}

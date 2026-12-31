@@ -12,11 +12,6 @@ permissions:
     tags:
       - v?[0-9]+.[0-9]+.[0-9]+*
   workflow_call:
-    secrets:
-      CACHIX_AUTH_TOKEN:
-        required: false
-      OPERATOR_PRIVATE_KEY:
-        required: false
   workflow_dispatch:
     inputs:
       ref_name:
@@ -32,6 +27,7 @@ jobs:
       built: ${{ steps.integration.outputs.built }}
     steps:
       - id: integration
+        continue-on-error: true
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: |
           built="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Integration" \
