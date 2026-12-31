@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hermes-agent
+spec:
+  template:
+    spec:
+      containers:
+        - name: hermes-agent
+          volumeMounts:
+            - name: nix-config
+              mountPath: /etc/nix
+      volumes:
+        - name: nix-config
+          configMap:
+            name: hermes-agent-nix

@@ -21,6 +21,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
   - `browser/` — shared memory for Brave.
   - `email/`, `github/` — accounts, from secrets the overlay generates.
   - `matrix/` — encrypted rooms on `synapse`.
+  - `nix/` — settings of the Nix in the image.
 - `overlays/nishir/` — certificate, Gateway, hostnames, settings
   (`hermes-agent/`) and the account secrets.
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostnames.
@@ -84,3 +85,14 @@ are setgid and group-writable, and Syncthing ignores permissions in that folder.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.
+
+## Nix
+
+The store in the image belongs to 65532, so Hermes can build and download into
+`/nix`. That goes to the container's own disk, and a restart starts again from
+the image. Nix deletes unused paths when the server has less than 100 GiB free,
+but never those of the image. Its settings are in
+`components/nix/hermes-agent-nix/nix.conf`.
+
+Builds run without a sandbox: the seccomp profile of the pod forbids mounts. A
+build can read what Hermes can read.
