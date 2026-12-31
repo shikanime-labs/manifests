@@ -1,0 +1,29 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: longhorn-denied
+  namespace: longhorn-system
+spec:
+  directResponse:
+    contentType: text/html; charset=utf-8
+    statusCode: 403
+    body:
+      type: Inline
+      inline: |
+        <!doctype html>
+        <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Longhorn is for administrators</title>
+            <style>
+              :root { color-scheme: light dark; }
+              body { font: 1rem/1.5 system-ui, sans-serif; max-width: 32rem; margin: 20vh auto; padding: 0 1rem; }
+            </style>
+          </head>
+          <body>
+            <h1>Longhorn is for administrators</h1>
+            <p>You are signed in, but your account is not an administrator of Shikanime Labs, so it can't open Longhorn.</p>
+            <p><a href="https://accounts.i.shikanime.studio/logout?rd=https://longhorn.i.shikanime.studio/">Sign in with another account</a></p>
+          </body>
+        </html>

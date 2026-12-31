@@ -10,6 +10,30 @@ spec:
         - name: longhorn-frontend
           port: 80
 ---
+# Also absent from the SecurityPolicy targetRefs: Authelia sends an account that
+# is not an administrator back with access_denied, which the SSO gate would show
+# as a bare "OAuth flow failed.".
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: longhorn-denied
+  namespace: longhorn-system
+spec:
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /oauth2/callback
+          queryParams:
+            - name: error
+              value: access_denied
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            name: longhorn-denied
+            group: gateway.envoyproxy.io
+            kind: HTTPRouteFilter
+---
 # Deliberately absent from the longhorn-oidc-client SecurityPolicy targetRefs:
 # the blackbox probe must reach the UI's own /healthz (200 unauthenticated), not
 # the SSO gate's login page, which answers 200 whatever the backend does.
