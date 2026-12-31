@@ -1,8 +1,8 @@
 # honcho
 
 Honcho conversational memory server (ghcr.io/plastic-labs/honcho) on :8000,
-scaled by an HPA (CPU 70%, 1-3 replicas). DB_* credentials come from the
-honcho-postgres secret and build a psycopg connection to
+scaled on CPU by an HPA. DB_* credentials come from the honcho-postgres secret
+and build a psycopg connection to
 `honcho-rw.shikanime-postgres.svc.cluster.local:5432`; an alembic init container
 migrates the schema before the app starts. Netpol admits only hermes-agent pods
 and vmagent.

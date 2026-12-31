@@ -35,7 +35,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
   `apps/whisper-cpp`). If it fails, Whisper runs in the pod on the CPU, as does
   Piper.
 - Machines: the egress proxies in `configs/tailscale/overlays/nishir/svc.yaml`
-  reach the eight hosts on 9900 (A2A) and 8642 (API server, used by Hermes
+  reach the machines on 9900 (A2A) and 8642 (API server, used by Hermes
   peers), as the tailnet policy allows.
 
 ## Desktop

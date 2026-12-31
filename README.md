@@ -54,7 +54,7 @@ cluster `base`.
 
 ## Architecture
 
-This repository is intentionally split into two concerns:
+This repository is intentionally split by concern:
 
 - Compose and configure cluster services and apps with Kustomize (`clusters/` +
   `apps/`)
