@@ -21,6 +21,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
   - `browser/` — shared memory for Brave.
   - `email/`, `github/` — accounts, from secrets the overlay generates.
   - `matrix/` — encrypted rooms on `synapse`.
+  - `nix/` — writable `/nix` on its own 64Gi claim.
 - `overlays/nishir/` — certificate, Gateway, hostnames, settings
   (`hermes-agent/`) and the account secrets.
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostnames.
@@ -61,9 +62,9 @@ default profile, which decides whether the event needs work and writes the
 request for the orchestrator. Only the list of enabled plugins is in
 `config.yaml`.
 
-The image holds Hermes and its tools, so the pod has no init container. Hermes
-hides `GITHUB_TOKEN` from the commands it runs, so `gh` and git log in with
-`hosts.yml`. A new token goes in both `hosts.enc.yaml` and `.enc.env`.
+The image holds Hermes and its tools. Hermes hides `GITHUB_TOKEN` from the
+commands it runs, so `gh` and git log in with `hosts.yml`. A new token goes in
+both `hosts.enc.yaml` and `.enc.env`.
 
 `HERMES_HOME` is `/var/lib/hermes`. The commands Hermes runs get
 `/var/lib/hermes/home` as their `HOME`, so the `gh` and himalaya settings are
@@ -84,3 +85,19 @@ are setgid and group-writable, and Syncthing ignores permissions in that folder.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.
+
+## Nix
+
+The `hermes-agent-nix` claim replaces the read-only `/nix` of the image, so
+Hermes itself runs from it. At each start, `nix-owner` gives the claim to 65532
+and `nix-seed` copies what the image has and the claim lacks. The first start
+copies everything (8.4 GB). Both use the image of the main container, because
+`/nix` must hold the paths that image expects. Nix deletes unused paths when
+less than 8 GiB is free, but never those of the current image.
+
+Builds run without a sandbox: the seccomp profile of the pod forbids mounts. A
+build can read what Hermes can read.
+
+The claim has one copy and no backup. If it is lost or damaged, stop the
+StatefulSet and delete the claim: Flux creates it again and the next start
+fills it.
