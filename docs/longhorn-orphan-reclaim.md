@@ -7,7 +7,7 @@ both orphan classes on nishir.
 
 ## Detection
 
-Two alerts in `configs/victoria-metrics/overlays/nishir/vmrule.yaml`:
+The alerts in `configs/victoria-metrics/overlays/nishir/vmrule.yaml`:
 
 - `LonghornVolumeDetachedStale` — `longhorn_volume_state{state="detached"} == 1`
   for 7d. Catches PV-less orphans (`synapse-data` class) that sit detached
@@ -54,6 +54,6 @@ kept volumes are listed on their tracking issue with a reason line.
 (record kept volumes here with a rationale line; keep-listed volumes
 are expected fire for the alerts and should be silenced, not reclaimed)
 
-- (none yet — the six candidates on issue #3145 await the operator's
+- (none yet — the candidates on issue #3145 await the operator's
   disposition: pvc-89fc1ce2, pvc-c1931407, pvc-f227eede, synapse-data,
   pvc-220d8b07/automata-workspaces, pvc-53dbd66e/home-dsh-0)

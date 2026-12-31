@@ -1,9 +1,9 @@
 # immich-ml
 
-Immich machine-learning service (ghcr.io/immich-app/immich-machine-learning
-v1.144.1-openvino): CLIP/face/object recognition for the immich server, on
-:3003, reachable only from the immich pod (NetworkPolicy). Model caches are
-ephemeral emptyDirs (cache-huggingface, cache-matplotlib, config-matplotlib).
+Immich machine-learning service (ghcr.io/immich-app/immich-machine-learning,
+OpenVINO variant): CLIP/face/object recognition for the immich server, on :3003,
+reachable only from the immich pod (NetworkPolicy). Model caches are ephemeral
+emptyDirs (cache-huggingface, cache-matplotlib, config-matplotlib).
 
 ## Layout
 

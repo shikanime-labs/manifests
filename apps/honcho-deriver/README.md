@@ -9,7 +9,7 @@ by the honcho Service (the endpoint black-hole incident in #2200).
 
 ## Layout
 
-- `base/` — Deployment (two replicas, metrics :9090), NetworkPolicy (no
+- `base/` — Deployment (metrics :9090), NetworkPolicy (no
   ingress), VPA.
 - `components/monitoring/` — scrape and NetworkPolicy for vmagent.
 - `components/postgres/` — the database in `honcho-postgres` over TLS, login

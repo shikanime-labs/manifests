@@ -11,7 +11,7 @@ projector. The weights are under the
 
 ## Memory
 
-Estimates from Gufo 0.45.0's documentation and source:
+Estimates from Gufo's documentation and source:
 
 | Part                                         | Size    |
 | -------------------------------------------- | ------- |
@@ -24,11 +24,11 @@ Measured on 2026-12-26 with idle sessions: 69.7 GiB of GPU memory on each node,
 with 47 GiB (kushira) and 45 GiB (sashina) still available. Full sessions have
 not been measured.
 
-`--context` is not set, so Gufo takes the model's own context, 1,048,576 tokens
-for this one, and follows a model change. Longer prompts are refused with a 400.
-Four full sessions may not fit beside the rest: Gufo then shares the memory
-between them, and requests that don't fit wait. Session memory is mapped as it
-is written, so shorter conversations take less.
+`--context` is not set, so Gufo takes the model's own context and follows a
+model change. Longer prompts are refused with a 400. Four full sessions may not
+fit beside the rest: Gufo then shares the memory between them, and requests that
+don't fit wait. Session memory is mapped as it is written, so shorter
+conversations take less.
 
 The kernel doesn't charge GPU pages to Gufo's cgroup, so Kubernetes can't see
 them. The memory request covers only what the cgroup does count: 16Gi, for a
@@ -55,7 +55,7 @@ already in use filled the cache, and Gufo evicted new ones within seconds.
 
 ## Layout
 
-- `base/` — StatefulSet (2 replicas, one pod per Strix Halo node via
+- `base/` — StatefulSet (one pod per Strix Halo node via
   `podAntiAffinity` on `kubernetes.io/hostname`), Service + headless Service,
   VPA.
 - `components/gpu/` — ResourceClaim for one whole AMD GPU per pod, through AMD's
@@ -93,7 +93,7 @@ inference gateway goes on to the next provider. After its first two tries, a
 request with `x-session-id` keeps asking the same replica, because its hash
 doesn't change.
 
-Envoy AI Gateway 1.3.0 converts Anthropic requests to OpenAI's format and writes
+Envoy AI Gateway converts Anthropic requests to OpenAI's format and writes
 the arguments of past tool calls in random key order, so the prompt changed on
 every turn and Gufo read it again. `components/sort-arguments/` sorts the keys
 of requests that carry `anthropic-version`. Other clients keep their own order,
