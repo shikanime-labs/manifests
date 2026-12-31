@@ -48,7 +48,9 @@ together.
    of the head that is current when the card starts. A newer head is no reason
    to stop: new pushes send no event, so no other card will come. Give the goal,
    who asked and why, the links, the limits, what counts as done and the skill
-   to use. Mark what the event doesn't tell.
+   to use. Mark what the event doesn't tell. On a review card, set `skills` to
+   `["sks-review"]` and nothing else: a card whose skill Hermes can't load
+   crashes.
 3. Nobody reads that session. End with one line per event for the log: sent,
    added or dropped, and why.
 
