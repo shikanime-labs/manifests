@@ -73,7 +73,6 @@ agent:
 auxiliary:
   compression:
     extra_body:
-      # Gufo thinks until its output limit without it, and writes no summary.
       reasoning_budget_tokens: 2048
 bot_desktop:
   auto_start: true
