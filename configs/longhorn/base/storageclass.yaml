@@ -101,4 +101,9 @@ parameters:
   diskSelector: standard
   fsType: xfs
   numberOfReplicas: "1"
+  recurringJobSelector: |
+    [
+      {"name": "default", "isGroup": true},
+      {"name": "scratch", "isGroup": true}
+    ]
   replicaAutoBalance: disabled
