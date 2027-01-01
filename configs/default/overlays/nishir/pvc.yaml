@@ -32,21 +32,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: downloads-whisparr-data
-  namespace: shikanime-media
-spec:
-  resources:
-    requests:
-      storage: 256Gi
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
-  volumeName: downloads-whisparr-data
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
   name: games-data
   namespace: shikanime-media
 spec:

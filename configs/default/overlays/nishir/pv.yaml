@@ -42,26 +42,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: downloads-whisparr-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 256Gi
-  claimRef:
-    name: downloads-whisparr-data
-    namespace: shikanime-media
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: downloads-whisparr-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-ephemeral
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
   name: games-data
 spec:
   accessModes:
