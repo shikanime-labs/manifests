@@ -16,9 +16,9 @@ spec:
             - name: data
               mountPath: /usr/src/app/upload
             - name: timeline-data
-              mountPath: /mnt/timeline
+              mountPath: /mnt/timeline/Photos
               readOnly: true
-              subPath: Timeline
+              subPath: Photos
             - name: config
               mountPath: /etc/immich
               readOnly: true

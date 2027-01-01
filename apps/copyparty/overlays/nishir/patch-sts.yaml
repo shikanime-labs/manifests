@@ -48,8 +48,8 @@ spec:
               mountPath: /data/sync
               subPath: Sync
             - name: timeline-data
-              mountPath: /data/timeline
-              subPath: Timeline
+              mountPath: /data/timeline/Photos
+              subPath: Photos
             - name: startup-config
               mountPath: /cfg/config.conf
               readOnly: true
