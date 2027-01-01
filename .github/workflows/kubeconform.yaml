@@ -20,14 +20,13 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app-id: ${{ vars.OPERATOR_APP_ID }}
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
-      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - name: Render and validate changed manifests
