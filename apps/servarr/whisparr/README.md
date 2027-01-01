@@ -16,6 +16,10 @@ maintainerr by the NetworkPolicy.
 - `components/tls/` — HTTPS :9898 with a pkcs12 keystore from Secret
   `whisparr-tls`.
 - `overlays/nishir/` — Certificate, all components, settings in the
-  `whisparr-env` Secret, mounts `sukebe-videos-data` (`/data/videos` with
-  `sukebe-scenes-data` at `/data/videos/Import`) and `downloads-whisparr-data`.
+  `whisparr-env` Secret, mounts all of `sukebe-videos-data` once, at `/data`,
+  because hardlinks fail across mounts. A remote path mapping turns
+  qBittorrent's `/downloads/whisparr/` into `/data/downloads/`. The volume's
+  folders are capitalised, with lowercase links beside them, so `/data/videos`
+  is `Videos/`. `sukebe-scenes-data` is mounted at `/data/Videos/Import`, the
+  real path, so files from there are copied.
 - `overlays/nishir-tailnet/` — labels.

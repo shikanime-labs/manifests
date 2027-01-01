@@ -9,14 +9,10 @@ spec:
         - name: whisparr
           volumeMounts:
             - name: sukebe-videos-data
-              mountPath: /data/videos
-              subPath: Videos
+              mountPath: /data
             - name: sukebe-scenes-data
-              mountPath: /data/videos/Import
+              mountPath: /data/Videos/Import
               subPath: Import
-            - name: downloads-whisparr-data
-              mountPath: /downloads/whisparr
-              subPath: whisparr
           envFrom:
             - secretRef:
                 name: whisparr-env
@@ -27,6 +23,3 @@ spec:
         - name: sukebe-scenes-data
           persistentVolumeClaim:
             claimName: sukebe-scenes-data
-        - name: downloads-whisparr-data
-          persistentVolumeClaim:
-            claimName: downloads-whisparr-data

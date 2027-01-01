@@ -18,8 +18,8 @@ subfolders) on `downloads-data` or the app's own media volume. Web UI on :8080
 - `components/tls/` — web UI over HTTPS :8080 (tls.crt/key from Secret
   `qbittorrent-tls`).
 - `overlays/nishir/` — Certificate, Gateway, BackendTLSPolicy, all components,
-  `downloads-data` and `downloads-whisparr-data`. Radarr's, Sonarr's and
-  Lidarr's folders are `Downloads/` of `movies-data`, `shows-data` and
-  `music-data`, one mount each so a finished download is renamed instead of
-  copied.
+  `downloads-data`. Radarr's, Sonarr's, Lidarr's and Whisparr's folders are
+  `Downloads/` of `movies-data`, `shows-data`, `music-data` and
+  `sukebe-videos-data`, one mount each so a finished download is renamed instead
+  of copied.
 - `overlays/nishir-tailnet/` — GatewayClass, EnvoyProxy, tailnet hostname.

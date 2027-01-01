@@ -16,6 +16,5 @@ and jellyfin/seerr (playback/requests).
   and jellyfin; media and downloads on `movies-data`.
 - `sonarr/` — TV shows (svc :8989). Queries prowlarr; reachable from bazarr,
   seerr and jellyfin; media and downloads on `shows-data`.
-- `whisparr/` — adult content (svc :6969). Queries prowlarr; media on
-  `sukebe-videos-data` and `sukebe-scenes-data`, downloads on
-  `downloads-whisparr-data`.
+- `whisparr/` — adult content (svc :6969). Queries prowlarr; media and downloads
+  on `sukebe-videos-data`, media to sort on `sukebe-scenes-data`.
