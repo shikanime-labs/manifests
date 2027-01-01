@@ -7,8 +7,9 @@ managed via FluxCD and structured around Kustomize.
 
 ## Start here
 
-A merge to `main` changes the live cluster within ten minutes: Flux applies what
-Git says. There is no test cluster in between.
+A merge to `main` changes the live cluster within minutes. `release.yaml` moves
+the branch `release-unstable` to it when its checks passed, and Flux applies
+that branch. There is no test cluster in between.
 
 1. Start from the newest `main`:
 

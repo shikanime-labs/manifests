@@ -16,8 +16,9 @@ metadata:
 
 # Change This Repo Safely
 
-A merge to `main` changes the live cluster within ten minutes: Flux applies
-what Git says. Follow the steps in order. Stop where a step says stop.
+A merge to `main` changes the live cluster within minutes. `release.yaml` moves
+the branch `release-unstable` to it when its checks passed, and Flux applies
+that branch. Follow the steps in order. Stop where a step says stop.
 
 ## 1. Find the skill or the file
 
