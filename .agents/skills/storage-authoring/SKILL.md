@@ -111,9 +111,22 @@ volume joins jobs by group, which its class sets.
 - Jobs skip detached volumes.
 - Retention counts per job name. Renaming a job leaves its old backups forever.
 - Music, series and films are left out on purpose: they can be found again.
-- A trim frees only space that no snapshot holds. On `longhorn-ephemeral` it
-  deletes the local snapshots first, also the ones made by hand, so an
-  ephemeral volume can't go back to before the last weekly trim.
+
+## Trims
+
+`recurringjob.yaml` also holds one trim per class. Each trim first deletes the
+local snapshots of the volume, also those made by hand, because they hold the
+deleted files. So a rollback reaches back to the last trim at most. To keep a
+state for longer, make a backup.
+
+- The next backup after a trim reads the whole volume, but uploads only blocks
+  that are missing in the bucket. `capacity` and `transient` need most of a day
+  for that. Keep their trims on separate days, in the evening after the
+  backups.
+- Cron can't wait for a backup. Before you run a trim by hand, check that
+  today's backup finished.
+- `default` has no trim. A volume without the group of its class is never
+  trimmed.
 
 ## Pitfalls
 

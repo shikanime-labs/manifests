@@ -28,6 +28,7 @@ spec:
       csiStorageCapacityTracking: true
       defaultDataLocality: best-effort
       defaultReplicaCount: 2
+      removeSnapshotsDuringFilesystemTrim: true
       restoreVolumeRecurringJob: true
       systemManagedCSIComponentsResourceLimits: |
         {

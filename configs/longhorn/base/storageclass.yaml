@@ -42,7 +42,6 @@ parameters:
       {"name": "ephemeral", "isGroup": true}
     ]
   replicaAutoBalance: best-effort
-  unmapMarkSnapChainRemoved: enabled
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -102,4 +101,9 @@ parameters:
   diskSelector: standard
   fsType: xfs
   numberOfReplicas: "1"
+  recurringJobSelector: |
+    [
+      {"name": "default", "isGroup": true},
+      {"name": "scratch", "isGroup": true}
+    ]
   replicaAutoBalance: disabled
