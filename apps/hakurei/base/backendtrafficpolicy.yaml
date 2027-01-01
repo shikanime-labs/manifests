@@ -12,6 +12,7 @@ spec:
   healthCheck:
     active:
       type: TCP
+      tcp: {}
       interval: 3s
       timeout: 2s
       healthyThreshold: 1
