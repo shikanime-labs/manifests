@@ -53,6 +53,14 @@ rules:
       - list
       - watch
   - resources:
+      - verticalpodautoscalers
+    apiGroups:
+      - autoscaling.k8s.io
+    verbs:
+      - get
+      - list
+      - watch
+  - resources:
       - ingresses
       - networkpolicies
     apiGroups:
@@ -112,6 +120,7 @@ rules:
       - snapshots
       - backups
       - engines
+      - recurringjobs
     apiGroups:
       - longhorn.io
     verbs:
