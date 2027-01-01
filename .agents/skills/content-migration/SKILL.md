@@ -74,16 +74,41 @@ pattern that the neighbours use:
 
 - Spell a studio, creator or artist exactly as the folder that exists, also in
   upper and lower case. Look for it before you make a new one.
-- A studio can have two names, one per language. Use the one that Whisparr has
-  for the same product code: the letters before the number usually belong to one
-  studio. Count how often it says so, and treat a code seen once or twice as a
-  guess.
+- A studio can have two names, one per language. Use the spelling that `Scenes`
+  has, even when a catalogue writes it differently. Look the product code up
+  before you pick a studio: [Look up a studio](#look-up-a-studio).
 - Keep the file names of photos and picture sets: they hold the date or the
   order.
 - Keep a file name that you can't improve with certainty. A wrong name is worse
   than an ugly one.
 - Compare names with their non-Latin letters. Without them, Japanese names
   become empty and all match each other.
+
+### Look up a studio
+
+Metatube on nishir searches public catalogues by product code. The token stays
+in the pod:
+
+```bash
+kubectl -n shikanime-media exec deploy/metatube -- sh -c '
+  busybox wget -q -T 25 -O - --header "Authorization: Bearer $TOKEN" \
+    "http://127.0.0.1:8080/v1/movies/search?q=<CODE>&provider=JAV321"'
+```
+
+1. The search gives the id in the catalogue, without a studio. Always name the
+   provider: without one it answers 404.
+2. `/v1/movies/FANZA/<id>` gives `maker`, `label`, `runtime` and the date. For a
+   Getchu number, ask `/v1/movies/Getchu/<number>` directly: its studio is in
+   `label`.
+3. Compare the running time with the video, because two studios can use the same
+   code. Read it with `ffprobe -v error -show_entries format=duration <file>` in
+   the Whisparr pod, and add up the parts of a video in two parts. Up to 3
+   minutes of difference is normal.
+4. No entry? See which studio Whisparr has for other videos with the same
+   letters before the number. That is a hint, not a proof.
+
+Ask for one code at a time, with a pause. Send the code only, never a file name.
+"Not found" doesn't mean that the folder is wrong: leave the video where it is.
 
 ## 3. Look and plan
 
