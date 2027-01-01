@@ -23,6 +23,9 @@ spec:
             - name: music-data
               mountPath: /data/music
               subPath: Music
+            - name: obsidian-data
+              mountPath: /data/obsidian
+              subPath: Obsidian
             - name: shows-data
               mountPath: /data/shows
               subPath: Shows
@@ -73,6 +76,9 @@ spec:
         - name: music-data
           persistentVolumeClaim:
             claimName: music-data
+        - name: obsidian-data
+          persistentVolumeClaim:
+            claimName: obsidian-data
         - name: shows-data
           persistentVolumeClaim:
             claimName: shows-data
