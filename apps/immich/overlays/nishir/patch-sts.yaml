@@ -18,7 +18,6 @@ spec:
             - name: timeline-data
               mountPath: /mnt/timeline
               readOnly: true
-              subPath: Timeline
             - name: config
               mountPath: /etc/immich
               readOnly: true

@@ -13,7 +13,6 @@ spec:
           volumeMounts:
             - name: archives-data
               mountPath: /var/syncthing/Archives
-              subPath: Archives
             - name: downloads-data
               mountPath: /var/syncthing/Downloads
               subPath: Downloads
@@ -34,7 +33,6 @@ spec:
               subPath: Shows
             - name: staging-data
               mountPath: /var/syncthing/Staging
-              subPath: Staging
             - name: sukebe-doujins-data
               mountPath: /var/syncthing/Sukebe/Doujins
               subPath: Doujins
@@ -46,7 +44,6 @@ spec:
               subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /var/syncthing/Sukebe/Videos/Import
-              subPath: Import
             - name: sukebe-shows-data
               mountPath: /var/syncthing/Sukebe/Shows
               subPath: Shows
@@ -55,7 +52,6 @@ spec:
               subPath: Sync
             - name: timeline-data
               mountPath: /var/syncthing/Timeline
-              subPath: Timeline
             - name: hermes-agent-profiles-data
               mountPath: /var/syncthing/Hermes/Profiles
               subPath: Profiles
