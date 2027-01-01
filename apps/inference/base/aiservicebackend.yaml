@@ -52,6 +52,10 @@ spec:
     name: mistral
     kind: Backend
     group: gateway.envoyproxy.io
+  # Mistral refuses fields it doesn't know. This one is for Gufo.
+  bodyMutation:
+    remove:
+      - reasoning_budget_tokens
 ---
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIServiceBackend

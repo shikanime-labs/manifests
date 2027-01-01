@@ -70,6 +70,11 @@ agent:
   cron_drain_timeout: 120
   reasoning_effort: medium
   restart_drain_timeout: 120
+auxiliary:
+  compression:
+    extra_body:
+      # Gufo thinks until its output limit without it, and writes no summary.
+      reasoning_budget_tokens: 2048
 bot_desktop:
   auto_start: true
 bot_peers:
