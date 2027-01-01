@@ -22,7 +22,7 @@ spec:
     interval: 1m
     kind: GitRepository
     path: clusters/shana/overlays/tailnet
-    ref: refs/heads/main
+    ref: refs/heads/release-unstable
   kustomize:
     patches:
       - target:

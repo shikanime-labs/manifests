@@ -35,8 +35,9 @@ before re-debugging the fix.
    ```
 
 3. **Check the Git source revision is current** —
-   `gitrepository flux-system .status.artifact.revision` vs the repo's main
-   SHA — before blaming the KS.
+   `gitrepository flux-system .status.artifact.revision` vs the SHA of
+   `release-unstable` — before blaming the KS. When that branch is behind
+   `main`, see "When the promotion is stuck".
 
 4. **Force a cycle** with the annotation (the `flux` CLI can hang here; the
    annotation is equivalent):
@@ -50,6 +51,21 @@ before re-debugging the fix.
    full timeout (default ~9m30s) before the next revision is attempted;
    annotating during the window queues, it does not cancel. Budget the wait
    before concluding a fix "did not work".
+
+## When the promotion is stuck
+
+Flux follows `release-unstable`, which the `promote` job of `release.yaml` moves
+to each commit of `main` that passed. When that job fails, no merge deploys.
+Read the last `Release` run on `main` and fix its cause. When a fix can't wait,
+ask first, then move the branch by hand, forward only:
+
+```bash
+git fetch origin
+git push origin origin/main:refs/heads/release-unstable
+```
+
+Git refuses this when the branch has a commit that `main` lacks. Don't force it:
+find out where that commit came from.
 
 ## Failure-mode table
 

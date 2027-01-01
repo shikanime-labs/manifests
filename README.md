@@ -84,7 +84,7 @@ installed in the cluster:
 ```bash
 flux create source git flux-system \
   --url=https://github.com/shikanime-labs/manifests.git \
-  --branch=main
+  --branch=release-unstable
 flux create kustomization anshar \
   --source=GitRepository/flux-system \
   --path=./clusters/anshar/overlays/local \
