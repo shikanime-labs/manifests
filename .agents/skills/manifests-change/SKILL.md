@@ -30,7 +30,8 @@ what Git says. Follow the steps in order. Stop where a step says stop.
 | Change a request, a limit or a VPA | `resource-authoring` |
 | Change volumes, storage classes or backup jobs | `storage-authoring` |
 | Rename an app, change its kind, namespace or volume | `workload-migration` |
-| Change how a Syncthing folder syncs, or move its files | `apps/syncthing/README.md` |
+| Sort, rename or move files in the content volumes | `content-migration` |
+| Change how a Syncthing folder syncs | `apps/syncthing/README.md` |
 | Add an alert, a scrape or a dashboard | `monitoring-authoring` |
 | Change models, providers or the inference gateway | `inference-authoring` |
 | Tune the llama.cpp embedding server | `llama-cpp-authoring` |
