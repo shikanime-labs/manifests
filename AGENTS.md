@@ -397,6 +397,8 @@ files.
 
 - [Resource policy](docs/resource-policy.md): requests, limits and VPA
 - [Alerting](docs/fleet-alerting.md): how alerts are written and sent
+- [Hermes and Gufo speed](docs/hermes-performance.md): how to measure them, test a
+  fix and roll it out
 - [Development lifecycle](https://docs.shikanime.studio/contributing/lifecycle):
   from an idea to what runs
 - [Checks](https://docs.shikanime.studio/contributing/ci): what GitHub runs, and

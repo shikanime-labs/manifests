@@ -33,6 +33,7 @@ what Git says. Follow the steps in order. Stop where a step says stop.
 | Add an alert, a scrape or a dashboard | `monitoring-authoring` |
 | Change models, providers or the inference gateway | `inference-authoring` |
 | Tune the llama.cpp embedding server | `llama-cpp-authoring` |
+| Hermes or Gufo is slow | `docs/hermes-performance.md` |
 | The cluster or several services are gone, or a restore test | `disaster-recovery` |
 | A Postgres is lost, damaged or must go back in time | `database-recovery` |
 | A merge did not take effect | `flux-ks-recovery` |
