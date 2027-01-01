@@ -76,7 +76,8 @@ already in use filled the cache, and Gufo evicted new ones within seconds.
   vmagent netpol ingress. Its panels are on the Inference dashboard.
 - `components/sort-arguments/` — `EnvoyPatchPolicy` with the Lua filter that keeps
   tool call arguments in one order, on Gufo's own gateway.
-- `overlays/nishir/` — all components, `Gateway`, gateway netpol.
+- `overlays/nishir/` — all components, `Gateway`, gateway netpol, and the Hugging
+  Face token that only `model-prefetch` reads.
 - `overlays/nishir-tailnet/` — `EnvoyProxy`, `GatewayClass`, five-key label set.
 
 ## Routing
