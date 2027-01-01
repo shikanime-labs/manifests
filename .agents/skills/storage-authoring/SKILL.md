@@ -115,15 +115,16 @@ volume joins jobs by group, which its class sets.
 ## Trims
 
 `recurringjob.yaml` also holds one trim per class. Each trim first deletes the
-local snapshots of the volume, also those made by hand, because they hold the
-deleted files. So a rollback reaches back to the last trim at most. To keep a
-state for longer, make a backup.
+newest local snapshot and those before it, also the ones made by hand, because
+they hold the deleted files. It stops at a snapshot with more than one child,
+which exists only after a rollback. Without one, a rollback reaches back to the
+last trim at most. To keep a state for longer, make a backup.
 
 - The next backup after a trim reads the whole volume, but uploads only blocks
   that are missing in the bucket. `capacity` and `transient` need most of a day
   for that. Keep their trims on separate days, in the evening after the
   backups.
-- Cron can't wait for a backup. Before you run a trim by hand, check that
+- Cron does not wait for a backup. Before you run a trim by hand, check that
   today's backup finished.
 - `default` has no trim. A volume without the group of its class is never
   trimmed.
