@@ -13,54 +13,6 @@ permissions:
         required: false
   workflow_dispatch: {}
 jobs:
-  build-render:
-    name: Build & Render
-    runs-on: ubuntu-latest
-    environment:
-      name: ${{ (github.event_name == 'merge_group' || github.event_name == 'push' || github.ref == 'refs/heads/main') && 'trusted' || 'untrusted' }}
-      deployment: false
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - id: createGithubAppToken
-        if: ${{ github.event_name != 'pull_request' }}
-        continue-on-error: true
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
-          permission-contents: read
-          private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
-        with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          password: ${{ secrets.GITHUB_TOKEN }}
-          registry: ghcr.io
-          username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
-        with:
-          github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - id: direnv
-        uses: shikanime-labs/actions/direnv@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
-      - id: skaffold
-        uses: shikanime-labs/actions/skaffold/integration@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
-        with:
-          push: ${{ inputs.push }}
-      - name: Save manifest
-        run: |
-          mkdir -p artifacts
-          cat > artifacts/skaffold-manifest.yaml <<'MANIFEST_EOF'
-          $SKAFFOLD_MANIFEST
-          MANIFEST_EOF
-        shell: bash
-        env:
-          SKAFFOLD_MANIFEST: ${{ steps.skaffold.outputs.manifest }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: skaffold-manifest
-          path: artifacts/skaffold-manifest.yaml
   build-render-profile:
     name: Build & Render (Profile)
     if: ${{ needs['setup-profiles-jobs'].outputs.continue == 'true' }}
