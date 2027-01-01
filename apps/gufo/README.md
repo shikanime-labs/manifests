@@ -1,9 +1,16 @@
 # gufo
 
-[Gufo](https://github.com/gufo-org/gufo) serving Mistral 5 Nano
-(`nemochonk-nano-95b-a7b-q4`, Unsloth's `UD-Q4_K_XL` GGUF of
-NemoChonk-Nano-95B-A7B-Preview, served as `nemochonk-nano-95b-a7b`) on the two
-Strix Halo nodes. It replaces halogen-flash.
+[Gufo](https://github.com/gufo-org/gufo) serving an uncensored Mistral 5 Nano on
+the two Strix Halo nodes, as `nemochonk-nano-95b-a7b`. The weights are
+[Orion-zhen's build for Gufo](https://huggingface.co/Orion-zhen/NemoChonk-Nano-95B-A7B-Uncensored-Gufo-GGUF)
+of
+[OpenUncensored's edit](https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored),
+which removes most refusals from NemoChonk-Nano-95B-A7B-Preview.
+
+Gufo accepts one tensor layout for this model: Q8_0 dense matrices, MXFP4
+experts and F32 for the rest. Other GGUF files, such as AtomicChat's, stop it at
+start. Compare a file's tensor types with Gufo's `nemochonk_weights.cpp` before
+switching.
 
 The model comes with its MTP layer for speculative decoding and its vision
 projector. The weights are under the
@@ -43,10 +50,13 @@ the request again: the scheduler would fill the nodes on top of Gufo.
 
 ## Storage
 
-The first start downloads about 60 GB into the `models` claim, at the revision
-that Gufo pins, and checks every file. The `cache` claim holds the prompt cache
-(256 GiB at most), so a conversation survives a restart. Both are mounted at the
-image user's default paths.
+The `model-prefetch` init container downloads about 60 GB into the `models`
+claim on the first start, at a pinned revision. To return to the original model,
+set `--model=nemochonk-nano-95b-a7b-q4`, drop `--mtp-model` and `--mmproj`, and
+remove the init container: Gufo keeps that model's files in the same claim.
+
+The `cache` claim holds the prompt cache (256 GiB at most), so a conversation
+survives a restart. Both are mounted at the image user's default paths.
 
 The cache limit is larger than the claim's 128Gi. local-path doesn't enforce
 claim sizes, and a StatefulSet's claim templates can't be changed in place, so
@@ -72,7 +82,7 @@ already in use filled the cache, and Gufo evicted new ones within seconds.
 ## Routing
 
 `mistralai/mistral-nano-latest` goes here first, then to Mistral, nous and
-openrouter, which serve the same model. `shikanime/flash-auto` and
+openrouter, which serve the original model. `shikanime/flash-auto` and
 `shikanime/pro-auto` fall back here after GLM and Mistral 5 Flash,
 `shikanime/free-auto` after the free models of OpenRouter and Albert, and
 `shikanime/mesh-auto` after the mesh workstations.
