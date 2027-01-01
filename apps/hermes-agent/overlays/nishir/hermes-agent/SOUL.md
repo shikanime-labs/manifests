@@ -51,7 +51,11 @@ together.
    to use. Mark what the event doesn't tell. On a review card, set `skills` to
    `["sks-review"]` and nothing else: a card whose skill Hermes can't load
    crashes.
-3. Nobody reads that session. End with one line per event for the log: sent,
+3. When a pull request was closed, merged or not, create nothing. Find its
+   review card with `kanban_list`, and finish it with `kanban_complete` if it is
+   still waiting to start. Leave a running card alone: it checks by itself.
+   Without a waiting card, drop the event.
+4. Nobody reads that session. End with one line per event for the log: sent,
    added or dropped, and why.
 
 Profiles, from <https://github.com/shikanime-labs/skills>:
