@@ -72,15 +72,14 @@ mounted in its `.config`. Each profile's `home` is a link to that folder.
 A new claim needs `cron`, `logs`, `memories`, `sessions` and `home/.config`
 before the first start: `HERMES_MANAGED` stops Hermes from creating the first
 four, and Kubernetes would create the last one as root. They and the claim's
-own folder must belong to 65532, or Hermes refuses its control socket.
-It also needs `home/Documents/Obsidian Vault`, owned by 65532, for the mount
+own folder must belong to 1000, or Hermes refuses its control socket.
+It also needs `home/Documents/Obsidian Vault`, owned by 1000, for the mount
 below.
 
 The Obsidian vault, which Syncthing sends to the other devices, is mounted there
 from the folder `Obsidian` of the volume `obsidian-data`, because Longhorn
-resets the permissions of a volume's root. Syncthing runs as 1000 and Hermes as
-65532, so they share group 1000: both run with umask 002, the vault's folders
-are setgid and group-writable, and Syncthing ignores permissions in that folder.
+resets the permissions of a volume's root. Hermes and Syncthing both run as
+1000, so each can write the other's notes.
 
 Never run a second agent with the same accounts: both would answer, and two
 clients on one Matrix device break its encryption.

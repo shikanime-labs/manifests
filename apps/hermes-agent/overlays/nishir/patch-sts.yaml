@@ -7,10 +7,6 @@ spec:
     spec:
       containers:
         - name: hermes-agent
-          command:
-            - bash
-            - -c
-            - umask 002 && exec hermes gateway
           env:
             - name: A2A_AGENT_NAME
               value: automata
@@ -61,9 +57,6 @@ spec:
           envFrom:
             - secretRef:
                 name: hermes-agent
-      securityContext:
-        supplementalGroups:
-          - 1000
       volumes:
         - name: config
           configMap:

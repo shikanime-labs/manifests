@@ -35,9 +35,9 @@ spec:
               mountPath: /tmp
       priorityClassName: shikanime-critical
       securityContext:
-        runAsGroup: 65532
+        runAsGroup: 1000
         runAsNonRoot: true
-        runAsUser: 65532
+        runAsUser: 1000
       serviceAccountName: hermes-agent
       # Longer than Hermes's own drain timeouts, which start on SIGTERM.
       terminationGracePeriodSeconds: 180
