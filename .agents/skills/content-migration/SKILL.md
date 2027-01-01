@@ -139,7 +139,8 @@ again.
 Syncthing covers most of these folders. Read Folder directions in
 `apps/syncthing/README.md` first. In a folder that other devices share, a move
 on the server is a deletion and a new file there. Syncthing also reads moved
-files again at its next scan, which keeps a USB disk busy for a long time.
+files again, within minutes or at its next scan. That keeps a USB disk busy for a
+long time, so check that no backup or other long read is due.
 
 ## 6. Ask first
 
