@@ -3,3 +3,8 @@ nameReference:
     fieldSpecs:
       - kind: HetznerCluster
         path: spec/hetznerSecretRef/name
+  - kind: ConfigMap
+    fieldSpecs:
+      - kind: RKE2ControlPlane
+        group: controlplane.cluster.x-k8s.io
+        path: spec/manifestsConfigMapReference/name

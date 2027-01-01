@@ -10,8 +10,6 @@ secretGenerator:
   - name: honcho-deriver-env
     envs:
       - honcho-deriver-env/.enc.env
-    options:
-      disableNameSuffixHash: true
   - name: honcho-deriver-postgres-app
     type: kubernetes.io/basic-auth
     envs:

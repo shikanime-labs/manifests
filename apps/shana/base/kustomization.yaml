@@ -11,7 +11,5 @@ configurations:
 configMapGenerator:
   - name: shana-manifests
     namespace: shana
-    options:
-      disableNameSuffixHash: true
     files:
       - ccm.yaml=shana-manifests/ccm.yaml
