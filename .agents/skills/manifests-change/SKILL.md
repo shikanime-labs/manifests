@@ -39,6 +39,7 @@ what Git says. Follow the steps in order. Stop where a step says stop.
 | A Postgres is lost, damaged or must go back in time | `database-recovery` |
 | A merge did not take effect | `flux-ks-recovery` |
 | A volume, mount or node storage fails | `longhorn-recovery` |
+| Whisparr and its video folders disagree, or Import has to be sorted | `whisparr-recovery` |
 | Pods stuck on an NFS mount | `nishir-nfs-recovery` |
 | Pods stuck after a network cut between nodes | `partition-zombie-recovery` |
 | Certificate errors between apps | `cert-ca-rotation-recovery` |
