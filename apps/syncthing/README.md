@@ -3,7 +3,7 @@
 Syncthing file sync (syncthing/syncthing) as a single StatefulSet: web UI
 :8384, sync :22000 TCP+UDP, discovery :21027/UDP, all routed through Gateway API
 HTTPRoute/TCPRoute/UDPRoute in base. The nishir overlay mounts the shared
-Longhorn PVCs (Archives, Downloads, Movies, Music, Sukebe/_, Hermes/_, ...) and
+Longhorn PVCs (Archives, Movies, Music, Sukebe/_, ...) and
 fronts the web UI with a cert-manager certificate served over HTTPS, with a
 BackendTLSPolicy for gateway-to-backend TLS.
 
