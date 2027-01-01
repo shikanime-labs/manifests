@@ -9,7 +9,7 @@ spec:
       type: vlogs
       rules:
         - alert: PodErrorLogBurst
-          expr: '_time:5m kubernetes.pod_namespace:!~"monitoring-system|kube-system" error | stats by (kubernetes.pod_name, kubernetes.pod_namespace) count() as errors | filter errors:>20'
+          expr: '_time:5m kubernetes.pod_namespace:!~"monitoring-system|kube-system" error !"provider error: backend=" | stats by (kubernetes.pod_name, kubernetes.pod_namespace) count() as errors | filter errors:>20'
           for: 5m
           labels:
             severity: warning
