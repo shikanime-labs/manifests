@@ -8,3 +8,9 @@ components:
   - ../../components/inference
   - ../../components/monitoring
   - ../../components/sort-arguments
+secretGenerator:
+  - name: gufo-env
+    envs:
+      - gufo-env/.enc.env
+patches:
+  - path: patch-sts.yaml
