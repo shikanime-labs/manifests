@@ -82,7 +82,7 @@ metadata:
 spec:
   resources:
     requests:
-      storage: 2Gi
+      storage: 8Gi
   storageClassName: longhorn-standard
   volumeMode: Filesystem
   volumeName: obsidian-data
@@ -232,7 +232,7 @@ metadata:
 spec:
   resources:
     requests:
-      storage: 2Gi
+      storage: 8Gi
   storageClassName: longhorn-standard
   volumeMode: Filesystem
   volumeName: hermes-agent-obsidian-data
