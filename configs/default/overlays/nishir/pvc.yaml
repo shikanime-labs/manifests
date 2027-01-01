@@ -242,36 +242,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: hermes-agent-profiles-data
-  namespace: shikanime-media
-spec:
-  resources:
-    requests:
-      storage: 16Gi
-  volumeMode: Filesystem
-  volumeName: hermes-agent-profiles-data
-  storageClassName: longhorn-transient
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: hermes-agent-skills-data
-  namespace: shikanime-media
-spec:
-  resources:
-    requests:
-      storage: 2Gi
-  volumeMode: Filesystem
-  volumeName: hermes-agent-skills-data
-  storageClassName: longhorn-transient
-  accessModes:
-    - ReadWriteMany
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
   name: obsidian-data
   namespace: shikanime-automata
 spec:
