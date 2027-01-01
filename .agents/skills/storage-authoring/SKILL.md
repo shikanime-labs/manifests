@@ -111,7 +111,9 @@ volume joins jobs by group, which its class sets.
 - Jobs skip detached volumes.
 - Retention counts per job name. Renaming a job leaves its old backups forever.
 - Music, series and films are left out on purpose: they can be found again.
-- A trim frees only space that no snapshot holds.
+- A trim frees only space that no snapshot holds. On `longhorn-ephemeral` it
+  deletes the local snapshots first, also the ones made by hand, so an
+  ephemeral volume can't go back to before the last weekly trim.
 
 ## Pitfalls
 
