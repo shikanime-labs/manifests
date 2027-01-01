@@ -70,6 +70,10 @@ agent:
   cron_drain_timeout: 120
   reasoning_effort: medium
   restart_drain_timeout: 120
+auxiliary:
+  compression:
+    extra_body:
+      reasoning_budget_tokens: 2048
 bot_desktop:
   auto_start: true
 bot_peers:
