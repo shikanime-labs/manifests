@@ -82,46 +82,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: hermes-agent-profiles-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 16Gi
-  claimRef:
-    name: hermes-agent-profiles-data
-    namespace: shikanime-media
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: hermes-agent-profiles-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-transient
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: hermes-agent-skills-data
-spec:
-  accessModes:
-    - ReadWriteMany
-  capacity:
-    storage: 2Gi
-  claimRef:
-    name: hermes-agent-skills-data
-    namespace: shikanime-media
-  csi:
-    driver: driver.longhorn.io
-    fsType: xfs
-    volumeHandle: hermes-agent-skills-data
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: longhorn-transient
-  volumeMode: Filesystem
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
   name: hermes-agent-obsidian-data
 spec:
   accessModes:
