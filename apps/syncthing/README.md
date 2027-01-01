@@ -40,8 +40,10 @@ maintainer before a change, and look first:
 1. Save `/rest/config/folders` to a private file, to have the old types. Don't
    print the API key.
 
-2. Read `/rest/db/status?folder=<id>`. Go on only if the state is `idle`, and
-   `errors`, `needFiles` and `needDeletes` are 0.
+2. Ask for a scan with `POST /rest/db/scan?folder=<id>`, and let nobody edit the
+   files until step 5. Without it, a recent deletion isn't counted yet. When the
+   scan is done, read `/rest/db/status?folder=<id>`. Go on only if the state is
+   `idle`, and `errors`, `needFiles` and `needDeletes` are 0.
 
 3. Read the `receiveOnlyChanged*` values there. They count what the server
    changed and holds back. If one isn't 0 and the folder is shared, stop: the
@@ -50,10 +52,11 @@ maintainer before a change, and look first:
    shares, only deletions need a question.
 
 4. Change one folder at a time, and only its type:
-   `PATCH /rest/config/folders/<id>` with `{"type": "sendreceive"}`. Wait until
-   it is `idle` before the next one.
+   `PATCH /rest/config/folders/<id>` with `{"type": "<type>"}`. Wait until it is
+   `idle` before the next one.
 
-5. Check that the number of local files is the same and that `errors` is 0.
+5. Check that the type is the one you chose, that the number of local files is
+   the same and that `errors` is 0.
 
 - Never press "Revert Local Changes" to clear the list: it deletes the files
   that exist only on the server.
@@ -62,6 +65,7 @@ maintainer before a change, and look first:
 - A scan of a `receiveonly` folder can set modified times back to those of the
   other device. Don't count on a time changed by hand there.
 - Setting the old type back doesn't undo what a device already received.
-- Before the files of a folder move to another path or volume, pause the
-  folder. Resume it once the files and the `.stfolder` marker are in place, or
-  the missing files may be sent out as deletions.
+- Before the files of a folder move, check that the folder is in sync, then pause
+  it. Resume it once the files and the `.stfolder` marker are in place, or the
+  missing files may be sent out as deletions. If the path in the container
+  changes too, set the new `path` in the folder's settings while it is paused.
