@@ -7,6 +7,7 @@ spec:
     - name: syncthing
       group: ""
       kind: Service
+      sectionName: https
   validation:
     caCertificateRefs:
       - name: nishir-cluster-ca
