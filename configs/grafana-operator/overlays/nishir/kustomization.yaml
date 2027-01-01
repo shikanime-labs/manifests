@@ -12,8 +12,6 @@ secretGenerator:
     namespace: monitoring-system
     envs:
       - grafana-oidc-client/.enc.env
-    options:
-      disableNameSuffixHash: true
   - name: grafana-postgres-app
     type: kubernetes.io/basic-auth
     namespace: monitoring-system
@@ -23,5 +21,3 @@ secretGenerator:
     namespace: monitoring-system
     envs:
       - grafana-secret-key/.enc.env
-    options:
-      disableNameSuffixHash: true

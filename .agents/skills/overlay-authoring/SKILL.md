@@ -51,7 +51,10 @@ before writing patches. Repo-specific additions:
 
 - Keep the name suffix hash on generated Secrets and ConfigMaps: it restarts
   the app when the content changes. When a custom resource must refer to one,
-  add a `namereference.yaml` for its field. Never switch the hash off.
+  add a `namereference.yaml` for its field. Switch the hash off only when
+  kustomize can't carry the name: another Flux Kustomization uses it, a chart
+  expects a fixed name, or the reference is in another namespace (a
+  HelmRelease in `flux-system`). Don't add a comment about it.
 - Removing `disableNameSuffixHash` from a secretGenerator changes every
   rendered generated name — check nothing references the plain name.
 
