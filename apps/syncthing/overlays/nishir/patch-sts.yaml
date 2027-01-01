@@ -53,12 +53,6 @@ spec:
             - name: timeline-data
               mountPath: /var/syncthing/Timeline
               subPath: Timeline
-            - name: hermes-agent-profiles-data
-              mountPath: /var/syncthing/Hermes/Profiles
-              subPath: Profiles
-            - name: hermes-agent-skills-data
-              mountPath: /var/syncthing/Hermes/Skills
-              subPath: Skills
       volumes:
         - name: archives-data
           persistentVolumeClaim:
@@ -102,9 +96,3 @@ spec:
         - name: timeline-data
           persistentVolumeClaim:
             claimName: timeline-data
-        - name: hermes-agent-profiles-data
-          persistentVolumeClaim:
-            claimName: hermes-agent-profiles-data
-        - name: hermes-agent-skills-data
-          persistentVolumeClaim:
-            claimName: hermes-agent-skills-data
