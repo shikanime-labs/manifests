@@ -10,8 +10,10 @@ spec:
           volumeMounts:
             - name: sukebe-videos-data
               mountPath: /data/videos
+              subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /data/videos/Import
+              subPath: Scenes
             - name: downloads-whisparr-data
               mountPath: /downloads/whisparr
               subPath: whisparr
