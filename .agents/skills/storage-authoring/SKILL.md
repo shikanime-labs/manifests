@@ -122,8 +122,8 @@ last trim at most. To keep a state for longer, make a backup.
 
 - The next backup after a trim reads the whole volume, but uploads only blocks
   that are missing in the bucket. `capacity` and `transient` need most of a day
-  for that. Keep their trims on separate days, in the evening after the
-  backups.
+  for that. Keep their trims on separate days, and leave each running backup
+  room to finish first. A node restart can also make a backup that long.
 - Cron does not wait for a backup. Before you run a trim by hand, check that
   today's backup finished.
 - `default` has no trim. A volume without the group of its class is never

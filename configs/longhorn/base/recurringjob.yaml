@@ -168,7 +168,7 @@ metadata:
 spec:
   task: filesystem-trim
   concurrency: 1
-  cron: 0 21 12 1,4,7,10 *
+  cron: 0 3 12 1,4,7,10 *
   retain: 0
   groups:
     - capacity
