@@ -10,6 +10,7 @@ spec:
           volumeMounts:
             - name: archives-data
               mountPath: /data/archives
+              subPath: Archives
             - name: downloads-data
               mountPath: /data/downloads
               subPath: Downloads
@@ -30,6 +31,7 @@ spec:
               subPath: Shows
             - name: staging-data
               mountPath: /data/staging
+              subPath: Staging
             - name: sukebe-doujins-data
               mountPath: /data/sukebe/Doujins
               subPath: Doujins
@@ -41,6 +43,7 @@ spec:
               subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /data/sukebe/Videos/Import
+              subPath: Import
             - name: sukebe-shows-data
               mountPath: /data/sukebe/Shows
               subPath: Shows
@@ -49,6 +52,7 @@ spec:
               subPath: Sync
             - name: timeline-data
               mountPath: /data/timeline
+              subPath: Timeline
             - name: startup-config
               mountPath: /cfg/config.conf
               readOnly: true
