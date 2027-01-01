@@ -40,7 +40,6 @@ spec:
             httpGet:
               path: /readyz
               port: management
-          # The whole directory: a file mounted by subPath never changes.
           volumeMounts:
             - name: flags
               mountPath: /etc/flagd

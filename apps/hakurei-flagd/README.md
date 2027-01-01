@@ -7,8 +7,9 @@ runs in the `hakurei` namespace, and only the game server reaches it.
 ## Switch a feature
 
 In `overlays/nishir/flags.json`, set the feature's `defaultVariant` to `off` (or
-back to `on`) and merge. Once Flux has applied it, running servers follow within
-about two minutes, with no restart and no disconnection.
+back to `on`) and merge. Flux then replaces flagd, and running servers follow the
+new one within seconds. The game server itself doesn't restart, and nobody is
+disconnected. If flagd can't start with the new file, the old one keeps running.
 
 - `"state": "DISABLED"` does **not** switch a feature off: the server then uses
   its own default, which is on. So does a flag that is missing from the file.

@@ -5,9 +5,6 @@ configMapGenerator:
   - name: flags
     files:
       - flags.json
-    # flagd rereads the file when it changes, so a switch restarts nothing.
-    options:
-      disableNameSuffixHash: true
 labels:
   - pairs:
       app.kubernetes.io/component: feature-flags
