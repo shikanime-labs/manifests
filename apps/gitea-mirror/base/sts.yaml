@@ -50,6 +50,8 @@ spec:
               value: "true"
             - name: SCHEDULE_ENABLED
               value: "true"
+            - name: SKIP_FORKS
+              value: "true"
           livenessProbe:
             failureThreshold: 5
             httpGet:
