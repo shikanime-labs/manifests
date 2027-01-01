@@ -294,6 +294,7 @@ platforms:
           filters:
             - field: action
               in:
+                - closed
                 - opened
                 - reopened
                 - review_requested
@@ -318,7 +319,8 @@ platforms:
             - Head at the event: {pull_request.head.sha}
 
             Usual request: review the pull request at its current head with
-            `sks-review`, without pushing or merging.
+            `sks-review`, without pushing or merging. When it was closed, finish its
+            waiting review card instead.
         github-pr-land:
           batch:
             max_events: 200
