@@ -16,7 +16,6 @@ spec:
         namespace: flux-system
       spec:
         dependsOn:
-          - name: apps-authelia
           - name: apps-hakurei-flagd
           - name: apps-postgres-hakurei
           - name: config-envoy-gateway
@@ -55,7 +54,6 @@ spec:
         namespace: flux-system
       spec:
         dependsOn:
-          - name: apps-authelia
           - name: config-envoy-gateway
           - name: infrastructure-autoscaler
         healthChecks:
