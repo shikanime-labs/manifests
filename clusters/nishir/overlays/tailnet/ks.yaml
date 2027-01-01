@@ -234,33 +234,6 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: apps-garage
-  namespace: flux-system
-spec:
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
-  dependsOn:
-    - name: config-longhorn
-    - name: infrastructure-autoscaler
-    - name: infrastructure-tailscale
-    - name: infrastructure-victoria-metrics
-  healthChecks:
-    - apiVersion: apps/v1
-      kind: StatefulSet
-      name: garage
-      namespace: shikanime-forge
-  interval: 10m
-  path: ./apps/garage/overlays/nishir-tailnet
-  prune: true
-  sourceRef:
-    name: flux-system
-    kind: GitRepository
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
   name: apps-gitea-mirror
   namespace: flux-system
 spec:

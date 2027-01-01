@@ -111,7 +111,7 @@ Don't use for sops-encrypted secret files — that is
   unless an intra-app flow exists); exposure rules are appended by the
   overlay that owns the exposure path.
 - Config files live in a subfolder named after the ConfigMap that
-  `configMapGenerator` makes from them (e.g. `garage/garage.toml`).
+  `configMapGenerator` makes from them (e.g. `kubernetes-mcp/config.toml`).
 - Secrets: SOPS encrypts only selected fields via per-app
   `encrypted_regex` rules defined in `flake.nix`; the rest of the file
   stays plaintext. Encrypted files use the `*.enc.*` naming pattern and
