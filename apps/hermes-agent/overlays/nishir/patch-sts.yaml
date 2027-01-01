@@ -10,7 +10,7 @@ spec:
           command:
             - bash
             - -c
-            - umask 002 && exec hermes gateway
+            - umask 002 && exec python3 /etc/nix/overlay.py hermes gateway
           env:
             - name: A2A_AGENT_NAME
               value: automata

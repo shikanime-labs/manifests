@@ -10,7 +10,11 @@ spec:
           volumeMounts:
             - name: nix-config
               mountPath: /etc/nix
+            - name: nix-overlay
+              mountPath: /var/lib/nix-overlay
       volumes:
         - name: nix-config
           configMap:
             name: hermes-agent-nix
+        - name: nix-overlay
+          emptyDir: {}

@@ -88,11 +88,17 @@ clients on one Matrix device break its encryption.
 
 ## Nix
 
-The store in the image belongs to 65532, so Hermes can build and download into
-`/nix`. That goes to the container's own disk, and a restart starts again from
-the image. Nix deletes unused paths when the server has less than 100 GiB free,
-but never those of the image. Its settings are in
-`components/nix/hermes-agent-nix/nix.conf`.
+The container's disk is read-only. `components/nix/hermes-agent-nix/overlay.py`
+starts Hermes in a user and mount namespace of its own, with a writable layer
+over `/nix`, so Hermes can build and download there. The layer is an `emptyDir`
+that each start empties, so a restart starts again from the image. Nix deletes
+unused paths when the server has less than 100 GiB free. Its settings are in
+`nix.conf` in the same folder.
 
-Builds run without a sandbox: the seccomp profile of the pod forbids mounts. A
-build can read what Hermes can read.
+Only Hermes and the commands it runs see the layer: in `kubectl exec`, `/nix`
+stays read-only. If the layer can't be mounted, Hermes starts without it and
+logs why. The mount needs the `browser.json` seccomp profile of
+`shikanime-labs/machines` to allow mount namespaces and `mount`.
+
+Builds run without a sandbox, which needs more rights. A build can read what
+Hermes can read, and can change Hermes's own programs until the next restart.
