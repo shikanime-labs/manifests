@@ -14,9 +14,6 @@ spec:
             - name: archives-data
               mountPath: /var/syncthing/Archives
               subPath: Archives
-            - name: downloads-data
-              mountPath: /var/syncthing/Downloads
-              subPath: Downloads
             - name: games-data
               mountPath: /var/syncthing/Games
               subPath: Games
@@ -56,19 +53,10 @@ spec:
             - name: timeline-data
               mountPath: /var/syncthing/Timeline
               subPath: Timeline
-            - name: hermes-agent-profiles-data
-              mountPath: /var/syncthing/Hermes/Profiles
-              subPath: Profiles
-            - name: hermes-agent-skills-data
-              mountPath: /var/syncthing/Hermes/Skills
-              subPath: Skills
       volumes:
         - name: archives-data
           persistentVolumeClaim:
             claimName: archives-data
-        - name: downloads-data
-          persistentVolumeClaim:
-            claimName: downloads-data
         - name: games-data
           persistentVolumeClaim:
             claimName: games-data
@@ -108,9 +96,3 @@ spec:
         - name: timeline-data
           persistentVolumeClaim:
             claimName: timeline-data
-        - name: hermes-agent-profiles-data
-          persistentVolumeClaim:
-            claimName: hermes-agent-profiles-data
-        - name: hermes-agent-skills-data
-          persistentVolumeClaim:
-            claimName: hermes-agent-skills-data
