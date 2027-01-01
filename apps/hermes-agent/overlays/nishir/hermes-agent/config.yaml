@@ -323,8 +323,10 @@ platforms:
             - Head at the event: {pull_request.head.sha}
 
             Usual request: review the pull request at its current head with
-            `sks-review`, without pushing or merging. When it was closed, finish its
-            waiting review card instead.
+            `sks-review`, without pushing or merging. Before the review, set its
+            one `risk:` label from the diff with `sks-triage`: the merge queue skips
+            heavy tests when it is `risk:low`. When it was closed, finish its waiting
+            review card instead.
         github-pr-land:
           batch:
             max_events: 200
