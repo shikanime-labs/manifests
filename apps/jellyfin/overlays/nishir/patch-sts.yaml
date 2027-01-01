@@ -25,13 +25,13 @@ spec:
               subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /data/sukebe/Videos/Import
-              subPath: Scenes
+              subPath: Import
             - name: sukebe-shows-data
               mountPath: /data/sukebe/Shows
               subPath: Shows
             - name: timeline-data
-              mountPath: /data/timeline/Photos
-              subPath: Photos
+              mountPath: /data/timeline
+              subPath: Timeline
       volumes:
         - name: movies-data
           persistentVolumeClaim:

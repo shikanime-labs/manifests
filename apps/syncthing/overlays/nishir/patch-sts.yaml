@@ -46,7 +46,7 @@ spec:
               subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /var/syncthing/Sukebe/Videos/Import
-              subPath: Scenes
+              subPath: Import
             - name: sukebe-shows-data
               mountPath: /var/syncthing/Sukebe/Shows
               subPath: Shows
@@ -54,8 +54,8 @@ spec:
               mountPath: /var/syncthing/Sync
               subPath: Sync
             - name: timeline-data
-              mountPath: /var/syncthing/Timeline/Photos
-              subPath: Photos
+              mountPath: /var/syncthing/Timeline
+              subPath: Timeline
             - name: hermes-agent-profiles-data
               mountPath: /var/syncthing/Hermes/Profiles
               subPath: Profiles

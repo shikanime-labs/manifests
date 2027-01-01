@@ -43,7 +43,7 @@ spec:
               subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /data/sukebe/Videos/Import
-              subPath: Scenes
+              subPath: Import
             - name: sukebe-shows-data
               mountPath: /data/sukebe/Shows
               subPath: Shows
@@ -51,8 +51,8 @@ spec:
               mountPath: /data/sync
               subPath: Sync
             - name: timeline-data
-              mountPath: /data/timeline/Photos
-              subPath: Photos
+              mountPath: /data/timeline
+              subPath: Timeline
             - name: startup-config
               mountPath: /cfg/config.conf
               readOnly: true
