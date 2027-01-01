@@ -42,6 +42,20 @@ spec:
           operator: Equal
           value: "true"
           effect: NoSchedule
+      initContainers:
+        - name: model-prefetch
+          image: huggingface
+          command:
+            - hf
+            - download
+            - Orion-zhen/NemoChonk-Nano-95B-A7B-Uncensored-Gufo-GGUF
+            - --revision=9e0c3af65bbdef2b973b422236d6d710804a6099
+            - --local-dir=/models/NemoChonk-Nano-95B-A7B-Uncensored
+          volumeMounts:
+            - name: models
+              mountPath: /models
+            - name: models
+              mountPath: /home/huggingface/.cache/huggingface
       containers:
         - name: gufo
           image: gufo
@@ -52,7 +66,9 @@ spec:
             - --port=8731
             - --max-connections=64
             - llm
-            - --model=nemochonk-nano-95b-a7b-q4
+            - --model=/home/gufo/.local/share/gufo/models/NemoChonk-Nano-95B-A7B-Uncensored/NemoChonk-Nano-95B-A7B-Uncensored-Gufo-Q8_0-MXFP4.gguf
+            - --mtp-model=/home/gufo/.local/share/gufo/models/NemoChonk-Nano-95B-A7B-Uncensored/mtp-NemoChonk-Nano-95B-A7B-Uncensored-Q8_0.gguf
+            - --mmproj=/home/gufo/.local/share/gufo/models/NemoChonk-Nano-95B-A7B-Uncensored/mmproj-NemoChonk-Nano-95B-A7B-Uncensored-BF16.gguf
             - --served-model-name=nemochonk-nano-95b-a7b
             - --sessions=4
             - --max-tokens=16384
