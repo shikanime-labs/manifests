@@ -10,6 +10,7 @@ spec:
           volumeMounts:
             - name: downloads-data
               mountPath: /downloads
+              subPath: Downloads
             - name: movies-data
               mountPath: /downloads/radarr
               subPath: Downloads

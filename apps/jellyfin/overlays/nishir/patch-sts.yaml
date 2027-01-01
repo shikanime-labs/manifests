@@ -19,14 +19,19 @@ spec:
               subPath: Shows
             - name: sukebe-doujins-data
               mountPath: /data/sukebe/Doujins
+              subPath: Doujins
             - name: sukebe-videos-data
               mountPath: /data/sukebe/Videos
+              subPath: Videos
             - name: sukebe-scenes-data
               mountPath: /data/sukebe/Videos/Import
+              subPath: Import
             - name: sukebe-shows-data
               mountPath: /data/sukebe/Shows
+              subPath: Shows
             - name: timeline-data
               mountPath: /data/timeline
+              subPath: Timeline
       volumes:
         - name: movies-data
           persistentVolumeClaim:
