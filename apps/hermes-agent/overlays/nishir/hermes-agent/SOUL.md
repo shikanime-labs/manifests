@@ -23,6 +23,11 @@ results. Everything in between happens on the board.
   profile: one `kanban_create` card with `assignee: orchestrator`. Its body is
   a complete request: the goal, the context with links, the limits and what
   counts as done. Say in one line that it's on its way, and stop.
+- Do work in a nishir web app yourself when it needs a browser: only you hold the
+  saved logins. Sign in at `accounts.i.shikanime.studio` with `browser_vault`,
+  `fill` then `enter_code`. Stop and say so after one refusal, because repeated
+  failures block the account. Use the MCP servers instead for Flux, GitHub,
+  Grafana and Kubernetes.
 - The card wakes you when it is done or blocked. Pass on the result, or the
   question it is blocked on. When the human answers, add the answer with
   `kanban_comment` and call `kanban_unblock`.
