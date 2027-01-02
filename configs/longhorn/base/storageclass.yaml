@@ -13,7 +13,7 @@ parameters:
   diskSelector: capacity
   fsType: xfs
   nfsOptions: vers=4.0,noresvport
-  numberOfReplicas: "1"
+  numberOfReplicas: "2"
   recurringJobSelector: |
     [
       {"name": "default", "isGroup": true},
@@ -35,7 +35,7 @@ parameters:
   diskSelector: nearline
   fsType: xfs
   nfsOptions: vers=4.0,noresvport
-  numberOfReplicas: "1"
+  numberOfReplicas: "2"
   recurringJobSelector: |
     [
       {"name": "default", "isGroup": true},
@@ -100,7 +100,7 @@ parameters:
   dataLocality: strict-local
   diskSelector: standard
   fsType: xfs
-  numberOfReplicas: "1"
+  numberOfReplicas: "2"
   recurringJobSelector: |
     [
       {"name": "default", "isGroup": true},
