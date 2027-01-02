@@ -51,7 +51,7 @@ spec:
       spec:
         resources:
           requests:
-            storage: 128Gi
+            storage: 256Gi
         storageClassName: longhorn-standard
         volumeMode: Filesystem
         accessModes:
