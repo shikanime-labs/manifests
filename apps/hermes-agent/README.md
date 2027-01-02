@@ -13,7 +13,7 @@ device. GitHub reaches `/webhooks` through the envoy-gateway funnel Ingress
 
 ## Layout
 
-- `base/` — StatefulSet with the 64Gi `data` claim on `/var/lib/hermes`, Service,
+- `base/` — StatefulSet with the `data` claim on `/var/lib/hermes`, Service,
   NetworkPolicy, ServiceAccount, VPA.
 - `components/` — what the agent can run without:
   - `a2a/`, `api-server/`, `webapp/`, `webhook/` — port, Service entry and
