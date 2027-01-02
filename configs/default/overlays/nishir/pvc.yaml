@@ -227,6 +227,81 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
+  name: archives-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 64Gi
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+  volumeName: hermes-agent-archives-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: downloads-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 512Gi
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+  volumeName: hermes-agent-downloads-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: games-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 32Gi
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+  volumeName: hermes-agent-games-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: movies-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 256Gi
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+  volumeName: hermes-agent-movies-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: music-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 64Gi
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+  volumeName: hermes-agent-music-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
   name: obsidian-data
   namespace: shikanime-automata
 spec:
@@ -236,5 +311,140 @@ spec:
   storageClassName: longhorn-standard
   volumeMode: Filesystem
   volumeName: hermes-agent-obsidian-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shows-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 512Gi
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+  volumeName: hermes-agent-shows-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: staging-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 128Gi
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-staging-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sukebe-doujins-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 1Ti
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sukebe-doujins-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sukebe-games-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 128Gi
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sukebe-games-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sukebe-scenes-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 2Ti
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sukebe-scenes-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sukebe-shows-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 512Gi
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sukebe-shows-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sukebe-videos-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 1Ti
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sukebe-videos-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sync-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 2Ti
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+  volumeName: hermes-agent-sync-data
+  accessModes:
+    - ReadWriteMany
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: timeline-data
+  namespace: shikanime-automata
+spec:
+  resources:
+    requests:
+      storage: 2Ti
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+  volumeName: hermes-agent-timeline-data
   accessModes:
     - ReadWriteMany

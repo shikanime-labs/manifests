@@ -62,6 +62,106 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+  name: hermes-agent-archives-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 64Gi
+  claimRef:
+    name: archives-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: archives-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-downloads-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 512Gi
+  claimRef:
+    name: downloads-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: downloads-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-games-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 32Gi
+  claimRef:
+    name: games-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: games-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-movies-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 256Gi
+  claimRef:
+    name: movies-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: movies-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-music-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 64Gi
+  claimRef:
+    name: music-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: music-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
   name: hermes-agent-obsidian-data
 spec:
   accessModes:
@@ -77,6 +177,186 @@ spec:
     volumeHandle: obsidian-data
   persistentVolumeReclaimPolicy: Retain
   storageClassName: longhorn-standard
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-shows-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 512Gi
+  claimRef:
+    name: shows-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: shows-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-ephemeral
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-staging-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 128Gi
+  claimRef:
+    name: staging-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: staging-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sukebe-doujins-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 1Ti
+  claimRef:
+    name: sukebe-doujins-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sukebe-doujins-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sukebe-games-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 128Gi
+  claimRef:
+    name: sukebe-games-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sukebe-games-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sukebe-scenes-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 2Ti
+  claimRef:
+    name: sukebe-scenes-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sukebe-scenes-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sukebe-shows-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 512Gi
+  claimRef:
+    name: sukebe-shows-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sukebe-shows-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sukebe-videos-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 1Ti
+  claimRef:
+    name: sukebe-videos-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sukebe-videos-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-transient
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-sync-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 2Ti
+  claimRef:
+    name: sync-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: sync-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-capacity
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: hermes-agent-timeline-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  capacity:
+    storage: 2Ti
+  claimRef:
+    name: timeline-data
+    namespace: shikanime-automata
+  csi:
+    driver: driver.longhorn.io
+    fsType: xfs
+    volumeHandle: timeline-data
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: longhorn-capacity
   volumeMode: Filesystem
 ---
 apiVersion: v1
