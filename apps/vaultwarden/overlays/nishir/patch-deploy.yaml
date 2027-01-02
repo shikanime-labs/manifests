@@ -12,6 +12,94 @@ spec:
               value: /etc/ssl/nishir/ca.crt
             - name: RSA_KEY_FILENAME
               value: /etc/vaultwarden/rsa_key
+            - name: SIGNUPS_ALLOWED
+              value: "false"
+            - name: SIGNUPS_VERIFY
+              value: "true"
+            - name: INVITATIONS_ALLOWED
+              value: "true"
+            - name: EMERGENCY_ACCESS_ALLOWED
+              value: "false"
+            - name: EMAIL_CHANGE_ALLOWED
+              value: "false"
+            - name: PASSWORD_ITERATIONS
+              value: "600000"
+            - name: PASSWORD_HINTS_ALLOWED
+              value: "false"
+            - name: SHOW_PASSWORD_HINT
+              value: "false"
+            - name: ORG_EVENTS_ENABLED
+              value: "false"
+            - name: INCOMPLETE_2FA_TIME_LIMIT
+              value: "3"
+            - name: DISABLE_ICON_DOWNLOAD
+              value: "false"
+            - name: TRASH_AUTO_DELETE_DAYS
+              value: "0"
+            - name: DISABLE_2FA_REMEMBER
+              value: "false"
+            - name: TWO_FACTOR_REMEMBER_DAYS
+              value: "30"
+            - name: AUTHENTICATOR_DISABLE_TIME_DRIFT
+              value: "false"
+            - name: WEBAUTHN_2FA_PREFER_USER_VERIFICATION
+              value: "false"
+            - name: EMAIL_TOKEN_SIZE
+              value: "6"
+            - name: EMAIL_EXPIRATION_TIME
+              value: "600"
+            - name: EMAIL_ATTEMPTS_LIMIT
+              value: "3"
+            - name: EMAIL_2FA_ENFORCE_ON_VERIFIED_INVITE
+              value: "false"
+            - name: EMAIL_2FA_AUTO_FALLBACK
+              value: "false"
+            - name: DISABLE_ADMIN_TOKEN
+              value: "false"
+            - name: ADMIN_RATELIMIT_SECONDS
+              value: "300"
+            - name: ADMIN_RATELIMIT_MAX_BURST
+              value: "3"
+            - name: ADMIN_SESSION_LIFETIME
+              value: "20"
+            - name: LOGIN_RATELIMIT_SECONDS
+              value: "60"
+            - name: LOGIN_RATELIMIT_MAX_BURST
+              value: "10"
+            - name: UNAUTHENTICATED_RATELIMIT_SECONDS
+              value: "60"
+            - name: UNAUTHENTICATED_RATELIMIT_MAX_BURST
+              value: "50"
+            - name: SSO_ENABLED
+              value: "true"
+            - name: SSO_ONLY
+              value: "true"
+            - name: SSO_SIGNUPS_ALLOWED
+              value: "false"
+            - name: SSO_SIGNUPS_MATCH_EMAIL
+              value: "true"
+            - name: SSO_ALLOW_UNKNOWN_EMAIL_VERIFICATION
+              value: "false"
+            - name: SSO_AUTHORITY
+              value: https://accounts.i.shikanime.studio
+            - name: SSO_SCOPES
+              value: email profile
+            - name: SSO_AUTHORIZE_EXTRA_PARAMS
+              value: ""
+            - name: SSO_PKCE
+              value: "true"
+            - name: SSO_AUDIENCE_TRUSTED
+              value: "^$"
+            - name: SSO_CLIENT_ID
+              value: vaultwarden
+            - name: SSO_AUTH_ONLY_NOT_SESSION
+              value: "false"
+            - name: SSO_TRUSTED_DEVICE_ENCRYPTION
+              value: "false"
+            - name: SSO_CLIENT_CACHE_EXPIRATION
+              value: "0"
+            - name: SSO_DEBUG_TOKENS
+              value: "false"
           volumeMounts:
             - name: cluster-ca
               mountPath: /etc/ssl/nishir
