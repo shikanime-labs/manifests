@@ -100,7 +100,7 @@ parameters:
   dataLocality: strict-local
   diskSelector: standard
   fsType: xfs
-  numberOfReplicas: "2"
+  numberOfReplicas: "1"
   recurringJobSelector: |
     [
       {"name": "default", "isGroup": true},
