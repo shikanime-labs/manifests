@@ -120,6 +120,7 @@ dashboard:
     self_hosted:
       client_id: hermes-agent
       issuer: https://accounts.i.shikanime.studio
+      scopes: openid profile email offline_access
 delegation:
   compression_threshold_tokens: 60000
   max_concurrent_children: 2
