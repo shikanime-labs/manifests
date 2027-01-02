@@ -467,6 +467,8 @@ stt:
     base_url: https://inference.envoy-gateway-system.svc.cluster.local/v1
     model: openai/whisper-large-latest
   provider: openai
+terminal:
+  cwd: /var/lib/hermes/home/Projects
 telemetry:
   shared_metrics:
     enabled: false
