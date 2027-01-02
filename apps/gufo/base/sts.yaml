@@ -72,13 +72,13 @@ spec:
             - --served-model-name=nemochonk-nano-95b-a7b
             - --sessions=4
             - --max-tokens=16384
-            - --cache-ram-bytes=17179869184
+            - --cache-ram-bytes=34359738368
             - --cache-disk=/home/gufo/.cache/prompt
             - --cache-disk-bytes=274877906944
           resources:
             requests:
-              memory: 16Gi
-              cpu: 1554m
+              memory: 32Gi
+              cpu: 1643m
           ports:
             - name: http
               containerPort: 8731
@@ -110,6 +110,10 @@ spec:
               mountPath: /home/gufo/.local/share/gufo/models
             - name: cache
               mountPath: /home/gufo/.cache
+      volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 256Gi
   volumeClaimTemplates:
     - metadata:
         name: models
@@ -117,15 +121,6 @@ spec:
         resources:
           requests:
             storage: 256Gi
-        storageClassName: local-path
-        accessModes:
-          - ReadWriteOncePod
-    - metadata:
-        name: cache
-      spec:
-        resources:
-          requests:
-            storage: 128Gi
         storageClassName: local-path
         accessModes:
           - ReadWriteOncePod
