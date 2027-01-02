@@ -58,6 +58,34 @@ spec:
             - name: obsidian-data
               mountPath: /var/lib/hermes/home/Documents/Obsidian Vault
               subPath: Obsidian
+            - name: archives-data
+              mountPath: /var/lib/hermes/media/archives-data
+            - name: downloads-data
+              mountPath: /var/lib/hermes/media/downloads-data
+            - name: games-data
+              mountPath: /var/lib/hermes/media/games-data
+            - name: movies-data
+              mountPath: /var/lib/hermes/media/movies-data
+            - name: music-data
+              mountPath: /var/lib/hermes/media/music-data
+            - name: shows-data
+              mountPath: /var/lib/hermes/media/shows-data
+            - name: staging-data
+              mountPath: /var/lib/hermes/media/staging-data
+            - name: sukebe-doujins-data
+              mountPath: /var/lib/hermes/media/sukebe-doujins-data
+            - name: sukebe-games-data
+              mountPath: /var/lib/hermes/media/sukebe-games-data
+            - name: sukebe-scenes-data
+              mountPath: /var/lib/hermes/media/sukebe-scenes-data
+            - name: sukebe-shows-data
+              mountPath: /var/lib/hermes/media/sukebe-shows-data
+            - name: sukebe-videos-data
+              mountPath: /var/lib/hermes/media/sukebe-videos-data
+            - name: sync-data
+              mountPath: /var/lib/hermes/media/sync-data
+            - name: timeline-data
+              mountPath: /var/lib/hermes/media/timeline-data
           envFrom:
             - secretRef:
                 name: hermes-agent
@@ -71,3 +99,45 @@ spec:
         - name: obsidian-data
           persistentVolumeClaim:
             claimName: obsidian-data
+        - name: archives-data
+          persistentVolumeClaim:
+            claimName: archives-data
+        - name: downloads-data
+          persistentVolumeClaim:
+            claimName: downloads-data
+        - name: games-data
+          persistentVolumeClaim:
+            claimName: games-data
+        - name: movies-data
+          persistentVolumeClaim:
+            claimName: movies-data
+        - name: music-data
+          persistentVolumeClaim:
+            claimName: music-data
+        - name: shows-data
+          persistentVolumeClaim:
+            claimName: shows-data
+        - name: staging-data
+          persistentVolumeClaim:
+            claimName: staging-data
+        - name: sukebe-doujins-data
+          persistentVolumeClaim:
+            claimName: sukebe-doujins-data
+        - name: sukebe-games-data
+          persistentVolumeClaim:
+            claimName: sukebe-games-data
+        - name: sukebe-scenes-data
+          persistentVolumeClaim:
+            claimName: sukebe-scenes-data
+        - name: sukebe-shows-data
+          persistentVolumeClaim:
+            claimName: sukebe-shows-data
+        - name: sukebe-videos-data
+          persistentVolumeClaim:
+            claimName: sukebe-videos-data
+        - name: sync-data
+          persistentVolumeClaim:
+            claimName: sync-data
+        - name: timeline-data
+          persistentVolumeClaim:
+            claimName: timeline-data
