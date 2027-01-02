@@ -120,7 +120,7 @@ identity_providers:
           - openid
           - profile
           - email
-      - authorization_policy: two_factor
+      - authorization_policy: servarr
         client_id: prowlarr
         client_name: Prowlarr
         client_secret: ENC[AES256_GCM,data:qm9Lweaio2i0SpPnVcU9cB/lDo6i2XNFzSx81qHteOoM3VfwN45otE4JM7NgNQVW4sLrBwNeWxEuhb1mL4rWyC5lLM4H0OpaaRGtvd/28PbH1lKQ2qB8743dvLkMSK0ywBsGJIrJbAX3t0oArdDJ9v50EomXzMge743tRtxY5hUyhdE=,iv:zl3UCR1ByVqH9ozDydjlcYKo+/HQ+Jx/3xPLaxRQprI=,tag:q7itxSzPgxbFMmkryJDD7g==,type:str]
@@ -131,7 +131,7 @@ identity_providers:
           - openid
           - profile
           - email
-      - authorization_policy: two_factor
+      - authorization_policy: servarr
         client_id: sonarr
         client_name: Sonarr
         client_secret: ENC[AES256_GCM,data:xkSvjUOyPISgQHRhzRCJy+Aax1ZS8u1p/vcCBpckVV4yBUEUZ3wqJTnZZjs5QXhFP52mQ1hra7BzerUS7w7Dg5HGCfytHO8KSLBuMq1CvNcvTLeW7YT4+THQFMeMEfdsAOLuDHd8mIXRhddkbFKiQuMWaj+jFWzh5Mm1SPfC+K0xanE=,iv:0eitIWi/mBjMNUV/OCcwVH4tAn4yDY+wUag+OmKJ6LE=,tag:b8bXjbpS2zzwnupN6hrXJA==,type:str]
@@ -142,7 +142,7 @@ identity_providers:
           - openid
           - profile
           - email
-      - authorization_policy: two_factor
+      - authorization_policy: servarr
         client_id: whisparr
         client_name: Whisparr
         client_secret: ENC[AES256_GCM,data://krEhBdNRaAzmTNf6sl5UmJ0WNbxtJjguIllvVPD9VQc+nwEcZMk+MPCJdxGY72asLvjYV3kYBpaTNHjua4ayKjEUzO2oPzEovK1JcYTO6kXkzb/H+stabg+N4Pk5bA1u/mBllYu3uGoalRQajLinCosfv/Rcywu+lrQGR3xbRMfgI=,iv:67vDdjmhbfIb4R5+xEQAKe+f433Q4+T8ZrxURU+gXLo=,tag:Lwal/tWKV/nltClC1HByfQ==,type:str]
@@ -164,7 +164,7 @@ identity_providers:
           - openid
           - profile
           - email
-      - authorization_policy: two_factor
+      - authorization_policy: servarr
         client_id: radarr
         client_name: Radarr
         client_secret: ENC[AES256_GCM,data:zFw4iJmnroOVA3bWfaW/5EeD7bnOFtWifEkp8llGtq43M0YHm+tGTW5KnEXuUQG4gaNkNIUa5FWyUVo6yH+78nGL4/EgrcBx1WEOZ7sc829lBi3V71SLi9jmqiNMTWeI2T+m9vCTnxOCOYlfiHMMiYNvvc/SIwznQ4cL1eU+2h4Y5bM=,iv:3nQoOWo5SPOS359/NSUFwi+A4gFNdKFuwlMfc5iaTSE=,tag:K2nSMXLIC9L4nTdo/m1vpQ==,type:str]
@@ -298,6 +298,13 @@ identity_providers:
         rules:
           - policy: two_factor
             subject: group:lldap_admin
+      servarr:
+        default_policy: deny
+        rules:
+          - policy: two_factor
+            subject: group:servarr_user
+          - policy: two_factor
+            subject: group:lldap_admin
 identity_validation:
   reset_password:
     jwt_secret: ENC[AES256_GCM,data:dwf83CISC0PArV1Wfa7uI8o6Khwcd9o5SXhIpiay8QOeZISzDOj2reoL17ATxatyCMpSToi8q2XKXyxSlpwIBA==,iv:AFzO3a0mueTcrkOTlLfRR3wAh4LZTMvihdI2K0lkAiY=,tag:pUUTW4UAIOehAuPdULNWxA==,type:str]
@@ -353,10 +360,6 @@ webauthn:
   selection_criteria:
     user_verification: required
 sops:
-  version: 3.13.3
-  encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
-  lastmodified: "2026-12-28T14:18:46Z"
-  mac: ENC[AES256_GCM,data:a9puDUpw4nnfZcE+Tnz9L4qODgMRsdYUB4dQKBrvRrwUrFb9zpTAoiFOvkEzivPTSBJySl2slpEgrU+eqccPPLzob3uT/2DCuvqNngvoJ0KN2hTtWa6FsIq6ssK1eFS1MV9QtOYtiYjx5NH1GQjZZq93Brl2OeCymMKmUGT0q2Y=,iv:0/UODNR0C6hWcz3wmvxcqWvlnXri5mIFo+v3rxBOaNA=,tag:9zTt3l9+ZepOrMnqRNMNmg==,type:str]
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
@@ -385,3 +388,7 @@ sops:
         x2IpE69WG+yqBGG+wXdIeiQ0GQVHRBqvm/K1yMsxawAdPM7DjFqK6g==
         -----END AGE ENCRYPTED FILE-----
       recipient: age180env8qky8pun6hdys9ql5m5epnr09ag8g4h72q9mesujryy3gnsm9e85p
+  encrypted_regex: ^(key|secret|password|encryption_key|jwt_secret|hmac_secret|client_secret)$
+  lastmodified: "2027-01-02T15:34:05Z"
+  mac: ENC[AES256_GCM,data:TYmTV1LcTaXKCFhXwkZzfqwbxthKs+SCiNOxupugOquVzl0TWUj+sP5JmaKNf7tG30+vjg385hrRREt8T3j2jY8cnM/mkTTkFJgfj0bNLfnOh8ZsLRVnzDV1Y/ffayosIo3D58BbWl+Cjz93dluHCGIH6kGX3kfXwGjIfuPTtD4=,iv:5hvjhKhddrkAFzw21PaqWFfGL8OAMb93m4lrC2al+FA=,tag:Afw0inVKj0CDdCg3foB/pg==,type:str]
+  version: 3.13.3
